@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 // Build-only Node utility; never imported by app routes.
@@ -50,6 +50,28 @@ describe('standalone deployment media', () => {
       }));
       await expect(materialize(directory, 'https://example.com')).rejects.toThrow('Media size differs');
       expect(JSON.parse(await readFile(join(directory, 'src/cover.asset.json'), 'utf8')).url).toBe(path);
+    } finally {
+      vi.unstubAllGlobals();
+      await rm(directory, { recursive: true, force: true });
+    }
+  });
+  it('preserves Assets repository URLs without downloading or recreating local media', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'standalone-remote-'));
+    const url = 'https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/123/cover.webp';
+    const fetcher = vi.fn().mockRejectedValue(new Error('Must not download remote media'));
+    vi.stubGlobal('fetch', fetcher);
+    try {
+      await mkdir(join(directory, 'src'));
+      await mkdir(join(directory, 'public'));
+      await writeFile(join(directory, 'src/cover.asset.json'), JSON.stringify({
+        url, asset_id: '123', original_filename: 'cover.webp', size: 5, content_type: 'image/webp',
+      }));
+      await writeFile(join(directory, 'public/manifest.webmanifest'), JSON.stringify({ src: url }));
+      expect(await materialize(directory, 'https://example.com')).toBe(1);
+      expect(JSON.parse(await readFile(join(directory, 'src/cover.asset.json'), 'utf8')).url).toBe(url);
+      expect(JSON.parse(await readFile(join(directory, 'public/manifest.webmanifest'), 'utf8')).src).toBe(url);
+      expect(await stat(join(directory, 'public/local-media')).catch(() => null)).toBeNull();
+      expect(fetcher).not.toHaveBeenCalled();
     } finally {
       vi.unstubAllGlobals();
       await rm(directory, { recursive: true, force: true });

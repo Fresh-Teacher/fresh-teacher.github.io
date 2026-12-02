@@ -1,5 +1,8 @@
 import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router';
 import { describe, expect, it } from 'vitest';
+import categorySlugs from '../data/freshflix/category-slugs.json';
+import { freshflixCategoryPaths } from '../lib/freshflix/categories';
+import { githubPagesPaths } from '../../scripts/github-pages-config';
 import { publicCatalogPaths, sitemapStaticPaths, sitemapPathForLocation, sitemapXML } from '../lib/sitemap';
 
 function testRouter() {
@@ -36,6 +39,22 @@ describe('public library sitemap', () => {
   });
   it('preserves an authoritative page timestamp when supplied', () => {
     expect(sitemapXML('https://fresh-teacher.github.io', [{ path: '/p1.html', lastmod: '2026-11-01' }])).toContain('<lastmod>2026-11-01</lastmod>');
+  });
+  it('lists every Freshflix category hub, each with a generated static page', () => {
+    const paths = freshflixCategoryPaths();
+    expect(paths).toContain('/freshflix/category/luganda-translated');
+    expect(paths).toContain('/freshflix/category/vj-junior');
+    expect(paths).toContain('/freshflix/category/action-movies');
+    expect(new Set(paths).size).toBe(paths.length);
+    expect(paths).toEqual(categorySlugs.map(slug => `/freshflix/category/${slug}`));
+    expect(githubPagesPaths()).toEqual(expect.arrayContaining(paths));
+  });
+  it('lets only known category hubs through the category route', () => {
+    const root = createRootRoute({ staticData: { sitemap: false } });
+    const category = createRoute({ getParentRoute: () => root, path: 'freshflix/category/$slug', staticData: { sitemap: true } });
+    const router = createRouter({ routeTree: root.addChildren([category]) });
+    expect(sitemapPathForLocation(router, router.buildLocation({ to: '/freshflix/category/$slug', params: { slug: 'vj-junior' } }), '/freshflix/category/$slug')).toBe('/freshflix/category/vj-junior');
+    expect(sitemapStaticPaths(router)).toEqual([]);
   });
   it('rejects unsafe paths and repository subpath origins', () => {
     expect(() => sitemapXML('https://fresh-teacher.github.io/repo', [{ path: '/' }])).toThrow();

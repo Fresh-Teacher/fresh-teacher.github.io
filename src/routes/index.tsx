@@ -79,14 +79,14 @@ export function Index() {
     <style>{repairCSS}</style>
     <h1 style={visuallyHidden}>Fresh Teacher's Platform – Uganda Lesson Notes, Past Papers &amp; Schemes of Work</h1>
     <Button {...doorProps} className={`leftcurtain${doorState}`}>
-      <img src="/__l5e/assets-v1/4373bdc3-b065-4dee-ab19-0780eab6434e/7c2eea45ca9862de.webp" alt="" fetchPriority="high" decoding="async" />
+      <img src="https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/05202c7a-1caf-4280-9631-fe59ca4f1e68/7c2eea45ca9862de.webp" alt="" fetchPriority="high" decoding="async" />
     </Button>
     <Button {...doorProps} className={`rightcurtain${doorState}`}>
-      <img src="/__l5e/assets-v1/15ff8b2e-9ded-417f-bd6f-9b1bda768c46/d52f1d3e4b7ea8ab.webp" alt="" fetchPriority="high" decoding="async" />
+      <img src="https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/44ecd231-8c10-412a-8c5c-30cdc919adcf/d52f1d3e4b7ea8ab.webp" alt="" fetchPriority="high" decoding="async" />
     </Button>
     <Button {...doorProps} className={`rope${doorState}`}>
       <b className="door-instruction">Tap on the door to enter</b>
-      <img className="door-arrow" src="/__l5e/assets-v1/797833db-47fc-42ae-9e47-48a95c206600/243d7d09dd033233.webp" alt="" width="70" fetchPriority="high" decoding="async" />
+      <img className="door-arrow" src="https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/25714b73-7540-4491-a16a-bf60a923c976/243d7d09dd033233.webp" alt="" width="70" fetchPriority="high" decoding="async" />
     </Button>
     <div className="container">
       <p className="homepage-instruction">Choose one class from the shelf to continue.</p>
@@ -100,11 +100,11 @@ export function Index() {
                 </a>
               </div>)}
             </div>
-            <img className="shelf-img" src="/__l5e/assets-v1/399d77fe-8a95-4c7e-add0-baf5990d224a/36bc42cbc31e7907.webp" alt="" width="1000" height="96" decoding="async" />
+            <img className="shelf-img" src="https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/d6b9cd8e-7c3a-4252-bba6-23116b3f56e3/36bc42cbc31e7907.webp" alt="" width="1000" height="96" decoding="async" />
           </div>
         </span>)}
       </div>
-      <audio ref={audio} id="audiocracker" src="/__l5e/assets-v1/cf501954-f080-4191-86cf-fa10dc89d210/door.mp3" preload="auto" suppressHydrationWarning />
+      <audio ref={audio} id="audiocracker" src="https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/e1d1cbfa-6e74-41bd-ae2a-a1dfcccd56f8/door.mp3" preload="auto" suppressHydrationWarning />
     </div>
   </div>;
 }

@@ -14,12 +14,26 @@ import { Route as SplatRouteImport } from './routes/$'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
+import { Route as FreshflixRouteImport } from './routes/freshflix'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as DocSlugRouteImport } from './routes/doc.$slug'
+import { Route as FreshflixIndexRouteImport } from './routes/freshflix.index'
+import { Route as FreshflixAboutRouteImport } from './routes/freshflix.about'
+import { Route as FreshflixDisclaimerRouteImport } from './routes/freshflix.disclaimer'
+import { Route as FreshflixDmcaRouteImport } from './routes/freshflix.dmca'
+import { Route as FreshflixPrivacyRouteImport } from './routes/freshflix.privacy'
+import { Route as FreshflixSearchRouteImport } from './routes/freshflix.search'
+import { Route as FreshflixSeriesRouteImport } from './routes/freshflix.series'
+import { Route as FreshflixTermsRouteImport } from './routes/freshflix.terms'
+import { Route as FreshflixWatchlistRouteImport } from './routes/freshflix.watchlist'
 import { Route as MoreRepoRouteImport } from './routes/more.$repo'
+import { Route as ApiPublicMovieDataRouteImport } from './routes/api/public/movie-data'
+import { Route as FreshflixCategorySlugRouteImport } from './routes/freshflix.category.$slug'
+import { Route as FreshflixMovieIdRouteImport } from './routes/freshflix.movie.$id'
+import { Route as FreshflixTvIdRouteImport } from './routes/freshflix.tv.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -44,6 +58,11 @@ const CookiesRoute = CookiesRouteImport.update({
 const DisclaimerRoute = DisclaimerRouteImport.update({
   id: '/disclaimer',
   path: '/disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreshflixRoute = FreshflixRouteImport.update({
+  id: '/freshflix',
+  path: '/freshflix',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -71,10 +90,75 @@ const DocSlugRoute = DocSlugRouteImport.update({
   path: '/doc/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FreshflixIndexRoute = FreshflixIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => FreshflixRoute,
+} as any)
+const FreshflixAboutRoute = FreshflixAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => FreshflixRoute,
+} as any)
+const FreshflixDisclaimerRoute = FreshflixDisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
+  getParentRoute: () => FreshflixRoute,
+} as any)
+const FreshflixDmcaRoute = FreshflixDmcaRouteImport.update({
+  id: '/dmca',
+  path: '/dmca',
+  getParentRoute: () => FreshflixRoute,
+} as any)
+const FreshflixPrivacyRoute = FreshflixPrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => FreshflixRoute,
+} as any)
+const FreshflixSearchRoute = FreshflixSearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => FreshflixRoute,
+} as any)
+const FreshflixSeriesRoute = FreshflixSeriesRouteImport.update({
+  id: '/series',
+  path: '/series',
+  getParentRoute: () => FreshflixRoute,
+} as any)
+const FreshflixTermsRoute = FreshflixTermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => FreshflixRoute,
+} as any)
+const FreshflixWatchlistRoute = FreshflixWatchlistRouteImport.update({
+  id: '/watchlist',
+  path: '/watchlist',
+  getParentRoute: () => FreshflixRoute,
+} as any)
 const MoreRepoRoute = MoreRepoRouteImport.update({
   id: '/more/$repo',
   path: '/more/$repo',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMovieDataRoute = ApiPublicMovieDataRouteImport.update({
+  id: '/api/public/movie-data',
+  path: '/api/public/movie-data',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreshflixCategorySlugRoute = FreshflixCategorySlugRouteImport.update({
+  id: '/category/$slug',
+  path: '/category/$slug',
+  getParentRoute: () => FreshflixRoute,
+} as any)
+const FreshflixMovieIdRoute = FreshflixMovieIdRouteImport.update({
+  id: '/movie/$id',
+  path: '/movie/$id',
+  getParentRoute: () => FreshflixRoute,
+} as any)
+const FreshflixTvIdRoute = FreshflixTvIdRouteImport.update({
+  id: '/tv/$id',
+  path: '/tv/$id',
+  getParentRoute: () => FreshflixRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -83,12 +167,26 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/cookies': typeof CookiesRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/freshflix': typeof FreshflixRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/doc/$slug': typeof DocSlugRoute
+  '/freshflix/about': typeof FreshflixAboutRoute
+  '/freshflix/disclaimer': typeof FreshflixDisclaimerRoute
+  '/freshflix/dmca': typeof FreshflixDmcaRoute
+  '/freshflix/privacy': typeof FreshflixPrivacyRoute
+  '/freshflix/search': typeof FreshflixSearchRoute
+  '/freshflix/series': typeof FreshflixSeriesRoute
+  '/freshflix/terms': typeof FreshflixTermsRoute
+  '/freshflix/watchlist': typeof FreshflixWatchlistRoute
   '/more/$repo': typeof MoreRepoRoute
+  '/freshflix/': typeof FreshflixIndexRoute
+  '/api/public/movie-data': typeof ApiPublicMovieDataRoute
+  '/freshflix/category/$slug': typeof FreshflixCategorySlugRoute
+  '/freshflix/movie/$id': typeof FreshflixMovieIdRoute
+  '/freshflix/tv/$id': typeof FreshflixTvIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -101,7 +199,20 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/doc/$slug': typeof DocSlugRoute
+  '/freshflix/about': typeof FreshflixAboutRoute
+  '/freshflix/disclaimer': typeof FreshflixDisclaimerRoute
+  '/freshflix/dmca': typeof FreshflixDmcaRoute
+  '/freshflix/privacy': typeof FreshflixPrivacyRoute
+  '/freshflix/search': typeof FreshflixSearchRoute
+  '/freshflix/series': typeof FreshflixSeriesRoute
+  '/freshflix/terms': typeof FreshflixTermsRoute
+  '/freshflix/watchlist': typeof FreshflixWatchlistRoute
   '/more/$repo': typeof MoreRepoRoute
+  '/freshflix': typeof FreshflixIndexRoute
+  '/api/public/movie-data': typeof ApiPublicMovieDataRoute
+  '/freshflix/category/$slug': typeof FreshflixCategorySlugRoute
+  '/freshflix/movie/$id': typeof FreshflixMovieIdRoute
+  '/freshflix/tv/$id': typeof FreshflixTvIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -110,12 +221,26 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/cookies': typeof CookiesRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/freshflix': typeof FreshflixRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/doc/$slug': typeof DocSlugRoute
+  '/freshflix/about': typeof FreshflixAboutRoute
+  '/freshflix/disclaimer': typeof FreshflixDisclaimerRoute
+  '/freshflix/dmca': typeof FreshflixDmcaRoute
+  '/freshflix/privacy': typeof FreshflixPrivacyRoute
+  '/freshflix/search': typeof FreshflixSearchRoute
+  '/freshflix/series': typeof FreshflixSeriesRoute
+  '/freshflix/terms': typeof FreshflixTermsRoute
+  '/freshflix/watchlist': typeof FreshflixWatchlistRoute
   '/more/$repo': typeof MoreRepoRoute
+  '/freshflix/': typeof FreshflixIndexRoute
+  '/api/public/movie-data': typeof ApiPublicMovieDataRoute
+  '/freshflix/category/$slug': typeof FreshflixCategorySlugRoute
+  '/freshflix/movie/$id': typeof FreshflixMovieIdRoute
+  '/freshflix/tv/$id': typeof FreshflixTvIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -125,12 +250,26 @@ export interface FileRouteTypes {
     | '/about'
     | '/cookies'
     | '/disclaimer'
+    | '/freshflix'
     | '/privacy'
     | '/search'
     | '/sitemap.xml'
     | '/terms'
     | '/doc/$slug'
+    | '/freshflix/about'
+    | '/freshflix/disclaimer'
+    | '/freshflix/dmca'
+    | '/freshflix/privacy'
+    | '/freshflix/search'
+    | '/freshflix/series'
+    | '/freshflix/terms'
+    | '/freshflix/watchlist'
     | '/more/$repo'
+    | '/freshflix/'
+    | '/api/public/movie-data'
+    | '/freshflix/category/$slug'
+    | '/freshflix/movie/$id'
+    | '/freshflix/tv/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -143,7 +282,20 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/doc/$slug'
+    | '/freshflix/about'
+    | '/freshflix/disclaimer'
+    | '/freshflix/dmca'
+    | '/freshflix/privacy'
+    | '/freshflix/search'
+    | '/freshflix/series'
+    | '/freshflix/terms'
+    | '/freshflix/watchlist'
     | '/more/$repo'
+    | '/freshflix'
+    | '/api/public/movie-data'
+    | '/freshflix/category/$slug'
+    | '/freshflix/movie/$id'
+    | '/freshflix/tv/$id'
   id:
     | '__root__'
     | '/'
@@ -151,12 +303,26 @@ export interface FileRouteTypes {
     | '/about'
     | '/cookies'
     | '/disclaimer'
+    | '/freshflix'
     | '/privacy'
     | '/search'
     | '/sitemap.xml'
     | '/terms'
     | '/doc/$slug'
+    | '/freshflix/about'
+    | '/freshflix/disclaimer'
+    | '/freshflix/dmca'
+    | '/freshflix/privacy'
+    | '/freshflix/search'
+    | '/freshflix/series'
+    | '/freshflix/terms'
+    | '/freshflix/watchlist'
     | '/more/$repo'
+    | '/freshflix/'
+    | '/api/public/movie-data'
+    | '/freshflix/category/$slug'
+    | '/freshflix/movie/$id'
+    | '/freshflix/tv/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -165,12 +331,14 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   CookiesRoute: typeof CookiesRoute
   DisclaimerRoute: typeof DisclaimerRoute
+  FreshflixRoute: typeof FreshflixRouteWithChildren
   PrivacyRoute: typeof PrivacyRoute
   SearchRoute: typeof SearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   DocSlugRoute: typeof DocSlugRoute
   MoreRepoRoute: typeof MoreRepoRoute
+  ApiPublicMovieDataRoute: typeof ApiPublicMovieDataRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -210,6 +378,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DisclaimerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/freshflix': {
+      id: '/freshflix'
+      path: '/freshflix'
+      fullPath: '/freshflix'
+      preLoaderRoute: typeof FreshflixRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
@@ -245,6 +420,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/freshflix/': {
+      id: '/freshflix/'
+      path: '/'
+      fullPath: '/freshflix/'
+      preLoaderRoute: typeof FreshflixIndexRouteImport
+      parentRoute: typeof FreshflixRoute
+    }
+    '/freshflix/about': {
+      id: '/freshflix/about'
+      path: '/about'
+      fullPath: '/freshflix/about'
+      preLoaderRoute: typeof FreshflixAboutRouteImport
+      parentRoute: typeof FreshflixRoute
+    }
+    '/freshflix/disclaimer': {
+      id: '/freshflix/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/freshflix/disclaimer'
+      preLoaderRoute: typeof FreshflixDisclaimerRouteImport
+      parentRoute: typeof FreshflixRoute
+    }
+    '/freshflix/dmca': {
+      id: '/freshflix/dmca'
+      path: '/dmca'
+      fullPath: '/freshflix/dmca'
+      preLoaderRoute: typeof FreshflixDmcaRouteImport
+      parentRoute: typeof FreshflixRoute
+    }
+    '/freshflix/privacy': {
+      id: '/freshflix/privacy'
+      path: '/privacy'
+      fullPath: '/freshflix/privacy'
+      preLoaderRoute: typeof FreshflixPrivacyRouteImport
+      parentRoute: typeof FreshflixRoute
+    }
+    '/freshflix/search': {
+      id: '/freshflix/search'
+      path: '/search'
+      fullPath: '/freshflix/search'
+      preLoaderRoute: typeof FreshflixSearchRouteImport
+      parentRoute: typeof FreshflixRoute
+    }
+    '/freshflix/series': {
+      id: '/freshflix/series'
+      path: '/series'
+      fullPath: '/freshflix/series'
+      preLoaderRoute: typeof FreshflixSeriesRouteImport
+      parentRoute: typeof FreshflixRoute
+    }
+    '/freshflix/terms': {
+      id: '/freshflix/terms'
+      path: '/terms'
+      fullPath: '/freshflix/terms'
+      preLoaderRoute: typeof FreshflixTermsRouteImport
+      parentRoute: typeof FreshflixRoute
+    }
+    '/freshflix/watchlist': {
+      id: '/freshflix/watchlist'
+      path: '/watchlist'
+      fullPath: '/freshflix/watchlist'
+      preLoaderRoute: typeof FreshflixWatchlistRouteImport
+      parentRoute: typeof FreshflixRoute
+    }
     '/more/$repo': {
       id: '/more/$repo'
       path: '/more/$repo'
@@ -252,8 +490,70 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MoreRepoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/movie-data': {
+      id: '/api/public/movie-data'
+      path: '/api/public/movie-data'
+      fullPath: '/api/public/movie-data'
+      preLoaderRoute: typeof ApiPublicMovieDataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/freshflix/category/$slug': {
+      id: '/freshflix/category/$slug'
+      path: '/category/$slug'
+      fullPath: '/freshflix/category/$slug'
+      preLoaderRoute: typeof FreshflixCategorySlugRouteImport
+      parentRoute: typeof FreshflixRoute
+    }
+    '/freshflix/movie/$id': {
+      id: '/freshflix/movie/$id'
+      path: '/movie/$id'
+      fullPath: '/freshflix/movie/$id'
+      preLoaderRoute: typeof FreshflixMovieIdRouteImport
+      parentRoute: typeof FreshflixRoute
+    }
+    '/freshflix/tv/$id': {
+      id: '/freshflix/tv/$id'
+      path: '/tv/$id'
+      fullPath: '/freshflix/tv/$id'
+      preLoaderRoute: typeof FreshflixTvIdRouteImport
+      parentRoute: typeof FreshflixRoute
+    }
   }
 }
+
+interface FreshflixRouteChildren {
+  FreshflixAboutRoute: typeof FreshflixAboutRoute
+  FreshflixDisclaimerRoute: typeof FreshflixDisclaimerRoute
+  FreshflixDmcaRoute: typeof FreshflixDmcaRoute
+  FreshflixPrivacyRoute: typeof FreshflixPrivacyRoute
+  FreshflixSearchRoute: typeof FreshflixSearchRoute
+  FreshflixSeriesRoute: typeof FreshflixSeriesRoute
+  FreshflixTermsRoute: typeof FreshflixTermsRoute
+  FreshflixWatchlistRoute: typeof FreshflixWatchlistRoute
+  FreshflixIndexRoute: typeof FreshflixIndexRoute
+  FreshflixCategorySlugRoute: typeof FreshflixCategorySlugRoute
+  FreshflixMovieIdRoute: typeof FreshflixMovieIdRoute
+  FreshflixTvIdRoute: typeof FreshflixTvIdRoute
+}
+
+const FreshflixRouteChildren: FreshflixRouteChildren = {
+  FreshflixAboutRoute: FreshflixAboutRoute,
+  FreshflixDisclaimerRoute: FreshflixDisclaimerRoute,
+  FreshflixDmcaRoute: FreshflixDmcaRoute,
+  FreshflixPrivacyRoute: FreshflixPrivacyRoute,
+  FreshflixSearchRoute: FreshflixSearchRoute,
+  FreshflixSeriesRoute: FreshflixSeriesRoute,
+  FreshflixTermsRoute: FreshflixTermsRoute,
+  FreshflixWatchlistRoute: FreshflixWatchlistRoute,
+  FreshflixIndexRoute: FreshflixIndexRoute,
+  FreshflixCategorySlugRoute: FreshflixCategorySlugRoute,
+  FreshflixMovieIdRoute: FreshflixMovieIdRoute,
+  FreshflixTvIdRoute: FreshflixTvIdRoute,
+}
+
+const FreshflixRouteWithChildren = FreshflixRoute._addFileChildren(
+  FreshflixRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -261,12 +561,14 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   CookiesRoute: CookiesRoute,
   DisclaimerRoute: DisclaimerRoute,
+  FreshflixRoute: FreshflixRouteWithChildren,
   PrivacyRoute: PrivacyRoute,
   SearchRoute: SearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   DocSlugRoute: DocSlugRoute,
   MoreRepoRoute: MoreRepoRoute,
+  ApiPublicMovieDataRoute: ApiPublicMovieDataRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

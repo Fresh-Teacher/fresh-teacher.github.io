@@ -1,0 +1,18 @@
+{
+  "id": "/freshflix",
+  "name": "FRESHFLIX",
+  "short_name": "Freshflix",
+  "description": "Luganda translated movies, TV series and trailers on Freshflix.",
+  "start_url": "/freshflix",
+  "scope": "/freshflix",
+  "display": "standalone",
+  "lang": "en",
+  "categories": ["entertainment"],
+  "theme_color": "#171719",
+  "background_color": "#ffffff",
+  "icons": [
+    { "src": "/freshflix/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/freshflix/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/freshflix/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

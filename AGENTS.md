@@ -29,10 +29,21 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-## Imported application architecture
-- Keep the target TanStack bootstrap and pinned framework versions while importing compatible application modules, so hosting stays supported.
-- Resolve the public resource library from the bundled catalog and legacy manifests; retain existing CDN media and document providers because the source has no account database.
-- Render fixed document-page shells directly in JSX rather than parsing captured HTML at runtime, preserving existing wrapper classes so styling stays unchanged.
+## Application architecture
+
+- Keep Fresh Teacher's Library and FreshFlix as separate top-level experiences sharing the TanStack root; their navigation, themes, metadata, and data providers intentionally differ.
+- Bundle catalogs but resolve static media from the external Assets repository at presentation boundaries; keep TMDB server-only so source stays lightweight without changing catalog or playback identities.
+- Partition search by local movie/series identity before grouping by VJ; this prevents local TV entries from leaking into movie or remote-trailer filters.
+- Namespace original-language local movie IDs separately from translations; identical title/year releases must retain distinct search and playback identities.
+- Keep playback recovery and unavailable states inside the fixed video frame; this prevents notices from shifting the detail page.
+- Enrich local movie catalogs offline using parsed public Mobifliks metadata followed by conservative TMDB matches; cache only public metadata, preserve release identities/streams, and report gaps rather than fabricate coverage.
+- Expand compact TMDB image paths at the catalog presentation boundary and read local movie details without upstream metadata requests; remote discovery/trailer titles retain their existing API path.
+- Resolve baked movie artwork through the source-URL manifest and shared remote-media helper; offline baking is a publishing workflow for the external Assets repository, not app-bundled media.
+- Mount homepage shelves progressively and fetch extra shelves only at the scroll sentinel; this avoids downloading and rendering unseen catalog rows.
+- Share poster sizing and remote-search thresholds in a browser-safe policy module; this keeps data-saving limits consistent and testable without altering server catalogs.
+- Keep the series index grid paginated with full-catalog filtering; replacing each page bounds mounted images and hooks on low-memory phones.
+- Read homepage recommendations cache-only on movie and TV details; direct visits must not fetch homepage shelves just for recommendations.
+- Generate category slugs alongside the catalog summary; static category pages must stay synchronized with current catalog navigation.
 
 ## External GitHub Pages sync
 - Keep production-owned publishing tooling and workflows byte-for-byte during app sync, merging only the publishing commands into the incoming package manifest; this prevents source imports from breaking static deployment.

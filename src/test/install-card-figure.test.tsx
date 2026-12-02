@@ -2,8 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { LibraryShell } from '@/components/library-shell';
-import { LibraryShare } from '@/components/navigation/install-card';
+import { InstallCard, LibraryShare } from '@/components/navigation/install-card';
 
 // jsdom ships neither PointerEvent nor the pointer-capture helpers Radix calls.
 const globals = globalThis as Record<string, unknown>;
@@ -28,25 +27,25 @@ const pointer = JSON.parse(readFileSync(resolve(process.cwd(), 'src/assets/insta
 };
 
 const openCard = () => {
-  render(<LibraryShell>Page content</LibraryShell>);
-  fireEvent.click(screen.getByRole('button', { name: 'Install the app' }));
+  // The app bar has no install entry point, so the card is opened the way the app itself opens it.
+  render(<InstallCard open onClose={vi.fn()} />);
 };
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); location.pathname = '/'; window.history.replaceState({}, '', '/'); localStorage.clear(); });
 
 describe('Install card mascot picture', () => {
-  it('shows the mascot inside the install card opened from the app bar', () => {
+  it('shows the mascot inside the install card', () => {
     openCard();
     const figure = screen.getByRole('img', { name: 'Fresh App mascot holding a phone' });
     expect(figure).toBeInTheDocument();
     expect(figure.getAttribute('src')).toBe(pointer.url);
   });
 
-  it('ships the mascot as a lightweight WebP pointer', () => {
+  it('ships the mascot as a lightweight external WebP pointer', () => {
     expect(pointer.content_type).toBe('image/webp');
     expect(pointer.size).toBeGreaterThan(0);
     expect(pointer.size).toBeLessThan(40_000);
-    expect(pointer.url).toMatch(/^\/__l5e\/assets-v1\//);
+    expect(pointer.url).toMatch(/^https:\/\/raw\.githubusercontent\.com\/Fresh-Teacher\/Assets\/main\/public\/local-media\//);
   });
 });
 

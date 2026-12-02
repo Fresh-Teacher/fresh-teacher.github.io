@@ -1,0 +1,72 @@
+import { memo } from "react";
+import { useMovieImage } from "@/hooks/freshflix/use-movie-image";
+import { Link } from "@tanstack/react-router";
+import { ChevronRight, Film } from "lucide-react";
+import type { MediaCardData } from "@/lib/freshflix/tmdb.functions";
+import { badgeOf, cardVjOf } from "@/lib/freshflix/luganda-shared";
+import { mediaKey, releaseSearch } from "@/lib/freshflix/media-browsing";
+import { getCategorySlugByTitle } from "@/lib/freshflix/categories";
+import { posterSrcSet } from "@/lib/freshflix/data-saving";
+
+const SERIES_ROW_TITLE = "Luganda Series";
+import { TranslatedLabel, VjThumbnailPill } from "@/components/freshflix/TranslatedLabel";
+
+export const LandscapeCard = memo(function LandscapeCard({ m, grid = false }: { m: MediaCardData; grid?: boolean; priority?: boolean }) {
+  const { src, loaded, imgRef, onLoad, onError } = useMovieImage(m);
+  const luganda = { vj: m.kind === "movie" || m.id < 0 ? cardVjOf(m) : null };
+  const inner = (
+    <>
+      <div className={`poster-frame aspect-[2/3] ${src && !loaded ? "img-shimmer" : ""}`}>
+        {src ? (
+          <img key={src} ref={imgRef} src={src} srcSet={posterSrcSet(src)} sizes={grid ? "(min-width: 1280px) 352px, (min-width: 640px) calc((100vw - 104px) / 3), calc((100vw - 44px) / 2)" : "(min-width: 640px) 176px, calc((100vw - 56px) / 2)"} alt={m.title} loading="lazy" fetchPriority="auto" decoding="async" onLoad={onLoad} onError={onError} className="h-full w-full object-contain" />
+        ) : (
+          <div className="flex h-full flex-col items-center justify-center gap-2 p-3 text-center">
+            <Film className="h-6 w-6 text-muted-foreground" />
+            <span className="line-clamp-2 text-sm font-semibold text-foreground">{m.title}</span>
+          </div>
+        )}
+        <VjThumbnailPill vj={luganda.vj} />
+      </div>
+      <p className={`mt-2 px-0.5 text-sm font-semibold text-foreground ${grid ? "line-clamp-2" : "truncate"}`}>{m.title}</p>
+      <TranslatedLabel badge={badgeOf(m)} />
+    </>
+  );
+  const cls = grid ? "group block min-w-0 w-full" : "landscape-card group block shrink-0";
+  return m.kind === "tv" ? (
+    <Link to="/freshflix/tv/$id" preload={false} params={{ id: String(m.id) }} className={cls}>{inner}</Link>
+  ) : (
+    <Link to="/freshflix/movie/$id" preload={false} params={{ id: String(m.id) }} search={releaseSearch(m, luganda.vj)} className={cls}>{inner}</Link>
+  );
+});
+
+export const LandscapeRow = memo(function LandscapeRow({ title, items, priority = false }: { title: string; items: MediaCardData[]; priority?: boolean }) {
+  if (!items.length) return null;
+  const slug = getCategorySlugByTitle(title);
+  return (
+    <section className="mt-8">
+      <h2 className="mb-3 px-4 font-display text-xl text-foreground sm:px-10">
+        {slug ? (
+          <Link
+            to="/freshflix/category/$slug"
+            preload={false}
+            params={{ slug }}
+            className="group/row inline-flex items-center gap-1 transition-colors hover:text-primary"
+          >
+            {title}
+            <ChevronRight className="h-5 w-5 text-primary transition-transform group-hover/row:translate-x-0.5" />
+          </Link>
+        ) : title === SERIES_ROW_TITLE ? (
+          <Link to="/freshflix/series" preload={false} className="group/row inline-flex items-center gap-1 transition-colors hover:text-primary">
+            {title}
+            <ChevronRight className="h-5 w-5 text-primary transition-transform group-hover/row:translate-x-0.5" />
+          </Link>
+        ) : (
+          <span className="inline-flex items-center gap-1">{title}</span>
+        )}
+      </h2>
+      <div className="landscape-row no-scrollbar flex gap-4 overflow-x-auto px-4 pb-2 sm:gap-3 sm:px-10">
+        {items.map((m, i) => <LandscapeCard key={mediaKey(m)} m={m} priority={priority && i < 3} />)}
+      </div>
+    </section>
+  );
+});

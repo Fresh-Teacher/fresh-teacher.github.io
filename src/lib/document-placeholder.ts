@@ -1,11 +1,11 @@
 import { archiveExtensions, documentExtension } from '@/lib/document-formats';
-const pdf = { url: '/__l5e/assets-v1/650d8450-1d7c-4e97-9aa3-dfb60fa131f6/e3f2c139-pdf.webp' };
-const word = { url: '/__l5e/assets-v1/5139fad7-f650-4f0f-b3f0-c4593dafb5d9/cd164d7b-word.webp' };
-const excel = { url: '/__l5e/assets-v1/c9a05b36-8bb2-4eb1-9109-5d4e1b5af267/76c3c917-excel.webp' };
-const powerpoint = { url: '/__l5e/assets-v1/042e4e01-1062-458d-80df-29ab2e354a75/995dbb07-powerpoint.webp' };
-const archive = { url: '/__l5e/assets-v1/cff6f437-27d7-4a0f-bc29-c78360873f28/e3e38388-archive.webp' };
-const rtf = { url: '/__l5e/assets-v1/1d4f744e-224a-4449-a559-0f641eb4e6f7/03dc7ab4-rtf.png' };
-const txt = { url: '/__l5e/assets-v1/6239e50a-d457-4aaa-8535-8a103f91e469/cd7794b8-txt.webp' };
+const pdf = { url: 'https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/11eb2ccd-ce19-45ab-931d-d27af960745f/e3f2c139-pdf.webp' };
+const word = { url: 'https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/136d6e85-1f2a-4995-951f-f9970611b415/cd164d7b-word.webp' };
+const excel = { url: 'https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/5183c0c3-a382-49eb-9f5a-75986bf98c1a/76c3c917-excel.webp' };
+const powerpoint = { url: 'https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/11f173da-75d3-4e17-a8d4-c1afe4d9f7f1/995dbb07-powerpoint.webp' };
+const archive = { url: 'https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/47f45d45-61bf-47bb-b0b6-ca07871b4ffe/e3e38388-archive.webp' };
+const rtf = { url: 'https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/982c96f2-a256-4388-8f46-c276bb88fc96/03dc7ab4-rtf.png' };
+const txt = { url: 'https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/e150948b-7b65-4d87-a814-24d3cb51a692/cd7794b8-txt.webp' };
 
 const placeholders = { pdf, word, excel, powerpoint, archive, rtf, txt };
 
