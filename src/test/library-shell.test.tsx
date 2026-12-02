@@ -15,18 +15,12 @@ vi.mock('@tanstack/react-router', () => ({
 afterEach(() => { cleanup(); vi.restoreAllMocks(); location.pathname = '/'; offerInstall(null); localStorage.clear(); });
 
 describe('Shared class navigation', () => {
-  it('toggles the install card and dismisses it outside or with its close control', () => {
+  it('switches the existing theme control without opening an install card', () => {
     render(<LibraryShell>Page content</LibraryShell>);
-    const install = screen.getByRole('button', { name: 'Install the app' });
-    fireEvent.click(install);
-    expect(screen.getByRole('dialog', { name: 'Install the app' })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Close install card' }));
-    expect(screen.queryByRole('dialog', { name: 'Install the app' })).not.toBeInTheDocument();
-    fireEvent.click(install);
-    fireEvent.click(screen.getByText('Page content'));
-    expect(screen.queryByRole('dialog', { name: 'Install the app' })).not.toBeInTheDocument();
-    fireEvent.click(install);
-    fireEvent.click(screen.getByRole('button', { name: 'Toggle class menu' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to dark theme' }));
+    expect(document.documentElement).toHaveClass('dark');
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to light theme' }));
+    expect(document.documentElement).not.toHaveClass('dark');
     expect(screen.queryByRole('dialog', { name: 'Install the app' })).not.toBeInTheDocument();
   });
 

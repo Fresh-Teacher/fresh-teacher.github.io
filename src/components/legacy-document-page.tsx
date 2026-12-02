@@ -64,7 +64,7 @@ export function LegacyDocumentPage({ data, fragments }: { data: LegacyPageData; 
       <div className="d-flex justify-content-center mt-3" />
       {duplicateJump && <div className="d-flex justify-content-center mt-3" />}
       <a className="floating-whatsapp" href="https://api.whatsapp.com/send?phone=+256750687790&text=Hi%20Fresh%20Teacher">
-        <img alt="WhatsApp" src="/__l5e/assets-v1/eb9a5fbb-3e02-4743-8f69-12ddd0abe323/6dc8821e-whatsapp-us.png" width="50" />
+        <img alt="WhatsApp" src="https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/f3636a72-61dc-4b86-bc50-396797029df5/6dc8821e-whatsapp-us.png" width="50" />
       </a>
     </div>}
   </div>;

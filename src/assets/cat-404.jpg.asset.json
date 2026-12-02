@@ -1,11 +1,11 @@
 {
-  "asset_id": "ca37a8ec-80ad-4b6a-a369-94bf4fc3be9b",
+  "asset_id": "57cfd29f-ef33-4522-b14d-0b4bbfe47c22",
   "content_type": "image/jpeg",
-  "created_at": "2026-11-19T20:45:38Z",
+  "created_at": "2026-11-28T17:00:05Z",
   "original_filename": "cat-404.jpg",
-  "project_id": "d63a5677-756e-4c0d-abeb-a4c140e10fec",
-  "r2_key": "a/v1/d63a5677-756e-4c0d-abeb-a4c140e10fec/ca37a8ec-80ad-4b6a-a369-94bf4fc3be9b/cat-404.jpg",
+  "project_id": "de7f8edc-eb63-42a3-96ef-1de574285d9e",
+  "r2_key": "a/v1/de7f8edc-eb63-42a3-96ef-1de574285d9e/57cfd29f-ef33-4522-b14d-0b4bbfe47c22/cat-404.jpg",
   "size": 71971,
-  "url": "/__l5e/assets-v1/ca37a8ec-80ad-4b6a-a369-94bf4fc3be9b/cat-404.jpg",
+  "url": "https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/57cfd29f-ef33-4522-b14d-0b4bbfe47c22/cat-404.jpg",
   "version": 1
 }

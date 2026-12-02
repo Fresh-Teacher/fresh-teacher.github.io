@@ -4,7 +4,7 @@ import { InstallCard } from '@/components/navigation/install-card';
 import { VisitorNotices } from '@/components/visitor-notices';
 import { hasInstallOffer, isAppleMobile, isInstalled, offerInstall, requestInstall } from '@/lib/app-installation';
 
-afterEach(() => { cleanup(); localStorage.clear(); offerInstall(null); vi.restoreAllMocks(); vi.useRealTimers(); });
+afterEach(() => { cleanup(); localStorage.clear(); offerInstall(null); vi.restoreAllMocks(); vi.useRealTimers(); Reflect.deleteProperty(navigator, 'maxTouchPoints'); });
 
 const offer = (outcome: 'accepted' | 'dismissed' = 'accepted') => Object.assign(new Event('beforeinstallprompt', { cancelable: true }), {
   prompt: vi.fn().mockResolvedValue(undefined), userChoice: Promise.resolve({ outcome }),
@@ -29,7 +29,8 @@ it('recognizes iPhones and desktop-mode iPads', () => {
   expect(isAppleMobile()).toBe(true);
   vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Macintosh Safari');
   vi.spyOn(navigator, 'platform', 'get').mockReturnValue('MacIntel');
-  vi.spyOn(navigator, 'maxTouchPoints', 'get').mockReturnValue(5);
+  // jsdom exposes no maxTouchPoints at all, so it has to be defined rather than spied on.
+  Object.defineProperty(navigator, 'maxTouchPoints', { configurable: true, get: () => 5 });
   expect(isAppleMobile()).toBe(true);
 });
 

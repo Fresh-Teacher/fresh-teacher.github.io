@@ -1,20 +1,32 @@
 import { useEffect, useRef, useState } from 'react';
-const adminPhoto = { url: '/__l5e/assets-v1/a3952ef0-23af-4c71-a257-f6740d412b45/51de6e3f-admin-photo.webp' };
+import { useLocation } from '@tanstack/react-router';
+const adminPhoto = { url: 'https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/e4117b7b-05f0-4c6f-8feb-7f1c479328ee/51de6e3f-admin-photo.webp' };
 import { legacyGreeting } from '@/lib/legacy-pages';
+import { isEntertainmentPath } from '@/components/app-bottom-nav';
+import { WHATSAPP_CONTACT_NUMBER } from '@/lib/freshflix/config';
 import styles from '@/styles/whatsapp-chat.css?raw';
 
 // One shared WhatsApp chat for the whole app: the captured homepage widget,
-// mounted by LibraryShell so every page shows the same button and dialog.
-const WHATSAPP_NUMBER = '+256786812837';
+// mounted by the root so Library and Entertainment share one persistent dialog.
+// Each section reaches its own line: the library number on teaching pages, the
+// FreshFlix number on movie pages.
+const LIBRARY_WHATSAPP_NUMBER = '+256750687790';
+function whatsappNumberFor(pathname: string) {
+  return isEntertainmentPath(pathname) ? WHATSAPP_CONTACT_NUMBER : LIBRARY_WHATSAPP_NUMBER;
+}
 // Like the original HTML widget: phones/tablets open the WhatsApp app
 // straight into the chat; desktop falls back to WhatsApp Web.
-function whatsappUrl(text: string) {
+function whatsappUrl(text: string, number: string) {
   const base = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
     ? 'whatsapp://send'
     : 'https://web.whatsapp.com/send';
-  return `${base}?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(text)}`;
+  return `${base}?phone=${number}&text=${encodeURIComponent(text)}`;
 }
 export function WhatsAppChat() {
+  // The chat follows the section you are in, so it re-points the moment you
+  // switch between the Library and FreshFlix.
+  const pathname = useLocation({ select: location => location.pathname });
+  const number = whatsappNumberFor(pathname);
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState('');
   const [greeting, setGreeting] = useState('');
@@ -100,8 +112,8 @@ export function WhatsAppChat() {
           </div>
         </div>
         <div className="blanter-msg">
-          <textarea id="chat-input" maxLength={120} placeholder="Message" aria-label="Message" value={message} onChange={event => setMessage(event.target.value)} />
-          <a id="send-it" href={message.trim() ? whatsappUrl(message) : '#'} target="_blank" rel="noopener noreferrer" role="button" aria-label="Send message on WhatsApp" onClick={event => { if (!message.trim()) event.preventDefault(); }}>
+          <textarea id="chat-input" maxLength={120} placeholder="Message" aria-label="Message" value={message} suppressHydrationWarning onChange={event => setMessage(event.target.value)} />
+          <a id="send-it" href={message.trim() ? whatsappUrl(message, number) : '#'} target="_blank" rel="noopener noreferrer" role="button" aria-label="Send message on WhatsApp" onClick={event => { if (!message.trim()) event.preventDefault(); }}>
             <svg viewBox="0 0 448 448"><path d="M.213 32L0 181.333 320 224 0 266.667.213 416 448 224z" /></svg>
           </a>
         </div>

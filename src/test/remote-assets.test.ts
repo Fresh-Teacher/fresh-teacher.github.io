@@ -1,0 +1,24 @@
+import { describe, expect, it } from "vitest";
+import { toRemoteAssetUrl } from "@/lib/remote-assets";
+import { listLugandaSeries, seriesCard } from "@/lib/freshflix/luganda-series";
+
+describe("External Assets repository", () => {
+  it("resolves media to the user-provided repository", () => {
+    expect(toRemoteAssetUrl("/local-media/movies/poster.webp")).toBe("https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/movies/poster.webp");
+  });
+  it("leaves existing external image and playback URLs alone", () => {
+    const stream = "https://mobifliks.info/downloadmp4.php?file=film.mp4";
+    expect(toRemoteAssetUrl(stream)).toBe(stream);
+    expect(toRemoteAssetUrl("https://image.tmdb.org/t/p/w185/poster.jpg")).toBe("https://image.tmdb.org/t/p/w185/poster.jpg");
+  });
+  it("does not resolve unsafe paths outside the media directory", () => {
+    expect(toRemoteAssetUrl("/local-media/../private.txt")).toBe("/local-media/../private.txt");
+    expect(toRemoteAssetUrl("/other/file.webp")).toBe("/other/file.webp");
+  });
+  it("resolves series detail and card artwork to the same external thumbnail", () => {
+    const entry = listLugandaSeries().find(item => item.thumbnail?.includes("/local-media/series/"));
+    if (!entry?.thumbnail) throw new Error("Missing series artwork");
+    expect(entry.thumbnail.startsWith("https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/series/")).toBe(true);
+    expect(seriesCard(entry).poster).toBe(entry.thumbnail);
+  });
+});

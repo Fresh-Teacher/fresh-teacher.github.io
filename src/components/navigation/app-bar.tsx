@@ -4,6 +4,7 @@ import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from './theme-toggle';
 import { QuickSearch } from './quick-search';
+import { InstallAppButton } from '@/components/install-dialog';
 import { preloadLibrarySearch } from '@/lib/library-search';
 
 interface AppBarProps {
@@ -48,6 +49,7 @@ export const AppBar = memo(function AppBar({ triggerRef, menuExpanded, installOp
     <Button asChild variant="source" size="source" className="library-brand"><Link to="/"><span>FRESH TEACHER'S LIBRARY</span><span className="library-brand-caption" aria-label="Since COVID-19"><span aria-hidden="true">Since C<span className="library-brand-virus">🦠</span>VID-19</span></span></Link></Button>
     <div className="library-appbar-actions">
       <Button ref={searchTrigger} variant="source" size="source" className="library-icon-control library-search-control" aria-label="Search the library" aria-haspopup="dialog" aria-expanded={searchOpen} title={`Search the library (${shortcut})`} onPointerEnter={warmSearch} onFocus={warmSearch} onClick={() => { warmSearch(); onCloseInstall(); setSearchOpen(true); }}><Search /><kbd className="library-search-shortcut" aria-hidden="true">{shortcut}</kbd></Button>
+      <InstallAppButton app="library" className="library-install-control" label="Install the Fresh App" />
       <ThemeToggle />
     </div>
   </header><QuickSearch open={searchOpen} onOpenChange={setSearchOpen} triggerRef={searchTrigger} /></>;

@@ -1,0 +1,43 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+vi.mock('@tanstack/react-start', () => ({
+  createServerFn: () => {
+    const builder = {
+      inputValidator: () => builder,
+      handler: (handler: (input: unknown) => unknown) => handler,
+    };
+    return builder;
+  },
+}));
+
+afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.useRealTimers(); });
+
+describe('Upstream movie cache', () => {
+  it('reuses successful requests and refreshes after ten minutes', async () => {
+    vi.useFakeTimers();
+    vi.stubEnv('TMDB_API_KEY', 'test-key');
+    const fetcher = vi.fn(async () => ({ ok: true, json: async () => ({ id: 982001, title: 'Cached Film', videos: { results: [] } }) }));
+    vi.stubGlobal('fetch', fetcher);
+    const { getDetail } = await import('@/lib/freshflix/movie-catalog');
+    const input = { data: { kind: 'movie' as const, id: 982001 } };
+    const first = await getDetail(input);
+    expect((await getDetail(input)).title).toBe(first.title);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    vi.advanceTimersByTime(600_000);
+    await getDetail(input);
+    expect(fetcher).toHaveBeenCalledTimes(2);
+  });
+
+  it('does not cache upstream failures', async () => {
+    vi.stubEnv('TMDB_API_KEY', 'test-key');
+    const fetcher = vi.fn()
+      .mockResolvedValueOnce({ ok: false, status: 503 })
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ id: 982002, title: 'Recovered Film' }) });
+    vi.stubGlobal('fetch', fetcher);
+    const { getDetail } = await import('@/lib/freshflix/movie-catalog');
+    const input = { data: { kind: 'movie' as const, id: 982002 } };
+    await expect(getDetail(input)).rejects.toThrow('503');
+    expect((await getDetail(input)).title).toBe('Recovered Film');
+    expect(fetcher).toHaveBeenCalledTimes(2);
+  });
+});

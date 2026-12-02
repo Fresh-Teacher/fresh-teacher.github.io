@@ -24,12 +24,12 @@ vi.mock('@/components/navigation/nav-tree', async importOriginal => {
 
 afterEach(() => { cleanup(); treeRender.mockClear(); });
 
-it('does not redraw the navigation tree for the install card, drawer visibility, or page-content updates', () => {
+it('does not redraw the navigation tree for theme changes, drawer visibility, or page-content updates', () => {
   const view = render(<LibraryShell>Page one</LibraryShell>);
   const initialRenders = treeRender.mock.calls.length;
   expect(initialRenders).toBeGreaterThan(0);
-  fireEvent.click(screen.getByRole('button', { name: 'Install the app' }));
-  fireEvent.click(screen.getByRole('button', { name: 'Close install card' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Switch to dark theme' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Switch to light theme' }));
   fireEvent.click(screen.getByRole('button', { name: 'Toggle class menu' }));
   view.rerender(<LibraryShell>Page two</LibraryShell>);
   expect(treeRender).toHaveBeenCalledTimes(initialRenders);

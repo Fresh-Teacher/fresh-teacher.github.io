@@ -1,11 +1,11 @@
 {
-  "asset_id": "f0d36e02-d2b1-4719-8ffa-1cb72e303a95",
+  "asset_id": "b78e311e-5822-4625-869b-54fcbdb2e487",
   "content_type": "image/webp",
-  "created_at": "2026-11-19T20:46:03Z",
+  "created_at": "2026-11-28T17:00:15Z",
   "original_filename": "install-mascot.webp",
-  "project_id": "d63a5677-756e-4c0d-abeb-a4c140e10fec",
-  "r2_key": "a/v1/d63a5677-756e-4c0d-abeb-a4c140e10fec/f0d36e02-d2b1-4719-8ffa-1cb72e303a95/install-mascot.webp",
+  "project_id": "de7f8edc-eb63-42a3-96ef-1de574285d9e",
+  "r2_key": "a/v1/de7f8edc-eb63-42a3-96ef-1de574285d9e/b78e311e-5822-4625-869b-54fcbdb2e487/install-mascot.webp",
   "size": 22086,
-  "url": "/__l5e/assets-v1/f0d36e02-d2b1-4719-8ffa-1cb72e303a95/install-mascot.webp",
+  "url": "https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/b78e311e-5822-4625-869b-54fcbdb2e487/install-mascot.webp",
   "version": 1
 }

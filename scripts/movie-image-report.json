@@ -1,0 +1,18 @@
+{
+  "unique": 10642,
+  "saved": 10632,
+  "localImageFields": 12197,
+  "bytes": 715479644,
+  "failures": {
+    "https://upload.wikimedia.org/wikipedia/en/5/5b/X-Men_The_Last_Stand_theatrical_poster.jpg": "404",
+    "https://upload.wikimedia.org/wikipedia/en/a/a6/MammaMiaTeaserPoster.JPG": "404",
+    "https://upload.wikimedia.org/wikipedia/en/6/6a/The_Unborn_poster.jpg": "404",
+    "https://upload.wikimedia.org/wikipedia/en/8/8e/Robin_Hood_2010_poster.jpg": "404",
+    "https://upload.wikimedia.org/wikipedia/en/b/ba/Dark_Shadows_2012_Poster.jpg": "404",
+    "https://upload.wikimedia.org/wikipedia/en/a/a6/Raiders_of_the_Lost_Ark_Theatrical_Poster.jpg": "404",
+    "https://mobifliks.info/downloadmp4.php?file=luganda/Lesson%20Plan%20by%20Vj%20Muba%20-%20Mobifliks.com.mp4": "UnidentifiedImageError: cannot identify image file <_io.BytesIO object at 0x7f34f0f86cf0>",
+    "https://upload.wikimedia.org/wikipedia/en/3/30/Guardians_of_the_Galaxy_Vol_3_poster.jpg": "404",
+    "https://m.media-amazon.com/images/M/MV5BNDNmMDU1NWMtMzVmYy00OTQ4LTlmOGEtNDY4MWQzM2Y5N2Q3XkEyXkFqcGdeQXVyMTE0MzMzMzQy._V1_.jpg": "404",
+    "https://www.mobifliks.com/admin/thumbs/Father ": "404"
+  }
+}

@@ -1,0 +1,38 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { ProgressiveShelves } from "@/components/freshflix/ProgressiveShelves";
+
+const mocks = vi.hoisted(() => ({ getMore: vi.fn() }));
+vi.mock("@/lib/freshflix/home-query", () => ({ homeMoreQuery: { queryKey: ["home-more"], queryFn: mocks.getMore } }));
+vi.mock("@/components/freshflix/LandscapeCard", () => ({ LandscapeRow: ({ title }: { title: string }) => <h2>{title}</h2> }));
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.clearAllMocks(); });
+
+describe("Progressive homepage data", () => {
+  it("defers the extra request until scrolling through initial rows, then reveals two shelves at a time", async () => {
+    let intersect: IntersectionObserverCallback | undefined;
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(callback: IntersectionObserverCallback) { intersect = callback; }
+      observe() {}
+      disconnect() {}
+    });
+    const item = { id: -1, kind: "movie" as const, title: "Film", year: "2026", poster: null, backdrop: null, overview: "", rating: 0 };
+    mocks.getMore.mockResolvedValue({ rows: [{ title: "Extra", items: [item] }] });
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(<QueryClientProvider client={client}><ProgressiveShelves initialRows={["One", "Two", "Three"].map(title => ({ title, items: [item] }))} heroes={[]} /></QueryClientProvider>);
+    expect(screen.getAllByRole("heading")).toHaveLength(1);
+    expect(mocks.getMore).not.toHaveBeenCalled();
+    const scroll = () => act(() => {
+      if (!intersect) throw new Error("Missing scroll observer");
+      intersect([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver);
+    });
+    scroll();
+    expect(screen.getAllByRole("heading")).toHaveLength(3);
+    expect(mocks.getMore).not.toHaveBeenCalled();
+    scroll();
+    await waitFor(() => expect(mocks.getMore).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(screen.queryByRole("status")).not.toBeInTheDocument());
+    scroll();
+    await waitFor(() => expect(screen.getByRole("heading", { name: "Extra" })).toBeInTheDocument());
+  });
+});
