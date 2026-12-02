@@ -69,7 +69,7 @@ export async function materialize(source, origin) {
     if (updated !== text) await writeFile(path, updated);
   }
   for (const { path, data } of records) {
-    await writeFile(path, JSON6stringify({ url: mapping.get(data.url), original_filename: data.original_filename, size: data.size, content_type: data.content_type }, null, 2) + '\n');
+    await writeFile(path, JSON.stringify({ url: mapping.get(data.url), original_filename: data.original_filename, size: data.size, content_type: data.content_type }, null, 2) + '\n');
   }
   return mapping.size;
 }
