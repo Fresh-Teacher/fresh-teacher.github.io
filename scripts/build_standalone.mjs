@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const excluded = new Set(['.git', '.lovable', '.workspace', '.site-import', 'node_modules', '.tanstack', '.nitro', '.output', '.vinxi', '.wrangler', '.vercel', 'dist', 'dist-ssr', '__pycache__', '.pytest_cache']);
+const excluded = new Set(['.git', '.lovable', '.workspace', '.site-import', '.import-cache', 'node_modules', '.tanstack', '.nitro', '.output', '.vinxi', '.wrangler', '.vercel', 'dist', 'dist-ssr', '__pycache__', '.pytest_cache']);
 const textExtensions = /\.(tsx?|jsx?|css|json|html|webmanifest|md|svg|txt|xml)$/;
 const assetPattern = /(?:https?:\/\/[^/\s"'<>]+)?(\/__l5e\/assets-v1\/[a-zA-Z0-9-]+\/[^\s"'<>?)\\;]+)/g;
 
@@ -32,8 +32,10 @@ export async function materialize(source, origin) {
   const pointers = all.filter(path => path.endsWith('.asset.json'));
   if (!pointers.length) throw new Error('No media pointers found.');
   const records = await Promise.all(pointers.map(async path => ({ path, data: JSON.parse(await readFile(path, 'utf8')) })));
-  const mapping = new Map(records.map(({ data }) => [data.url, `/local-media/${data.asset_id}/${data.original_filename}`]));
-  const queue = [...new Map(records.map(({ data }) => [data.url, data])).values()];
+  // Already external media must stay external; do not recreate the removed media tree.
+  const mapping = new Map(records.map(({ data }) => [data.url, data.url.startsWith('https://') ? data.url : `/local-media/${data.asset_id}/${data.original_filename}`]));
+  const queue = [...new Map(records.map(({ data }) => [data.url, data])).values()]
+    .filter((data) => data.url.startsWith('/__l5e/assets-v1/'));
   await Promise.all(Array.from({ length: 8 }, async () => {
     while (queue.length) {
       const data = queue.pop();
@@ -67,7 +69,7 @@ export async function materialize(source, origin) {
     if (updated !== text) await writeFile(path, updated);
   }
   for (const { path, data } of records) {
-    await writeFile(path, JSON.stringify({ url: mapping.get(data.url), original_filename: data.original_filename, size: data.size, content_type: data.content_type }, null, 2) + '\n');
+    await writeFile(path, JSON6stringify({ url: mapping.get(data.url), original_filename: data.original_filename, size: data.size, content_type: data.content_type }, null, 2) + '\n');
   }
   return mapping.size;
 }
@@ -80,8 +82,8 @@ async function main() {
       const name = path.split('/').pop() || '';
       return !excluded.has(name) && !name.startsWith('.env') && name !== '.dev.vars' && !/\.(tsbuildinfo|log|pem|key|local)$/.test(name);
     } });
-    const count = await materialize(staging, process.env.STANDALONE_ASSET_ORIGIN || 'https://id-preview--d63a5677-756e-4c0d-abeb-a4c140e10fec.lovable.app');
-    console.log(`Validated ${count} local media files; deployment will not use the Lovable media proxy.`);
+    const count = await materialize(staging, process.env.STANDALONE_ASSET_ORIGIN || 'https://id-preview--de7f8edc-eb63-42a3-96ef-1de574285d9e.lovable.app');
+    console.log(`Resolved ${count} media pointers; external media stays remote and deployment will not use the Lovable media proxy.`);
     // Install into staging; never copy dependencies or generated output into source deliveries.
     for (const args of [['install', '--frozen-lockfile'], ['run', pages ? 'build:pages:runtime' : 'build']]) {
       const result = spawnSync('bun', args, { cwd: staging, stdio: 'inherit', env: process.env });
