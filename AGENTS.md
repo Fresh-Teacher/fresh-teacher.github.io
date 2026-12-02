@@ -48,3 +48,4 @@ use the editor.
 ## External GitHub Pages sync
 - Keep production-owned publishing tooling and workflows byte-for-byte during app sync, merging only the publishing commands into the incoming package manifest; this prevents source imports from breaking static deployment.
 - Validate sync preservation with `scripts/sync_from_lovable.py` and its Python regression tests before pushing a review branch; deployment stays a separate manual action so importing code cannot replace the live website.
+- Remote (TMDB) category pages return an empty page when movie data is unavailable; GitHub Pages prerenders every category without a TMDB key.
