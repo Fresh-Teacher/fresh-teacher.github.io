@@ -81,7 +81,7 @@ async function tmdb(path: string, params: Record<string, string> = {}) {
     for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
     res = await fetch(url);
   } else {
-    const key = process.env["TMDB_API_KEY"];
+    const key = typeof process === "undefined" ? undefined : process.env["TMDB_API_KEY"];
     if (!key) throw new Error("Movie data key is missing");
     const url = new URL(`https://api.themoviedb.org/3${path}`);
     for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
