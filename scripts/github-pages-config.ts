@@ -6,8 +6,9 @@ import categorySlugs from '../src/data/freshflix/category-slugs.json';
 export const MAX_STATIC_PAGES = 2000;
 export function githubPagesPaths() {
   const paths = [...new Set(['/', '/about', '/cookies', '/disclaimer', '/privacy', '/terms', '/search', '/sitemap.xml',
-    // Entertainment pages listed in the sitemap; movie, series and search pages open through the 404.html app shell.
-    '/freshflix', '/freshflix/about', '/freshflix/disclaimer', '/freshflix/dmca', '/freshflix/privacy', '/freshflix/series', '/freshflix/terms',
+    // Static entertainment entry pages; individual title links still use the 404.html app shell.
+    '/freshflix', '/freshflix/series', '/freshflix/search', '/freshflix/about', '/freshflix/disclaimer',
+    '/freshflix/privacy', '/freshflix/terms', '/freshflix/dmca',
     ...categorySlugs.map(slug => `/freshflix/category/${slug}`),
     ...Object.keys(resources).map(path => `/${path}`),
     ...Object.keys(legacy).filter(path => path !== 'index.html').map(path => `/${path}`)])];
