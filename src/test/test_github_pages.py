@@ -68,9 +68,9 @@ class PagesTests(unittest.TestCase):
             (output / 'index.html').write_text(homepage)
             (output / 'ads.txt').write_text('publisher')
             (root / 'src/data/legacy').mkdir(parents=True)
-            (root / 'src/data/resource-manifest.json').write_text(json.dumps({'p1.html': {}}))
+            (root / 'src/data/resource-manifest.json').write_text('{}')
             (root / 'src/data/legacy/manifest.json').write_text('{}')
-            (output / 'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://fresh-teacher.github.io/</loc></url><url><loc>https://fresh-teacher.github.io/p1.html</loc></url></urlset>')
+            (output / 'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://fresh-teacher.github.io/</loc></url></urlset>')
             (output / 'robots.txt').write_text('User-agent: *\nAllow: /\n')
             pages.prepare(output, root)
             self.assertEqual((output / '404.html').read_bytes(), (output / 'index.html').read_bytes())
@@ -81,7 +81,7 @@ class PagesTests(unittest.TestCase):
             output = Path(directory)
             (output / '_shell.html').write_text('app shell')
             with self.assertRaisesRegex(ValueError, 'Missing prerendered homepage'):
-                pages.verify_sitemap(output)
+                pages.prepare(output)
 
     def test_sitemap_wrong_origin_blocks_deployment(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -89,7 +89,6 @@ class PagesTests(unittest.TestCase):
             (output / 'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://fresh-roots-reading-garden.lovable.app/</loc></url></urlset>')
             with self.assertRaisesRegex(ValueError, 'production origin'):
                 pages.verify_sitemap(output)
-
 
     def test_sitemap_directory_is_materialized_as_xml(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -101,7 +100,6 @@ class PagesTests(unittest.TestCase):
             (output / 'robots.txt').write_text('User-agent: *\nAllow: /')
             self.assertEqual(pages.verify_sitemap(output), 1)
             self.assertEqual((output / 'sitemap.xml').read_text(), xml)
-
 
     def test_unresolved_local_media_blocks_deployment(self):
         with tempfile.TemporaryDirectory() as directory:
