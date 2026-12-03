@@ -35,7 +35,7 @@ describe('manual ad safeguards', () => {
       expect(shouldRequestManualAd(true, 'fresh-teacher.github.io', slot)).toBe(false);
     }
   });
-  it('queues each physical element only once, including after failure', () => {
+  it('queues each physical element only once after a successful request', () => {
     const node = document.createElement('ins');
     let calls = 0;
     const push = () => { calls++; };
@@ -44,7 +44,15 @@ describe('manual ad safeguards', () => {
     expect(calls).toBe(1);
     const failed = document.createElement('ins');
     requestAdOnce(failed, () => { throw new Error('Network unavailable'); });
+    expect(requestAdOnce(failed, push)).toBe(true);
     expect(requestAdOnce(failed, push)).toBe(false);
-    expect(calls).toBe(1);
+    expect(calls).toBe(2);
+  });
+  it('does not queue an element already processed by Google', () => {
+    const node = document.createElement('ins');
+    node.dataset['adsbygoogleStatus'] = 'done';
+    let calls = 0;
+    expect(requestAdOnce(node, () => { calls++; })).toBe(false);
+    expect(calls).toBe(0);
   });
 });

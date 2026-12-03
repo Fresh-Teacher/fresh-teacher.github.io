@@ -22,9 +22,16 @@ export function SeriesPage({ series }: { series: NonNullable<MediaDetail["series
   const [seasonIndex, setSeasonIndex] = useState(0);
   const [playing, setPlaying] = useState<{ season: number; episode: number } | null>(null);
   const [failed, setFailed] = useState(false);
+  const [unavailable, setUnavailable] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const season = show.seasons[seasonIndex] ?? show.seasons[0];
   const play = (s: number, episode: number) => {
+    if (!episodeUrl(show, s, episode)) {
+      setPlaying(null);
+      setUnavailable(true);
+      return;
+    }
+    setUnavailable(false);
     setFailed(false);
     setAttempt((n) => n + 1);
     setPlaying({ season: s, episode });
@@ -54,7 +61,9 @@ export function SeriesPage({ series }: { series: NonNullable<MediaDetail["series
           ) : (
             <div className="absolute inset-0 flex flex-col items-center justify-end gap-3 bg-gradient-to-t from-background/90 via-background/25 to-transparent p-4 text-center">
               {show.vj && <span className="rounded-full bg-background/85 px-3 py-1 text-xs font-medium text-foreground">Luganda • {show.vj}</span>}
-              {failed ? (
+              {unavailable || (!playing && !episodeUrl(show, 0, 1)) ? (
+                <p role="status" className="flex items-center gap-2 text-sm text-foreground"><AlertTriangle className="h-4 w-4 shrink-0 text-primary" />This episode is not available yet.</p>
+              ) : failed ? (
                 <div role="alert" className="flex flex-col items-center gap-2 text-sm text-foreground">
                   <p className="flex items-center gap-2"><AlertTriangle className="h-4 w-4 text-primary" />This episode could not be played.</p>
                   {playing && <Button className="min-h-11" onClick={() => play(playing.season, playing.episode)}><RotateCcw />Retry</Button>}
@@ -91,15 +100,16 @@ export function SeriesPage({ series }: { series: NonNullable<MediaDetail["series
           <ul aria-label={`Season ${season.season} episodes`} className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: season.episodes }, (_, k) => k + 1).map((ep) => {
               const active = playing?.season === seasonIndex && playing.episode === ep;
+              const url = episodeUrl(show, seasonIndex, ep);
               return (
                 <li key={ep} className={`grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 rounded-md border p-2 pl-3 ${active ? "border-primary bg-secondary" : "border-border"}`}>
                   <span className="min-w-0 truncate text-sm text-foreground">Episode {ep}</span>
-                  <Button size="sm" className="min-h-11" onPointerDown={warm} onClick={() => play(seasonIndex, ep)} aria-label={`Watch season ${season.season} episode ${ep}`}>
+                  <Button size="sm" className="min-h-11" disabled={!url} onPointerDown={url ? warm : undefined} onClick={() => play(seasonIndex, ep)} aria-label={`Watch season ${season.season} episode ${ep}`}>
                     <Play className="fill-current" />Watch
                   </Button>
-                  <Button asChild size="sm" variant="secondary" className="min-h-11">
-                    <a href={episodeUrl(show, seasonIndex, ep)} rel="noopener noreferrer" aria-label={`Download season ${season.season} episode ${ep}`}><Download /></a>
-                  </Button>
+                  {url ? <Button asChild size="sm" variant="secondary" className="min-h-11">
+                    <a href={url} rel="noopener noreferrer" aria-label={`Download season ${season.season} episode ${ep}`}><Download /></a>
+                  </Button> : <span className="text-xs text-muted-foreground">Unavailable</span>}
                 </li>
               );
             })}

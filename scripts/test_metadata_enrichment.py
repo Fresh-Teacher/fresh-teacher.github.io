@@ -1,7 +1,7 @@
 import unittest
-from enrich_mobifliks import parse_metadata, merge_baseline, match_source
-from enrich_tmdb import select_match, upgrades, merge_upgrade
-from metadata_common import title_key
+from enrich_mobifliks import parse_metadata, merge_baseline, match_source, needs_baseline
+from enrich_tmdb import select_match, upgrades, merge_upgrade, known_match, needs_upgrade
+from metadata_common import title_key, enrichment_summary
 
 
 class MetadataEnrichmentTest(unittest.TestCase):
@@ -26,6 +26,60 @@ class MetadataEnrichmentTest(unittest.TestCase):
         baseline = self.entry | {'overview': 'Source plot', 'cast': [{'name': 'Sean Astin', 'profile': None}], 'genres': ['Thriller']}
         self.assertEqual(merge_baseline(baseline, {}), baseline)
         self.assertEqual(merge_upgrade(baseline, {}), baseline)
+
+    def test_missing_only_preserves_existing_fields_and_fills_gaps(self):
+        baseline = self.entry | {'overview': 'Existing plot', 'thumbnail': 'existing.jpg'}
+        result = merge_baseline(baseline, {'overview': 'New plot', 'thumbnail': 'new.jpg',
+                                          'director': 'Jason Mac', 'href': 'wrong.mp4',
+                                          'title': 'Wrong title', 'year': 1980, 'vj': 'VJ Emmy'}, True)
+        self.assertEqual(result['overview'], 'Existing plot')
+        self.assertEqual(result['thumbnail'], 'existing.jpg')
+        self.assertEqual(result['director'], 'Jason Mac')
+        for field in ('href', 'title', 'year', 'vj'):
+            self.assertEqual(result[field], self.entry[field])
+        self.assertTrue(needs_baseline(result))
+        self.assertFalse(needs_baseline(result | {'cast': [{'name': 'Sean Astin'}], 'genres': ['Drama']}))
+
+    def test_rejects_source_release_from_a_different_vj(self):
+        row = self.entry | {'vid_id': 1, 'category_id': 4, 'vj': 'VJ Emmy'}
+        self.assertIsNone(match_source(self.entry, [row]))
+
+    def test_gap_upgrade_preserves_identity_artwork_and_existing_actor_photos(self):
+        baseline = self.entry | {'poster': '/saved.jpg', 'rating': 6.1,
+                                'cast': [{'name': 'Sean Astin', 'profile': '/saved-actor.jpg'}]}
+        result = merge_upgrade(baseline, {'poster': '/new.jpg', 'rating': 7.0, 'backdrop': '/new-backdrop.jpg',
+                                         'href': 'wrong.mp4', 'title': 'Wrong', 'year': 1980, 'vj': 'Other',
+                                         'cast': [{'name': 'Sean Astin', 'profile': '/new-actor.jpg', 'character': 'Father'}]}, True)
+        self.assertEqual(result['poster'], '/saved.jpg')
+        self.assertEqual(result['rating'], 6.1)
+        self.assertEqual(result['backdrop'], '/new-backdrop.jpg')
+        self.assertEqual(result['cast'][0]['profile'], '/saved-actor.jpg')
+        self.assertEqual(result['cast'][0]['character'], 'Father')
+        for field in ('href', 'title', 'year', 'vj'):
+            self.assertEqual(result[field], self.entry[field])
+        self.assertTrue(needs_upgrade(result))
+
+    def test_conflicting_saved_tmdb_ids_require_review(self):
+        with self.assertRaises(ValueError):
+            known_match([self.entry | {'tmdbId': 1}, self.entry | {'tmdbId': 2}])
+        self.assertEqual(known_match([self.entry | {'tmdbId': 1}], override=2), 2)
+        self.assertEqual(known_match([self.entry | {'tmdbId': 1}, self.entry]), 1)
+
+    def test_report_counts_real_additions_without_claiming_complete_coverage(self):
+        updated = self.entry | {'poster': '/poster.jpg', 'cast': [{'name': 'Sean Astin', 'profile': '/actor.jpg'}]}
+        report = enrichment_summary([self.entry], [updated])
+        self.assertEqual(report['changed_releases'], 1)
+        self.assertEqual(report['added']['poster'], 1)
+        self.assertEqual(report['actor_photos_added'], 1)
+        self.assertEqual(report['remaining_missing']['overview'], 1)
+        self.assertTrue(report['release_identities_and_streams_preserved'])
+
+    def test_report_rejects_changed_release_identity_or_streams(self):
+        for field, value in [('title', 'Wrong'), ('year', 1980), ('vj', 'VJ Emmy'), ('href', 'other.mp4')]:
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                enrichment_summary([self.entry], [self.entry | {field: value}])
+        with self.assertRaises(ValueError):
+            enrichment_summary([self.entry], [])
 
     def test_tmdb_upgrades_preserve_baseline_plot_names_and_identity(self):
         baseline = self.entry | {'overview': 'Source plot', 'director': 'Jason Mac', 'genres': ['Thriller'],
