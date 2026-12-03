@@ -6,6 +6,7 @@ import type { MediaCardData } from "@/lib/freshflix/movie-catalog";
 import { HOME_SHELF_BATCH } from "@/lib/freshflix/data-saving";
 import { LandscapeRow } from "./LandscapeCard";
 import { Button } from "./ui/button";
+import { FeedLoader } from "./FeedLoader";
 
 export function ProgressiveShelves({ initialRows, heroes }: { initialRows: MediaRow[]; heroes: MediaCardData[] }) {
   const [visible, setVisible] = useState(1);
@@ -35,7 +36,7 @@ export function ProgressiveShelves({ initialRows, heroes }: { initialRows: Media
     {rows.slice(0, visible).map(row => <LandscapeRow key={row.title} title={row.title} items={row.items} />)}
     <div ref={sentinel} className="mt-8 flex min-h-16 items-center justify-center">
       {isError ? <Button variant="secondary" onClick={() => void refetch()}>Retry loading movies</Button>
-        : isFetching ? <span role="status" className="text-sm text-muted-foreground">Loading movies…</span>
+        : isFetching ? <FeedLoader />
         : hasMore ? <Button variant="secondary" onClick={advance}>More movies</Button> : null}
     </div>
   </>;

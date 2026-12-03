@@ -2,12 +2,14 @@ import { createFileRoute } from '@tanstack/react-router';
 import { getRouterInstance } from '@tanstack/react-start';
 import { isSitemapRouteIncluded, publicCatalogPaths, SITEMAP_BASE_URL, sitemapPathForLocation, sitemapStaticPaths, sitemapXML } from '@/lib/sitemap';
 import { freshflixCategoryPaths } from '@/lib/freshflix/categories';
+import { libraryDocumentPaths } from '@/lib/library-seo-policy';
 
 export const Route = createFileRoute('/sitemap.xml')({
   staticData: { sitemap: false },
   server: { handlers: { GET: async () => {
     const router = await getRouterInstance();
     const entries = sitemapStaticPaths(router).map(path => ({ path }));
+    for (const path of libraryDocumentPaths()) entries.push({ path });
     if (isSitemapRouteIncluded(router.routesById['/$'])) {
       for (const pathname of publicCatalogPaths()) {
         const location = router.buildLocation({ to: '/$', params: { _splat: pathname.slice(1) }, search: () => ({}), hash: '' });

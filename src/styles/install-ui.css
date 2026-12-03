@@ -12,7 +12,7 @@
 .install-ui-ghost:hover { background: color-mix(in oklab, var(--iu-ink) 10%, transparent); color: var(--iu-ink); }
 
 /* Banner */
-.install-banner { position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); z-index: 100; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto 36px; align-items: center; gap: 12px; width: min(480px, calc(100vw - 24px)); padding: 12px; border-radius: 16px; box-shadow: 0 12px 32px rgb(0 0 0 / .45); font-size: 14px; line-height: 1.35; animation: install-banner-in .45s cubic-bezier(.22,1,.36,1) both; }
+.install-banner { position: fixed; bottom: calc(var(--app-bottom-nav-height, 0px) + 12px); left: 50%; transform: translateX(-50%); z-index: 2150; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto 36px; align-items: center; gap: 12px; width: min(480px, calc(100vw - 24px)); padding: 12px; border-radius: 16px; box-shadow: 0 12px 32px rgb(0 0 0 / .45); font-size: 14px; line-height: 1.35; animation: install-banner-in .45s cubic-bezier(.22,1,.36,1) both; }
 .install-banner img { width: 48px; height: 48px; border-radius: 12px; box-shadow: 0 0 0 1px var(--iu-edge); }
 .install-banner-copy { min-width: 0; }
 .install-banner-copy strong { display: block; font-size: 16px; color: var(--iu-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -20,11 +20,18 @@
 .install-banner-copy button { padding: 0; border: 0; background: none; color: var(--iu-accent); font-size: 12px; font-weight: 600; text-decoration: underline; cursor: pointer; }
 .install-banner .install-ui-primary { min-height: 40px; padding: 8px 14px; font-size: 14px; }
 @keyframes install-banner-in { from { opacity: 0; transform: translate(-50%, 24px); } to { opacity: 1; transform: translate(-50%, 0); } }
+/* Phones: the WhatsApp and install buttons stack at the right edge, so the
+   banner lifts above both instead of covering them. */
+@media (max-width: 600px) { .install-banner { bottom: calc(var(--app-bottom-nav-height, 0px) + 112px); } }
 @media (max-width: 380px) { .install-banner { grid-template-columns: 36px minmax(0, 1fr) auto 32px; gap: 8px; padding: 10px; } .install-banner img { width: 36px; height: 36px; } .install-banner .install-ui-primary { padding: 8px 10px; } }
 @media (prefers-reduced-motion: reduce) { .install-banner { animation: none; } }
 
 /* Dialog */
-.install-dialog { max-width: min(400px, calc(100vw - 24px)); padding: 24px; border-radius: 20px; text-align: center; }
+.install-dialog { z-index: 2301; max-height: calc(100dvh - 24px); overflow-y: auto; max-width: min(400px, calc(100vw - 24px)); padding: 24px; border-radius: 20px; text-align: center; }
+body > div:has(+ .install-dialog) { z-index: 2300; }
+.library-floating-install { position: fixed; right: 8px; bottom: calc(60px + var(--app-bottom-nav-height, 0px)); z-index: 2002; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: var(--primary); color: var(--primary-foreground); box-shadow: 0 4px 14px color-mix(in oklab, var(--foreground) 20%, transparent); }
+.library-floating-install:hover { background: var(--accent); color: var(--accent-foreground); }
+.library-floating-install svg { width: 22px; height: 22px; }
 .install-dialog > button[type="button"]:last-child { color: var(--iu-muted); }
 .install-dialog-hero { display: flex; justify-content: center; margin-bottom: 4px; }
 .install-dialog-mascot { width: 110px; height: auto; border-radius: 16px; border: 1px solid var(--iu-edge); }

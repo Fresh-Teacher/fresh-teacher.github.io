@@ -1126,3 +1126,11 @@ html[data-app="freshflix"] .app-bottom-nav { --app-tab-accent: var(--freshflix-b
   .app-bottom-nav a[data-pending="true"] .app-bottom-nav-icon svg { animation: none; opacity: .6; }
   .route-progress::after { animation: none; width: 100%; opacity: .7; }
 }
+
+.viewer-failed { position:fixed; inset:0; z-index:2147483647; display:grid; place-items:center; padding:1rem; background:rgb(0 0 0 / 0.55); }
+.viewer-failed-card { width:min(100%, 22rem); border-radius:0.75rem; background:var(--background); color:var(--foreground); padding:1.25rem; box-shadow:0 8px 30px rgb(0 0 0 / 0.3); display:grid; gap:0.6rem; text-align:center; }
+.viewer-failed-title { font-weight:700; font-size:1.05rem; }
+.viewer-failed-card a { color:var(--primary); text-decoration:underline; word-break:break-word; }
+.viewer-failed-actions { display:flex; gap:0.5rem; justify-content:center; margin-top:0.25rem; }
+.viewer-failed-actions button { border-radius:0.5rem; padding:0.5rem 1rem; font-weight:600; border:1px solid var(--border); background:var(--background); color:var(--foreground); }
+.viewer-failed-actions button:first-child { background:var(--primary); color:var(--primary-foreground); border-color:var(--primary); }

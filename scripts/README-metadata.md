@@ -7,6 +7,27 @@ python3 scripts/enrich_mobifliks.py
 python3 scripts/enrich_tmdb.py
 ```
 
+For a gap-filling pass that keeps existing plots, cast and artwork:
+
+```sh
+python3 scripts/enrich_mobifliks.py --missing-only
+python3 scripts/enrich_tmdb.py --missing-only
+```
+
+This skips complete releases and requires a matching VJ for translated releases;
+an otherwise matching page from another VJ is not silently substituted.
+The TMDB gap pass preserves existing artwork, ratings and actor photos, filling
+missing values only. Conflicting saved TMDB IDs require a reviewed override.
+
+The completed gap pass is recorded in `scripts/metadata-enrichment-report.json`.
+Of 1,152 film identities checked, 330 had usable TMDB matches and 822 remained
+unmatched, with no request failures. Matches are not additions: only Lifeline
+(2025) and Big Octopus (2020) gained new saved fields. The 95 original-language
+releases remained unchanged; all 4,698 titles, years, VJs and playback links
+were checked against the pre-pass catalogs and preserved. Remaining missing
+fields are counted explicitly in the report. The new images retain TMDB URLs;
+publishing baked copies to the external Assets repository is a separate workflow.
+
 The first command indexes public Mobifliks movie categories, matches existing releases,
 and reads plot, stars, director, genres and native artwork. The second reads
 `TMDB_API_KEY` from the environment and deduplicates title/year across VJs and catalogs.

@@ -39,6 +39,28 @@ def load_catalogs(paths=None):
     return [(Path(p), json.loads(Path(p).read_text())) for p in (paths or CATALOGS)]
 
 
+def enrichment_summary(before, after):
+    """Measure actual additions and refuse reports that conceal changed playback identities."""
+    identity = ('title', 'year', 'vj', 'href')
+    if len(before) != len(after) or any(
+            tuple(a.get(f) for f in identity) != tuple(b.get(f) for f in identity)
+            for a, b in zip(before, after)):
+        raise ValueError('Catalog release identities or playback links changed')
+    fields = ('overview', 'cast', 'director', 'genres', 'thumbnail', 'poster',
+              'backdrop', 'runtime', 'tmdbId', 'trailerKey')
+    def counts(entries):
+        return {field: sum(bool(e.get(field)) for e in entries) for field in fields}
+    def photos(entries):
+        return sum(bool(c.get('profile')) for e in entries for c in e.get('cast', []))
+    old, new = counts(before), counts(after)
+    return {'entries': len(after), 'changed_releases': sum(a != b for a, b in zip(before, after)),
+            'release_identities_and_streams_preserved': True,
+            'before': old, 'after': new,
+            'added': {field: new[field] - old[field] for field in fields},
+            'actor_photos_added': photos(after) - photos(before),
+            'remaining_missing': {field: len(after) - new[field] for field in fields}}
+
+
 def fetch(session, url, *, params=None, headers=None, delay=0.25):
     """Bounded retries; never include URLs, credentials, or provider bodies in errors."""
     for attempt in range(4):

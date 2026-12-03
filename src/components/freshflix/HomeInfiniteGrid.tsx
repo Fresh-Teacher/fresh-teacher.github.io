@@ -7,6 +7,7 @@ import type { VjSummary } from "@/lib/freshflix/luganda-movies";
 import { getCategoryBySlug, slugifyCategory } from "@/lib/freshflix/categories";
 import { canAutoLoadPage, exploreQuery, SCROLL_PREFETCH_MARGIN } from "@/lib/freshflix/feed";
 import { LandscapeCard } from "./LandscapeCard";
+import { FeedLoader } from "./FeedLoader";
 
 export function VjFilterBar({ vjs }: { vjs: VjSummary[] }) {
   if (!vjs.length) return null;
@@ -116,6 +117,7 @@ export function FeedStatus({ count }: { count: number }) {
 export function GridSkeleton({ count = 4 }: { count?: number }) {
   return (
     <>
+      <FeedLoader />
       {Array.from({ length: count }, (_, i) => (
         <div key={i} className="min-w-0">
           <div className="poster-frame img-shimmer aspect-[2/3]" />

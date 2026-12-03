@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type SyntheticEvent, type TouchEvent } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
+import { AdBanner } from '@/components/ad-banner';
 import { homepageShelves, homepageClassNames } from '@/data/homepage-shelves';
 import repairCSS from '../styles/import-repairs.css?raw';
 import capturedCssUrl from '../styles/captured.css?url';
@@ -18,7 +19,10 @@ export const Route = createFileRoute("/")({
       description: "Free lesson notes, past papers and schemes of work for Ugandan nursery, primary and secondary schools, from Baby Class to Senior Six.",
     });
     return {
-      meta: page.meta,
+      meta: [...page.meta,
+        { property: 'og:image', content: 'https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/05202c7a-1caf-4280-9631-fe59ca4f1e68/7c2eea45ca9862de.webp' },
+        { name: 'twitter:image', content: 'https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/05202c7a-1caf-4280-9631-fe59ca4f1e68/7c2eea45ca9862de.webp' },
+      ],
       links: [...page.links, { rel: "stylesheet", href: capturedCssUrl }],
       scripts: [jsonLd({
         '@context': 'https://schema.org',
@@ -104,6 +108,7 @@ export function Index() {
           </div>
         </span>)}
       </div>
+      <AdBanner placement="catalog" identity="library-home-after-shelves" active={doorSettled} />
       <audio ref={audio} id="audiocracker" src="https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/e1d1cbfa-6e74-41bd-ae2a-a1dfcccd56f8/door.mp3" preload="auto" suppressHydrationWarning />
     </div>
   </div>;
