@@ -16,9 +16,9 @@ class PagesTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             output = root / 'dist'
-            for path in ['p1.html', '_shell', 'local-media']:
+            for path in ['p1.html', '_shell']:
                 (output / path).mkdir(parents=True)
-            (output / 'index.html').write_text('homepage')
+            (output / 'index.html').write_text('<img src="https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/logo.webp">')
             (output / 'ads.txt').write_text('google.com, pub-8782637659456848, DIRECT, f08c47fec0942fa0')
             (output / 'p1.html/index.html').write_text('class resources')
             (output / '_shell/index.html').write_text('app shell')
@@ -62,8 +62,7 @@ class PagesTests(unittest.TestCase):
     def test_homepage_is_fallback_when_no_separate_shell_is_generated(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            output = root / 'dist'
-            (output / 'local-media').mkdir(parents=True)
+            output / 'local-media').mkdir(parents=True)
             homepage = '<html><body>Library<script type="module" src="/assets/client.js"></script></body></html>'
             (output / 'index.html').write_text(homepage)
             (output / 'ads.txt').write_text('publisher')
@@ -81,7 +80,7 @@ class PagesTests(unittest.TestCase):
             output = Path(directory)
             (output / '_shell.html').write_text('app shell')
             with self.assertRaisesRegex(ValueError, 'Missing prerendered homepage'):
-                pages.prepare(output)
+                pages.verify_sitemap(output)
 
     def test_sitemap_wrong_origin_blocks_deployment(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -89,6 +88,7 @@ class PagesTests(unittest.TestCase):
             (output / 'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://fresh-roots-reading-garden.lovable.app/</loc></url></urlset>')
             with self.assertRaisesRegex(ValueError, 'production origin'):
                 pages.verify_sitemap(output)
+
 
     def test_sitemap_directory_is_materialized_as_xml(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -101,10 +101,11 @@ class PagesTests(unittest.TestCase):
             self.assertEqual(pages.verify_sitemap(output), 1)
             self.assertEqual((output / 'sitemap.xml').read_text(), xml)
 
-    def test_missing_media_blocks_deployment(self):
+
+    def test_unresolved_local_media_blocks_deployment(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)
-            (output / 'index.html').write_text('homepage')
+            (output / 'index.html').write_text('<img src="/local-media/missing.webp">')
             (output / 'ads.txt').write_text('publisher')
-            with self.assertRaisesRegex(ValueError, 'standalone export'):
+            with self.assertRaisesRegex(ValueError, 'Unresolved local media'):
                 pages.prepare(output)
