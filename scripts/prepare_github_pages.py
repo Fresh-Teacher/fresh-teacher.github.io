@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse
 import json
+import re
 import shutil
 from urllib.parse import urlsplit, unquote
 import xml.etree.ElementTree as ET
@@ -60,12 +61,16 @@ def prepare(output: Path, source: Path = ROOT):
         raise ValueError('Missing prerendered homepage; deployment refused.')
     if not (output / 'ads.txt').is_file():
         raise ValueError('Missing ads.txt; deployment refused.')
-    if not (output / 'local-media').is_dir():
-        raise ValueError('Use the standalone export with local media before deploying.')
     for path in output.rglob('*'):
         if path.is_file() and path.suffix in {'.html', '.js', '.css', '.json', '.webmanifest'}:
-            if '/__l5e/assets-v1/' in path.read_text():
+            text = path.read_text()
+            if '/__l5e/assets-v1/' in text:
                 raise ValueError(f'Unresolved Lovable media in {path}; deployment refused.')
+            # Inspect concrete HTML/CSS/manifest URLs, not resolver strings in JS bundles.
+            if path.suffix in {'.html', '.css', '.webmanifest'}:
+                for media_path in re.findall(r'["\'(](/local-media/[a-zA-Z0-9/._-]+)', text):
+                    if not (output / media_path.lstrip('/')).is_file():
+                        raise ValueError(f'Unresolved local media in {path}: {media_path}')
     paths = set()
     for name in ('resource-manifest.json', 'legacy/manifest.json'):
         paths.update(json.loads((source / 'src/data' / name).read_text()))
@@ -98,4 +103,4 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, default=Path('dist/client'))
     args = parser.parse_args()
     prepare(args.output)
-    print('Validated local media, ads.txt, legacy HTML pages, and client-route fallback.')
+    print('Validated media references, ads.txt, legacy HTML pages, and client-route fallback.')
