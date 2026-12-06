@@ -11,8 +11,8 @@ export function showCatalogAd(index: number, count: number) {
 // React can replay effects; each physical ad element must be queued only once.
 const requested = new WeakSet<HTMLElement>();
 export function requestAdOnce(element: HTMLElement, push: () => void) {
-  if (requested.has(element) || element.dataset['adsbygoogleStatus']) return false;
-  try { push(); } catch { return false; }
+  if (requested.has(element)) return false;
   requested.add(element);
+  try { push(); } catch { return false; }
   return true;
 }

@@ -13,23 +13,6 @@ import requests
 from metadata_common import fetch, load_catalogs, normalize, save, title_key
 
 local = threading.local()
-UPGRADE_FIELDS = ('tmdbId', 'poster', 'backdrop', 'rating', 'voteCount', 'runtime',
-                  'overview', 'tagline', 'genres', 'genreIds', 'director', 'cast', 'trailerKey')
-
-
-def needs_upgrade(entry):
-    return (any(not entry.get(field) for field in
-                ('tmdbId', 'poster', 'backdrop', 'overview', 'director', 'genres', 'runtime', 'cast'))
-            or not any(c.get('profile') for c in entry.get('cast', [])))
-
-
-def known_match(entries, override=None):
-    if override:
-        return override
-    ids = {e['tmdbId'] for e in entries if e.get('tmdbId')}
-    if len(ids) > 1:
-        raise ValueError('Conflicting saved movie identities require a reviewed override')
-    return next(iter(ids), None)
 
 
 def select_match(entry, results):
@@ -73,17 +56,14 @@ def upgrades(detail):
     return result
 
 
-def merge_upgrade(entry, data, missing_only=False):
+def merge_upgrade(entry, data):
     result = dict(entry)
     for field, value in data.items():
-        if field not in UPGRADE_FIELDS:
-            continue
         if field == 'cast':
             if result.get('cast'):
                 photos = {normalize(c['name']): c for c in value}
                 result['cast'] = [c | {k: v for k, v in photos.get(normalize(c['name']), {}).items()
-                                      if k != 'name' and v and (not missing_only or not c.get(k))}
-                                  for c in result['cast'][:5]]
+                                      if k != 'name' and v} for c in result['cast'][:5]]
             elif value:
                 result[field] = value
         elif field in ('overview', 'director', 'genres'):
@@ -91,8 +71,6 @@ def merge_upgrade(entry, data, missing_only=False):
                 result[field] = value
         elif field == 'genreIds':
             result[field] = sorted(set(result.get(field, [])) | set(value))
-        elif missing_only and result.get(field):
-            continue
         elif value is not None:
             result[field] = value
     return result
@@ -107,7 +85,6 @@ def main():
     p.add_argument('--limit', type=int, default=0)
     p.add_argument('--overrides', type=Path)
     p.add_argument('--retry-unmatched', action='store_true')
-    p.add_argument('--missing-only', action='store_true', help='Fetch only incomplete films and preserve existing artwork and ratings')
     args = p.parse_args()
     if args.delay < 0 or args.limit < 0:
         p.error('delay and limit must be nonnegative')
@@ -122,8 +99,6 @@ def main():
     for _, entries in catalogs:
         for entry in entries:
             groups.setdefault(title_key(entry), []).append(entry)
-    if args.missing_only:
-        groups = {key: entries for key, entries in groups.items() if any(needs_upgrade(e) for e in entries)}
     if args.limit:
         groups = dict(list(groups.items())[:args.limit])
     overrides = json.loads(args.overrides.read_text()) if args.overrides else {}
@@ -143,7 +118,7 @@ def main():
             data = json.loads(cache.read_text())
             if (data or not args.retry_unmatched) and (not override or data.get('tmdbId') == override):
                 return key, data
-        known = known_match(entries, override)
+        known = override or next((e.get('tmdbId') for e in entries if e.get('tmdbId')), None)
         if not known:
             query = re_clean(entry['title'])
             results = request('/search/movie', {'query': query, 'year': entry['year'], 'include_adult': 'false'}).get('results', [])
@@ -162,7 +137,7 @@ def main():
             for i, entry in enumerate(entries):
                 data = results.get(title_key(entry))
                 if data:
-                    entries[i] = merge_upgrade(entry, data, args.missing_only)
+                    entries[i] = merge_upgrade(entry, data)
             save(path, entries)
     with ThreadPoolExecutor(args.workers) as pool:
         futures = {pool.submit(enrich, key, entries): key for key, entries in groups.items()}

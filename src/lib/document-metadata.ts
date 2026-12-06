@@ -1,5 +1,4 @@
-import { resourceTitle } from './resource-title';
-import type { ResourceRecord } from './resources';
+import { resourceTitle, type ResourceRecord } from './resources';
 import { searchTokens } from './document-search';
 
 const subjects: Record<string, string> = { mathematics: 'Mathematics', science: 'Science', socialstudies: 'Social Studies', english: 'English', literacy: 'Literacy', agriculture: 'Agriculture', entrepreneurship: 'Entrepreneurship', physics: 'Physics', chemistry: 'Chemistry', biology: 'Biology', geography: 'Geography', history: 'History', religiouseducation: 'Religious Education', christianreligiouseducation: 'Christian Religious Education', islamicreligiouseducation: 'Islamic Religious Education' };

@@ -14,9 +14,7 @@
     "test:watch": "vitest",
     "build:pages": "node scripts/build_standalone.mjs --pages",
     "build:pages:runtime": "vite build --config vite.github-pages.config.ts && python3 scripts/prepare_github_pages.py",
-    "build:standalone": "node scripts/build_standalone.mjs",
-    "build:pages:recovery": "node scripts/build_library_pages.mjs",
-    "catalog:seo": "bun scripts/generate_library_seo.ts"
+    "build:standalone": "node scripts/build_standalone.mjs"
   },
   "overrides": {
     "rolldown": "1.2.1",
@@ -102,7 +100,6 @@
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.73.0",
     "vite": "8.1.7",
-    "vitest": "^4.1.12",
-    "yaml": "^2.9.1"
+    "vitest": "^4.1.12"
   }
 }

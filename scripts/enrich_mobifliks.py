@@ -18,7 +18,6 @@ from metadata_common import GENRES, fetch, load_catalogs, normalize, save, title
 
 ORIGIN = 'https://www.mobifliks.com'
 CATEGORIES = {4: 'Luganda Translated Movies', 5: 'Cartoons and Animations', 2: 'English Movies'}
-BASELINE_FIELDS = ('overview', 'cast', 'director', 'genres', 'thumbnail')
 local = threading.local()
 
 
@@ -68,25 +67,19 @@ def match_source(entry, rows, original=False):
     candidates = [r for r in rows if normalize(r.get('title', '')) == normalize(entry['title'])
                   and r.get('year') == entry['year'] and (r['category_id'] == 2) == original]
     if not original:
-        candidates = [r for r in candidates if vj_key(r.get('vj', '')) == vj_key(entry.get('vj', ''))]
+        exact = [r for r in candidates if vj_key(r.get('vj', '')) == vj_key(entry.get('vj', ''))]
+        if exact:
+            candidates = exact
     # Never select an arbitrary result if two different pages claim the same identity.
     unique = {r['vid_id']: r for r in candidates}
     return next(iter(unique.values())) if len(unique) == 1 else None
 
 
-def needs_baseline(entry):
-    return any(not entry.get(field) for field in BASELINE_FIELDS)
-
-
-def merge_baseline(entry, data, missing_only=False):
+def merge_baseline(entry, data):
     result = dict(entry)
     for key, value in data.items():
-        if key not in (*BASELINE_FIELDS, 'genreIds'):
-            continue
         if key == 'genreIds':
             result[key] = sorted(set(result.get(key, [])) | set(value))
-        elif missing_only and result.get(key):
-            continue
         elif value:
             if key == 'cast' and result.get('cast'):
                 existing = {normalize(c['name']): c for c in result['cast']}
@@ -125,7 +118,6 @@ def main():
     p.add_argument('--workers', type=int, choices=range(1, 6), default=5)
     p.add_argument('--delay', type=float, default=0.25, help='Pause per worker after each successful request')
     p.add_argument('--limit', type=int, default=0, help='Limit unique source pages for a sample run; 0 means all')
-    p.add_argument('--missing-only', action='store_true', help='Fetch incomplete releases and fill missing fields without replacing existing metadata')
     args = p.parse_args()
     if args.delay < 0 or args.limit < 0:
         p.error('delay and limit must be nonnegative')
@@ -141,8 +133,6 @@ def main():
     jobs, matched, gaps = {}, {}, []
     for path, entries in catalogs:
         for i, entry in enumerate(entries):
-            if args.missing_only and not needs_baseline(entry):
-                continue
             row = match_source(entry, lookup.get(title_key(entry), []), 'non-translated' in path.name)
             if row:
                 jobs[row['vid_id']] = row
@@ -170,7 +160,7 @@ def main():
             for i, entry in enumerate(entries):
                 metadata = results.get(matched.get((str(path), i)))
                 if metadata:
-                    entries[i] = merge_baseline(entry, metadata, args.missing_only)
+                    entries[i] = merge_baseline(entry, metadata)
             save(path, entries)
     with ThreadPoolExecutor(args.workers) as pool:
         futures = {pool.submit(enrich, row): row for row in jobs.values()}
@@ -185,7 +175,7 @@ def main():
                 checkpoint()
                 print(f'Processed {done}/{len(jobs)} source pages; {len(failures)} failures', flush=True)
     checkpoint()
-    fields = BASELINE_FIELDS
+    fields = ('overview', 'cast', 'director', 'genres', 'thumbnail')
     coverage = {path.name: {'entries': len(entries), **{f: sum(bool(e.get(f)) for e in entries) for f in fields}}
                 for path, entries in catalogs}
     report = {'coverage': coverage, 'unmatched': gaps, 'failed': failures,

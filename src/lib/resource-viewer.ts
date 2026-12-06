@@ -2,7 +2,7 @@ import type { ResourceRecord } from './resources';
 import { convertedPdfUrl } from './converted-documents';
 import media from '@/data/resource-media.json';
 import { downloadBlob } from './download-file';
-import { failViewer, hideViewerLoadingWhenReady, watchViewer } from './viewer-loading';
+import { hideViewerLoading, hideViewerLoadingWhenReady } from './viewer-loading';
 
 let currentDownload: { url: string; name: string } | undefined;
 let downloadListener = false;
@@ -45,11 +45,8 @@ function loadScript(src: string) {
 }
 
 export async function openResourceViewer(element: HTMLElement, item: ResourceRecord, allowPageExport = false) {
-  try {
-    await openViewer(element, item, allowPageExport);
-    hideViewerLoadingWhenReady();
-    watchViewer(element, convertedPdfUrl(item.pdfUrl) ?? item.pdfUrl);
-  } catch (error) { failViewer(); throw error; }
+  try { await openViewer(element, item, allowPageExport); hideViewerLoadingWhenReady(); }
+  catch (error) { hideViewerLoading(); throw error; }
 }
 
 // Warm the viewer engine ahead of a tap so View opens without waiting on script downloads.
