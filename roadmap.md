@@ -1,35 +1,9 @@
 # Restore repository app
 
-## Production AdSense coverage
-- [ ] Restore production ad loading by default, including in-app navigation and shared-script reuse
-- [ ] Add a homepage placement after the class shelves, hidden until the door opens
-- [ ] Verify ad authorization, placement safety, metadata, and static recovery safeguards
-- [ ] Publish reviewed recovery export to fresh-teacher.github.io (requires GitHub Actions access)
-- [ ] Review AdSense serving restrictions and Auto ads settings (requires publisher dashboard access)
-
-## FreshFlix scroll loading feedback
-- [x] Use the animated FreshFlix logo while homepage shelves and category grids load
-- [x] Verify slow-loading feedback on phone and desktop and run focused regressions (20 tests passed; logo renders, ring rotates, and indicator clears after delayed requests; no browser errors)
-
-## GitHub Pages readiness
-- [ ] Add a manual Pages deployment with standard/recovery export selection and output validation
-- [ ] Replace the outdated sync source with an explicit repository setting
-- [ ] Test static hosting safeguards and document failure/navigation recovery
-- [ ] Run the production deployment (waiting for GitHub Actions access)
-
-## Library search and AdSense recovery
-- [ ] Generate bounded static document pages and include them in the recovery sitemap
-- [ ] Recover known legacy flipbook links without redirecting unrelated URLs
-- [ ] Keep search results out of the index without blocking Google's access to noindex
-- [ ] Verify document reading, canonical links, and recovery-export safeguards
-- [ ] Map the remaining reported 404s (waiting for the Search Console URL export)
-- [ ] Deploy recovery export to GitHub Pages (manual production deployment)
-
-
 ## Static migration and installation follow-up
-- [x] Keep install reminders above bottom navigation and move Library installation above WhatsApp (banner covered the WhatsApp button on phones; it now lifts above both floating actions)
-- [x] Verify installed-state hiding and phone/desktop placement (both reminders hidden once installed, on phone and desktop)
-- [x] Check missing FreshFlix static entry pages and empty series-stream behavior (all 802 prerendered paths cover every indexable FreshFlix page; the watchlist stays out on purpose as it is noindex; episodes with no video show the in-frame notice with Watch disabled, and no catalog row currently hits that case)
+- [ ] Keep install reminders above bottom navigation and move Library installation above WhatsApp
+- [ ] Verify installed-state hiding and phone/desktop placement
+- [ ] Check missing FreshFlix static entry pages and empty series-stream behavior
 
 ## External media cleanup
 - [x] Verify all local media exists in the external Assets repository
@@ -60,11 +34,10 @@
 - [x] Verify local-image rendering on desktop and phone and commit the work (60 frontend tests and 5 baker tests passed; external image servers blocked during cover verification)
 
 ## Local movie metadata enrichment
-- [x] Refresh incomplete public-source details while preserving existing metadata (public pass found no new fields; TMDB gap pass added details to Lifeline and a backdrop to Big Octopus)
-- [x] Add resumable Mobifliks baseline scraping and conservative TMDB matching (gap-only preservation, exact VJ source matching, conflicting-ID rejection tested)
-- [x] Check both bundled catalogs and report source gaps honestly (330 successful TMDB lookups, only two changed releases; 822 unmatched film identities retained unchanged; coverage in scripts/metadata-enrichment-report.json)
-- [x] Load catalog cards/details locally without runtime metadata lookups (existing local-only path verified)
-- [x] Test fallback, matching, identity preservation, and verify a real movie page (13 Python and 39 frontend tests passed; Lifeline details and cast verified on phone/desktop; all 4,698 release identities and streams unchanged)
+- [ ] Add resumable Mobifliks baseline scraping and conservative TMDB matching
+- [ ] Enrich both bundled movie catalogs and report source gaps honestly
+- [ ] Load catalog cards/details locally without runtime metadata lookups
+- [ ] Test fallback, matching, identity preservation, and verify a real movie page
 
 - [x] Inspect source routes, assets, services, and data
 - [x] Restore application source and bundled media without repository metadata

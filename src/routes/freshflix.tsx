@@ -1,11 +1,10 @@
-import { useEffect, useLayoutEffect } from "react";
+import { useLayoutEffect } from "react";
 import { createFileRoute, Outlet, useRouterState } from "@tanstack/react-router";
 import { Navbar } from "@/components/freshflix/Navbar";
 import { ScrollToTop } from "@/components/freshflix/ScrollToTop";
 import { ThemeProvider } from "@/components/freshflix/ThemeProvider";
 import { SiteFooter } from "@/components/site-footer";
-import { ADSENSE_BOOTSTRAP, ADSENSE_HOSTS } from "@/lib/freshflix/adsense";
-import { ensureAdsenseScript } from '@/lib/adsense';
+import { ADSENSE_BOOTSTRAP } from "@/lib/freshflix/adsense";
 
 export const Route = createFileRoute("/freshflix")({
   staticData: { sitemap: false },
@@ -60,9 +59,6 @@ function useIsolateFromLibraryStyles() {
 
 function FreshflixLayout() {
   useIsolateFromLibraryStyles();
-  useEffect(() => {
-    ensureAdsenseScript({ hosts: ADSENSE_HOSTS, entertainment: true });
-  }, []);
   useLayoutEffect(() => {
     const fontSheet = document.querySelector<HTMLLinkElement>('link[href^="https://fonts.googleapis.com/css2?family=Bricolage"]');
     if (!fontSheet) return;

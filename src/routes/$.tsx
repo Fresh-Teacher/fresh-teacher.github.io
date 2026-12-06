@@ -18,7 +18,6 @@ import { ClassHub } from '@/components/class-hub';
 import type { ClassHubData } from '@/lib/class-hubs';
 import { pageSeo, pageTrail } from '@/lib/page-seo';
 import { breadcrumbJsonLd, pageMeta } from '@/lib/site';
-import { legacyRecoveryTarget } from '@/lib/legacy-recovery';
 
 const moreFor = (path: string) => { const key = moreDocumentsClass(path); return key ? MORE_DOCUMENTS[key] : undefined; };
 const LegacyPage = lazy(() => import('@/components/legacy-page').then(module => ({ default: module.LegacyPage })));
@@ -45,8 +44,6 @@ export const Route = createFileRoute('/$')({
   loader: async ({ params }) => {
     const path = (params._splat ?? '').replace(/\/+$/, '');
     if (path === 'index.html') throw redirect({ to: '/', statusCode: 301 });
-    const recovered = legacyRecoveryTarget(path);
-    if (recovered) throw redirect({ to: '/$', params: { _splat: recovered.slice(1) }, statusCode: 301 });
     const hub = classHubs[`../data/class-hubs/${path}.json`];
     if (hub) return { path, kind: 'hub' as const, data: hub.default };
     const entry = manifest[path as keyof typeof manifest];

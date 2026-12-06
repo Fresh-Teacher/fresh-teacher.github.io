@@ -1,6 +1,4 @@
 User-agent: Googlebot
-# Search pages declare noindex; allow crawling so Google can read that directive.
-# Do not block PDFs: existing search links and downloads must remain accessible.
 Allow: /
 
 User-agent: Bingbot

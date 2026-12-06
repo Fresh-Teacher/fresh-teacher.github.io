@@ -22,7 +22,7 @@ import { VisitorNotices } from '@/components/visitor-notices';
 import { earlyTapQueueScript } from '@/lib/early-tap-queue';
 import appIcon from '@/assets/icon-192.png.asset.json';
 import appleIcon from '@/assets/apple-touch-icon.png.asset.json';
-import { adsenseBootstrap, ensureAdsenseScript } from '@/lib/adsense';
+import { adsenseBootstrap } from '@/lib/adsense';
 import { themeBootstrap } from '@/lib/theme';
 import { RouteProgressBar } from '@/components/route-progress-bar';
 import { AppBottomNav, isEntertainmentPath } from '@/components/app-bottom-nav';
@@ -123,11 +123,6 @@ const staleChunkReloadScript = `(function(){var K='ft-chunk-reload';function r()
 function RootShell({ children }: { children: ReactNode }) {
   const importedDocument = useImportedMatches({ select: matches => matches.at(-1)?.staticData.importedDocument });
   const entertainment = useLocation({ select: location => isEntertainmentPath(location.pathname) });
-  const router = useRouter();
-  useEffect(() => router.subscribe('onResolved', event => {
-    if (event.fromLocation && event.fromLocation.pathname === event.toLocation.pathname) return;
-    void import('@/lib/viewer-loading').then(m => m.resetViewerOnNavigation());
-  }), [router]);
   return (
     <html lang="en" suppressHydrationWarning {...importedDocument?.html} data-app={entertainment ? 'freshflix' : 'library'}>
       <head>
@@ -166,10 +161,6 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const entertainment = useLocation({ select: location => isEntertainmentPath(location.pathname) });
-  const pathname = useLocation({ select: location => location.pathname });
-  useEffect(() => {
-    if (!entertainment) ensureAdsenseScript();
-  }, [pathname, entertainment]);
 
   return (
     <QueryClientProvider client={queryClient}>
