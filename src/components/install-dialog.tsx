@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Download, Share2 } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
 import installCardMascot from '@/assets/install-card-mascot.webp.asset.json';
 import appIcon from '@/assets/icon-192.png.asset.json';
 import { isAppleMobile, requestInstall } from '@/lib/app-installation';
@@ -66,13 +65,7 @@ export function InstallDialog({ app, open, onOpenChange }: { app: AppIdentity; o
 export function InstallAppButton({ app, className, children, label = 'Install app', onOpen }: { app: AppIdentity; className?: string; children?: React.ReactNode; label?: string; onOpen?: () => void }) {
   const [open, setOpen] = useState(false);
   return <>
-    <Button type="button" variant="source" size="source" className={className} aria-label={children ? undefined : label} title={label} aria-haspopup="dialog" onClick={() => { onOpen?.(); setOpen(true); }}>{children ?? <Download aria-hidden />}</Button>
+    <button type="button" className={className} aria-label={children ? undefined : label} title={label} aria-haspopup="dialog" onClick={() => { onOpen?.(); setOpen(true); }}>{children ?? <Download aria-hidden />}</button>
     <InstallDialog app={app} open={open} onOpenChange={setOpen} />
   </>;
-}
-
-export function FloatingLibraryInstallButton() {
-  const { installed } = useAppInstallation();
-  if (installed) return null;
-  return <InstallAppButton app="library" className="library-floating-install" label="Install the Fresh App" />;
 }

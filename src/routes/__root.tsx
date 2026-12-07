@@ -16,7 +16,6 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { NotFoundPage } from '@/components/not-found-page';
 import { LibraryShell } from '@/components/library-shell';
 import { WhatsAppChat } from '@/components/whatsapp-chat';
-import { FloatingLibraryInstallButton } from '@/components/install-dialog';
 import { Toaster } from '@/components/ui/sonner';
 import { VisitorNotices } from '@/components/visitor-notices';
 import { earlyTapQueueScript } from '@/lib/early-tap-queue';
@@ -167,7 +166,6 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       {entertainment ? <Outlet /> : <LibraryShell><Outlet /></LibraryShell>}
       <WhatsAppChat />
-      {!entertainment && <FloatingLibraryInstallButton />}
       <RouteProgressBar />
       <AppBottomNav />
       <VisitorNotices app={entertainment ? 'freshflix' : 'library'} />

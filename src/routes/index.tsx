@@ -14,7 +14,7 @@ export const Route = createFileRoute("/")({
   head: () => {
     const page = pageMeta({
       path: '/',
-      title: "Fresh Teacher's Platform – Lesson Notes, Past Papers & Schemes of Work",
+      title: "Fresh Teacher's Library – Lesson Notes, Past Papers & Schemes of Work",
       description: "Free lesson notes, past papers and schemes of work for Ugandan nursery, primary and secondary schools, from Baby Class to Senior Six.",
     });
     return {

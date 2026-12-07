@@ -32,7 +32,8 @@ function renderAppBar() {
 
 it('carries the slogan in the top bar', () => {
   renderAppBar();
-  const slogan = screen.getByLabelText('Since COVID-19');
+  const slogan = screen.getByText('For Fresh Teachers & Fresh Kids');
+  expect(slogan.textContent).toBe('For Fresh Teachers & Fresh Kids');
   expect(slogan.closest('a')).toHaveAttribute('href', '/');
 });
 

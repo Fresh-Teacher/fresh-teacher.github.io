@@ -4,12 +4,10 @@ import { Navbar } from "@/components/freshflix/Navbar";
 import { ScrollToTop } from "@/components/freshflix/ScrollToTop";
 import { ThemeProvider } from "@/components/freshflix/ThemeProvider";
 import { SiteFooter } from "@/components/site-footer";
-import { ADSENSE_BOOTSTRAP } from "@/lib/freshflix/adsense";
 
 export const Route = createFileRoute("/freshflix")({
   staticData: { sitemap: false },
   head: () => ({
-    scripts: [{ children: ADSENSE_BOOTSTRAP }],
     meta: [
       { name: "theme-color", content: "#171719" },
       { name: "application-name", content: "Freshflix" },

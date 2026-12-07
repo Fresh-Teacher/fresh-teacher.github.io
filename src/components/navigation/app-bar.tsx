@@ -45,7 +45,7 @@ export const AppBar = memo(function AppBar({ triggerRef, menuExpanded, installOp
   }, []);
   return <><header className="library-appbar">
     <Button ref={triggerRef} variant="source" size="source" className="library-icon-control" aria-label="Toggle class menu" aria-controls="library-navigation" aria-expanded={menuExpanded} onClick={onToggleMenu} title="Class menu"><Menu /></Button>
-    <Button asChild variant="source" size="source" className="library-brand"><Link to="/"><span>FRESH TEACHER'S LIBRARY</span><span className="library-brand-caption" aria-label="Since COVID-19"><span aria-hidden="true">Since C<span className="library-brand-virus">🦠</span>VID-19</span></span></Link></Button>
+    <Button asChild variant="source" size="source" className="library-brand"><Link to="/"><span>FRESH TEACHER'S LIBRARY</span><span className="library-brand-caption">For Fresh Teachers &amp; Fresh Kids</span></Link></Button>
     <div className="library-appbar-actions">
       <Button ref={searchTrigger} variant="source" size="source" className="library-icon-control library-search-control" aria-label="Search the library" aria-haspopup="dialog" aria-expanded={searchOpen} title={`Search the library (${shortcut})`} onPointerEnter={warmSearch} onFocus={warmSearch} onClick={() => { warmSearch(); onCloseInstall(); setSearchOpen(true); }}><Search /><kbd className="library-search-shortcut" aria-hidden="true">{shortcut}</kbd></Button>
       <ThemeToggle />

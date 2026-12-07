@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
-import { AlertTriangle, ExternalLink, Film, Mail, MessageCircle, Phone, Play, RotateCcw, Star, X } from "lucide-react";
+import { AlertTriangle, Download, ExternalLink, Film, Mail, MessageCircle, Phone, Play, RotateCcw, Star, X } from "lucide-react";
 import type { MediaDetail } from "@/lib/freshflix/tmdb.functions";
 import { Button } from "@/components/freshflix/ui/button";
 import { LandscapeCard, LandscapeRow } from "./LandscapeCard";
@@ -202,6 +202,11 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
                   <Film />
                   Watch Trailer
                 </Button>
+                {activeStream && (
+                  <Button asChild className="min-h-11" variant="secondary">
+                    <a href={activeStream.href} download rel="noopener noreferrer" aria-label={`Download ${d.title}`}><Download />Download</a>
+                  </Button>
+                )}
               </div>
             </div>
           </>
@@ -320,6 +325,11 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
             )}
           </div>
           <div className="flex items-center gap-2">
+            {showMovie && activeStream && (
+              <Button asChild size="sm" className="min-h-11" variant="secondary">
+                <a href={activeStream.href} download rel="noopener noreferrer" aria-label={`Download ${d.title}${activeStream.vj ? ` (${activeStream.vj})` : ""}`}><Download />Download</a>
+              </Button>
+            )}
             {showTrailer && (
               <Button size="sm" className="min-h-11" onClick={() => selectMode("movie")}>
                 <Play className="fill-current" />

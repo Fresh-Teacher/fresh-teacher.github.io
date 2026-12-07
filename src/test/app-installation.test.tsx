@@ -2,7 +2,6 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest';
 import { InstallCard } from '@/components/navigation/install-card';
 import { VisitorNotices } from '@/components/visitor-notices';
-import { FloatingLibraryInstallButton } from '@/components/install-dialog';
 import { hasInstallOffer, isAppleMobile, isInstalled, offerInstall, requestInstall } from '@/lib/app-installation';
 
 afterEach(() => { cleanup(); localStorage.clear(); offerInstall(null); vi.restoreAllMocks(); vi.useRealTimers(); Reflect.deleteProperty(navigator, 'maxTouchPoints'); });
@@ -41,26 +40,6 @@ it('recognizes a running standalone app', () => {
     addListener: vi.fn(), removeListener: vi.fn(), addEventListener: vi.fn(), removeEventListener: vi.fn(), dispatchEvent: vi.fn(),
   }));
   expect(isInstalled()).toBe(true);
-});
-
-it('keeps the floating Library install action available without a browser offer', () => {
-  render(<FloatingLibraryInstallButton />);
-  expect(screen.getByRole('button', { name: 'Install the Fresh App' })).toBeDefined();
-});
-
-it('hides the floating Library install action after installation', () => {
-  render(<FloatingLibraryInstallButton />);
-  act(() => { window.dispatchEvent(new Event('appinstalled')); });
-  expect(screen.queryByRole('button', { name: 'Install the Fresh App' })).toBeNull();
-});
-
-it('hides the floating Library install action in the installed app', () => {
-  vi.spyOn(window, 'matchMedia').mockImplementation(query => ({
-    matches: query === '(display-mode: standalone)', media: query, onchange: null,
-    addListener: vi.fn(), removeListener: vi.fn(), addEventListener: vi.fn(), removeEventListener: vi.fn(), dispatchEvent: vi.fn(),
-  }));
-  render(<FloatingLibraryInstallButton />);
-  expect(screen.queryByRole('button', { name: 'Install the Fresh App' })).toBeNull();
 });
 
 it('keeps manual installation available despite a dismissed automatic reminder', async () => {

@@ -81,7 +81,7 @@ async function tmdb(path: string, params: Record<string, string> = {}) {
     for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
     res = await fetch(url);
   } else {
-    const key = typeof process === "undefined" ? undefined : process.env["TMDB_API_KEY"];
+    const key = process.env["TMDB_API_KEY"];
     if (!key) throw new Error("Movie data key is missing");
     const url = new URL(`https://api.themoviedb.org/3${path}`);
     for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
@@ -340,12 +340,15 @@ export const getCategoryPage = validated((d) =>
         nextPage: hasMore && data.page < 500 ? data.page + 1 : null,
       };
     }
-    // Static builds have no movie-data key; an empty first page keeps prerendering alive.
-    const params = source.type === "tmdb-genre"
-      ? { with_genres: String(source.genreId), sort_by: "popularity.desc", include_adult: "false", page: String(data.page) }
-      : { page: String(data.page) };
-    const r = await tmdb(source.type === "tmdb-genre" ? "/discover/movie" : source.path, params)
-      .catch(() => ({ results: [], total_pages: 1, total_results: 0 }));
+    const r =
+      source.type === "tmdb-genre"
+        ? await tmdb("/discover/movie", {
+            with_genres: String(source.genreId),
+            sort_by: "popularity.desc",
+            include_adult: "false",
+            page: String(data.page),
+          })
+        : await tmdb(source.path, { page: String(data.page) });
     const maxPage = Math.min(r.total_pages ?? 1, 500);
     const kind = source.type === "tmdb-genre" ? "movie" : source.kind;
     return {

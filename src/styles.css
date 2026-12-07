@@ -295,19 +295,6 @@
 }
 .library-brand svg { width: 1.5em; height: 1.5em; }
 .library-brand-caption { display: block; font-size: var(--sign-caption-size); letter-spacing: var(--sign-caption-spacing); line-height: 1.1; font-weight: 700; opacity: 1; -webkit-text-stroke: .35px currentColor; }
-/* Virus glyph standing in for the O in "COVID-19": sized to the caption's cap height and given a caterpillar-style squirm that inches forward and returns. */
-.library-brand-virus { display: inline-block; font-family: system-ui, sans-serif; font-size: .92em; line-height: 1; vertical-align: -0.04em; -webkit-text-stroke: 0; transform-origin: center bottom; animation: covid-wiggle 8s ease-in-out infinite; }
-@keyframes covid-wiggle {
-  0%, 100% { transform: translate(0, 0) scale(1, 1) skewX(0deg); }
-  3% { transform: translate(0, 0) scale(.85, 1.15) skewX(-6deg); }
-  6% { transform: translate(1.5px, -1px) scale(1.18, .85) skewX(8deg); }
-  9% { transform: translate(2px, -1.5px) scale(.88, 1.12) skewX(-8deg); }
-  12% { transform: translate(2px, 0) scale(1.15, .88) skewX(6deg); }
-  15% { transform: translate(1px, 0) scale(1, 1) skewX(0deg); }
-  18% { transform: translate(0, 0) scale(.92, 1.08) skewX(-4deg); }
-  21%, 100% { transform: translate(0, 0) scale(1, 1) skewX(0deg); }
-}
-@media (prefers-reduced-motion: reduce) { .library-brand-virus { animation: none; transform: none; } }
 .library-appbar-actions { display: flex; align-items: center; gap: 12px; margin-left: 0; justify-self: end; }
 /* Search control engraved into the wooden plank — same box as the install badge */
 .library-search-control {

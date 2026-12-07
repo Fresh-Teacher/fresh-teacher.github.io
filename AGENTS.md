@@ -31,8 +31,6 @@ use the editor.
 
 ## Application architecture
 
-- Keep the Library floating install action in the shared root, hidden by the installation hook, and offset install surfaces by the bottom-navigation height; this avoids crowded headers and obscured prompts.
-
 - Keep Fresh Teacher's Library and FreshFlix as separate top-level experiences sharing the TanStack root; their navigation, themes, metadata, and data providers intentionally differ.
 - Bundle catalogs but resolve static media from the external Assets repository at presentation boundaries; keep TMDB server-only so source stays lightweight without changing catalog or playback identities.
 - Partition search by local movie/series identity before grouping by VJ; this prevents local TV entries from leaking into movie or remote-trailer filters.
@@ -46,9 +44,4 @@ use the editor.
 - Keep the series index grid paginated with full-catalog filtering; replacing each page bounds mounted images and hooks on low-memory phones.
 - Read homepage recommendations cache-only on movie and TV details; direct visits must not fetch homepage shelves just for recommendations.
 - Generate category slugs alongside the catalog summary; static category pages must stay synchronized with current catalog navigation.
-
-## External GitHub Pages sync
-- Keep production-owned publishing tooling and workflows byte-for-byte during app sync, merging only the publishing commands into the incoming package manifest; this prevents source imports from breaking static deployment.
-- Validate sync preservation with `scripts/sync_from_lovable.py` and its Python regression tests before pushing a review branch; deployment stays a separate manual action so importing code cannot replace the live website.
-- Remote (TMDB) category pages return an empty page when movie data is unavailable; GitHub Pages prerenders every category without a TMDB key.
-- FreshFlix reads bundled catalogs directly whenever the build targets github.io; static hosting has no server functions, and remote trailer shelves stay empty without a data origin.
+- Serve the AdSense site tag from the root head on every page, gated only by the shared host allowlist in the adsense lib; this keeps the tag findable by Google wherever it crawls while previews and localhost never generate ad requests.
