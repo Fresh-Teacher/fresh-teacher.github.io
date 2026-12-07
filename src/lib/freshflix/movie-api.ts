@@ -3,7 +3,10 @@ import type * as Catalog from "./movie-catalog";
 
 // Static builds (VITE_MOVIE_DATA_ORIGIN set) call the catalog directly through the public proxy;
 // the normal app uses server functions. The dynamic import keeps the catalog out of the normal client bundle.
-const STATIC = Boolean(import.meta.env["VITE_MOVIE_DATA_ORIGIN"]);
+// GitHub Pages builds (site URL on github.io) have no server either, so they read bundled catalogs directly.
+const STATIC =
+  Boolean(import.meta.env["VITE_MOVIE_DATA_ORIGIN"]) ||
+  String(import.meta.env["VITE_PUBLIC_SITE_URL"] ?? "").includes("github.io");
 const catalog = () => import("./movie-catalog");
 
 export const getHome = () => (STATIC ? catalog().then((m) => m.getHome()) : server.getHome());
