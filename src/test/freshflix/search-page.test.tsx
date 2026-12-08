@@ -24,7 +24,7 @@ function setup() {
   render(<QueryClientProvider client={client}><Page /></QueryClientProvider>);
 }
 
-describe("FreshFlix search page", () => {
+describe("Fresh TV search page", () => {
   it("sends only the final remote query after 400ms of typing inactivity", async () => {
     vi.useFakeTimers();
     mocks.params.q = "";

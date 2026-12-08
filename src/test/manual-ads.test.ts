@@ -23,16 +23,16 @@ describe('manual ad safeguards', () => {
     expect(showCatalogAd(-1, 12)).toBe(false);
     expect(showCatalogAd(7.5, 12)).toBe(false);
   });
-  it('never requests manual ads on previews', () => {
-    expect(shouldRequestManualAd('localhost', '1234567890')).toBe(false);
-    expect(shouldRequestManualAd('id-preview--6bdc6ddb-8108-44ae-884b-1df3b78a33d4.lovable.app', '1234567890')).toBe(false);
+  it('never requests manual ads on previews or disabled builds', () => {
+    expect(shouldRequestManualAd(true, 'localhost', '1234567890')).toBe(false);
+    expect(shouldRequestManualAd(false, 'fresh-teacher.github.io', '1234567890')).toBe(false);
   });
   it('requests manual ads on production without a cookie choice', () => {
-    expect(shouldRequestManualAd('fresh-teacher.github.io', '1234567890')).toBe(true);
+    expect(shouldRequestManualAd(true, 'fresh-teacher.github.io', '1234567890')).toBe(true);
   });
   it('does not send requests for missing or invalid unit IDs', () => {
     for (const slot of [null, '', 'placeholder', '123x']) {
-      expect(shouldRequestManualAd('fresh-teacher.github.io', slot)).toBe(false);
+      expect(shouldRequestManualAd(true, 'fresh-teacher.github.io', slot)).toBe(false);
     }
   });
   it('queues each physical element only once, including after failure', () => {

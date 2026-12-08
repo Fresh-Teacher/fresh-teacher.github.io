@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { ADSENSE_CLIENT, ADSENSE_SCRIPT, ADSENSE_SLOTS, queueAd } from "@/lib/freshflix/adsense";
+import { ADSENSE_BOOTSTRAP, ADSENSE_CLIENT, ADSENSE_SCRIPT, ADSENSE_SLOTS, queueAd } from "@/lib/freshflix/adsense";
 import { findLugandaStreams } from "@/lib/freshflix/luganda-movies";
 import { jsonLd, selectedStreamIndex, translatorNames, vjSlug } from "@/lib/freshflix/seo";
 
@@ -24,6 +24,22 @@ describe("Unified translator identity", () => {
 });
 
 describe("Publisher configuration", () => {
+  it("loads ads only on the chosen production domain", () => {
+    const appendChild = vi.fn();
+    const doc = { getElementById: () => null, createElement: () => ({}), head: { appendChild } };
+    const run = new Function("window", "document", ADSENSE_BOOTSTRAP);
+    run({ location: { hostname: "localhost" } }, doc);
+    expect(appendChild).not.toHaveBeenCalled();
+    run({ location: { hostname: "fresh-teacher.github.io" } }, doc);
+    expect(appendChild).toHaveBeenCalledOnce();
+    expect(appendChild.mock.calls[0]?.[0]).toMatchObject({ async: true, crossOrigin: "anonymous", src: ADSENSE_SCRIPT });
+  });
+  it("never loads the publisher script twice when the Library already loaded it", () => {
+    const appendChild = vi.fn();
+    const doc = { getElementById: (id: string) => (id === "ft-adsense" ? {} : null), createElement: () => ({}), head: { appendChild } };
+    new Function("window", "document", ADSENSE_BOOTSTRAP)({ location: { hostname: "fresh-teacher.github.io" } }, doc);
+    expect(appendChild).not.toHaveBeenCalled();
+  });
   it("uses the supplied publisher ID", () => {
     expect(ADSENSE_CLIENT).toBe("ca-pub-8782637659456848");
     expect(ADSENSE_SCRIPT).toBe("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8782637659456848");

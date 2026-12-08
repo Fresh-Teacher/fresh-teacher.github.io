@@ -13,7 +13,6 @@ export const getRouter = () => {
     defaultPreload: false,
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
     defaultPreloadStaleTime: 0,
-    // Catalog DTOs are JSON-safe; a string also satisfies Router's strict serialization types.
     dehydrate: () => ({ queryCache: JSON.stringify(dehydrate(queryClient)) }),
     hydrate: (state) => { hydrate(queryClient, JSON.parse(state.queryCache)); },
   });

@@ -12,7 +12,8 @@ export function AdBanner({ placement, identity }: { placement: keyof typeof unit
   useEffect(() => {
     const node = element.current;
     if (!node) return;
-    if (!shouldRequestManualAd(location.hostname, slot, location.pathname)) return;
+    const enabled = import.meta.env['VITE_ENABLE_ADSENSE'] === 'true';
+    if (!shouldRequestManualAd(enabled, location.hostname, slot, location.pathname)) return;
     const script = ensureAdsenseScript();
     const request = () => {
       if (!isAdPage(location.pathname)) return;

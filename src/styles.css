@@ -4,6 +4,8 @@
 @import "@vidstack/react/player/styles/default/theme.css";
 @import "@vidstack/react/player/styles/default/layouts/video.css";
 @import "./styles/class-hub.css";
+@import "./styles/radio.css";
+@import "./styles/live-tv.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -295,6 +297,19 @@
 }
 .library-brand svg { width: 1.5em; height: 1.5em; }
 .library-brand-caption { display: block; font-size: var(--sign-caption-size); letter-spacing: var(--sign-caption-spacing); line-height: 1.1; font-weight: 700; opacity: 1; -webkit-text-stroke: .35px currentColor; }
+/* Virus glyph standing in for the O in "COVID-19": sized to the caption's cap height and given a caterpillar-style squirm that inches forward and returns. */
+.library-brand-virus { display: inline-block; font-family: system-ui, sans-serif; font-size: .92em; line-height: 1; vertical-align: -0.04em; -webkit-text-stroke: 0; transform-origin: center bottom; animation: covid-wiggle 8s ease-in-out infinite; }
+@keyframes covid-wiggle {
+  0%, 100% { transform: translate(0, 0) scale(1, 1) skewX(0deg); }
+  3% { transform: translate(0, 0) scale(.85, 1.15) skewX(-6deg); }
+  6% { transform: translate(1.5px, -1px) scale(1.18, .85) skewX(8deg); }
+  9% { transform: translate(2px, -1.5px) scale(.88, 1.12) skewX(-8deg); }
+  12% { transform: translate(2px, 0) scale(1.15, .88) skewX(6deg); }
+  15% { transform: translate(1px, 0) scale(1, 1) skewX(0deg); }
+  18% { transform: translate(0, 0) scale(.92, 1.08) skewX(-4deg); }
+  21%, 100% { transform: translate(0, 0) scale(1, 1) skewX(0deg); }
+}
+@media (prefers-reduced-motion: reduce) { .library-brand-virus { animation: none; transform: none; } }
 .library-appbar-actions { display: flex; align-items: center; gap: 12px; margin-left: 0; justify-self: end; }
 /* Search control engraved into the wooden plank — same box as the install badge */
 .library-search-control {
@@ -892,7 +907,7 @@ html.dark a.africaVotesChat { background: var(--card) !important; border: 1px so
 
 html.dark .library-search-shortcut { color: var(--foreground); }
 
-/* ===== Freshflix (Entertainment) — imported from the Freshflix repository, scoped to its pages ===== */
+/* ===== Fresh TV (Entertainment) — imported from the Fresh TV repository, scoped to its pages ===== */
 @theme inline {
   --font-display: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
   --color-media-background: var(--media-background);
@@ -996,15 +1011,15 @@ html[data-app="freshflix"] body { font-family: var(--font-sans); background-colo
 .freshflix-player [data-media-provider] iframe.vds-youtube[data-no-controls] {
   pointer-events: none;
 }
-/* Touch should toggle playback, not compete with the layout's controls-only tap. */
-@media (pointer: coarse) {
-  .freshflix-player .vds-video-layout .vds-gesture[action='toggle:paused'] {
-    display: block;
-  }
-  .freshflix-player .vds-video-layout .vds-gesture[action='toggle:controls'] {
-    display: none;
-  }
-}
+/* Screen taps reveal controls; movie double taps seek within either half. */
+.freshflix-screen-gesture { position: absolute; inset: 0; pointer-events: none; }
+.freshflix-seek-left { right: 50%; }
+.freshflix-seek-right { left: 50%; }
+.freshflix-seek-icon { position: relative; display: grid; place-items: center; width: 2rem; height: 2rem; }
+.freshflix-seek-icon > svg { width: 2rem; height: 2rem; stroke-width: 1.7; }
+.freshflix-seek-icon > span { position: absolute; inset: 0; display: grid; place-items: center; padding-top: .15rem; font-size: .65rem; font-weight: 800; }
+.freshflix-movie-seek { flex: none; pointer-events: auto; }
+.freshflix-movie-seek:disabled { opacity: .4; }
 .font-display { font-family: var(--font-display); font-weight: 800; letter-spacing: 0; }
 .landscape-row { container-type: inline-size; }
 .landscape-card { width: calc((100cqi - 24px) / 2); }
@@ -1086,18 +1101,20 @@ html[data-app="freshflix"] input[type="search"]::-webkit-search-cancel-button { 
 
 
 /* ===== App-wide bottom navigation (Library / Entertainment) ===== */
-:root { --app-bottom-nav-height: calc(70px + env(safe-area-inset-bottom)); }
+:root { --app-bottom-nav-height: calc(70px + env(safe-area-inset-bottom)); --app-live-indicator: oklch(0.63 0.25 27); }
 body { padding-bottom: var(--app-bottom-nav-height); }
 .library-sidenav { bottom: var(--app-bottom-nav-height); }
 .whatsapp-chat a.africaVotesChat { bottom: calc(8px + var(--app-bottom-nav-height)) !important; }
 .whatsapp-chat #africavotes-chat { bottom: calc(90px + var(--app-bottom-nav-height)) !important; }
 html[data-app="freshflix"] .scroll-top-button { bottom: calc(64px + var(--app-bottom-nav-height)); }
-.app-bottom-nav { position: fixed; inset-inline: 0; bottom: 0; z-index: 2100; display: grid; grid-template-columns: 1fr 1fr; height: var(--app-bottom-nav-height); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in oklab, var(--background) 88%, transparent); backdrop-filter: blur(16px); border-top: 1px solid var(--border); color: var(--muted-foreground); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.app-bottom-nav { position: fixed; inset-inline: 0; bottom: 0; z-index: 2100; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: var(--app-bottom-nav-height); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in oklab, var(--background) 88%, transparent); backdrop-filter: blur(16px); border-top: 1px solid var(--border); color: var(--muted-foreground); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .app-bottom-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 13px; font-weight: 600; line-height: 1.15; letter-spacing: .01em; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .app-bottom-nav a:hover { color: var(--foreground); text-decoration: none; }
 .app-bottom-nav .app-bottom-nav-icon { display: inline-flex; align-items: center; justify-content: center; width: 66px; height: 32px; border-radius: 999px; transition: background-color .2s ease, color .2s ease; }
 .app-bottom-nav .app-bottom-nav-icon svg { width: 26px; height: 26px; }
-.app-bottom-nav .app-bottom-nav-label { white-space: nowrap; }
+.app-bottom-nav .app-bottom-nav-label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.app-bottom-nav-live { display: inline-block; flex: 0 0 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--app-live-indicator); animation: app-live-pulse 1.5s ease-in-out infinite; }
+@keyframes app-live-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.8); } }
 .app-bottom-nav a[data-active="true"] { color: var(--foreground); font-weight: 700; }
 .app-bottom-nav a[data-active="true"] .app-bottom-nav-icon { background: color-mix(in oklab, var(--app-tab-accent) 22%, transparent); color: var(--app-tab-accent); }
 .app-bottom-nav { --app-tab-accent: oklch(0.62 0.15 150); }
@@ -1110,6 +1127,23 @@ html[data-app="freshflix"] .app-bottom-nav { --app-tab-accent: var(--freshflix-b
 .route-progress { position: fixed; inset-inline: 0; top: 0; z-index: 2200; height: 3px; overflow: hidden; pointer-events: none; }
 .route-progress::after { content: ""; position: absolute; inset-block: 0; left: 0; width: 40%; background: var(--freshflix-brand, oklch(0.58 0.22 27)); border-radius: 0 3px 3px 0; box-shadow: 0 0 8px var(--freshflix-brand, oklch(0.58 0.22 27)); animation: route-progress-slide 1.1s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
+  .app-bottom-nav-live { animation: none; }
   .app-bottom-nav a[data-pending="true"] .app-bottom-nav-icon svg { animation: none; opacity: .6; }
   .route-progress::after { animation: none; width: 100%; opacity: .7; }
 }
+
+.filter-select-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: .75rem; max-width: 32rem; }
+.filter-select { display: grid; gap: .3rem; min-width: 0; }
+.filter-select-label { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+.filter-select-control { position: relative; display: block; }
+.filter-select-control select { width: 100%; appearance: none; border-radius: .6rem; border: 1px solid color-mix(in oklab, currentColor 22%, transparent); background: color-mix(in oklab, currentColor 6%, transparent); color: inherit; font: inherit; font-size: .9rem; padding: .6rem 2.2rem .6rem .8rem; cursor: pointer; }
+.filter-select-control select option { color: #111; background: #fff; }
+.filter-select-control select:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.filter-select-control svg { position: absolute; right: .7rem; top: 50%; width: 1rem; height: 1rem; transform: translateY(-50%); pointer-events: none; opacity: .7; }
+
+/* Text brand with a pulsing live dot (Fresh TV and Fresh Radio top bars). */
+.live-brand { display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap; font-weight: 900; letter-spacing: .06em; line-height: 1; color: var(--foreground); }
+.live-brand__name { font-size: 1.25rem; }
+.live-brand__dot { position: relative; flex: 0 0 10px; width: 10px; height: 10px; border-radius: 50%; background: var(--app-live-indicator); animation: app-live-pulse 1.5s ease-in-out infinite; box-shadow: 0 0 0 0 var(--app-live-indicator); }
+@media (max-width: 380px) { .live-brand__name { font-size: 1.05rem; } }
+@media (prefers-reduced-motion: reduce) { .live-brand__dot { animation: none; } }

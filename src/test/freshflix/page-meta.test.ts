@@ -3,7 +3,7 @@ import { freshflixHead, freshflixHomeSchema, FRESHFLIX_SHARE_IMAGE } from '@/lib
 import { pageMeta } from '@/lib/site';
 
 describe('separate public search identities', () => {
-  it('self-references Freshflix on the production domain', () => {
+  it('self-references Fresh TV on the production domain', () => {
     const head = freshflixHead({ path: '/freshflix/movie/550', title: 'Movie', description: 'Details' });
     expect(head.links).toEqual([{ rel: 'canonical', href: 'https://fresh-teacher.github.io/freshflix/movie/550' }]);
     expect(head.meta).toContainEqual({ property: 'og:url', content: 'https://fresh-teacher.github.io/freshflix/movie/550' });
@@ -19,13 +19,13 @@ describe('separate public search identities', () => {
     expect(head.meta).toContainEqual({ property: 'og:image', content: image });
     expect(head.meta).toContainEqual({ name: 'twitter:image', content: image });
   });
-  it('uses an absolute branded fallback for pages without movie artwork', () => {
+  it('omits image tags for pages without displayed movie artwork', () => {
     const head = freshflixHead({ path: '/freshflix/privacy', title: 'Privacy', description: 'Privacy' });
     expect(new URL(FRESHFLIX_SHARE_IMAGE).protocol).toBe('https:');
-    expect(head.meta).toContainEqual({ property: 'og:image', content: FRESHFLIX_SHARE_IMAGE });
-    expect(head.meta).toContainEqual({ name: 'twitter:image', content: FRESHFLIX_SHARE_IMAGE });
+    expect(head.meta.some(tag => 'property' in tag && tag.property === 'og:image')).toBe(false);
+    expect(head.meta.some(tag => 'name' in tag && tag.name === 'twitter:image')).toBe(false);
   });
-  it('scopes Freshflix structured identity and search to entertainment', () => {
+  it('scopes Fresh TV structured identity and search to entertainment', () => {
     const schema = freshflixHomeSchema();
     const site = schema['@graph'][0];
     expect(site?.url).toBe('https://fresh-teacher.github.io/freshflix');

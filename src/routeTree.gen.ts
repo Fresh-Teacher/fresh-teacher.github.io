@@ -16,6 +16,7 @@ import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as FreshflixRouteImport } from './routes/freshflix'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RadioRouteImport } from './routes/radio'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -24,16 +25,33 @@ import { Route as FreshflixIndexRouteImport } from './routes/freshflix.index'
 import { Route as FreshflixAboutRouteImport } from './routes/freshflix.about'
 import { Route as FreshflixDisclaimerRouteImport } from './routes/freshflix.disclaimer'
 import { Route as FreshflixDmcaRouteImport } from './routes/freshflix.dmca'
+import { Route as FreshflixLiveRouteImport } from './routes/freshflix.live'
 import { Route as FreshflixPrivacyRouteImport } from './routes/freshflix.privacy'
 import { Route as FreshflixSearchRouteImport } from './routes/freshflix.search'
 import { Route as FreshflixSeriesRouteImport } from './routes/freshflix.series'
 import { Route as FreshflixTermsRouteImport } from './routes/freshflix.terms'
 import { Route as FreshflixWatchlistRouteImport } from './routes/freshflix.watchlist'
 import { Route as MoreRepoRouteImport } from './routes/more.$repo'
+import { Route as RadioIndexRouteImport } from './routes/radio.index'
+import { Route as RadioAboutRouteImport } from './routes/radio.about'
+import { Route as RadioArtistsRouteImport } from './routes/radio.artists'
+import { Route as RadioCopyrightRouteImport } from './routes/radio.copyright'
+import { Route as RadioDiscoverRouteImport } from './routes/radio.discover'
+import { Route as RadioEddykenzoRouteImport } from './routes/radio.eddykenzo'
+import { Route as RadioLiveRouteImport } from './routes/radio.live'
+import { Route as RadioPrivacyRouteImport } from './routes/radio.privacy'
+import { Route as RadioSearchRouteImport } from './routes/radio.search'
+import { Route as RadioTermsRouteImport } from './routes/radio.terms'
+import { Route as RadioTop100RouteImport } from './routes/radio.top-100'
+import { Route as RadioTop10RouteImport } from './routes/radio.top10'
 import { Route as ApiPublicMovieDataRouteImport } from './routes/api/public/movie-data'
 import { Route as FreshflixCategorySlugRouteImport } from './routes/freshflix.category.$slug'
 import { Route as FreshflixMovieIdRouteImport } from './routes/freshflix.movie.$id'
 import { Route as FreshflixTvIdRouteImport } from './routes/freshflix.tv.$id'
+import { Route as RadioArtistArtistIdRouteImport } from './routes/radio.artist.$artistId'
+import { Route as RadioGenresKadongoKamuRouteImport } from './routes/radio.genres_.kadongo-kamu'
+import { Route as RadioMixMixIdRouteImport } from './routes/radio.mix.$mixId'
+import { Route as RadioSongArtistIdSongIdRouteImport } from './routes/radio.song.$artistId.$songId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -68,6 +86,11 @@ const FreshflixRoute = FreshflixRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RadioRoute = RadioRouteImport.update({
+  id: '/radio',
+  path: '/radio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SearchRoute = SearchRouteImport.update({
@@ -110,6 +133,11 @@ const FreshflixDmcaRoute = FreshflixDmcaRouteImport.update({
   path: '/dmca',
   getParentRoute: () => FreshflixRoute,
 } as any)
+const FreshflixLiveRoute = FreshflixLiveRouteImport.update({
+  id: '/live',
+  path: '/live',
+  getParentRoute: () => FreshflixRoute,
+} as any)
 const FreshflixPrivacyRoute = FreshflixPrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -140,6 +168,66 @@ const MoreRepoRoute = MoreRepoRouteImport.update({
   path: '/more/$repo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RadioIndexRoute = RadioIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => RadioRoute,
+} as any)
+const RadioAboutRoute = RadioAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => RadioRoute,
+} as any)
+const RadioArtistsRoute = RadioArtistsRouteImport.update({
+  id: '/artists',
+  path: '/artists',
+  getParentRoute: () => RadioRoute,
+} as any)
+const RadioCopyrightRoute = RadioCopyrightRouteImport.update({
+  id: '/copyright',
+  path: '/copyright',
+  getParentRoute: () => RadioRoute,
+} as any)
+const RadioDiscoverRoute = RadioDiscoverRouteImport.update({
+  id: '/discover',
+  path: '/discover',
+  getParentRoute: () => RadioRoute,
+} as any)
+const RadioEddykenzoRoute = RadioEddykenzoRouteImport.update({
+  id: '/eddykenzo',
+  path: '/eddykenzo',
+  getParentRoute: () => RadioRoute,
+} as any)
+const RadioLiveRoute = RadioLiveRouteImport.update({
+  id: '/live',
+  path: '/live',
+  getParentRoute: () => RadioRoute,
+} as any)
+const RadioPrivacyRoute = RadioPrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => RadioRoute,
+} as any)
+const RadioSearchRoute = RadioSearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => RadioRoute,
+} as any)
+const RadioTermsRoute = RadioTermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => RadioRoute,
+} as any)
+const RadioTop100Route = RadioTop100RouteImport.update({
+  id: '/top-100',
+  path: '/top-100',
+  getParentRoute: () => RadioRoute,
+} as any)
+const RadioTop10Route = RadioTop10RouteImport.update({
+  id: '/top10',
+  path: '/top10',
+  getParentRoute: () => RadioRoute,
+} as any)
 const ApiPublicMovieDataRoute = ApiPublicMovieDataRouteImport.update({
   id: '/api/public/movie-data',
   path: '/api/public/movie-data',
@@ -160,6 +248,26 @@ const FreshflixTvIdRoute = FreshflixTvIdRouteImport.update({
   path: '/tv/$id',
   getParentRoute: () => FreshflixRoute,
 } as any)
+const RadioArtistArtistIdRoute = RadioArtistArtistIdRouteImport.update({
+  id: '/artist/$artistId',
+  path: '/artist/$artistId',
+  getParentRoute: () => RadioRoute,
+} as any)
+const RadioGenresKadongoKamuRoute = RadioGenresKadongoKamuRouteImport.update({
+  id: '/genres_/kadongo-kamu',
+  path: '/genres/kadongo-kamu',
+  getParentRoute: () => RadioRoute,
+} as any)
+const RadioMixMixIdRoute = RadioMixMixIdRouteImport.update({
+  id: '/mix/$mixId',
+  path: '/mix/$mixId',
+  getParentRoute: () => RadioRoute,
+} as any)
+const RadioSongArtistIdSongIdRoute = RadioSongArtistIdSongIdRouteImport.update({
+  id: '/song/$artistId/$songId',
+  path: '/song/$artistId/$songId',
+  getParentRoute: () => RadioRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -169,6 +277,7 @@ export interface FileRoutesByFullPath {
   '/disclaimer': typeof DisclaimerRoute
   '/freshflix': typeof FreshflixRouteWithChildren
   '/privacy': typeof PrivacyRoute
+  '/radio': typeof RadioRouteWithChildren
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
@@ -176,17 +285,34 @@ export interface FileRoutesByFullPath {
   '/freshflix/about': typeof FreshflixAboutRoute
   '/freshflix/disclaimer': typeof FreshflixDisclaimerRoute
   '/freshflix/dmca': typeof FreshflixDmcaRoute
+  '/freshflix/live': typeof FreshflixLiveRoute
   '/freshflix/privacy': typeof FreshflixPrivacyRoute
   '/freshflix/search': typeof FreshflixSearchRoute
   '/freshflix/series': typeof FreshflixSeriesRoute
   '/freshflix/terms': typeof FreshflixTermsRoute
   '/freshflix/watchlist': typeof FreshflixWatchlistRoute
   '/more/$repo': typeof MoreRepoRoute
+  '/radio/about': typeof RadioAboutRoute
+  '/radio/artists': typeof RadioArtistsRoute
+  '/radio/copyright': typeof RadioCopyrightRoute
+  '/radio/discover': typeof RadioDiscoverRoute
+  '/radio/eddykenzo': typeof RadioEddykenzoRoute
+  '/radio/live': typeof RadioLiveRoute
+  '/radio/privacy': typeof RadioPrivacyRoute
+  '/radio/search': typeof RadioSearchRoute
+  '/radio/terms': typeof RadioTermsRoute
+  '/radio/top-100': typeof RadioTop100Route
+  '/radio/top10': typeof RadioTop10Route
   '/freshflix/': typeof FreshflixIndexRoute
+  '/radio/': typeof RadioIndexRoute
   '/api/public/movie-data': typeof ApiPublicMovieDataRoute
   '/freshflix/category/$slug': typeof FreshflixCategorySlugRoute
   '/freshflix/movie/$id': typeof FreshflixMovieIdRoute
   '/freshflix/tv/$id': typeof FreshflixTvIdRoute
+  '/radio/artist/$artistId': typeof RadioArtistArtistIdRoute
+  '/radio/genres/kadongo-kamu': typeof RadioGenresKadongoKamuRoute
+  '/radio/mix/$mixId': typeof RadioMixMixIdRoute
+  '/radio/song/$artistId/$songId': typeof RadioSongArtistIdSongIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -202,17 +328,34 @@ export interface FileRoutesByTo {
   '/freshflix/about': typeof FreshflixAboutRoute
   '/freshflix/disclaimer': typeof FreshflixDisclaimerRoute
   '/freshflix/dmca': typeof FreshflixDmcaRoute
+  '/freshflix/live': typeof FreshflixLiveRoute
   '/freshflix/privacy': typeof FreshflixPrivacyRoute
   '/freshflix/search': typeof FreshflixSearchRoute
   '/freshflix/series': typeof FreshflixSeriesRoute
   '/freshflix/terms': typeof FreshflixTermsRoute
   '/freshflix/watchlist': typeof FreshflixWatchlistRoute
   '/more/$repo': typeof MoreRepoRoute
+  '/radio/about': typeof RadioAboutRoute
+  '/radio/artists': typeof RadioArtistsRoute
+  '/radio/copyright': typeof RadioCopyrightRoute
+  '/radio/discover': typeof RadioDiscoverRoute
+  '/radio/eddykenzo': typeof RadioEddykenzoRoute
+  '/radio/live': typeof RadioLiveRoute
+  '/radio/privacy': typeof RadioPrivacyRoute
+  '/radio/search': typeof RadioSearchRoute
+  '/radio/terms': typeof RadioTermsRoute
+  '/radio/top-100': typeof RadioTop100Route
+  '/radio/top10': typeof RadioTop10Route
   '/freshflix': typeof FreshflixIndexRoute
+  '/radio': typeof RadioIndexRoute
   '/api/public/movie-data': typeof ApiPublicMovieDataRoute
   '/freshflix/category/$slug': typeof FreshflixCategorySlugRoute
   '/freshflix/movie/$id': typeof FreshflixMovieIdRoute
   '/freshflix/tv/$id': typeof FreshflixTvIdRoute
+  '/radio/artist/$artistId': typeof RadioArtistArtistIdRoute
+  '/radio/genres/kadongo-kamu': typeof RadioGenresKadongoKamuRoute
+  '/radio/mix/$mixId': typeof RadioMixMixIdRoute
+  '/radio/song/$artistId/$songId': typeof RadioSongArtistIdSongIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -223,6 +366,7 @@ export interface FileRoutesById {
   '/disclaimer': typeof DisclaimerRoute
   '/freshflix': typeof FreshflixRouteWithChildren
   '/privacy': typeof PrivacyRoute
+  '/radio': typeof RadioRouteWithChildren
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
@@ -230,17 +374,34 @@ export interface FileRoutesById {
   '/freshflix/about': typeof FreshflixAboutRoute
   '/freshflix/disclaimer': typeof FreshflixDisclaimerRoute
   '/freshflix/dmca': typeof FreshflixDmcaRoute
+  '/freshflix/live': typeof FreshflixLiveRoute
   '/freshflix/privacy': typeof FreshflixPrivacyRoute
   '/freshflix/search': typeof FreshflixSearchRoute
   '/freshflix/series': typeof FreshflixSeriesRoute
   '/freshflix/terms': typeof FreshflixTermsRoute
   '/freshflix/watchlist': typeof FreshflixWatchlistRoute
   '/more/$repo': typeof MoreRepoRoute
+  '/radio/about': typeof RadioAboutRoute
+  '/radio/artists': typeof RadioArtistsRoute
+  '/radio/copyright': typeof RadioCopyrightRoute
+  '/radio/discover': typeof RadioDiscoverRoute
+  '/radio/eddykenzo': typeof RadioEddykenzoRoute
+  '/radio/live': typeof RadioLiveRoute
+  '/radio/privacy': typeof RadioPrivacyRoute
+  '/radio/search': typeof RadioSearchRoute
+  '/radio/terms': typeof RadioTermsRoute
+  '/radio/top-100': typeof RadioTop100Route
+  '/radio/top10': typeof RadioTop10Route
   '/freshflix/': typeof FreshflixIndexRoute
+  '/radio/': typeof RadioIndexRoute
   '/api/public/movie-data': typeof ApiPublicMovieDataRoute
   '/freshflix/category/$slug': typeof FreshflixCategorySlugRoute
   '/freshflix/movie/$id': typeof FreshflixMovieIdRoute
   '/freshflix/tv/$id': typeof FreshflixTvIdRoute
+  '/radio/artist/$artistId': typeof RadioArtistArtistIdRoute
+  '/radio/genres_/kadongo-kamu': typeof RadioGenresKadongoKamuRoute
+  '/radio/mix/$mixId': typeof RadioMixMixIdRoute
+  '/radio/song/$artistId/$songId': typeof RadioSongArtistIdSongIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -252,6 +413,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/freshflix'
     | '/privacy'
+    | '/radio'
     | '/search'
     | '/sitemap.xml'
     | '/terms'
@@ -259,17 +421,34 @@ export interface FileRouteTypes {
     | '/freshflix/about'
     | '/freshflix/disclaimer'
     | '/freshflix/dmca'
+    | '/freshflix/live'
     | '/freshflix/privacy'
     | '/freshflix/search'
     | '/freshflix/series'
     | '/freshflix/terms'
     | '/freshflix/watchlist'
     | '/more/$repo'
+    | '/radio/about'
+    | '/radio/artists'
+    | '/radio/copyright'
+    | '/radio/discover'
+    | '/radio/eddykenzo'
+    | '/radio/live'
+    | '/radio/privacy'
+    | '/radio/search'
+    | '/radio/terms'
+    | '/radio/top-100'
+    | '/radio/top10'
     | '/freshflix/'
+    | '/radio/'
     | '/api/public/movie-data'
     | '/freshflix/category/$slug'
     | '/freshflix/movie/$id'
     | '/freshflix/tv/$id'
+    | '/radio/artist/$artistId'
+    | '/radio/genres/kadongo-kamu'
+    | '/radio/mix/$mixId'
+    | '/radio/song/$artistId/$songId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -285,17 +464,34 @@ export interface FileRouteTypes {
     | '/freshflix/about'
     | '/freshflix/disclaimer'
     | '/freshflix/dmca'
+    | '/freshflix/live'
     | '/freshflix/privacy'
     | '/freshflix/search'
     | '/freshflix/series'
     | '/freshflix/terms'
     | '/freshflix/watchlist'
     | '/more/$repo'
+    | '/radio/about'
+    | '/radio/artists'
+    | '/radio/copyright'
+    | '/radio/discover'
+    | '/radio/eddykenzo'
+    | '/radio/live'
+    | '/radio/privacy'
+    | '/radio/search'
+    | '/radio/terms'
+    | '/radio/top-100'
+    | '/radio/top10'
     | '/freshflix'
+    | '/radio'
     | '/api/public/movie-data'
     | '/freshflix/category/$slug'
     | '/freshflix/movie/$id'
     | '/freshflix/tv/$id'
+    | '/radio/artist/$artistId'
+    | '/radio/genres/kadongo-kamu'
+    | '/radio/mix/$mixId'
+    | '/radio/song/$artistId/$songId'
   id:
     | '__root__'
     | '/'
@@ -305,6 +501,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/freshflix'
     | '/privacy'
+    | '/radio'
     | '/search'
     | '/sitemap.xml'
     | '/terms'
@@ -312,17 +509,34 @@ export interface FileRouteTypes {
     | '/freshflix/about'
     | '/freshflix/disclaimer'
     | '/freshflix/dmca'
+    | '/freshflix/live'
     | '/freshflix/privacy'
     | '/freshflix/search'
     | '/freshflix/series'
     | '/freshflix/terms'
     | '/freshflix/watchlist'
     | '/more/$repo'
+    | '/radio/about'
+    | '/radio/artists'
+    | '/radio/copyright'
+    | '/radio/discover'
+    | '/radio/eddykenzo'
+    | '/radio/live'
+    | '/radio/privacy'
+    | '/radio/search'
+    | '/radio/terms'
+    | '/radio/top-100'
+    | '/radio/top10'
     | '/freshflix/'
+    | '/radio/'
     | '/api/public/movie-data'
     | '/freshflix/category/$slug'
     | '/freshflix/movie/$id'
     | '/freshflix/tv/$id'
+    | '/radio/artist/$artistId'
+    | '/radio/genres_/kadongo-kamu'
+    | '/radio/mix/$mixId'
+    | '/radio/song/$artistId/$songId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -333,6 +547,7 @@ export interface RootRouteChildren {
   DisclaimerRoute: typeof DisclaimerRoute
   FreshflixRoute: typeof FreshflixRouteWithChildren
   PrivacyRoute: typeof PrivacyRoute
+  RadioRoute: typeof RadioRouteWithChildren
   SearchRoute: typeof SearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
@@ -392,6 +607,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/radio': {
+      id: '/radio'
+      path: '/radio'
+      fullPath: '/radio'
+      preLoaderRoute: typeof RadioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/search': {
       id: '/search'
       path: '/search'
@@ -448,6 +670,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FreshflixDmcaRouteImport
       parentRoute: typeof FreshflixRoute
     }
+    '/freshflix/live': {
+      id: '/freshflix/live'
+      path: '/live'
+      fullPath: '/freshflix/live'
+      preLoaderRoute: typeof FreshflixLiveRouteImport
+      parentRoute: typeof FreshflixRoute
+    }
     '/freshflix/privacy': {
       id: '/freshflix/privacy'
       path: '/privacy'
@@ -490,6 +719,90 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MoreRepoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/radio/': {
+      id: '/radio/'
+      path: '/'
+      fullPath: '/radio/'
+      preLoaderRoute: typeof RadioIndexRouteImport
+      parentRoute: typeof RadioRoute
+    }
+    '/radio/about': {
+      id: '/radio/about'
+      path: '/about'
+      fullPath: '/radio/about'
+      preLoaderRoute: typeof RadioAboutRouteImport
+      parentRoute: typeof RadioRoute
+    }
+    '/radio/artists': {
+      id: '/radio/artists'
+      path: '/artists'
+      fullPath: '/radio/artists'
+      preLoaderRoute: typeof RadioArtistsRouteImport
+      parentRoute: typeof RadioRoute
+    }
+    '/radio/copyright': {
+      id: '/radio/copyright'
+      path: '/copyright'
+      fullPath: '/radio/copyright'
+      preLoaderRoute: typeof RadioCopyrightRouteImport
+      parentRoute: typeof RadioRoute
+    }
+    '/radio/discover': {
+      id: '/radio/discover'
+      path: '/discover'
+      fullPath: '/radio/discover'
+      preLoaderRoute: typeof RadioDiscoverRouteImport
+      parentRoute: typeof RadioRoute
+    }
+    '/radio/eddykenzo': {
+      id: '/radio/eddykenzo'
+      path: '/eddykenzo'
+      fullPath: '/radio/eddykenzo'
+      preLoaderRoute: typeof RadioEddykenzoRouteImport
+      parentRoute: typeof RadioRoute
+    }
+    '/radio/live': {
+      id: '/radio/live'
+      path: '/live'
+      fullPath: '/radio/live'
+      preLoaderRoute: typeof RadioLiveRouteImport
+      parentRoute: typeof RadioRoute
+    }
+    '/radio/privacy': {
+      id: '/radio/privacy'
+      path: '/privacy'
+      fullPath: '/radio/privacy'
+      preLoaderRoute: typeof RadioPrivacyRouteImport
+      parentRoute: typeof RadioRoute
+    }
+    '/radio/search': {
+      id: '/radio/search'
+      path: '/search'
+      fullPath: '/radio/search'
+      preLoaderRoute: typeof RadioSearchRouteImport
+      parentRoute: typeof RadioRoute
+    }
+    '/radio/terms': {
+      id: '/radio/terms'
+      path: '/terms'
+      fullPath: '/radio/terms'
+      preLoaderRoute: typeof RadioTermsRouteImport
+      parentRoute: typeof RadioRoute
+    }
+    '/radio/top-100': {
+      id: '/radio/top-100'
+      path: '/top-100'
+      fullPath: '/radio/top-100'
+      preLoaderRoute: typeof RadioTop100RouteImport
+      parentRoute: typeof RadioRoute
+    }
+    '/radio/top10': {
+      id: '/radio/top10'
+      path: '/top10'
+      fullPath: '/radio/top10'
+      preLoaderRoute: typeof RadioTop10RouteImport
+      parentRoute: typeof RadioRoute
+    }
     '/api/public/movie-data': {
       id: '/api/public/movie-data'
       path: '/api/public/movie-data'
@@ -518,6 +831,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FreshflixTvIdRouteImport
       parentRoute: typeof FreshflixRoute
     }
+    '/radio/artist/$artistId': {
+      id: '/radio/artist/$artistId'
+      path: '/artist/$artistId'
+      fullPath: '/radio/artist/$artistId'
+      preLoaderRoute: typeof RadioArtistArtistIdRouteImport
+      parentRoute: typeof RadioRoute
+    }
+    '/radio/genres_/kadongo-kamu': {
+      id: '/radio/genres_/kadongo-kamu'
+      path: '/genres/kadongo-kamu'
+      fullPath: '/radio/genres/kadongo-kamu'
+      preLoaderRoute: typeof RadioGenresKadongoKamuRouteImport
+      parentRoute: typeof RadioRoute
+    }
+    '/radio/mix/$mixId': {
+      id: '/radio/mix/$mixId'
+      path: '/mix/$mixId'
+      fullPath: '/radio/mix/$mixId'
+      preLoaderRoute: typeof RadioMixMixIdRouteImport
+      parentRoute: typeof RadioRoute
+    }
+    '/radio/song/$artistId/$songId': {
+      id: '/radio/song/$artistId/$songId'
+      path: '/song/$artistId/$songId'
+      fullPath: '/radio/song/$artistId/$songId'
+      preLoaderRoute: typeof RadioSongArtistIdSongIdRouteImport
+      parentRoute: typeof RadioRoute
+    }
   }
 }
 
@@ -525,6 +866,7 @@ interface FreshflixRouteChildren {
   FreshflixAboutRoute: typeof FreshflixAboutRoute
   FreshflixDisclaimerRoute: typeof FreshflixDisclaimerRoute
   FreshflixDmcaRoute: typeof FreshflixDmcaRoute
+  FreshflixLiveRoute: typeof FreshflixLiveRoute
   FreshflixPrivacyRoute: typeof FreshflixPrivacyRoute
   FreshflixSearchRoute: typeof FreshflixSearchRoute
   FreshflixSeriesRoute: typeof FreshflixSeriesRoute
@@ -540,6 +882,7 @@ const FreshflixRouteChildren: FreshflixRouteChildren = {
   FreshflixAboutRoute: FreshflixAboutRoute,
   FreshflixDisclaimerRoute: FreshflixDisclaimerRoute,
   FreshflixDmcaRoute: FreshflixDmcaRoute,
+  FreshflixLiveRoute: FreshflixLiveRoute,
   FreshflixPrivacyRoute: FreshflixPrivacyRoute,
   FreshflixSearchRoute: FreshflixSearchRoute,
   FreshflixSeriesRoute: FreshflixSeriesRoute,
@@ -555,6 +898,46 @@ const FreshflixRouteWithChildren = FreshflixRoute._addFileChildren(
   FreshflixRouteChildren,
 )
 
+interface RadioRouteChildren {
+  RadioAboutRoute: typeof RadioAboutRoute
+  RadioArtistsRoute: typeof RadioArtistsRoute
+  RadioCopyrightRoute: typeof RadioCopyrightRoute
+  RadioDiscoverRoute: typeof RadioDiscoverRoute
+  RadioEddykenzoRoute: typeof RadioEddykenzoRoute
+  RadioLiveRoute: typeof RadioLiveRoute
+  RadioPrivacyRoute: typeof RadioPrivacyRoute
+  RadioSearchRoute: typeof RadioSearchRoute
+  RadioTermsRoute: typeof RadioTermsRoute
+  RadioTop100Route: typeof RadioTop100Route
+  RadioTop10Route: typeof RadioTop10Route
+  RadioIndexRoute: typeof RadioIndexRoute
+  RadioArtistArtistIdRoute: typeof RadioArtistArtistIdRoute
+  RadioGenresKadongoKamuRoute: typeof RadioGenresKadongoKamuRoute
+  RadioMixMixIdRoute: typeof RadioMixMixIdRoute
+  RadioSongArtistIdSongIdRoute: typeof RadioSongArtistIdSongIdRoute
+}
+
+const RadioRouteChildren: RadioRouteChildren = {
+  RadioAboutRoute: RadioAboutRoute,
+  RadioArtistsRoute: RadioArtistsRoute,
+  RadioCopyrightRoute: RadioCopyrightRoute,
+  RadioDiscoverRoute: RadioDiscoverRoute,
+  RadioEddykenzoRoute: RadioEddykenzoRoute,
+  RadioLiveRoute: RadioLiveRoute,
+  RadioPrivacyRoute: RadioPrivacyRoute,
+  RadioSearchRoute: RadioSearchRoute,
+  RadioTermsRoute: RadioTermsRoute,
+  RadioTop100Route: RadioTop100Route,
+  RadioTop10Route: RadioTop10Route,
+  RadioIndexRoute: RadioIndexRoute,
+  RadioArtistArtistIdRoute: RadioArtistArtistIdRoute,
+  RadioGenresKadongoKamuRoute: RadioGenresKadongoKamuRoute,
+  RadioMixMixIdRoute: RadioMixMixIdRoute,
+  RadioSongArtistIdSongIdRoute: RadioSongArtistIdSongIdRoute,
+}
+
+const RadioRouteWithChildren = RadioRoute._addFileChildren(RadioRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SplatRoute: SplatRoute,
@@ -563,6 +946,7 @@ const rootRouteChildren: RootRouteChildren = {
   DisclaimerRoute: DisclaimerRoute,
   FreshflixRoute: FreshflixRouteWithChildren,
   PrivacyRoute: PrivacyRoute,
+  RadioRoute: RadioRouteWithChildren,
   SearchRoute: SearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,

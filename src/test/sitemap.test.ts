@@ -40,7 +40,7 @@ describe('public library sitemap', () => {
   it('preserves an authoritative page timestamp when supplied', () => {
     expect(sitemapXML('https://fresh-teacher.github.io', [{ path: '/p1.html', lastmod: '2026-11-01' }])).toContain('<lastmod>2026-11-01</lastmod>');
   });
-  it('lists every Freshflix category hub, each with a generated static page', () => {
+  it('lists every Fresh TV category hub, each with a generated static page', () => {
     const paths = freshflixCategoryPaths();
     expect(paths).toContain('/freshflix/category/luganda-translated');
     expect(paths).toContain('/freshflix/category/vj-junior');

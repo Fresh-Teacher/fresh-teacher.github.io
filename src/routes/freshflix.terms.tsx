@@ -4,16 +4,16 @@ import { LEGAL_EMAIL } from "@/lib/freshflix/legal";
 
 export const Route = createFileRoute("/freshflix/terms")({
   staticData: { sitemap: true },
-  head: () => legalHead("/freshflix/terms", "Terms of Service", "The rules for using FRESHFLIX to browse movies, series and trailers."),
+  head: () => legalHead("/freshflix/terms", "Terms of Service", "The rules for using Fresh TV to browse movies, series and trailers."),
   component: Terms,
 });
 
 function Terms() {
   return (
     <LegalPage title="Terms of Service">
-      <p>By using FRESHFLIX you agree to these terms. If you do not agree, please do not use the site.</p>
+      <p>By using Fresh TV you agree to these terms. If you do not agree, please do not use the site.</p>
       <h2>The service</h2>
-      <p>FRESHFLIX lets you browse movies and series, watch trailers and embedded videos, and keep a personal list saved in your own browser. Movie information and images come from third-party services such as TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+      <p>Fresh TV lets you browse movies and series, watch trailers and embedded videos, and keep a personal list saved in your own browser. Movie information and images come from third-party services such as TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
       <h2>Acceptable use</h2>
       <ul>
         <li>Use the site for personal, non-commercial viewing only.</li>

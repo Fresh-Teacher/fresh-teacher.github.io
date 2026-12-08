@@ -10,7 +10,7 @@ export function QuickSearch() {
 
   const openSearch = () => {
     if (onSearchPage) {
-      document.querySelector<HTMLInputElement>('input[aria-label="Search FreshFlix movies, series and VJs"]')?.focus();
+      document.querySelector<HTMLInputElement>('input[aria-label="Search Fresh TV movies, series and VJs"]')?.focus();
       return;
     }
     void navigate({ to: "/freshflix/search", search: { q: "" } });
@@ -33,7 +33,7 @@ export function QuickSearch() {
     <Button
       type="button"
       variant="ghost"
-      aria-label="Search FreshFlix"
+      aria-label="Search Fresh TV"
       aria-keyshortcuts="Meta+K Control+K /"
       className="ml-auto h-11 w-11 shrink-0 sm:mx-auto sm:h-12 sm:w-full sm:max-w-xl sm:flex-1 sm:justify-start sm:gap-3 sm:rounded-full sm:border sm:border-border sm:bg-background sm:px-4"
       onClick={openSearch}
