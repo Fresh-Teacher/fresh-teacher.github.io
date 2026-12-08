@@ -25,14 +25,14 @@ describe('WhatsApp chat contact number', () => {
     expect(sendHref()).toContain('phone=+256750687790');
   });
 
-  it('sends FreshFlix messages to +256786812837', () => {
+  it('sends Fresh TV messages to +256786812837', () => {
     location.pathname = '/freshflix';
     render(<WhatsAppChat />);
     typeMessage();
     expect(sendHref()).toContain('phone=+256786812837');
   });
 
-  it('keeps the FreshFlix number on movie pages', () => {
+  it('keeps the Fresh TV number on movie pages', () => {
     location.pathname = '/freshflix/movie/123';
     render(<WhatsAppChat />);
     typeMessage();

@@ -16,6 +16,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { NotFoundPage } from '@/components/not-found-page';
 import { LibraryShell } from '@/components/library-shell';
 import { WhatsAppChat } from '@/components/whatsapp-chat';
+import { FloatingLibraryInstallButton } from '@/components/install-dialog';
 import { Toaster } from '@/components/ui/sonner';
 import { VisitorNotices } from '@/components/visitor-notices';
 import { earlyTapQueueScript } from '@/lib/early-tap-queue';
@@ -24,11 +25,13 @@ import appleIcon from '@/assets/apple-touch-icon.png.asset.json';
 import { adsenseBootstrap } from '@/lib/adsense';
 import { themeBootstrap } from '@/lib/theme';
 import { RouteProgressBar } from '@/components/route-progress-bar';
-import { AppBottomNav, isEntertainmentPath } from '@/components/app-bottom-nav';
+import { AppBottomNav, appSection } from '@/components/app-bottom-nav';
 import { useLocation } from '@tanstack/react-router';
 import { appIdentities } from '@/lib/pwa-identity';
+import { MusicPlayerProvider, GlobalMusicPlayer } from '@/components/music/MusicPlayerProvider';
+import { FloatingVideoDock } from '@/components/freshflix/FloatingVideoDock';
 
-// Entertainment (Freshflix) keeps its own theme: dark unless the visitor chose light.
+// Entertainment (Fresh TV) keeps its own theme: dark unless the visitor chose light.
 const freshflixThemeBootstrap = `(function(){try{var p=location.pathname;if(p!=='/freshflix'&&p.indexOf('/freshflix/')!==0)return;var t=localStorage.getItem('freshflix-theme');var d=t?t==='dark':true;document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){}})();`;
 
 function NotFoundComponent() {
@@ -121,9 +124,10 @@ const staleChunkReloadScript = `(function(){var K='ft-chunk-reload';function r()
 
 function RootShell({ children }: { children: ReactNode }) {
   const importedDocument = useImportedMatches({ select: matches => matches.at(-1)?.staticData.importedDocument });
-  const entertainment = useLocation({ select: location => isEntertainmentPath(location.pathname) });
+  const section = useLocation({ select: location => appSection(location.pathname) });
+  const entertainment = section === 'television';
   return (
-    <html lang="en" suppressHydrationWarning {...importedDocument?.html} data-app={entertainment ? 'freshflix' : 'library'}>
+    <html lang="en" suppressHydrationWarning {...importedDocument?.html} data-app={entertainment ? 'freshflix' : section}>
       <head>
         <style href="site-import-inline" precedence="imported-inline">{"@layer imported-inline;"}</style>
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
@@ -139,7 +143,7 @@ function RootShell({ children }: { children: ReactNode }) {
           <link rel="icon" type="image/png" href="/freshflix/icon-192.png" sizes="192x192" />
           <link rel="apple-touch-icon" href="/freshflix/icon-180.png" sizes="180x180" />
         </> : <>
-          {/* Icon font only for the library; FreshFlix uses inline icons and skips the render-blocking CDN CSS. */}
+          {/* Icon font only for the library; Fresh TV uses inline icons and skips the render-blocking CDN CSS. */}
           <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
           <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/v4-shims.min.css" />
           <link rel="icon" href={`${CATALOG_REPO_RAW}/public/favicon.ico`} sizes="16x16 32x32 48x48" />
@@ -159,17 +163,23 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const entertainment = useLocation({ select: location => isEntertainmentPath(location.pathname) });
+  const section = useLocation({ select: location => appSection(location.pathname) });
+  const entertainment = section === 'television';
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      {entertainment ? <Outlet /> : <LibraryShell><Outlet /></LibraryShell>}
+      <MusicPlayerProvider>
+      {section === 'library' ? <LibraryShell><Outlet /></LibraryShell> : <Outlet />}
+      <GlobalMusicPlayer />
+      <FloatingVideoDock />
       <WhatsAppChat />
+      {section === 'library' && <FloatingLibraryInstallButton />}
       <RouteProgressBar />
       <AppBottomNav />
       <VisitorNotices app={entertainment ? 'freshflix' : 'library'} />
       <Toaster />
+      </MusicPlayerProvider>
     </QueryClientProvider>
   );
 }

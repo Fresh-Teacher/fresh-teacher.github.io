@@ -123,7 +123,7 @@ const ALL_CATEGORIES: CategoryDef[] = [
   ...summary.vjs.map((v) => ({
     slug: slugifyCategory(v.name),
     title: v.name,
-    description: `Browse movies translated into Luganda by ${v.name} on FRESHFLIX. Discover ${v.name}'s translations across the catalog, with movie details, cast and trailers for each title.`,
+    description: `Browse movies translated into Luganda by ${v.name} on Fresh TV. Discover ${v.name}'s translations across the catalog, with movie details, cast and trailers for each title.`,
     group: "vj" as const,
     source: { type: "vj" as const, vj: v.name },
     count: v.count,

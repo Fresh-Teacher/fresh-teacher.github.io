@@ -10,8 +10,8 @@ export const Route = createFileRoute("/freshflix/series")({
   staticData: { sitemap: true },
   head: () => freshflixHead({
     path: "/freshflix/series",
-    title: "Luganda Translated Series — FRESHFLIX",
-    description: "Watch Luganda translated TV series by your favourite VJs, season by season, on FRESHFLIX.",
+    title: "Luganda Translated Series — Fresh TV",
+    description: "Watch Luganda translated TV series by your favourite VJs, season by season, on Fresh TV.",
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(seriesQuery),
   component: SeriesListPage,

@@ -7,7 +7,7 @@ import {
   clearFreshflixRecentSearches,
 } from "@/lib/freshflix/search-history";
 
-describe("FreshFlix translated-catalog search", () => {
+describe("Fresh TV translated-catalog search", () => {
   it("finds a translated title despite a misspelling", () => {
     const matches = searchLugandaCatalog("dolitle", 10);
     expect(matches.some(({ movie }) => movie.title === "Dr. Dolittle 2")).toBe(true);
@@ -29,7 +29,7 @@ describe("FreshFlix translated-catalog search", () => {
   });
 });
 
-describe("FreshFlix recent searches", () => {
+describe("Fresh TV recent searches", () => {
   beforeEach(() => localStorage.clear());
 
   it("deduplicates case-insensitively, trims and keeps the six newest queries", () => {

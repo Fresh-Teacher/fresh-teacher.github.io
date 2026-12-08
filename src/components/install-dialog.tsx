@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Download, Share2 } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
 import installCardMascot from '@/assets/install-card-mascot.webp.asset.json';
 import appIcon from '@/assets/icon-192.png.asset.json';
 import { isAppleMobile, requestInstall } from '@/lib/app-installation';
@@ -15,7 +16,7 @@ const COPY: Record<AppIdentity, { title: string; text: string; benefits: string[
     benefits: ['Opens straight from your home screen', 'Full-screen, no browser bars', 'Free — no app store needed'],
   },
   freshflix: {
-    title: 'Get FRESHFLIX',
+    title: 'Get Fresh TV',
     text: 'Keep translated movies one tap away, right from your home screen.',
     benefits: ['Launch movies in one tap', 'Full-screen cinema view', 'Free — no app store needed'],
   },
@@ -65,7 +66,13 @@ export function InstallDialog({ app, open, onOpenChange }: { app: AppIdentity; o
 export function InstallAppButton({ app, className, children, label = 'Install app', onOpen }: { app: AppIdentity; className?: string; children?: React.ReactNode; label?: string; onOpen?: () => void }) {
   const [open, setOpen] = useState(false);
   return <>
-    <button type="button" className={className} aria-label={children ? undefined : label} title={label} aria-haspopup="dialog" onClick={() => { onOpen?.(); setOpen(true); }}>{children ?? <Download aria-hidden />}</button>
+    <Button type="button" variant="source" size="source" className={className} aria-label={children ? undefined : label} title={label} aria-haspopup="dialog" onClick={() => { onOpen?.(); setOpen(true); }}>{children ?? <Download aria-hidden />}</Button>
     <InstallDialog app={app} open={open} onOpenChange={setOpen} />
   </>;
+}
+
+export function FloatingLibraryInstallButton() {
+  const { installed } = useAppInstallation();
+  if (installed) return null;
+  return <InstallAppButton app="library" className="library-floating-install" label="Install the Fresh App" />;
 }

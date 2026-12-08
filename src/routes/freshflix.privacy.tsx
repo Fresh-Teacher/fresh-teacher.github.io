@@ -4,14 +4,14 @@ import { LEGAL_EMAIL } from "@/lib/freshflix/legal";
 
 export const Route = createFileRoute("/freshflix/privacy")({
   staticData: { sitemap: true },
-  head: () => legalHead("/freshflix/privacy", "Privacy Policy", "What information FRESHFLIX and its partners collect, including ads and visit statistics."),
+  head: () => legalHead("/freshflix/privacy", "Privacy Policy", "What information Fresh TV and its partners collect, including ads and visit statistics."),
   component: Privacy,
 });
 
 function Privacy() {
   return (
     <LegalPage title="Privacy Policy">
-      <p>FRESHFLIX does not require an account and does not ask for your name or email to browse the site.</p>
+      <p>Fresh TV does not require an account and does not ask for your name or email to browse the site.</p>
       <h2>Stored in your browser</h2>
       <p>Your saved list ("My List") and your light/dark theme choice are stored only in your own browser. They are not sent to us. Clearing your browser data removes them.</p>
       <h2>Advertising</h2>

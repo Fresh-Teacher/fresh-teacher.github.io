@@ -24,7 +24,7 @@ export const Route = createFileRoute("/freshflix/search")({
     q: typeof s["q"] === "string" ? s["q"] : "",
     ...(typeof s["type"] === "string" && s["type"] !== "all" ? { type: s["type"] } : {}),
   }),
-  head: () => freshflixHead({ path: "/freshflix/search", title: "Search movies & series — FRESHFLIX", description: "Find movies, Luganda translations, TV series and trailers on Freshflix with fuzzy title and VJ search.", noindex: true }),
+  head: () => freshflixHead({ path: "/freshflix/search", title: "Search movies & series — Fresh TV", description: "Find movies, Luganda translations, TV series and trailers on Fresh TV with fuzzy title and VJ search.", noindex: true }),
   component: SearchPage,
 });
 
@@ -108,7 +108,7 @@ function SearchPage() {
           enterKeyHint="search"
           autoComplete="off"
           spellCheck={false}
-          aria-label="Search FreshFlix movies, series and VJs"
+          aria-label="Search Fresh TV movies, series and VJs"
           value={text}
           onChange={(event) => setText(event.target.value)}
           onKeyDown={(event) => { if (event.key === "Escape") submit(""); }}

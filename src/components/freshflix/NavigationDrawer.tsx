@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ChevronRight, Download, Film, Home, Menu, Search, Tv } from "lucide-react";
+import { ChevronRight, Download, Film, Home, Menu, RadioTower, Search, Tv } from "lucide-react";
 import { Button } from "@/components/freshflix/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/freshflix/ui/sheet";
 import { getNavigationCategories } from "@/lib/freshflix/navigation";
@@ -54,12 +54,13 @@ export function NavigationDrawer() {
       </SheetTrigger>
       <SheetContent side="left" aria-describedby={undefined} className="flex w-[min(320px,calc(100vw-32px))] flex-col gap-0 p-0 text-foreground motion-reduce:animate-none motion-reduce:transition-none [&>button]:right-3 [&>button]:top-3 [&>button]:flex [&>button]:h-11 [&>button]:w-11 [&>button]:items-center [&>button]:justify-center">
         <div className="flex h-16 shrink-0 items-center border-b border-border px-5 pr-16">
-          <SheetTitle><Wordmark className="h-9" /><span className="sr-only">Navigation</span></SheetTitle>
+          <SheetTitle><Wordmark /><span className="sr-only">Navigation</span></SheetTitle>
         </div>
         <nav aria-label="Quick access" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-8 pt-3">
           <Link to="/freshflix" onClick={close} className={linkClass} activeOptions={{ exact: true }} activeProps={activeProps}><Home className="h-4 w-4 text-muted-foreground" />Home</Link>
           <Link to="/freshflix/search" search={{ q: "" }} onClick={close} className={linkClass} activeProps={activeProps}><Search className="h-4 w-4 text-muted-foreground" />Search</Link>
           <Link to="/freshflix/series" onClick={close} className={linkClass} activeProps={activeProps}><Tv className="h-4 w-4 text-muted-foreground" />Luganda Series</Link>
+          <Link to="/freshflix/live" preload={false} onClick={close} className={linkClass} activeProps={activeProps}><RadioTower className="h-4 w-4 text-muted-foreground" /><span className="flex-1">Live TV</span><span className="live-tv-nav-dot" aria-hidden="true" /></Link>
           <InstallAppButton app="freshflix" className={`${linkClass} w-full text-left`} onOpen={close}><Download className="h-4 w-4 text-muted-foreground" />Install App</InstallAppButton>
           <div className="mt-4 border-t border-border pt-5">
             <h2 className="px-3 font-display text-xl">Categories</h2>

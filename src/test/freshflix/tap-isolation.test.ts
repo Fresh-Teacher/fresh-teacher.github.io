@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { installEarlyTapQueue, earlyTapQueueScript } from '@/lib/early-tap-queue';
 
-describe.each(['typed', 'inline'])('FreshFlix tap isolation (%s)', (implementation) => {
+describe.each(['typed', 'inline'])('Fresh TV tap isolation (%s)', (implementation) => {
   afterEach(() => {
     document.documentElement.removeAttribute('data-app');
     window.history.replaceState({}, '', '/');
@@ -17,7 +17,7 @@ describe.each(['typed', 'inline'])('FreshFlix tap isolation (%s)', (implementati
     button.dispatchEvent(event);
     expect(event.defaultPrevented).toBe(false);
   });
-  it('also bypasses FreshFlix while its app marker is present during navigation', () => {
+  it('also bypasses Fresh TV while its app marker is present during navigation', () => {
     document.documentElement.setAttribute('data-app', 'freshflix');
     document.body.innerHTML = '<button>Play Movie</button>';
     const button = document.querySelector('button');

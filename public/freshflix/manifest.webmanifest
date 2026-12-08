@@ -1,8 +1,8 @@
 {
   "id": "/freshflix",
-  "name": "FRESHFLIX",
-  "short_name": "Freshflix",
-  "description": "Luganda translated movies, TV series and trailers on Freshflix.",
+  "name": "Fresh TV",
+  "short_name": "Fresh TV",
+  "description": "Luganda translated movies, TV series and trailers on Fresh TV.",
   "start_url": "/freshflix",
   "scope": "/freshflix",
   "display": "standalone",

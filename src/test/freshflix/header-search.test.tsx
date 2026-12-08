@@ -10,10 +10,10 @@ vi.mock("@tanstack/react-router", () => ({
 afterEach(() => { cleanup(); vi.clearAllMocks(); mocks.onSearchPage = false; });
 
 const destination = { to: "/freshflix/search", search: { q: "" } };
-describe("FreshFlix header search", () => {
+describe("Fresh TV header search", () => {
   it("opens the dedicated page from the header", () => {
     render(<QuickSearch />);
-    fireEvent.click(screen.getByRole("button", { name: "Search FreshFlix" }));
+    fireEvent.click(screen.getByRole("button", { name: "Search Fresh TV" }));
     expect(mocks.navigate).toHaveBeenCalledWith(destination);
   });
   it.each([{ key: "k", ctrlKey: true }, { key: "k", metaKey: true }, { key: "/" }])("routes shortcut %j to search", (shortcut) => {
@@ -28,7 +28,7 @@ describe("FreshFlix header search", () => {
   });
   it("focuses the current search without resetting its query or filter", () => {
     mocks.onSearchPage = true;
-    render(<><QuickSearch /><input aria-label="Search FreshFlix movies, series and VJs" defaultValue="avengers" /></>);
+    render(<><QuickSearch /><input aria-label="Search Fresh TV movies, series and VJs" defaultValue="avengers" /></>);
     fireEvent.keyDown(document, { key: "k", ctrlKey: true });
     expect(screen.getByRole("textbox")).toHaveFocus();
     expect(mocks.navigate).not.toHaveBeenCalled();

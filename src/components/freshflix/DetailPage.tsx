@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
-import { AlertTriangle, Download, ExternalLink, Film, Mail, MessageCircle, Phone, Play, RotateCcw, Star, X } from "lucide-react";
+import { AlertTriangle, ExternalLink, Film, Mail, MessageCircle, Phone, Play, RotateCcw, Star, X } from "lucide-react";
 import type { MediaDetail } from "@/lib/freshflix/tmdb.functions";
 import { Button } from "@/components/freshflix/ui/button";
 import { LandscapeCard, LandscapeRow } from "./LandscapeCard";
@@ -202,11 +202,6 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
                   <Film />
                   Watch Trailer
                 </Button>
-                {activeStream && (
-                  <Button asChild className="min-h-11" variant="secondary">
-                    <a href={activeStream.href} download rel="noopener noreferrer" aria-label={`Download ${d.title}`}><Download />Download</a>
-                  </Button>
-                )}
               </div>
             </div>
           </>
@@ -236,7 +231,7 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
         <div role="alert" className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-2 overflow-y-auto bg-background/85 p-3 text-center text-sm text-foreground sm:p-6">
           <p className="flex max-w-lg items-center gap-2">
             <AlertTriangle className="h-4 w-4 shrink-0 text-primary" />
-            {failed ? mode === "trailer" ? "Trailer playback failed. You can try watching on YouTube." : "Playback failed. Please try again." : mode === "movie" ? "This movie is not yet available on Freshflix." : "This trailer is not yet available on Freshflix."}
+            {failed ? mode === "trailer" ? "Trailer playback failed. You can try watching on YouTube." : "Playback failed. Please try again." : mode === "movie" ? "This movie is not yet available on Fresh TV." : "This trailer is not yet available on Fresh TV."}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Button size="sm" variant="secondary" className="min-h-11" onClick={() => { setMode("idle"); setFailed(false); setSlowLoading(false); }}>
@@ -325,11 +320,6 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
             )}
           </div>
           <div className="flex items-center gap-2">
-            {showMovie && activeStream && (
-              <Button asChild size="sm" className="min-h-11" variant="secondary">
-                <a href={activeStream.href} download rel="noopener noreferrer" aria-label={`Download ${d.title}${activeStream.vj ? ` (${activeStream.vj})` : ""}`}><Download />Download</a>
-              </Button>
-            )}
             {showTrailer && (
               <Button size="sm" className="min-h-11" onClick={() => selectMode("movie")}>
                 <Play className="fill-current" />

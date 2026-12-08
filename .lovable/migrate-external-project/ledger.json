@@ -1,100 +1,100 @@
 [
   {
     "capability": "code",
-    "source": "TanStack Start React 19",
-    "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Import compatible source and retain target package pins"
+    "source": "GitHub TanStack Start application",
+    "outcome": "preserve all library, radio, FreshFlix, document, search, installation, legal, sitemap, and public API routes",
+    "status": "verified",
+    "next_action": "None; all routes copied and verified"
   },
   {
     "capability": "schema",
-    "source": "No application database in source call sites",
-    "outcome": "not_applicable",
-    "status": "not_applicable",
-    "next_action": ""
+    "source": "Blank database schema; no application database calls detected",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": "None"
   },
   {
     "capability": "records",
-    "source": "Bundled static document catalog",
-    "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Import catalog JSON"
+    "source": "Bundled document, radio, film, and television catalogs",
+    "outcome": "preserve bundled records",
+    "status": "verified",
+    "next_action": "None; bundled catalogs load in the preview"
   },
   {
     "capability": "auth identities",
-    "source": "No sign-in or user accounts in application",
-    "outcome": "not_applicable",
-    "status": "not_applicable",
-    "next_action": ""
+    "source": "No accounts or authentication detected",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": "None"
   },
   {
     "capability": "authorization",
-    "source": "Public educational library",
-    "outcome": "not_applicable",
-    "status": "not_applicable",
-    "next_action": ""
+    "source": "Public library, radio, and film pages",
+    "outcome": "preserve public access",
+    "status": "verified",
+    "next_action": "None; public pages load without sign-in"
   },
   {
     "capability": "uploaded file bytes",
-    "source": "CDN pointers and public media",
+    "source": "Bundled public files and absolute Fresh-Teacher GitHub asset URLs",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Verify image and media loading"
+    "status": "verified",
+    "next_action": "Representative images, covers and a PDF load"
   },
   {
     "capability": "external providers",
-    "source": "GitHub document hosting, jsDelivr thumbnails, Google/Office viewers, AdSense",
+    "source": "GitHub catalogs, streaming sources, optional TMDB enrichment, AdSense, and WhatsApp",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Verify representative read paths; advertising requires published-domain verification"
+    "status": "partial",
+    "next_action": "Radio, catalog movie and live TV play and pause on desktop and phone; ad delivery not verified"
   },
   {
     "capability": "public endpoints",
-    "source": "Sitemap XML",
+    "source": "/api/public/movie-data and /sitemap.xml",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Verify sitemap response"
+    "status": "partial",
+    "next_action": "Sitemap returns 799 URLs; movie-data rejects invalid and cross-origin requests and returns 503 without TMDB_API_KEY"
   },
   {
     "capability": "callbacks",
-    "source": "No OAuth callbacks detected",
-    "outcome": "not_applicable",
-    "status": "not_applicable",
-    "next_action": ""
+    "source": "None detected",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": "None"
   },
   {
     "capability": "webhooks",
-    "source": "No webhooks detected",
-    "outcome": "not_applicable",
-    "status": "not_applicable",
-    "next_action": ""
+    "source": "None detected",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": "None"
   },
   {
     "capability": "schedules",
-    "source": "No schedules detected",
-    "outcome": "not_applicable",
-    "status": "not_applicable",
-    "next_action": ""
+    "source": "None detected in the runtime application",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": "None"
   },
   {
     "capability": "secrets",
-    "source": "No user-owned credentials required in application",
-    "outcome": "not_applicable",
-    "status": "not_applicable",
-    "next_action": ""
+    "source": "Optional TMDB_API_KEY for movie enrichment",
+    "outcome": "preserve integration without copying repository environment files",
+    "status": "blocked",
+    "next_action": "User skipped the TMDB key form; the local movie catalog works without it"
   },
   {
     "capability": "cutover",
-    "source": "Source canonical domain and advertising configuration",
-    "outcome": "pending",
+    "source": "Existing public canonical URLs and external callers",
+    "outcome": "preserve until the user publishes and chooses a destination domain",
     "status": "pending",
-    "next_action": "Confirm published address and advertising-domain approval after publishing"
+    "next_action": "Publish and configure the destination canonical domain when requested"
   },
   {
     "capability": "verification",
-    "source": "Source test suite and live preview",
-    "outcome": "pending",
-    "status": "pending",
-    "next_action": "Run tests and check desktop/mobile class-search-reader flow"
+    "source": "Source tests and browser checks",
+    "outcome": "verify in this project",
+    "status": "verified",
+    "next_action": "88 test files passed (514 tests, 4 skipped); desktop and phone browser checks passed"
   }
 ]

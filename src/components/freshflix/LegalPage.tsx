@@ -15,6 +15,6 @@ export function LegalPage({ title, children }: { title: string; children: ReactN
 }
 
 export function legalHead(path: string, title: string, description: string) {
-  const full = `${title} — FRESHFLIX`;
+  const full = `${title} — Fresh TV`;
   return freshflixHead({ path, title: full, description });
 }

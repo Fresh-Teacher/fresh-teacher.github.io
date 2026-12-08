@@ -21,7 +21,7 @@ describe("App routing", () => {
     expect(router.matchRoutes("/freshflix/category/vj-junior").at(-1)?.routeId).toBe("/freshflix/category/$slug");
   });
 
-  it("keeps the Library home on / and Freshflix home on /freshflix", () => {
+  it("keeps the Library home on / and Fresh TV home on /freshflix", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
     expect(router.matchRoutes("/").at(-1)?.routeId).toBe("/");

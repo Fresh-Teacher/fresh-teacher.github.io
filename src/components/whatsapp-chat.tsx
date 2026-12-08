@@ -9,7 +9,7 @@ import styles from '@/styles/whatsapp-chat.css?raw';
 // One shared WhatsApp chat for the whole app: the captured homepage widget,
 // mounted by the root so Library and Entertainment share one persistent dialog.
 // Each section reaches its own line: the library number on teaching pages, the
-// FreshFlix number on movie pages.
+// Fresh TV number on movie pages.
 const LIBRARY_WHATSAPP_NUMBER = '+256750687790';
 function whatsappNumberFor(pathname: string) {
   return isEntertainmentPath(pathname) ? WHATSAPP_CONTACT_NUMBER : LIBRARY_WHATSAPP_NUMBER;
@@ -24,7 +24,7 @@ function whatsappUrl(text: string, number: string) {
 }
 export function WhatsAppChat() {
   // The chat follows the section you are in, so it re-points the moment you
-  // switch between the Library and FreshFlix.
+  // switch between the Library and Fresh TV.
   const pathname = useLocation({ select: location => location.pathname });
   const number = whatsappNumberFor(pathname);
   const [open, setOpen] = useState(false);

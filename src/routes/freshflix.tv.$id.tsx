@@ -18,8 +18,8 @@ export const Route = createFileRoute("/freshflix/tv/$id")({
   staticData: { sitemap: false },
   loader: ({ context, params }) => context.queryClient.ensureQueryData(q(params.id)),
   head: ({ loaderData, params }) => {
-    const t = loaderData ? `${loaderData.title} — FRESHFLIX` : "FRESHFLIX";
-    const desc = loaderData?.overview.slice(0, 155) ?? "Details, cast and trailer on FRESHFLIX.";
+    const t = loaderData ? `${loaderData.title} — Fresh TV` : "Fresh TV";
+    const desc = loaderData?.overview.slice(0, 155) ?? "Details, cast and trailer on Fresh TV.";
     const url = `/freshflix/tv/${params.id}`;
     return { ...freshflixHead({ path: url, title: t, description: desc, type: 'video.tv_show', image: loaderData?.backdrop ?? null }),
       scripts: loaderData ? [{ type: 'application/ld+json', children: jsonLd({ '@context': 'https://schema.org', '@type': 'TVSeries', name: loaderData.title, url: absoluteUrl(url), description: loaderData.overview, genre: loaderData.genres, ...(loaderData.backdrop ? { image: loaderData.backdrop } : {}) }) }] : [] };

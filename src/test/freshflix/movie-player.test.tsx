@@ -5,6 +5,7 @@ import MoviePlayer from "@/components/freshflix/MoviePlayer";
 
 const captured = vi.hoisted(() => ({ player: {} as Record<string, unknown>, layout: {} as Record<string, unknown>, renderLayout: vi.fn() }));
 vi.mock("@vidstack/react", () => ({
+  Gesture: ({ event, action }: { event: string; action: string }) => <span data-testid="gesture" data-event={event} data-action={action} />,
   MediaPlayer: (props: Record<string, unknown> & { children: ReactNode; onContextMenu: React.MouseEventHandler; onError: React.ReactEventHandler }) => {
     captured.player = props;
     return <div data-testid="player" onContextMenu={props.onContextMenu} onError={props.onError}>{props.children}</div>;
@@ -66,11 +67,18 @@ describe("Vidstack playback configuration", () => {
     expect(captured.player['load']).toBe("eager");
     expect(captured.player['preload']).toBe("metadata");
   });
+  it("uses screen taps only for controls and double taps for ten-second movie seeks", () => {
+    render(<MoviePlayer src="https://example.com/movie.mp4" title="Movie" onError={vi.fn()} />);
+    expect(captured.layout['noGestures']).toBe(true);
+    expect(screen.getAllByTestId('gesture').map(node => [node.dataset['event'], node.dataset['action']])).toEqual([
+      ['pointerup', 'toggle:controls'], ['dblpointerup', 'seek:-10'], ['dblpointerup', 'seek:10'],
+    ]);
+  });
   it("disables native and download controls and suppresses the context menu", () => {
     render(<MoviePlayer src="https://example.com/movie.mp4" title="Movie" onError={vi.fn()} />);
     expect(captured.player['controls']).toBe(false);
     expect(captured.layout['download']).toBeUndefined();
-    expect(captured.layout['slots']).toEqual({ downloadButton: null, bufferingIndicator: null });
+    expect(captured.layout['slots']).toMatchObject({ downloadButton: null, bufferingIndicator: null });
     expect(fireEvent.contextMenu(screen.getByTestId("player"))).toBe(false);
     const video = document.createElement("video");
     const configure = captured.player['onProviderChange'];
@@ -191,8 +199,8 @@ describe("Vidstack playback configuration", () => {
     render(<MoviePlayer src="https://www.youtube.com/watch?v=abc123" youtube title="Trailer" onError={vi.fn()} />);
     expect(captured.player['controls']).toBe(false);
     expect(captured.renderLayout).toHaveBeenCalledTimes(1);
-    expect(captured.layout['noGestures']).not.toBe(true);
-    expect(captured.layout['slots']).toEqual({ downloadButton: null, bufferingIndicator: null });
+    expect(captured.layout['noGestures']).toBe(true);
+    expect(captured.layout['slots']).toMatchObject({ downloadButton: null, bufferingIndicator: null });
   });
 
   it("does not start a separate poster download during playback startup", () => {

@@ -31,10 +31,10 @@ export const Route = createFileRoute("/freshflix/category/$slug")({
     };
   },
   head: ({ loaderData, params }) => {
-    const title = loaderData ? `${loaderData.seoTitle} — FRESHFLIX` : "Category — FRESHFLIX";
+    const title = loaderData ? `${loaderData.seoTitle} — Fresh TV` : "Category — Fresh TV";
     const url = `/freshflix/category/${params.slug}`;
     const description =
-      loaderData?.description ?? "Browse movies and TV shows by category on FRESHFLIX.";
+      loaderData?.description ?? "Browse movies and TV shows by category on Fresh TV.";
     return {
       ...freshflixHead({ path: url, title, description, image: loaderData?.coverImage ?? null }),
       scripts: [{ type: "application/ld+json", children: jsonLd({ "@context": "https://schema.org", "@type": "CollectionPage", name: title, description, url: absoluteUrl(url) }) }],
