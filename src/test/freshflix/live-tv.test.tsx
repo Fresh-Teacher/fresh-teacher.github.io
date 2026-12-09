@@ -85,6 +85,17 @@ describe('live television playback', () => {
     act(fail);
     expect(onError).toHaveBeenCalledTimes(1);
   });
+  it('leaves manual Play available without retrying blocked autoplay recursively', () => {
+    const onError = vi.fn();
+    render(<LiveTvPlayer channel={defaultLiveTvChannel} onError={onError} />);
+    const play = vi.fn().mockRejectedValue(new Error('Autoplay blocked'));
+    const ref = captured.player['ref'] as { current: unknown };
+    ref.current = { play, muted: false };
+    act(() => (captured.player['onAutoPlayFail'] as () => void)());
+    act(() => (captured.player['onAutoPlayFail'] as () => void)());
+    expect(play).not.toHaveBeenCalled();
+    expect(onError).not.toHaveBeenCalled();
+  });
   it('reconnects stalled playback after 30 seconds and eventually shows recovery', () => {
     vi.useFakeTimers();
     const onError = vi.fn();

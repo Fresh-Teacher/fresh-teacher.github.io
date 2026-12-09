@@ -2,7 +2,7 @@
 
 # North star
 
-Teachers and learners get the lesson notes and class materials they need.
+Teachers get the lesson notes and documents they need for their classes.
 
 ## Metric
 
