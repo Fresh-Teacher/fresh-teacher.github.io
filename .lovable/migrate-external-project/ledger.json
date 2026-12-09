@@ -1,100 +1,48 @@
-[
-  {
-    "capability": "code",
-    "source": "GitHub TanStack Start application",
-    "outcome": "preserve all library, radio, FreshFlix, document, search, installation, legal, sitemap, and public API routes",
-    "status": "verified",
-    "next_action": "None; all routes copied and verified"
-  },
-  {
-    "capability": "schema",
-    "source": "Blank database schema; no application database calls detected",
-    "outcome": "not applicable",
-    "status": "verified",
-    "next_action": "None"
-  },
-  {
-    "capability": "records",
-    "source": "Bundled document, radio, film, and television catalogs",
-    "outcome": "preserve bundled records",
-    "status": "verified",
-    "next_action": "None; bundled catalogs load in the preview"
-  },
-  {
-    "capability": "auth identities",
-    "source": "No accounts or authentication detected",
-    "outcome": "not applicable",
-    "status": "verified",
-    "next_action": "None"
-  },
-  {
-    "capability": "authorization",
-    "source": "Public library, radio, and film pages",
-    "outcome": "preserve public access",
-    "status": "verified",
-    "next_action": "None; public pages load without sign-in"
-  },
-  {
-    "capability": "uploaded file bytes",
-    "source": "Bundled public files and absolute Fresh-Teacher GitHub asset URLs",
-    "outcome": "preserve",
-    "status": "verified",
-    "next_action": "Representative images, covers and a PDF load"
-  },
-  {
-    "capability": "external providers",
-    "source": "GitHub catalogs, streaming sources, optional TMDB enrichment, AdSense, and WhatsApp",
-    "outcome": "preserve",
-    "status": "partial",
-    "next_action": "Radio, catalog movie and live TV play and pause on desktop and phone; ad delivery not verified"
-  },
-  {
-    "capability": "public endpoints",
-    "source": "/api/public/movie-data and /sitemap.xml",
-    "outcome": "preserve",
-    "status": "partial",
-    "next_action": "Sitemap returns 799 URLs; movie-data rejects invalid and cross-origin requests and returns 503 without TMDB_API_KEY"
-  },
-  {
-    "capability": "callbacks",
-    "source": "None detected",
-    "outcome": "not applicable",
-    "status": "verified",
-    "next_action": "None"
-  },
-  {
-    "capability": "webhooks",
-    "source": "None detected",
-    "outcome": "not applicable",
-    "status": "verified",
-    "next_action": "None"
-  },
-  {
-    "capability": "schedules",
-    "source": "None detected in the runtime application",
-    "outcome": "not applicable",
-    "status": "verified",
-    "next_action": "None"
-  },
-  {
-    "capability": "secrets",
-    "source": "Optional TMDB_API_KEY for movie enrichment",
-    "outcome": "preserve integration without copying repository environment files",
-    "status": "blocked",
-    "next_action": "User skipped the TMDB key form; the local movie catalog works without it"
-  },
-  {
-    "capability": "cutover",
-    "source": "Existing public canonical URLs and external callers",
-    "outcome": "preserve until the user publishes and chooses a destination domain",
-    "status": "pending",
-    "next_action": "Publish and configure the destination canonical domain when requested"
-  },
-  {
-    "capability": "verification",
-    "source": "Source tests and browser checks",
-    "outcome": "verify in this project",
-    "status": "verified",
-    "next_action": "88 test files passed (514 tests, 4 skipped); desktop and phone browser checks passed"
-  }
-]
+{
+  "source": "https://github.com/Fresh-Teacher/class-compass-library",
+  "revision": "be7064e",
+  "capabilities": [
+    {
+      "capability": "Application code and catalogs",
+      "source": "class-compass-library",
+      "outcome": "import",
+      "status": "in_progress",
+      "next_action": "Import changed app files"
+    },
+    {
+      "capability": "Live TV and radio streams",
+      "source": "class-compass-library",
+      "outcome": "preserve",
+      "status": "in_progress",
+      "next_action": "Test browsing and playback states; availability belongs to broadcasters"
+    },
+    {
+      "capability": "Floating music and video playback",
+      "source": "class-compass-library",
+      "outcome": "import",
+      "status": "in_progress",
+      "next_action": "Test dock and cross-section navigation"
+    },
+    {
+      "capability": "GitHub Pages publishing",
+      "source": "class-compass-library",
+      "outcome": "preserve",
+      "status": "in_progress",
+      "next_action": "Merge entry paths and verify publishing regression tests"
+    },
+    {
+      "capability": "Database and authentication",
+      "source": "class-compass-library",
+      "outcome": "not_detected",
+      "status": "not_applicable",
+      "next_action": "None: bundled catalogs and public streams"
+    },
+    {
+      "capability": "Cutover",
+      "source": "class-compass-library",
+      "outcome": "manual",
+      "status": "pending",
+      "next_action": "Sync review PR, merge, then deploy GitHub Pages"
+    }
+  ]
+}

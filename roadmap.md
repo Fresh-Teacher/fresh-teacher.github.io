@@ -1,10 +1,7 @@
-# Repository app import
+# Import the complete class-compass-library app
 
-- [x] Copy the complete application, catalogs, files, styles and tests.
-- [x] Install missing packages.
-- [x] Run the migrated tests and confirm the build.
-- [x] Verify the library, documents and search on desktop and phone.
-- [x] Verify radio, movie and live-TV playback.
-- [x] Verify the sitemap and movie-data endpoint behavior.
-- [ ] Optional online movie details — waiting on the existing TMDB API key, which the user skipped.
-- [ ] Publish and choose the final domain — waiting on the user.
+- [x] Inspect source and import its application changes while preserving project configuration
+- [ ] Verify live radio, TV, floating playback and shared navigation
+- [ ] Verify GitHub Pages entry paths, tests and typecheck
+- [ ] Commit verified changes
+- [ ] Publish externally — waits for sync PR merge and manual Pages deployment

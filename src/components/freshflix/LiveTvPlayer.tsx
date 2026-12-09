@@ -69,12 +69,9 @@ export default function LiveTvPlayer({ channel, onError, onChannelChange, mini =
       posterLoad="custom"
       onPlaying={() => setLoading(false)}
       onWaiting={() => setLoading(true)}
-      onAutoPlayFail={() => {
-        const instance = player.current;
-        if (!instance) return;
-        instance.muted = true;
-        void instance.play().catch(() => setLoading(false));
-      }}
+      // A blocked autoplay attempt must leave Play available, not synchronously retry
+      // inside Vidstack's failure event (which can recurse before a feed is ready).
+      onAutoPlayFail={() => setLoading(false)}
       onPlay={() => { playing.current = true; }}
       onPause={() => { playing.current = false; setLoading(false); }}
       onError={handleError}
