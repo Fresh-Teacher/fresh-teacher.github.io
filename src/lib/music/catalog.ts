@@ -1,8 +1,8 @@
 import { createIsomorphicFn } from '@tanstack/react-start';
 import { getRequest } from '@tanstack/react-start/server';
 import { queryOptions } from '@tanstack/react-query';
-import { notFound } from '@tanstack/react-router';
-import { adaptArtist, normalize, type RawArtist, type ArtistSummary, type BrowseData, type SongResult } from './types';
+import { notFound, type NotFoundError } from '@tanstack/react-router';
+import { adaptArtist, normalize, LIVE_RADIO_ARTIST_ID, type RawArtist, type ArtistSummary, type BrowseData, type SongResult } from './types';
 import type { ExtraCatalog, ExtraSearch } from './catalog-extra';
 
 const fetchCatalog = createIsomorphicFn()
@@ -18,11 +18,20 @@ const fetchCatalog = createIsomorphicFn()
   return fetch(new URL(path, request.url), { headers, redirect: 'manual' });
  })
  .client((path: string) => fetch(path));
+/**
+ * A record that simply is not there is not a server failure. The preview answers
+ * a JSON request for an absent file with 406, while static hosting answers 404.
+ */
+export function catalogResponseError(response: Response): Error | NotFoundError | undefined {
+ if (response.status >= 400 && response.status < 500) return notFound();
+ if (!response.ok) return new Error('The music collection could not be loaded.');
+ return undefined;
+}
 export async function readCatalog<T>(path: string): Promise<T> {
  if (!/^[a-zA-Z0-9/-]+\.json$/.test(path)) throw notFound();
  const response = await fetchCatalog(`/data/music-catalog/${path}`);
- if (response.status===404) throw notFound();
- if (!response.ok) throw new Error('The music collection could not be loaded.');
+ const error = catalogResponseError(response);
+ if (error) throw error;
  return response.json() as Promise<T>;
 }
 const cache = { staleTime: 300_000, gcTime: 60_000 };
@@ -50,8 +59,10 @@ export const browseOptions = () => queryOptions({queryKey:['browse'],queryFn:asy
  for (const artist of extra.artists) { const letter = artistLetter(artist); alphabet[letter] = (alphabet[letter] ?? 0) + 1; }
  return {...browse, totalArtists: browse.totalArtists + extra.artists.length, totalTracks: browse.totalTracks + extra.totalTracks, alphabet};
 },...cache});
-export const artistOptions = (id:string) => queryOptions({queryKey:['artist',id],queryFn:async()=>{
+export const artistOptions = (id:string, stationId?: string) => queryOptions({queryKey: stationId && id === LIVE_RADIO_ARTIST_ID ? ['artist', id, stationId] : ['artist',id],queryFn:async()=>{
  if(!/^[a-z0-9-]+$/.test(id)) throw notFound();
+ // Stations are bundled in memory, so they never appear as an artist file.
+ if (id === LIVE_RADIO_ARTIST_ID) return (await import('./live-radio-artist')).liveRadioArtist(stationId);
  return adaptArtist(id,await readCatalog<RawArtist>(`artists/${id}.json`));
 },...cache});
 export const directoryOptions = (letter:string,page:number) => queryOptions({queryKey:['directory',letter,page],queryFn:async()=>{

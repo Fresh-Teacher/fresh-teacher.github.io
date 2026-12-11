@@ -2,13 +2,45 @@ import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, render } from '@testing-library/react';
 import { MusicPlayerProvider, useMusicPlayer } from '@/components/music/MusicPlayerProvider';
 import { playbackFeatures } from '@/lib/music/playback-policy';
-import { filterStations, heroStations, liveStations } from '@/lib/music/live-stations';
+import { countryStationCounts, filterStations, heroStations, liveStations, loadRadioCatalog, radioCatalogMetadata, radioCountries, ugandaStations } from '@/lib/music/live-stations';
 import type { MusicTrack } from '@/lib/music/types';
+import { buildRadioSnapshot, type DirectoryStation } from '../../scripts/radio-catalog';
 
 const station: MusicTrack = { id: 'station', artistId: 'live-radio', title: 'Station', artist: 'Kampala', cover: '', audioUrl: 'https://example.com/live', kind: 'radio' };
 const song: MusicTrack = { id: 'song', artistId: 'artist', title: 'Song', artist: 'Artist', cover: '', audioUrl: 'https://example.com/song.mp3' };
 
 describe('live radio playback policy', () => {
+  it('keeps all 85 existing Uganda presets alongside the international catalog', () => {
+    expect(ugandaStations).toHaveLength(85);
+    expect(filterStations('', '', '', 'Uganda').slice(0, 85).map(track => track.id)).toEqual(ugandaStations.map(track => track.id));
+    expect(ugandaStations.find(track => track.id === 'galaxy-fm')?.audioUrl).toBe('https://stream.zeno.fm/ahtmyttw5mftv');
+  });
+  it('provides all 249 ISO country and territory categories without inventing streams', () => {
+    expect(radioCountries).toHaveLength(249);
+    expect(new Set(radioCountries.map(country => country.code)).size).toBe(249);
+    expect(radioCountries.find(country => country.code === 'KE')?.name).toBe('Kenya');
+    expect(countryStationCounts.get('Bouvet Island')).toBe(0);
+    expect(filterStations('', '', '', 'Bouvet Island')).toEqual([]);
+  });
+  it('filters international stations by country, language and genre together', async () => {
+    const all = await loadRadioCatalog();
+    const kenya = filterStations('', '', '', 'Kenya', '', all);
+    expect(kenya.length).toBeGreaterThan(20);
+    expect(kenya.every(track => track.station?.countryCode === 'KE')).toBe(true);
+    const uk = filterStations('english', '', 'Music', 'United Kingdom', '', all);
+    expect(uk.length).toBeGreaterThan(0);
+    expect(uk.every(track => track.station?.genre === 'Music' && track.station.countryCode === 'GB')).toBe(true);
+  }, 30000);
+  it('ships a consistent static snapshot without a country quota', async () => {
+    const all = await loadRadioCatalog();
+    expect(all.length).toBeGreaterThan(3097);
+    expect(liveStations.length).toBeLessThan(all.length);
+    expect(radioCatalogMetadata.totalStations).toBe(all.length);
+    expect([...countryStationCounts.values()].filter(count => count > 0)).toHaveLength(radioCatalogMetadata.countriesWithStations);
+    expect(countryStationCounts.get('United States')).toBeGreaterThan(100);
+    const international = all.filter(track => track.id.startsWith('rb-'));
+    expect(new Set(international.map(track => `${track.station?.countryCode}:${track.audioUrl.replace(/\/$/, '')}`)).size).toBe(international.length);
+  });
   for (const region of ['Central', 'Eastern', 'Northern', 'Western']) {
     it(`shows exactly one ${region} station in the slideshow`, () => {
       expect(heroStations.filter(track => track.station?.region === region)).toHaveLength(1);
@@ -27,11 +59,43 @@ describe('live radio playback policy', () => {
     expect(liveStations.every(track => track.audioUrl.startsWith('https://'))).toBe(true);
   });
   it('searches the whole station catalog by city and station name', () => {
-    expect(filterStations('crooze').map(track => track.id)).toEqual(['crooze-fm']);
+    expect(filterStations('crooze').map(track => track.id)).toContain('crooze-fm');
     expect(filterStations('', 'Northern').every(track => track.station?.region === 'Northern')).toBe(true);
     expect(filterStations('', '', 'Faith').length).toBeGreaterThan(0);
-    expect(filterStations('SIMBA').map(track => track.id)).toEqual(['radio-simba']);
+    expect(filterStations('SIMBA').map(track => track.id)).toContain('radio-simba');
     expect(filterStations('not-a-station')).toEqual([]);
+  });
+});
+
+describe('uncapped static directory selection', () => {
+  const makeStation = (id: string, patch: Partial<DirectoryStation> = {}): DirectoryStation => ({
+    stationuuid: id, name: `Station ${id}`, countrycode: 'US', url: `https://radio.example/${id}`,
+    lastcheckok: 1, ...patch,
+  });
+  const countries = [{ code: 'US' }, { code: 'UG' }, { code: 'KE' }];
+  it('keeps all 150 eligible stations in one country rather than stopping at 100', () => {
+    const records = Array.from({ length: 150 }, (_, index) => makeStation(String(index)));
+    expect(buildRadioSnapshot(records, countries, []).rows).toHaveLength(150);
+  });
+  it('excludes failed health checks and streams that resolve to plain HTTP', () => {
+    const records = [makeStation('healthy'), makeStation('broken', { lastcheckok: 0 }),
+      makeStation('http', { url_resolved: 'http://radio.example/live' })];
+    expect(buildRadioSnapshot(records, countries, []).rows.map(row => row[0])).toEqual(['rb-healthy']);
+  });
+  it('removes duplicate streams within a country but retains them in another country', () => {
+    const records = [makeStation('a', { url: 'https://radio.example/live' }),
+      makeStation('b', { url: 'https://radio.example/live/' }),
+      makeStation('c', { url: 'https://radio.example/live', countrycode: 'KE' })];
+    expect(buildRadioSnapshot(records, countries, []).rows.map(row => row[0])).toEqual(['rb-a', 'rb-c']);
+  });
+  it('adds new Uganda streams without duplicating an existing preset', () => {
+    const presets = [['galaxy-fm', 'Galaxy FM', '', '', '', 'https://stream.zeno.fm/ahtmyttw5mftv']];
+    const records = [makeStation('galaxy', { countrycode: 'UG', url: 'https://stream.zeno.fm/ahtmyttw5mftv' }),
+      makeStation('new-uganda', { countrycode: 'UG' })];
+    expect(buildRadioSnapshot(records, countries, presets).rows.map(row => row[0])).toEqual(['rb-new-uganda']);
+  });
+  it('does not assign an unknown or missing country to an invented category', () => {
+    expect(buildRadioSnapshot([makeStation('unknown', { countrycode: '' })], countries, []).rows).toEqual([]);
   });
 });
 
@@ -70,5 +134,16 @@ describe('shared radio and song audio provider', () => {
     act(() => player?.playTrack(song));
     expect(player?.currentTrack?.kind).toBeUndefined();
     expect(player?.queue).toEqual([song]);
+  });
+  it('pauses a playing movie or TV channel when radio starts', () => {
+    const video = document.createElement('video');
+    document.body.append(video);
+    const pause = vi.spyOn(video, 'pause');
+    act(() => player?.playTrack(station));
+    const audio = document.querySelector('audio');
+    if (!audio) throw new Error('Global audio is missing');
+    act(() => { audio.dispatchEvent(new Event('play')); });
+    expect(pause).toHaveBeenCalled();
+    video.remove();
   });
 });

@@ -59,14 +59,10 @@ describe("Unavailable playback", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("says the trailer is not yet available when no trailer exists", async () => {
+  it("hides the trailer button when no trailer exists", () => {
     render(<DetailPage d={detail()} rows={[]} />);
-
-    await userEvent.click(screen.getByRole("button", { name: /watch trailer/i }));
-
-    const request = new URL(screen.getByRole("link", { name: "Search for trailer on YouTube" }).getAttribute("href") ?? "");
-    expect(request.pathname).toBe("/results");
-    expect(request.searchParams.get("search_query")).toBe("Sample Film 2026 official trailer");
+    expect(screen.queryByRole("button", { name: /watch trailer/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Play Movie" })).toBeInTheDocument();
   });
 
   it("plays the trailer when one exists", async () => {

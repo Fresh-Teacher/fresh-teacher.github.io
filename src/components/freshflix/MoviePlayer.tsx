@@ -1,10 +1,22 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { PlayerPictureInPicture, VideoPresentationBridge } from './PlayerPictureInPicture';
+import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { isVideoProvider, MediaPlayer, MediaProvider, type MediaPlayerInstance } from "@vidstack/react";
 import { DefaultVideoLayout, defaultLayoutIcons } from "@vidstack/react/player/layouts/default";
 import { VideoLoader } from "./VideoLoader";
-import { dockOnLeave, rememberHref, takeDockTime } from "@/lib/freshflix/video-dock";
+import { PersistentVideoSlot } from "./PersistentVideoSlot";
 import { PlayerGestures } from "./PlayerGestures";
 import { MovieSeekButton } from "./MovieSeekButton";
+import { MiniVideoControls } from "./MiniVideoControls";
+import { VideoMediaSession, VideoPauseListener, useVideoAutoPlay } from "./VideoMediaSession";
+
+// Vidstack's layout uses reactive refs; do not recreate its menu tree on loading updates.
+const MovieControls = memo(function MovieControls() {
+  return <DefaultVideoLayout noGestures colorScheme="dark" icons={defaultLayoutIcons}
+    smallLayoutWhen={({ width, height }) => width < 768 || height < 380}
+    slots={{ pipButton: <PlayerPictureInPicture />, smallLayout: { topControlsGroupEnd: <PlayerPictureInPicture /> }, downloadButton: null, bufferingIndicator: null,
+      beforePlayButton: <MovieSeekButton seconds={-10} />,
+      afterPlayButton: <MovieSeekButton seconds={10} /> }} />;
+});
 
 export type MoviePlayerProps = {
   src: string;
@@ -19,17 +31,16 @@ export type MoviePlayerProps = {
   overlay?: ReactNode;
 };
 
-export default function MoviePlayer({ src, title, youtube = false, onError, onSlowLoadingChange, mini = false, startTime, onTime, overlay }: MoviePlayerProps) {
+export default function MoviePlayer(props: MoviePlayerProps) {
+  return <PersistentVideoSlot selection={{ ...props, kind: "movie", youtube: props.youtube ?? false }} />;
+}
+
+export function MoviePlayback({ src, title, youtube = false, onError, onSlowLoadingChange, mini = false, startTime, onTime, overlay }: MoviePlayerProps) {
+  const autoPlay = useVideoAutoPlay(src);
+  const source = useMemo(() => youtube ? src : { src, type: "video/mp4" as const }, [src, youtube]);
   const time = useRef(0);
-  const playing = useRef(false);
-  const resumeAt = useRef<number | undefined>(undefined);
+  const resumeAt = useRef(startTime);
   const player = useRef<MediaPlayerInstance>(null);
-  useEffect(() => {
-    resumeAt.current = mini ? startTime : takeDockTime(src);
-    if (mini) return;
-    const path = rememberHref();
-    return () => dockOnLeave(path, playing.current, (href, p) => ({ kind: "movie", src, title, youtube, time: time.current, href, path: p }));
-  }, [src]);
   const [started, setStarted] = useState(false);
   const [loading, setLoading] = useState(true);
   const readinessTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -69,8 +80,7 @@ export default function MoviePlayer({ src, title, youtube = false, onError, onSl
     <MediaPlayer
       ref={player}
       onTimeUpdate={(detail) => { time.current = detail.currentTime; onTime?.(detail.currentTime); }}
-      onPlay={() => { playing.current = true; }}
-      onPause={() => { playing.current = false; setLoading(false); }}
+      onPause={() => setLoading(false)}
       onCanPlay={() => {
         const at = resumeAt.current;
         resumeAt.current = undefined;
@@ -80,10 +90,10 @@ export default function MoviePlayer({ src, title, youtube = false, onError, onSl
       }}
       className={`freshflix-player relative h-full w-full ${!started ? "player-awaiting-frame" : ""}`}
       title={title}
-      src={youtube ? src : { src, type: "video/mp4" }}
+      src={source}
       viewType="video"
       streamType="on-demand"
-      autoPlay
+      autoPlay={autoPlay}
       playsInline
       controls={false}
       load="eager"
@@ -107,18 +117,12 @@ export default function MoviePlayer({ src, title, youtube = false, onError, onSl
       }}
     >
       <MediaProvider />
+      <VideoPresentationBridge />
+      <VideoPauseListener />
+      <VideoMediaSession title={title} />
       <PlayerGestures seek />
       <VideoLoader loading={loading} />
-      <DefaultVideoLayout
-        noGestures
-        colorScheme="dark"
-        icons={defaultLayoutIcons}
-        smallLayoutWhen={({ width, height }) => width < 768 || height < 380}
-        slots={{ downloadButton: null, bufferingIndicator: null,
-          beforePlayButton: <MovieSeekButton seconds={-10} />,
-          afterPlayButton: <MovieSeekButton seconds={10} />,
-        }}
-      />
+      {mini ? <MiniVideoControls /> : <MovieControls />}
       {overlay}
     </MediaPlayer>
   );

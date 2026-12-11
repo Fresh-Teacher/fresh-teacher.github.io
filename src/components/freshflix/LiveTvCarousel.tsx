@@ -37,7 +37,7 @@ export function LiveTvCarousel() {
 
   const choose = (index: number) => { setPlaying(false); emblaApi?.scrollTo(index); };
   return (
-    <section className="live-tv-hero" aria-label="Featured Ugandan TV channels" aria-roledescription="carousel"
+    <section className="live-tv-hero" aria-label="Featured TV channels" aria-roledescription="carousel"
       onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
       onFocusCapture={() => setFocused(true)} onBlurCapture={event => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
@@ -46,16 +46,17 @@ export function LiveTvCarousel() {
         <div className="flex">
           {heroLiveTvChannels.map((channel, index) => {
             const Title = index === selectedIndex ? 'h1' : 'p';
+            const local = channel.countryCode === 'UG';
             return (
               <div key={channel.id} className="live-tv-hero-slide" role="group" aria-roledescription="slide"
                 aria-label={`${index + 1} of ${heroLiveTvChannels.length}: ${channel.name}`} aria-hidden={index !== selectedIndex} inert={index !== selectedIndex}>
                 <div className="live-tv-hero-brand"><LiveTvArtwork channel={channel} eager={index === 0} /></div>
                 <div className="live-tv-hero-copy">
-                  <p className="live-tv-hero-eyebrow"><RadioTower aria-hidden="true" />Ugandan Live TV</p>
+                  <p className="live-tv-hero-eyebrow"><RadioTower aria-hidden="true" />{local ? 'Ugandan Live TV' : 'International Live TV'}</p>
                   <Title className="live-tv-hero-title">{channel.name}</Title>
-                  <p className="live-tv-hero-location">{channel.region} Uganda · {channel.city}</p>
+                  <p className="live-tv-hero-location">{local ? `${channel.region} Uganda · ${channel.city}` : channel.country}</p>
                   <p className="live-tv-hero-language">{channel.language} · {channel.category}</p>
-                  <p className="live-tv-hero-description">Local stories, familiar voices. Watch {channel.name} from {channel.region.toLowerCase()} Uganda.</p>
+                  <p className="live-tv-hero-description">{local ? `Local stories, familiar voices. Watch ${channel.name} from ${channel.region.toLowerCase()} Uganda.` : `Watch ${channel.name} live from ${channel.country}.`}</p>
                   <Link to="/freshflix/live" search={{ channel: channel.id }} preload={false} className="btn-primary"
                     tabIndex={index === selectedIndex ? 0 : -1} aria-label={`Watch ${channel.name} live`}>
                     <Play className="h-4 w-4 fill-current" aria-hidden="true" />Watch live

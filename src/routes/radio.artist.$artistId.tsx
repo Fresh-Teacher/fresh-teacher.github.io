@@ -3,6 +3,7 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { ChevronRight, Play, Search, Shuffle } from 'lucide-react';
 import { artistOptions, musicHead } from '@/lib/music/catalog';
+import { LIVE_RADIO_ARTIST_ID } from '@/lib/music/types';
 import { Artwork, TrackRow, CatalogError, MissingMusic } from '@/components/music/CatalogUI';
 import { useMusicPlayer } from '@/components/music/MusicPlayerProvider';
 import { ShareButton } from '@/components/music/ShareButton';
@@ -40,6 +41,7 @@ export const Route = createFileRoute('/radio/artist/$artistId')({ staticData: { 
 
 function ArtistPage() {
   const { artistId } = Route.useParams();
+  const isRadio = artistId === LIVE_RADIO_ARTIST_ID;
   const { data: artist } = useSuspenseQuery(artistOptions(artistId));
   const player = useMusicPlayer();
   const [query, setQuery] = useState('');
@@ -56,9 +58,9 @@ function ArtistPage() {
     <div className="profile-header artist-profile">
       <Artwork src={artist.image} name={`${artist.name} artist portrait`} artist className="artist-profile-art" />
       <div className="min-w-0">
-        <p className="profile-kicker">Artist</p>
+        <p className="profile-kicker">{isRadio ? 'Live station list' : 'Artist'}</p>
         <h1>{artist.name}</h1>
-        <p className="profile-summary">{artist.tracks.length.toLocaleString()} songs in the Fresh Radio collection</p>
+        <p className="profile-summary">{artist.tracks.length.toLocaleString()} {isRadio ? 'stations' : 'songs'} in the Fresh Radio collection</p>
         <div className="profile-actions">
           <Button disabled={!first} onClick={() => { if (first) player.playTrack(first, artist.tracks); }}><Play fill="currentColor" />Play all</Button>
           <Button variant="outline" aria-label="Shuffle artist songs" disabled={!first} onClick={() => {
@@ -78,7 +80,7 @@ function ArtistPage() {
 
     <section className="mt-9" aria-labelledby="artist-songs">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
-        <h2 id="artist-songs" className="text-xl font-bold">All songs</h2>
+        <h2 id="artist-songs" className="text-xl font-bold">All {isRadio ? 'stations' : 'songs'}</h2>
         <label className="artist-track-search">
           <Search className="size-4 text-muted-foreground" />
           <input aria-label="Search this artist's songs" placeholder="Search songs" value={query} onChange={event => { setQuery(event.target.value); setLimit(50); }} />

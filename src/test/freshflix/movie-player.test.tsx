@@ -1,7 +1,8 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import MoviePlayer from "@/components/freshflix/MoviePlayer";
+import { MoviePlayback as MoviePlayer } from "@/components/freshflix/MoviePlayer";
+import { PAUSE_VIDEO_EVENT } from '@/lib/playback';
 
 const captured = vi.hoisted(() => ({ player: {} as Record<string, unknown>, layout: {} as Record<string, unknown>, renderLayout: vi.fn() }));
 vi.mock("@vidstack/react", () => ({
@@ -12,6 +13,9 @@ vi.mock("@vidstack/react", () => ({
   },
   MediaProvider: ({ children }: { children: ReactNode }) => children,
   Poster: () => null,
+  useMediaPlayer: () => null,
+  useMediaRemote: () => ({ play: vi.fn(), pause: vi.fn(), seek: vi.fn() }),
+  useMediaState: () => false,
   isVideoProvider: (provider: unknown) => Boolean(provider && typeof provider === "object" && "video" in provider),
 }));
 vi.mock("@vidstack/react/player/layouts/default", () => ({
@@ -66,6 +70,12 @@ describe("Vidstack playback configuration", () => {
     render(<MoviePlayer src="https://example.com/movie.mp4" title="Movie" onError={vi.fn()} />);
     expect(captured.player['load']).toBe("eager");
     expect(captured.player['preload']).toBe("metadata");
+  });
+  it('revokes delayed movie autoplay when radio starts', () => {
+    render(<MoviePlayer src="https://example.com/movie.mp4" title="Movie" onError={vi.fn()} />);
+    expect(captured.player['autoPlay']).toBe(true);
+    act(() => window.dispatchEvent(new Event(PAUSE_VIDEO_EVENT)));
+    expect(captured.player['autoPlay']).toBe(false);
   });
   it("uses screen taps only for controls and double taps for ten-second movie seeks", () => {
     render(<MoviePlayer src="https://example.com/movie.mp4" title="Movie" onError={vi.fn()} />);

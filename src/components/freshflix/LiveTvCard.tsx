@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { ChevronRight, RadioTower } from 'lucide-react';
-import { featuredLiveTvChannels, liveTvChannels, type LiveTvChannel } from '@/lib/freshflix/live-tv';
+import { ugandaLiveTvChannels, type LiveTvChannel, type LiveTvShelfGroup } from '@/lib/freshflix/live-tv';
+import { Button } from './ui/button';
 
 function initials(name: string) {
   return name.split(/\s+/).slice(0, 2).map(word => word[0] ?? '').join('').toUpperCase();
@@ -26,13 +27,13 @@ export function LiveTvShelf() {
     <section className="live-tv-shelf" aria-labelledby="live-tv-shelf-title">
       <div className="live-tv-shelf-heading">
         <div>
-          <p><RadioTower aria-hidden="true" />Ugandan television</p>
-          <h2 id="live-tv-shelf-title"><Link to="/freshflix/live" preload={false}>Live TV<ChevronRight aria-hidden="true" /></Link></h2>
+          <p><RadioTower aria-hidden="true" />Local television</p>
+          <h2 id="live-tv-shelf-title"><Link to="/freshflix/live" search={{ country: "UG" }} preload={false}>Ugandan TV Stations<ChevronRight aria-hidden="true" /></Link></h2>
         </div>
-        <Link to="/freshflix/live" preload={false} className="live-tv-all-link">All {liveTvChannels.length} channels</Link>
+        <Link to="/freshflix/live" search={{ country: "UG" }} preload={false} className="live-tv-all-link">All {ugandaLiveTvChannels.length} Ugandan channels</Link>
       </div>
       <div className="live-tv-rail no-scrollbar">
-        {featuredLiveTvChannels.map(channel => (
+        {ugandaLiveTvChannels.map(channel => (
           <Link key={channel.id} to="/freshflix/live" search={{ channel: channel.id }} preload={false} className="live-tv-card live-tv-rail-card" aria-label={`Watch ${channel.name} live`}>
             <LiveTvArtwork channel={channel} />
             <h3>{channel.name}</h3>
@@ -44,14 +45,39 @@ export function LiveTvShelf() {
   );
 }
 
+/** A browsable shelf of live channels shown among the movie rows. */
+export function LiveTvGroupShelf({ group }: { group: LiveTvShelfGroup }) {
+  const headingId = `live-tv-shelf-${group.id}`;
+  return (
+    <section className="live-tv-shelf" aria-labelledby={headingId}>
+      <div className="live-tv-shelf-heading">
+        <div>
+          <p><RadioTower aria-hidden="true" />{group.eyebrow}</p>
+          <h2 id={headingId}><Link to="/freshflix/live" search={group.search} preload={false}>{group.title}<ChevronRight aria-hidden="true" /></Link></h2>
+        </div>
+        <Link to="/freshflix/live" search={group.search} preload={false} className="live-tv-all-link">See all</Link>
+      </div>
+      <div className="live-tv-rail no-scrollbar">
+        {group.channels.map(channel => (
+          <Link key={channel.id} to="/freshflix/live" search={{ channel: channel.id }} preload={false} className="live-tv-card live-tv-rail-card" aria-label={`Watch ${channel.name} live`}>
+            <LiveTvArtwork channel={channel} />
+            <h3>{channel.name}</h3>
+            <p>{channel.country} · {channel.category}</p>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function LiveTvChannelCard({ channel, selected, onSelect }: { channel: LiveTvChannel; selected: boolean; onSelect: (id: string) => void }) {
   return (
-    <button type="button" className="live-tv-card live-tv-grid-card" aria-pressed={selected} aria-label={`Select ${channel.name}`} onClick={() => onSelect(channel.id)}>
+    <Button variant="ghost" type="button" className="live-tv-card live-tv-grid-card" aria-pressed={selected} aria-label={`Select ${channel.name}`} onClick={() => onSelect(channel.id)}>
       <LiveTvArtwork channel={channel} />
       <span className="live-tv-card-copy">
         <strong>{channel.name}</strong>
-        <span>{channel.city} · {channel.category}</span>
+        <span>{channel.city || channel.country} · {channel.category}</span>
       </span>
-    </button>
+    </Button>
   );
 }

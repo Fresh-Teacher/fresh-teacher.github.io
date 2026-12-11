@@ -14,6 +14,7 @@ vi.mock('@/components/navigation/quick-search', () => ({ QuickSearch: () => null
 
 const { AppBar } = await import('@/components/navigation/app-bar');
 const { AppBottomNav } = await import('@/components/app-bottom-nav');
+const { BRAND_SLOGAN } = await import('@/components/shared/brand-slogan');
 
 afterEach(() => { cleanup(); routerMock.status = 'idle'; });
 
@@ -32,7 +33,7 @@ function renderAppBar() {
 
 it('carries the slogan in the top bar', () => {
   renderAppBar();
-  const slogan = screen.getByLabelText('Since COVID-19');
+  const slogan = screen.getByText(BRAND_SLOGAN);
   expect(slogan.closest('a')).toHaveAttribute('href', '/');
 });
 

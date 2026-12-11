@@ -1,0 +1,40 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { resolveSectionTheme, syncSectionTheme, themeBootstrap } from '@/lib/theme';
+
+afterEach(() => { localStorage.clear(); window.history.replaceState({}, '', '/'); });
+describe('Section-specific theme rules', () => {
+  it('defaults the Library to light', () => { expect(resolveSectionTheme('library', null)).toBe('light'); });
+  it('defaults Fresh TV to dark', () => { expect(resolveSectionTheme('television', null)).toBe('dark'); });
+  it('defaults Fresh Radio to dark', () => { expect(resolveSectionTheme('radio', null)).toBe('dark'); });
+  it('honours each explicit toggle independently on navigation', () => {
+    localStorage.setItem('ft-theme', 'dark');
+    localStorage.setItem('freshflix-theme', 'light');
+    localStorage.setItem('ugatunes-theme', 'light');
+    window.history.replaceState({}, '', '/freshflix');
+    syncSectionTheme('television');
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
+    window.history.replaceState({}, '', '/radio');
+    syncSectionTheme('radio');
+    expect(document.documentElement.classList.contains('radio-light')).toBe(true);
+    window.history.replaceState({}, '', '/');
+    syncSectionTheme('library');
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    expect(document.documentElement.classList.contains('radio-light')).toBe(false);
+  });
+  it('ignores retained outgoing section effects after navigation', () => {
+    window.history.replaceState({}, '', '/');
+    syncSectionTheme('library');
+    syncSectionTheme('radio', 'dark');
+    syncSectionTheme('television', 'dark');
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
+    window.history.replaceState({}, '', '/freshflix');
+    syncSectionTheme('television');
+    syncSectionTheme('library', 'light');
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+  });
+  it.each([['/', false], ['/freshflix', true], ['/freshflix/movie/1', true], ['/radio', true]])('sets the default before first paint at %s', (path, dark) => {
+    window.history.replaceState({}, '', path as string);
+    new Function(themeBootstrap)();
+    expect(document.documentElement.classList.contains('dark')).toBe(dark);
+  });
+});

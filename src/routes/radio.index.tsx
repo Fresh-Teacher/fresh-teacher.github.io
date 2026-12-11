@@ -1,4 +1,5 @@
 import { EqualizerBars } from '@/components/music/EqualizerBars';
+import { PlatformStats, getRadioStats } from '@/components/PlatformStats';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useFeaturedCarousel } from '@/hooks/use-featured-carousel';
@@ -9,12 +10,13 @@ import { ArtistCard, SongCard, SongArtwork, CatalogError, MissingMusic } from '@
 import { HomeShelf, HomeCountdown, HomeDiscovery, QuickPick, HomeMix } from '@/components/music/HomeShelves';
 import { openFullPlayer, useMusicPlayer } from '@/components/music/MusicPlayerProvider';
 import { Button } from '@/components/ui/button';
-import { LiveRadioShelf } from '@/components/music/LiveStations';
-import { heroStations } from '@/lib/music/live-stations';
+import { LazyMount } from '@/components/LazyMount';
+import { LiveRadioShelf, StationGroupShelf } from '@/components/music/LiveStations';
+import { heroStations, stationShelfGroups } from '@/lib/music/live-stations';
 
 export const Route = createFileRoute('/radio/')({ staticData: { sitemap: false },
   loader: ({ context }) => context.queryClient.ensureQueryData(homeOptions()),
-  head: () => musicHead('Discover Ugandan music', 'Explore Fresh Radio editorial picks, Ugandan icons, Lugaflow, gospel, dancehall and thousands of songs to discover.', heroStations[0]?.cover, '/'),
+  head: () => musicHead('Worldwide radio & Ugandan music', 'Explore international live radio by country alongside Fresh Radio’s Ugandan icons, Lugaflow, gospel, dancehall and thousands of songs.', heroStations[0]?.cover, '/'),
   component: Discover, errorComponent: CatalogError, notFoundComponent: MissingMusic,
 });
 
@@ -24,8 +26,10 @@ function Discover() {
   const featured = heroStations;
   const carousel = useFeaturedCarousel(featured.length);
   const { active, move } = carousel;
+  const { genres, continents } = stationShelfGroups();
+  const radio = (list: typeof genres) => list.map(group => <StationGroupShelf key={group.id} group={group} />);
   return <div className="home-page">
-    <h1 className="sr-only">Fresh Radio: stream Ugandan music</h1>
+    <h1 className="sr-only">Fresh Radio: worldwide radio and Ugandan music</h1>
     <section className="spotlight" aria-label="Top radio stations" aria-roledescription="carousel"
       onMouseEnter={() => { if (window.matchMedia('(hover: hover)').matches) carousel.setHovered(true); }}
       onMouseLeave={() => carousel.setHovered(false)}
@@ -55,17 +59,22 @@ function Discover() {
         {!carousel.reducedMotion && <Button variant="ghost" size="icon" className="carousel-arrow" aria-label={carousel.paused ? 'Resume slideshow' : 'Pause slideshow'} title={carousel.paused ? 'Resume slideshow' : 'Pause slideshow'} onClick={() => carousel.setPaused(!carousel.paused)}>{carousel.paused ? <Play /> : <Pause />}</Button>}
       </div>
     </section>
+    <PlatformStats name="Fresh Radio" stats={getRadioStats(data.totalTracks, data.totalArtists)} />
     <LiveRadioShelf />
     <header className="home-intro"><div><p className="home-eyebrow"><AudioLines className="size-4" />The sound of Uganda</p><h2>Explore Fresh Radio</h2></div><Link to="/radio/artists" search={{ letter: 'All', q: '', page: 1 }} className="home-catalog-link"><span>{data.totalTracks.toLocaleString()} songs<br />{data.totalArtists.toLocaleString()} artists</span><ArrowRight className="size-4" /></Link></header>
     <section className="home-quick-section" aria-label="Quick picks"><h2>Quick picks</h2><div className="home-quick-grid">{data.quick.map(track => <QuickPick key={`${track.artistId}-${track.id}`} track={track} queue={data.quick} />)}</div></section>
-    <HomeShelf title="In the spotlight" eyebrow="The Fresh Radio selection" seeAll={<Link to="/radio/top-100" search={{ page: 1 }} className="see-all-link">See all</Link>}>{data.featured.map(track => <SongCard key={`${track.artistId}-${track.id}`} track={track} queue={data.featured} />)}</HomeShelf>
-    <section className="home-section"><div className="home-section-heading"><div><p className="home-eyebrow">From Kampala and beyond</p><h2>Find your sound</h2></div></div><div className="home-mix-grid">{data.collections.map(collection => <HomeMix key={collection.id} collection={collection} />)}</div></section>
-    <HomeCountdown tracks={data.countdown} />
-    <HomeShelf title="Artists you love" eyebrow="Explore their catalogs" artist seeAll={<Link to="/radio/artists" search={{ letter: 'All', q: '', page: 1 }} className="see-all-link">See all</Link>}>{data.artists.map(artist => <ArtistCard key={artist.id} artist={artist} />)}</HomeShelf>
-    {data.collections.slice(0, 2).map(collection => <HomeShelf key={collection.id} title={collection.title} seeAll={<Link to="/radio/mix/$mixId" params={{ mixId: collection.id }} search={{ page: 1 }} className="see-all-link">See all</Link>}>{collection.tracks.slice(0, 12).map(track => <SongCard key={`${track.artistId}-${track.id}`} track={track} queue={collection.tracks} />)}</HomeShelf>)}
-    <HomeShelf title="Ugandan icons" eyebrow="The voices that shaped the sound" artist seeAll={<Link to="/radio/artists" search={{ letter: 'All', q: '', page: 1 }} className="see-all-link">See all</Link>}>{data.icons.map(artist => <ArtistCard key={artist.id} artist={artist} />)}</HomeShelf>
-    {data.collections.slice(2).map(collection => <HomeShelf key={collection.id} title={collection.title} seeAll={<Link to="/radio/mix/$mixId" params={{ mixId: collection.id }} search={{ page: 1 }} className="see-all-link">See all</Link>}>{collection.tracks.slice(0, 12).map(track => <SongCard key={`${track.artistId}-${track.id}`} track={track} queue={collection.tracks} />)}</HomeShelf>)}
-    <HomeDiscovery initial={data.discovery} />
+    <LazyMount>{radio(genres.slice(0, 2))}</LazyMount>
+    <LazyMount><HomeShelf title="In the spotlight" eyebrow="The Fresh Radio selection" seeAll={<Link to="/radio/top-100" search={{ page: 1 }} className="see-all-link">See all</Link>}>{data.featured.map(track => <SongCard key={`${track.artistId}-${track.id}`} track={track} queue={data.featured} />)}</HomeShelf></LazyMount>
+    <LazyMount><section className="home-section"><div className="home-section-heading"><div><p className="home-eyebrow">From Kampala and beyond</p><h2>Find your sound</h2></div></div><div className="home-mix-grid">{data.collections.map(collection => <HomeMix key={collection.id} collection={collection} />)}</div></section></LazyMount>
+    <LazyMount>{radio(continents.slice(0, 2))}</LazyMount>
+    <LazyMount><HomeCountdown tracks={data.countdown} /></LazyMount>
+    <LazyMount>{radio(genres.slice(2))}</LazyMount>
+    <LazyMount><HomeShelf title="Artists you love" eyebrow="Explore their catalogs" artist seeAll={<Link to="/radio/artists" search={{ letter: 'All', q: '', page: 1 }} className="see-all-link">See all</Link>}>{data.artists.map(artist => <ArtistCard key={artist.id} artist={artist} />)}</HomeShelf></LazyMount>
+    <LazyMount>{data.collections.slice(0, 2).map(collection => <HomeShelf key={collection.id} title={collection.title} seeAll={<Link to="/radio/mix/$mixId" params={{ mixId: collection.id }} search={{ page: 1 }} className="see-all-link">See all</Link>}>{collection.tracks.slice(0, 12).map(track => <SongCard key={`${track.artistId}-${track.id}`} track={track} queue={collection.tracks} />)}</HomeShelf>)}</LazyMount>
+    <LazyMount><HomeShelf title="Ugandan icons" eyebrow="The voices that shaped the sound" artist seeAll={<Link to="/radio/artists" search={{ letter: 'All', q: '', page: 1 }} className="see-all-link">See all</Link>}>{data.icons.map(artist => <ArtistCard key={artist.id} artist={artist} />)}</HomeShelf></LazyMount>
+    <LazyMount>{data.collections.slice(2).map(collection => <HomeShelf key={collection.id} title={collection.title} seeAll={<Link to="/radio/mix/$mixId" params={{ mixId: collection.id }} search={{ page: 1 }} className="see-all-link">See all</Link>}>{collection.tracks.slice(0, 12).map(track => <SongCard key={`${track.artistId}-${track.id}`} track={track} queue={collection.tracks} />)}</HomeShelf>)}</LazyMount>
+    <LazyMount>{radio(continents.slice(2))}</LazyMount>
+    <LazyMount><HomeDiscovery initial={data.discovery} /></LazyMount>
     <div className="catalog-total"><span>More music. More Uganda.</span><Button asChild variant="outline"><Link to="/radio/artists" search={{ letter: 'All', q: '', page: 1 }}>All artists<ArrowRight /></Link></Button></div>
   </div>;
 }

@@ -22,36 +22,29 @@ use the editor.
 - **AI gateway.** Keep model calls on Lovable's gateway, and keep
   `LOVABLE_API_KEY` out of browser code.
 - **Connectors.** Lovable provides native connectors. `list_connectors` shows
-  which are enabled; `add_connector` only returns the dashboard link. When a
+  which are enabled; `get_connector_setup_url` only returns the dashboard link. When a
   connector is enabled, calls go through the connector gateway and need
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-## Application architecture
+## Imported application
+- Preserve the repository application's routes, shared library/Fresh TV/radio shell, styles, and public catalogs; the user requested the app, not GitHub's page.
+- Keep target TanStack and platform configuration versions unchanged when merging source dependencies, to retain hosting compatibility.
+- Import immutable international station snapshots through real, size-bounded JSON modules instead of custom virtual Vite modules, because the preview SSR resolver does not support those virtual modules.
+- Keep existing external media providers and public catalog endpoints; record unavailable provider credentials and publishing cutover separately from code import.
 
-- Keep the full class-compass-library live TV/radio experience, global audio provider and floating video dock at the shared root; playback must survive navigation between sections.
+- Live TV and radio groupings (genre, continent) live in src/lib/live/continents.ts plus the cached shelf builders in live-tv.ts and live-stations.ts, so home shelves and filters share one definition.
+- Selecting a TV channel pushes a history entry while filter typing replaces it, so Back behaves like a normal page change.
 
-- Keep the Library floating install action in the shared root, hidden by the installation hook, and offset install surfaces by the bottom-navigation height; this avoids crowded headers and obscured prompts.
-
-- Keep Fresh Teacher's Library and FreshFlix as separate top-level experiences sharing the TanStack root; their navigation, themes, metadata, and data providers intentionally differ.
-- Bundle catalogs but resolve static media from the external Assets repository at presentation boundaries; keep TMDB server-only so source stays lightweight without changing catalog or playback identities.
-- Partition search by local movie/series identity before grouping by VJ; this prevents local TV entries from leaking into movie or remote-trailer filters.
-- Namespace original-language local movie IDs separately from translations; identical title/year releases must retain distinct search and playback identities.
-- Keep playback recovery and unavailable states inside the fixed video frame; this prevents notices from shifting the detail page.
-- Enrich local movie catalogs offline using parsed public Mobifliks metadata followed by conservative TMDB matches; cache only public metadata, preserve release identities/streams, and report gaps rather than fabricate coverage.
-- Expand compact TMDB image paths at the catalog presentation boundary and read local movie details without upstream metadata requests; remote discovery/trailer titles retain their existing API path.
-- Resolve baked movie artwork through the source-URL manifest and shared remote-media helper; offline baking is a publishing workflow for the external Assets repository, not app-bundled media.
-- Mount homepage shelves progressively and fetch extra shelves only at the scroll sentinel; this avoids downloading and rendering unseen catalog rows.
-- Share poster sizing and remote-search thresholds in a browser-safe policy module; this keeps data-saving limits consistent and testable without altering server catalogs.
-- Keep the series index grid paginated with full-catalog filtering; replacing each page bounds mounted images and hooks on low-memory phones.
-- Read homepage recommendations cache-only on movie and TV details; direct visits must not fetch homepage shelves just for recommendations.
-- Generate category slugs alongside the catalog summary; static category pages must stay synchronized with current catalog navigation.
-
-## External GitHub Pages sync
-- Register new Radio and TV entry routes in the production publishing configuration separately when importing them; protected configuration does not automatically adopt source route additions.
-- Keep production-owned publishing tooling and workflows byte-for-byte during app sync, merging only the publishing commands into the incoming package manifest; this prevents source imports from breaking static deployment.
-- Validate sync preservation with `scripts/sync_from_lovable.py` and its Python regression tests before pushing a review branch; deployment stays a separate manual action so importing code cannot replace the live website.
-- Remote (TMDB) category pages return an empty page when movie data is unavailable; GitHub Pages prerenders every category without a TMDB key.
-- FreshFlix reads bundled catalogs directly whenever the build targets github.io; static hosting has no server functions, and remote trailer shelves stay empty without a data origin.
+- Section theme resolution lives in src/lib/theme.ts; share defaults across bootstrap and navigation, and ignore effects from outgoing sections retained by router suspense so they cannot overwrite the incoming theme.
+- Catalog append loading uses the shared FeedLoading status; keep it visible at the append point while requests are pending so scrolling does not appear stalled.
+- Movie download links use the currently selected catalog release and the original provider; never buffer whole movies in the browser or add an unrestricted media proxy.
+- Live stations resolve as the `live-radio` artist built in src/lib/music/live-radio-artist.ts, and catalog reads treat any 4xx as a missing record, so station pages never depend on an on-disk artist file.
+- Search pages include live stations and TV channels via searchStations/searchLiveTvChannels, ranked by src/lib/live/rank.ts, so search and the live directories share one match rule.
+- Homepage number cards use the shared PlatformStats component with visibility-triggered, reduced-motion-aware animation; TV totals use compact catalog summaries rather than downloading full catalogs.
+- Radio station artwork uses public catalog URLs; archive invalid foreign-project pointers outside src/public in .lovable/imported-asset-pointers so publishing never downloads them or deletes another project's assets. International catalogs use the bundled snapshot modules, not the archived pointers.
+- Standalone media rewriting leaves absolute third-party asset URLs unchanged when no project pointer owns their path; provider sites can use the same URL shape.
+- Verify GitHub Pages exports in an isolated copy without DEV_SERVER__PROJECT_PATH or LOVABLE_SANDBOX; preview-only prerender settings disable redirects and are not representative of GitHub Actions.
+- Keep Radio entry pages and stats destinations in githubPagesPaths, including the sitemap-listed live directory; Pages has no SSR fallback for missing exported pages.

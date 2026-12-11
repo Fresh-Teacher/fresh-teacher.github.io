@@ -7,6 +7,7 @@ import type { VjSummary } from "@/lib/freshflix/luganda-movies";
 import { getCategoryBySlug, slugifyCategory } from "@/lib/freshflix/categories";
 import { canAutoLoadPage, exploreQuery, SCROLL_PREFETCH_MARGIN } from "@/lib/freshflix/feed";
 import { LandscapeCard } from "./LandscapeCard";
+import { FeedLoading } from "@/components/feed-loading";
 
 export function VjFilterBar({ vjs }: { vjs: VjSummary[] }) {
   if (!vjs.length) return null;
@@ -174,6 +175,7 @@ export function ExploreMoreGrid({
         ))}
         {(isPending || isFetchingNextPage) && <GridSkeleton count={8} />}
       </div>
+      {(isPending || isFetchingNextPage) && <FeedLoading />}
       {failed && <LoadMoreError onRetry={() => void fetchNextPage()} />}
       {!failed && !exhausted && !autoLoad && (
         <LoadMoreButton loading={isFetchingNextPage} onClick={() => void fetchNextPage()} />

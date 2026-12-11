@@ -1,0 +1,19 @@
+{
+  "source": "Radio Browser",
+  "sourceUrl": "https://www.radio-browser.info/",
+  "snapshotDate": "2026-12-10",
+  "selection": "All last-check-successful HTTPS streams with a recognized country, without a country quota; duplicate streams removed within each country and all existing Uganda presets preserved. Directory health checks are not a guarantee of browser playback.",
+  "directoryRecords": 67501,
+  "internationalStations": 47822,
+  "ugandaStations": 85,
+  "totalStations": 47907,
+  "countriesWithStations": 229,
+  "countryCategories": 249,
+  "perCountryLimit": null,
+  "excluded": {
+    "failedHealthCheck": 33,
+    "nonHttpsOrInvalidStream": 19178,
+    "missingCountryOrIdentity": 222,
+    "duplicate": 246
+  }
+}

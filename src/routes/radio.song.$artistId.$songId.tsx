@@ -15,7 +15,7 @@ import { Button } from '@/components/ui/button';
 export const Route = createFileRoute('/radio/song/$artistId/$songId')({ staticData: { sitemap: false },
   loader: async ({ context, params }) => {
     const [artist] = await Promise.all([
-      context.queryClient.ensureQueryData(artistOptions(params.artistId)),
+      context.queryClient.ensureQueryData(artistOptions(params.artistId, params.songId)),
       context.queryClient.ensureQueryData(homeOptions()),
     ]);
     const track = songInArtist(artist, params.songId);
@@ -65,7 +65,7 @@ export const Route = createFileRoute('/radio/song/$artistId/$songId')({ staticDa
 
 function SongPage() {
   const { artistId, songId } = Route.useParams();
-  const { data: artist } = useSuspenseQuery(artistOptions(artistId));
+  const { data: artist } = useSuspenseQuery(artistOptions(artistId, songId));
   const { data: home } = useSuspenseQuery(homeOptions());
   const track = songInArtist(artist, songId);
   const player = useMusicPlayer();
@@ -73,6 +73,7 @@ function SongPage() {
   if (!track) return <MissingMusic />;
 
   const active = player.currentTrack?.id === track.id && player.currentTrack.artistId === track.artistId;
+  const isRadio = track.kind === 'radio';
   const moreFromArtist = artist.tracks.filter(song => song.id !== songId).slice(0, 6);
   const recommendations = home.featured.filter(song => song.artistId !== artistId || song.id !== songId).slice(0, 6);
 
@@ -86,20 +87,22 @@ function SongPage() {
     <div className="profile-header song-profile">
       <SongArtwork track={track} name={`${track.title} cover artwork`} className="song-profile-art" />
       <div className="min-w-0">
-        <p className="profile-kicker">Song · Audio stream</p>
+        <p className="profile-kicker">{isRadio ? (track.station?.status === 'scheduled' ? 'Scheduled station · Audio stream' : 'Live station · Audio stream') : 'Song · Audio stream'}</p>
         <h1>{track.title}</h1>
         <Link to="/radio/artist/$artistId" params={{ artistId }} className="profile-artist-link">{artist.name}</Link>
-        <p className="profile-summary">Listen now, add this song to your queue, or share its dedicated page.</p>
+        <p className="profile-summary">{isRadio && track.station
+          ? `Broadcasting on ${track.station.frequency} from ${track.station.location}. Listen live now, or share the station page.`
+          : 'Listen now, add this song to your queue, or share its dedicated page.'}</p>
         <div className="profile-actions">
           <Button onClick={() => active ? player.toggle() : player.playTrack(track, artist.tracks)} disabled={!track.audioUrl}>
             {active && player.isLoading ? <EqualizerBars /> : active && player.isPlaying ? <Pause fill="currentColor" /> : <Play fill="currentColor" />}
-            {active && player.isPlaying ? 'Pause song' : 'Play song'}
+            {active && player.isPlaying ? (isRadio ? 'Pause station' : 'Pause song') : isRadio ? 'Play station' : 'Play song'}
           </Button>
-          <Button variant="outline" disabled={!track.audioUrl} aria-label={added ? 'Song added to queue' : 'Add song to queue'} onClick={() => { player.addToQueue(track); setAdded(true); }}>
+          <Button variant="outline" disabled={!track.audioUrl} aria-label={added ? (isRadio ? 'Station added to queue' : 'Song added to queue') : (isRadio ? 'Add station to queue' : 'Add song to queue')} onClick={() => { player.addToQueue(track); setAdded(true); }}>
             <ListPlus />{added ? 'Added to queue' : 'Add to queue'}
           </Button>
-          <ShareButton title={`${track.title} — ${track.artist}`} label="Share song" />
-          <DownloadButton key={`${track.artistId}-${track.id}`} track={track} />
+          <ShareButton title={`${track.title} — ${track.artist}`} label={isRadio ? 'Share station' : 'Share song'} />
+          {!isRadio && <DownloadButton key={`${track.artistId}-${track.id}`} track={track} />}
         </div>
       </div>
     </div>
@@ -107,13 +110,16 @@ function SongPage() {
     <section className="song-information" aria-labelledby="about-song">
       <div>
         <p className="section-eyebrow">Listen and discover</p>
-        <h2 id="about-song">About this song</h2>
-        <p>“{track.title}” is a track by {artist.name} in the Fresh Radio listening collection. Start it here without leaving the page, then continue browsing while the music plays.</p>
+        <h2 id="about-song">{isRadio ? 'About this station' : 'About this song'}</h2>
+        <p>{isRadio
+          ? `“${track.title}” broadcasts from ${track.station?.location ?? 'its transmitter'} on the Fresh Radio live station list. Start it here without leaving the page, then keep browsing while it plays.`
+          : `“${track.title}” is a track by ${artist.name} in the Fresh Radio listening collection. Start it here without leaving the page, then continue browsing while the music plays.`}</p>
       </div>
       <dl className="song-facts">
-        <div><dt>Artist</dt><dd><Link to="/radio/artist/$artistId" params={{ artistId }}>{artist.name}</Link></dd></div>
+        <div><dt>{isRadio ? 'Station' : 'Artist'}</dt><dd><Link to="/radio/artist/$artistId" params={{ artistId }}>{artist.name}</Link></dd></div>
         <div><dt>Media</dt><dd>{track.audioUrl ? 'Audio stream' : 'Audio unavailable'}</dd></div>
-        <div><dt>Collection</dt><dd>Fresh Radio music catalog</dd></div>
+        {isRadio && track.station && <div><dt>Frequency</dt><dd>{track.station.frequency} · {track.station.location}</dd></div>}
+        <div><dt>Collection</dt><dd>{isRadio ? 'Fresh Radio live station list' : 'Fresh Radio music catalog'}</dd></div>
       </dl>
     </section>
 

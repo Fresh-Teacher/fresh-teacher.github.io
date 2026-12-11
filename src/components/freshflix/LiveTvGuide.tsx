@@ -1,28 +1,40 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { continents } from '@/lib/live/continents';
 import { Play, RadioTower, RotateCcw, Search } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/freshflix/ui/button';
 import { FilterSelect } from '@/components/shared/FilterSelect';
 import { LiveTvArtwork, LiveTvChannelCard } from './LiveTvCard';
-import { defaultLiveTvChannel, filterLiveTvChannels, getLiveTvChannel, liveTvCategories, liveTvChannels, liveTvRegions, type LiveTvSearch } from '@/lib/freshflix/live-tv';
+import { defaultLiveTvChannel, filterLiveTvChannels, getLiveTvChannel, liveTvChannels, liveTvCategories, liveTvRegions, liveTvCountries, liveTvCountryCounts, liveTvChannelsInCountry, type LiveTvSearch, type LiveTvChannel } from '@/lib/freshflix/live-tv';
 
 const LiveTvPlayer = lazy(() => import('./LiveTvPlayer'));
+const POPULAR = ['UG', 'KE', 'TZ', 'NG', 'ZA', 'QA', 'GB', 'US', 'FR', 'IN'];
+const countryOptions = liveTvCountries.filter(entry => (liveTvCountryCounts.get(entry.code) ?? 0) > 0);
+const popularCountries = POPULAR.flatMap(code => countryOptions.filter(entry => entry.code === code));
 
-export function LiveTvGuide({ search, onSearchChange }: { search: LiveTvSearch; onSearchChange: (search: LiveTvSearch) => void }) {
-  const selected = getLiveTvChannel(search.channel) ?? defaultLiveTvChannel;
+export function LiveTvGuide({ search, onSearchChange, catalog = liveTvChannels }: { search: LiveTvSearch; onSearchChange: (search: LiveTvSearch) => void; catalog?: LiveTvChannel[] }) {
+  const selectedChannel = getLiveTvChannel(search.channel, catalog);
+  const selected = selectedChannel ?? defaultLiveTvChannel;
   const [watching, setWatching] = useState(false);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const query = search.q ?? '';
   const region = search.region ?? '';
   const category = search.category ?? '';
-  const channels = filterLiveTvChannels(query, region, category);
+  const continent = search.continent ?? '';
+  const country = search.country ?? (continent ? 'all' : 'UG');
+  const deferredQuery = useDeferredValue(query);
+  const channels = useMemo(() => filterLiveTvChannels(deferredQuery, region, category, country, continent, catalog), [deferredQuery, region, category, country, continent, catalog]);
+  const [limit, setLimit] = useState(24);
+  useEffect(() => { setLimit(24); }, [query, region, category, country, continent, search.channel]);
+  const otherChannels = useMemo(() => liveTvChannelsInCountry(selected.countryCode, catalog).filter(channel => channel.id !== selected.id), [selected.countryCode, selected.id, catalog]);
+  const directory = selectedChannel ? otherChannels : channels;
 
   useEffect(() => {
-    setWatching(Boolean(getLiveTvChannel(search.channel)));
+    setWatching(Boolean(selectedChannel));
     setFailed(false);
     setAttempt(0);
-  }, [search.channel, selected.id]);
+  }, [search.channel, selected.id, selectedChannel]);
   const update = (patch: LiveTvSearch) => onSearchChange({ ...search, ...patch });
   const selectChannel = (id: string) => {
     update({ channel: id });
@@ -35,10 +47,8 @@ export function LiveTvGuide({ search, onSearchChange }: { search: LiveTvSearch; 
       <header className="live-tv-heading">
         <div>
           <p><RadioTower aria-hidden="true" />Fresh TV live television</p>
-          <h1>Ugandan TV, live</h1>
-          <span>News, local stories, entertainment and faith — all in one place.</span>
+          <h1>Fresh TV, worldwide</h1>
         </div>
-        <strong>{liveTvChannels.length} channels</strong>
       </header>
 
       <section className="live-tv-watch" aria-labelledby="live-tv-selected-title">
@@ -49,7 +59,7 @@ export function LiveTvGuide({ search, onSearchChange }: { search: LiveTvSearch; 
               <div className="live-tv-poster-copy">
                 <p>{selected.schedule === 'scheduled' ? 'Scheduled broadcast' : 'Live broadcast'}</p>
                 <h2>{selected.name}</h2>
-                <span>{selected.city} · {selected.language}</span>
+                <span>{[selected.city || selected.country, selected.language].filter(Boolean).join(' · ')}</span>
                 <Button className="live-tv-watch-button" onClick={() => { setFailed(false); setWatching(true); }}><Play fill="currentColor" aria-hidden="true" />Watch live</Button>
               </div>
             </div>
@@ -70,36 +80,45 @@ export function LiveTvGuide({ search, onSearchChange }: { search: LiveTvSearch; 
           <div>
             <p><span aria-hidden="true" />{selected.schedule === 'scheduled' ? 'Scheduled live stream' : 'Continuous live stream'}</p>
             <h2 id="live-tv-selected-title">{selected.name}</h2>
-            <span>{selected.region} Uganda · {selected.city} · {selected.language}</span>
+            <span>{[selected.region, selected.country, selected.city, selected.language].filter(Boolean).join(' · ')}</span>
           </div>
         </div>
       </section>
 
-      {getLiveTvChannel(search.channel) ? (
+      {selectedChannel ? (
         <section className="live-tv-directory" aria-labelledby="live-tv-directory-title">
           <div className="live-tv-directory-heading">
             <div><p>Keep watching</p><h2 id="live-tv-directory-title">Other TV channels</h2></div>
             <Link to="/freshflix/live" preload={false} className="live-tv-all-link">View all channels</Link>
           </div>
-          <div className="live-tv-grid">{liveTvChannels.filter(channel => channel.id !== selected.id).map(channel => <LiveTvChannelCard key={channel.id} channel={channel} selected={false} onSelect={selectChannel} />)}</div>
+          <div className="live-tv-grid">{otherChannels.slice(0, limit).map(channel => <LiveTvChannelCard key={channel.id} channel={channel} selected={false} onSelect={selectChannel} />)}</div>
         </section>
       ) : (
         <section className="live-tv-directory" aria-labelledby="live-tv-directory-title">
           <div className="live-tv-directory-heading">
             <div><p>Find your station</p><h2 id="live-tv-directory-title">All TV channels</h2></div>
-            <span>{channels.length} of {liveTvChannels.length}</span>
           </div>
           <label className="live-tv-search">
             <Search aria-hidden="true" />
             <input type="search" aria-label="Search TV channels" placeholder="Search channel, city or language" value={query} onChange={event => update({ q: event.target.value })} />
           </label>
           <div className="filter-select-row">
-            <FilterSelect label="Region" allLabel="All regions" options={liveTvRegions} value={region} onPick={value => update({ region: value })} />
+            <FilterSelect label="Continent" allLabel="All continents" options={continents} value={continent} onPick={value => update({ continent: value, country: 'all', region: '' })} />
+            <label className="filter-select"><span className="filter-select-label">Country</span><span className="filter-select-control">
+              <select aria-label="Country" value={country} onChange={event => update({ country: event.target.value, region: '', continent: '' })}>
+                <option value="all">All countries</option>
+                {/* Popular countries first, so the list opens at the top even with Uganda selected. */}
+                <optgroup label="Popular">{popularCountries.map(entry => <option key={`top-${entry.code}`} value={entry.code}>{entry.name} ({liveTvCountryCounts.get(entry.code) ?? 0})</option>)}</optgroup>
+                <optgroup label="All countries">{countryOptions.filter(entry => !POPULAR.includes(entry.code)).map(entry => <option key={entry.code} value={entry.code}>{entry.name} ({liveTvCountryCounts.get(entry.code) ?? 0})</option>)}</optgroup>
+              </select>
+            </span></label>
+            {country === 'UG' && <FilterSelect label="Region" allLabel="All regions" options={liveTvRegions} value={region} onPick={value => update({ region: value })} />}
             <FilterSelect label="Category" allLabel="All categories" options={liveTvCategories} value={category} onPick={value => update({ category: value })} />
           </div>
-          {channels.length ? <div className="live-tv-grid">{channels.map(channel => <LiveTvChannelCard key={channel.id} channel={channel} selected={selected.id === channel.id} onSelect={selectChannel} />)}</div> : <p className="live-tv-empty" role="status">No channels match your search.</p>}
+          {channels.length ? <div className="live-tv-grid">{channels.slice(0, limit).map(channel => <LiveTvChannelCard key={channel.id} channel={channel} selected={selected.id === channel.id} onSelect={selectChannel} />)}</div> : <div className="live-tv-empty" role="status"><p>No channels match your search.</p><Button variant="outline" onClick={() => onSearchChange({ country: 'all' })}><RotateCcw aria-hidden="true" />Reset filters</Button></div>}
         </section>
       )}
+      {directory.length > limit && <div className="live-tv-load-more"><Button variant="outline" onClick={() => setLimit(value => value + 24)}>Show more channels</Button></div>}
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
-import { AlertTriangle, ExternalLink, Film, Mail, MessageCircle, Phone, Play, RotateCcw, Star, X } from "lucide-react";
+import { AlertTriangle, Download, ExternalLink, Film, Mail, MessageCircle, Phone, Play, RotateCcw, Star, X } from "lucide-react";
 import type { MediaDetail } from "@/lib/freshflix/tmdb.functions";
 import { Button } from "@/components/freshflix/ui/button";
 import { LandscapeCard, LandscapeRow } from "./LandscapeCard";
@@ -10,6 +10,7 @@ import { useMovieImage } from "@/hooks/freshflix/use-movie-image";
 import { selectedStreamIndex, translatorNames, vjSlug } from "@/lib/freshflix/seo";
 import { AdSenseBanner } from "./AdSenseBanner";
 import { VideoLoader } from "./VideoLoader";
+import { useDockItem } from "@/lib/freshflix/video-dock";
 
 // Fetch the player only when someone intends to watch, never on a detail-page visit.
 let playerChunk: Promise<typeof import("./MoviePlayer")> | null = null;
@@ -110,10 +111,16 @@ export function DetailPage({ d, rows, selectedVj, onVjChange }: { d: MediaDetail
 }
 
 function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection) {
+  const dock = useDockItem();
   // Streams arrive with the detail from the server, translated releases first.
   const streams = d.kind === "movie" ? (d.streams ?? []) : [];
   const selectedIndex = selectedStreamIndex(streams, selectedVj);
   const [mode, setMode] = useState<"idle" | "trailer" | "movie">("idle");
+  useEffect(() => {
+    if (dock?.kind !== "movie" || dock.path !== window.location.pathname) return;
+    if (streams.some(stream => stream.href === dock.src)) setMode("movie");
+    else if (dock.youtube) setMode("trailer");
+  }, [dock?.session]);
   const [streamIndex, setStreamIndex] = useState(selectedIndex >= 0 ? selectedIndex : 0);
   const [failed, setFailed] = useState(false);
   const [slowLoading, setSlowLoading] = useState(false);
@@ -198,10 +205,12 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
                   <Play className="fill-current" />
                   Play Movie
                 </Button>
+                {Boolean(d.trailerKey) && (
                 <Button className="min-h-11" variant="secondary" onFocus={warmMoviePlayer} onPointerDown={warmMoviePlayer} onClick={() => selectMode("trailer")}>
                   <Film />
                   Watch Trailer
                 </Button>
+                )}
               </div>
             </div>
           </>
@@ -290,7 +299,7 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
         </div>
       )}
       </div>
-      {(streams.length > 1 || showMovie || showTrailer) && (
+      {(d.kind === "movie" || showMovie || showTrailer) && (
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-0">
           <div className="flex flex-wrap items-center gap-2">
             {streams.length > 1 && (
@@ -313,13 +322,22 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
                   {s.vj}
                 </Button>
               ))}
-            {streams.length === 1 && activeStream && (
+            {streams.length === 1 && activeStream && mode !== "idle" && (
               <span className="text-xs font-medium text-muted-foreground">
                 {activeStream.vj ? `Luganda • ${activeStream.vj}` : "Original audio"}
               </span>
             )}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {d.kind === "movie" && (activeStream ? (
+              <Button asChild size="sm" className="movie-download-button min-h-11">
+                <a href={activeStream.href} download={`${d.title}${activeStream.vj ? ` (${activeStream.vj})` : ""}.mp4`} target="_blank" rel="noopener noreferrer">
+                  <Download />Download Movie
+                </a>
+              </Button>
+            ) : (
+              <Button disabled size="sm" className="movie-download-button min-h-11"><Download />Download unavailable</Button>
+            ))}
             {showTrailer && (
               <Button size="sm" className="min-h-11" onClick={() => selectMode("movie")}>
                 <Play className="fill-current" />
@@ -335,6 +353,9 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
           </div>
         </div>
       )}
+      {d.kind === "movie" && <p className="mt-2 px-4 text-xs text-muted-foreground sm:px-0">
+        {activeStream ? 'Downloads the selected version. If the provider opens the video, use its download or Save Video option.' : 'A download will be available when a full movie source is added.'}
+      </p>}
     </div>
   );
 }

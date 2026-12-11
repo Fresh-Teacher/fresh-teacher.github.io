@@ -1,27 +1,38 @@
 import { EqualizerBars } from '@/components/music/EqualizerBars';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { useSuspenseQuery, useQueryClient } from '@tanstack/react-query';
+import { useSuspenseQuery, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Clock, LoaderCircle, Music2, Pause, Play, Search, X } from 'lucide-react';
 import { artistOptions, searchOptions, musicHead } from '@/lib/music/catalog';
 import { pageNumber, type ArtistSummary, type SongResult } from '@/lib/music/types';
 import { Artwork, ArtistCard, CatalogError, MissingMusic, Section } from '@/components/music/CatalogUI';
 import { useMusicPlayer } from '@/components/music/MusicPlayerProvider';
 import { Button } from '@/components/ui/button';
+import { StationCards } from '@/components/music/LiveStations';
+import { searchStations } from '@/lib/music/live-stations';
+import { radioCatalogOptions } from '@/lib/live/catalog-options';
+import type { MusicTrack } from '@/lib/music/types';
+import { openFullPlayer } from '@/components/music/MusicPlayerProvider';
 
-type Filter = 'all' | 'songs' | 'artists';
-const FILTERS: Array<{ id: Filter; label: string }> = [{ id: 'all', label: 'All' }, { id: 'songs', label: 'Songs' }, { id: 'artists', label: 'Artists' }];
+type Filter = 'all' | 'songs' | 'stations' | 'artists';
+const FILTERS: Array<{ id: Filter; label: string }> = [{ id: 'all', label: 'All' }, { id: 'songs', label: 'Songs' }, { id: 'stations', label: 'Live radios' }, { id: 'artists', label: 'Artists' }];
 const RECENT_KEY = 'ugatunes-recent-searches';
 
 export const Route = createFileRoute('/radio/search')({ staticData: { sitemap: false },
-  validateSearch: (search: { q?: unknown; page?: unknown; type?: unknown }): { q: string; page: number; type?: 'songs' | 'artists' } => ({
+  validateSearch: (search: { q?: unknown; page?: unknown; type?: unknown }): { q: string; page: number; type?: 'songs' | 'stations' | 'artists' } => ({
     q: typeof search.q === 'string' ? search.q : '',
     page: pageNumber(search.page),
-    ...(search.type === 'songs' || search.type === 'artists' ? { type: search.type } : {}),
+    ...(search.type === 'songs' || search.type === 'stations' || search.type === 'artists' ? { type: search.type } : {}),
   }),
   loaderDeps: ({ search }) => ({ q: search.q, page: search.page }),
-  loader: ({ context, deps }) => context.queryClient.ensureQueryData(searchOptions(deps.q, deps.page)),
-  head: () => musicHead('Search music', 'Find artists and songs in the Fresh Radio music collection.', undefined, '/search'),
+  loader: async ({ context, deps }) => {
+    const [data] = await Promise.all([
+      context.queryClient.ensureQueryData(searchOptions(deps.q, deps.page)),
+      ...(deps.q.trim().length >= 2 ? [context.queryClient.ensureQueryData(radioCatalogOptions())] : []),
+    ]);
+    return data;
+  },
+  head: () => musicHead('Search music', 'Find artists, songs and live radio stations in the Fresh Radio music collection.', undefined, '/search'),
   errorComponent: CatalogError,
   notFoundComponent: MissingMusic,
   component: SearchPage,
@@ -62,22 +73,27 @@ function SearchPage() {
   const active = q.trim().length >= 2;
   const artists = data?.artists ?? [];
   const songs = data?.songs ?? [];
-  const showArtists = type !== 'songs' && artists.length > 0;
-  const showSongs = type !== 'artists' && songs.length > 0;
+  const { data: stationMatches } = useQuery({ ...radioCatalogOptions(), enabled: active });
+  const stations = useMemo(() => active ? searchStations(q, 60, stationMatches) : [], [active, q, stationMatches]);
+  const showArtists = (type === 'all' || type === 'artists') && artists.length > 0;
+  const showSongs = (type === 'all' || type === 'songs') && songs.length > 0;
+  const showStations = (type === 'all' || type === 'stations') && stations.length > 0;
   const needsMoreForSongs = active && (q.trim().split(/\s+/)[0] ?? '').length < 3;
   const lower = q.trim().toLowerCase();
-  const top: { kind: 'artist'; artist: ArtistSummary } | { kind: 'song'; song: SongResult } | undefined =
+  const exactArtist = artists.find(a => a.name.toLowerCase() === lower);
+  const top: Top | undefined =
     type === 'all' && active
-      ? (artists.find(a => a.name.toLowerCase() === lower) ? { kind: 'artist', artist: artists.find(a => a.name.toLowerCase() === lower)! }
+      ? (exactArtist ? { kind: 'artist', artist: exactArtist }
+        : stations[0] && stations[0].title.toLowerCase().startsWith(lower) ? { kind: 'station', station: stations[0] }
         : songs[0] && songs[0].title.toLowerCase().startsWith(lower) ? { kind: 'song', song: songs[0] }
-        : artists[0] ? { kind: 'artist', artist: artists[0] } : songs[0] ? { kind: 'song', song: songs[0] } : undefined)
+        : artists[0] ? { kind: 'artist', artist: artists[0] } : songs[0] ? { kind: 'song', song: songs[0] } : stations[0] ? { kind: 'station', station: stations[0] } : undefined)
       : undefined;
 
   return <>
     <h1 className="mb-5 text-3xl font-bold">Search</h1>
     <form role="search" className="search-form sticky top-2 z-10 flex w-full items-center gap-3 rounded-full border border-border bg-card px-4 shadow-sm" onSubmit={e => { e.preventDefault(); runSearch(text.trim()); inputRef.current?.blur(); }}>
       <Search className="size-5 shrink-0 text-muted-foreground" />
-      <input ref={inputRef} type="search" enterKeyHint="search" autoComplete="off" aria-label="Search artists or songs" placeholder="What do you want to listen to?" value={text} onChange={e => setText(e.target.value)} className="h-12 min-w-0 flex-1 bg-transparent text-base outline-hidden [&::-webkit-search-cancel-button]:hidden" />
+      <input ref={inputRef} type="search" enterKeyHint="search" autoComplete="off" aria-label="Search artists, songs or radio stations" placeholder="What do you want to listen to?" value={text} onChange={e => setText(e.target.value)} className="h-12 min-w-0 flex-1 bg-transparent text-base outline-hidden [&::-webkit-search-cancel-button]:hidden" />
       {isFetching && <LoaderCircle aria-label="Searching" className="size-4 shrink-0 text-muted-foreground motion-safe:animate-spin" />}
       {text && <Button type="button" variant="ghost" size="icon" className="shrink-0 rounded-full" aria-label="Clear search" onClick={() => { setText(''); void navigate({ search: { q: '', page: 1 }, replace: true }); inputRef.current?.focus(); }}><X /></Button>}
     </form>
@@ -91,11 +107,13 @@ function SearchPage() {
       {top && <Section title="Top result"><TopResult top={top} onOpen={() => remember(q)} /></Section>}
       {showSongs && <Section title="Songs"><ul className="divide-y divide-border">{(type === 'all' ? songs.slice(0, 8) : songs).map(song => <li key={`${song.artistId}-${song.id}`}><SongResultRow song={song} onPlay={() => remember(q)} /></li>)}</ul>
         {type === 'all' && songs.length > 8 && <Button variant="ghost" className="mt-2" onClick={() => { void navigate({ search: prev => ({ ...prev, type: 'songs' }) }); }}>See all songs</Button>}</Section>}
+      {showStations && <Section title="Live radios"><div className={type === 'all' ? 'music-shelf' : 'home-discovery-grid live-station-grid'}><StationCards stations={type === 'all' ? stations.slice(0, 12) : stations} variant="row" /></div>
+        {type === 'all' && stations.length > 12 && <Button variant="ghost" className="mt-2" onClick={() => { void navigate({ search: prev => ({ ...prev, type: 'stations', page: 1 }) }); }}>See all stations</Button>}</Section>}
       {showArtists && <Section title="Artists"><div className="music-shelf">{(type === 'all' ? artists.slice(0, 12) : artists).map(artist => <div key={artist.id} onClick={() => remember(q)}><ArtistCard artist={artist} /></div>)}</div>
         {type === 'all' && artists.length > 12 && <Button variant="ghost" className="mt-2" onClick={() => { void navigate({ search: prev => ({ ...prev, type: 'artists' }) }); }}>See all artists</Button>}</Section>}
-      {needsMoreForSongs && type !== 'artists' && <p className="mt-6 text-sm text-muted-foreground">Keep typing — songs appear from 3 letters.</p>}
-      {!showArtists && !showSongs && !isFetching && <div className="py-14 text-center"><Music2 className="mx-auto mb-4 size-10 text-muted-foreground" /><p className="text-lg font-semibold">No results for “{q}”</p><p className="mt-1 text-sm text-muted-foreground">Check the spelling or try a different artist or song name.</p></div>}
-      {(page > 1 || data?.more) && type !== 'all' && <div className="mt-6 flex items-center gap-4">
+      {needsMoreForSongs && (type === 'all' || type === 'songs') && <p className="mt-6 text-sm text-muted-foreground">Keep typing — songs appear from 3 letters.</p>}
+      {!showArtists && !showSongs && !showStations && !isFetching && <div className="py-14 text-center"><Music2 className="mx-auto mb-4 size-10 text-muted-foreground" /><p className="text-lg font-semibold">No results for “{q}”</p><p className="mt-1 text-sm text-muted-foreground">Check the spelling or try a different artist, song or station name.</p></div>}
+      {(page > 1 || data?.more) && (type === 'songs' || type === 'artists') && <div className="mt-6 flex items-center gap-4">
         <Button variant="outline" disabled={page <= 1} onClick={() => { void navigate({ search: prev => ({ ...prev, page: page - 1 }) }); }}>Previous</Button>
         <span className="text-sm text-muted-foreground">Page {page}</span>
         <Button variant="outline" disabled={!data?.more} onClick={() => { void navigate({ search: prev => ({ ...prev, page: page + 1 }) }); }}>Next</Button>
@@ -166,7 +184,10 @@ function SongResultRow({ song, onPlay }: { song: SongResult; onPlay: () => void 
   </div>;
 }
 
-function TopResult({ top, onOpen }: { top: { kind: 'artist'; artist: ArtistSummary } | { kind: 'song'; song: SongResult }; onOpen: () => void }) {
+type Top = { kind: 'artist'; artist: ArtistSummary } | { kind: 'song'; song: SongResult } | { kind: 'station'; station: MusicTrack };
+
+function TopResult({ top, onOpen }: { top: Top; onOpen: () => void }) {
+  if (top.kind === 'station') return <TopStation station={top.station} onOpen={onOpen} />;
   if (top.kind === 'artist') {
     const a = top.artist;
     return <Link to="/radio/artist/$artistId" params={{ artistId: a.id }} preload={false} onClick={onOpen} className="search-top-result flex items-center gap-5 rounded-xl bg-card p-5 transition-colors hover:bg-accent">
@@ -185,5 +206,20 @@ function TopSong({ song, onOpen }: { song: SongResult; onOpen: () => void }) {
       <p className="mt-1 text-sm text-muted-foreground"><span className="mr-2 rounded-full bg-muted px-2 py-0.5 text-xs font-semibold text-foreground">Song</span><Link to="/radio/artist/$artistId" params={{ artistId: song.artistId }} preload={false} className="hover:underline">{song.artist}</Link></p>
     </div>
     <Button size="icon" className="size-14 rounded-full shadow-md" aria-label={`${s.playing ? 'Pause' : 'Play'} ${song.title}`} onClick={() => { onOpen(); void s.play(); }}><PlayIcon loading={s.loading} playing={s.playing} /></Button>
+  </div>;
+}
+
+function TopStation({ station, onOpen }: { station: MusicTrack; onOpen: () => void }) {
+  const p = useMusicPlayer();
+  const active = p.currentTrack?.kind === 'radio' && p.currentTrack.id === station.id;
+  const playing = active && (p.isPlaying || p.isLoading);
+  const where = [station.station?.frequency, station.station?.location || station.station?.country].filter(Boolean).join(' · ');
+  return <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-xl bg-card p-5">
+    <Artwork src={station.cover} name={station.title} className="size-20 shrink-0" />
+    <div className="min-w-0">
+      <Link to="/radio/song/$artistId/$songId" params={{ artistId: station.artistId, songId: station.id }} preload={false} onClick={onOpen} className="block truncate text-2xl font-bold hover:underline">{station.title}</Link>
+      <p className="mt-1 truncate text-sm text-muted-foreground"><span className="mr-2 rounded-full bg-muted px-2 py-0.5 text-xs font-semibold text-foreground">Live radio</span>{where}</p>
+    </div>
+    <Button size="icon" className="size-14 rounded-full shadow-md" aria-label={`${playing ? 'Pause' : 'Listen to'} ${station.title}`} onClick={() => { onOpen(); if (active) p.toggle(); else { p.playTrack(station); openFullPlayer(); } }}><PlayIcon loading={active && p.isLoading} playing={playing} /></Button>
   </div>;
 }

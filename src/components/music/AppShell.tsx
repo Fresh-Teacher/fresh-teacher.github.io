@@ -6,6 +6,7 @@ import { Sheet, SheetTrigger, SheetContent, SheetTitle, SheetClose } from '@/com
 import { ThemeToggle, BackToTop } from './ShellControls';
 import { SearchForm } from './CatalogUI';
 import { LiveBrand } from '@/components/shared/live-brand';
+import { BrandSlogan } from '@/components/shared/brand-slogan';
 import { SiteFooter } from '@/components/site-footer';
 
 function BrandText(){return <LiveBrand name="FRESH RADIO" />;}
@@ -27,7 +28,7 @@ export function AppShell({children}:{children:ReactNode}) {
     <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
       <SheetTrigger asChild><Button variant="ghost" size="icon" className="shrink-0 md:hidden" aria-label="Open navigation menu" title="Open navigation menu"><Menu /></Button></SheetTrigger>
       <SheetContent side="left" className="side-navigation" aria-describedby={undefined}>
-        <SheetTitle className="side-brand-title"><SheetClose asChild><Link to="/radio" className="brand side-brand" aria-label="Fresh Radio home"><BrandText/></Link></SheetClose></SheetTitle>
+        <SheetTitle className="side-brand-title"><SheetClose asChild><Link to="/radio" className="brand side-brand" aria-label="Fresh Radio home"><span className="brand-text"><BrandText/><BrandSlogan className="brand-tagline" /></span></Link></SheetClose></SheetTitle>
         <div className="side-search"><SearchForm value="" onSearch={search}/></div>
         <nav aria-label="Side navigation" className="side-links">
           <h3 className="side-section-title">Explore music</h3>
@@ -63,7 +64,7 @@ export function AppShell({children}:{children:ReactNode}) {
         <footer className="side-footer"><p>Tuliku, Kwetuli</p><nav aria-label="Side menu information"><SheetClose asChild><Link to="/radio/about">About</Link></SheetClose><SheetClose asChild><Link to="/radio/privacy">Privacy</Link></SheetClose><SheetClose asChild><Link to="/radio/terms">Terms</Link></SheetClose><SheetClose asChild><Link to="/radio/copyright">Copyright</Link></SheetClose></nav></footer>
       </SheetContent>
     </Sheet>
-    <Link to="/radio" aria-label="Fresh Radio home" className="brand"><BrandText/></Link>
+    <Link to="/radio" aria-label="Fresh Radio home" className="brand"><span className="brand-text"><BrandText/><BrandSlogan className="brand-tagline" /></span></Link>
     <nav aria-label="Main navigation" className="desktop-links"><Link to="/radio" className={path==='/'?'active':''} aria-current={path==='/'?'page':undefined}>Discover</Link><Link to="/radio/live" className={path==='/live'?'active':''} aria-current={path==='/live'?'page':undefined}>Live radios</Link><Link to="/radio/artists" search={{letter:'All',q:'',page:1}} className={path.startsWith('/artist')?'active':''} aria-current={path.startsWith('/artist')?'page':undefined}>Artists</Link></nav>
     <div className={searchOpen?'header-search is-open':'header-search'} ref={searchRef} onKeyDown={e=>{if(e.key==='Escape') setSearchOpen(false);}}>
       <Button variant="ghost" size="icon" className="search-toggle shrink-0" aria-label="Open search" title="Search" onClick={()=>setSearchOpen(true)}><Search/></Button>

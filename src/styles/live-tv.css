@@ -3,6 +3,9 @@
 .live-tv-nav-link:hover, .live-tv-nav-link[aria-current='page'] { background: var(--secondary); color: var(--foreground); }
 .live-tv-nav-link > svg { width: 1rem; height: 1rem; color: var(--primary); }
 .live-tv-nav-dot { width: .45rem; height: .45rem; flex: none; border-radius: 50%; background: var(--freshflix-brand); box-shadow: 0 0 0 .2rem color-mix(in oklab, var(--freshflix-brand) 14%, transparent); }
+/* Fresh TV top-bar brand: the name on top, the app slogan underneath it. */
+.ff-brand { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .18rem; min-width: 0; }
+.ff-brand-slogan { font-family: var(--font-handwriting); font-size: var(--sign-caption-size); font-weight: 700; letter-spacing: var(--sign-caption-spacing); line-height: 1.1; color: var(--muted-foreground); white-space: nowrap; }
 .live-tv-shelf { margin-top: 2rem; }
 .live-tv-shelf-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding-inline: 1rem; }
 .live-tv-shelf-heading p, .live-tv-heading p, .live-tv-directory-heading p { display: flex; align-items: center; gap: .45rem; margin: 0 0 .25rem; color: var(--primary); font-size: .7rem; font-weight: 700; text-transform: uppercase; }
@@ -58,7 +61,12 @@
 .live-tv-chips button { flex-shrink: 0; min-height: 2.25rem; padding: 0 .9rem; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--muted-foreground); font-size: .75rem; }
 .live-tv-chips button[aria-pressed='true'] { border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }
 .live-tv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem .8rem; margin-top: 1.4rem; }
-.live-tv-grid-card { width: 100%; padding: 0; border-radius: .9rem; }
+.live-tv-grid-card { display: block; width: 100%; height: auto; padding: 0; border-radius: .5rem; white-space: normal; }
+.live-tv-page .filter-select-row { flex-wrap: wrap; }
+.live-tv-page .filter-select { min-width: 0; max-width: 100%; }
+.live-tv-page .filter-select select { max-width: 100%; }
+.live-tv-load-more { display: flex; flex-direction: column; align-items: center; gap: .6rem; margin-top: 2rem; }
+.live-tv-load-more > span { color: var(--muted-foreground); font-size: .75rem; }
 .live-tv-grid-card:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
 .live-tv-grid-card[aria-pressed='true'] .live-tv-artwork { border-color: var(--primary); outline: 2px solid var(--primary); outline-offset: 2px; }
 .live-tv-card-copy { display: block; padding: .65rem .1rem 0; }

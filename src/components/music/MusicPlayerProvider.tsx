@@ -1,6 +1,6 @@
 import { createContext, useContext, useRef, useState, useEffect, useCallback, useMemo, type ReactNode } from 'react';
-import { Link, useLocation } from '@tanstack/react-router';
-import { Play, Pause, SkipBack, SkipForward, VolumeX, ListMusic, X, Shuffle, Repeat, Repeat1, ChevronDown, Music2, Gauge, Radio, RefreshCw, ExternalLink } from 'lucide-react';
+import { Link, useLocation, useBlocker } from '@tanstack/react-router';
+import { Play, Pause, SkipBack, SkipForward, VolumeX, ListMusic, X, Shuffle, Repeat, Repeat1, ChevronDown, Music2, Gauge, Radio, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Content as DialogSurface, Overlay as DialogBackdrop } from '@radix-ui/react-dialog';
 import { Dialog, DialogPortal, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -12,6 +12,7 @@ import { EqualizerBars } from './EqualizerBars';
 import { QueueDialog } from './QueueDialog';
 import { artworkFallback, resolveArtwork } from '@/lib/music/artwork';
 import { playbackFeatures } from '@/lib/music/playback-policy';
+import { pauseAllVideos } from '@/lib/playback';
 export type { MusicTrack };
 interface Player {
  queue: MusicTrack[]; currentTrack: MusicTrack | undefined; nextTrack: MusicTrack | undefined; currentIndex: number; isPlaying: boolean; isLoading: boolean;
@@ -152,11 +153,17 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
    audio.pause(); setPlaying(false); setLoading(false);
   } else { if (liveRef.current) audio.load(); start(); }
  }, [currentTrack, start]);
- // Watching TV or a movie pauses music/radio so the two never play over each other.
+ // The most recently started medium wins: video pauses radio, and radio pauses video.
  useEffect(() => {
   const onPlay = (event: Event) => {
    const audio = ref.current;
-   if (!(event.target instanceof HTMLVideoElement) || !audio) return;
+   const media = event.target;
+   if (!audio) return;
+   if (media === audio) {
+    pauseAllVideos();
+    return;
+   }
+   if (!(media instanceof HTMLVideoElement)) return;
    if (!wantsPlayback.current && audio.paused) return;
    wantsPlayback.current = false; ++request.current;
    audio.pause(); setPlaying(false); setLoading(false);
@@ -276,6 +283,15 @@ export function GlobalMusicPlayer() {
  const [scope, setScope] = useState<HTMLDivElement | null>(null);
  const track = p.currentTrack;
  const features = playbackFeatures(track);
+ useBlocker({
+  shouldBlockFn: ({ action }) => {
+   if (action !== 'BACK' || !track || !expanded) return false;
+   setExpanded(false); setQueueOpen(false); setVolumeOpen(false);
+   return true;
+  },
+  enableBeforeUnload: false,
+  disabled: !track || !expanded,
+ });
  useEffect(() => {
   if (!track) { setExpanded(true); setQueueOpen(false); setVolumeOpen(false); }
  }, [track]);
@@ -327,16 +343,15 @@ export function GlobalMusicPlayer() {
        {features.live && <Button variant="ghost" className="player-control" title="Reconnect to live broadcast" aria-label="Reconnect to live broadcast" onClick={() => p.playTrack(track)}><RefreshCw /><span>Reconnect</span></Button>}
        <Popover open={volumeOpen} onOpenChange={setVolumeOpen}>
         <PopoverTrigger asChild><Button variant="ghost" className="player-control" title={`Adjust volume: ${Math.round(p.volume * 100)}%`} aria-label="Adjust volume"><VolumeIcon volume={p.volume} /><span>Volume</span></Button></PopoverTrigger>
-        <PopoverContent side="top" align="center" sideOffset={12} className="z-[80] w-56" aria-label="Volume controls">
+        <PopoverContent side="top" align="center" sideOffset={12} className="music-player-scope z-[2120] w-56" aria-label="Volume controls">
          <div className="mb-3 flex items-center justify-between text-sm"><label htmlFor="player-volume">Volume</label><output htmlFor="player-volume" className="text-muted-foreground">{Math.round(p.volume * 100)}%</output></div>
          <input id="player-volume" aria-label="Volume" aria-valuetext={`${Math.round(p.volume * 100)} percent`} type="range" min="0" max="100" step="1" value={Math.round(p.volume * 100)} onChange={event => p.setVolume(Number(event.target.value) / 100)} className="h-6 w-full" />
         </PopoverContent>
        </Popover>
        {features.speed && <Select value={String(p.playbackRate)} onValueChange={value => p.setPlaybackRate(Number(value))}>
         <SelectTrigger id="player-speed" className="player-control now-playing-speed" aria-label="Playback speed" title="Playback speed"><Gauge /><span>Speed {p.playbackRate}×</span></SelectTrigger>
-        <SelectContent side="top" align="end" className="z-[90]">{[.5, .75, 1, 1.25, 1.5, 2].map(rate => <SelectItem key={rate} value={String(rate)}>{rate === 1 ? '1× (Normal)' : `${rate}×`}</SelectItem>)}</SelectContent>
+        <SelectContent side="top" align="end" className="music-player-scope z-[2121]">{[.5, .75, 1, 1.25, 1.5, 2].map(rate => <SelectItem key={rate} value={String(rate)}>{rate === 1 ? '1× (Normal)' : `${rate}×`}</SelectItem>)}</SelectContent>
        </Select>}
-       {features.live && track.station && <Button asChild variant="ghost" className="player-control"><a href={track.station.website} target="_blank" rel="noopener noreferrer" aria-label={`${track.title} official website`}><ExternalLink /><span>Station</span></a></Button>}
        </footer>
       {features.queue && <QueueDialog open={queueOpen} onOpenChange={setQueueOpen} queue={p.queue} currentIndex={p.currentIndex} onPlay={song => p.playTrack(song, p.queue)} onMove={p.moveQueueTrack} />}
       </div>

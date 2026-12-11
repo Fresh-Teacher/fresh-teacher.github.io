@@ -2,7 +2,11 @@ import { mediaKey } from "@/lib/freshflix/media-browsing";
 import type { MediaCardData } from "@/lib/freshflix/movie-catalog";
 import { badgeOf as cardBadge, baseVjName, vjSlug } from "@/lib/freshflix/luganda-shared";
 import { freshflixHead } from "@/lib/freshflix/page-meta";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { LiveTvArtwork } from "@/components/freshflix/LiveTvCard";
+import { searchLiveTvChannels } from "@/lib/freshflix/live-tv";
+import { tvCatalogOptions } from '@/lib/live/catalog-options';
+import { CatalogError, MissingMusic } from '@/components/music/CatalogUI';
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Clock, RotateCw, Search, TrendingUp, X } from "lucide-react";
@@ -24,7 +28,13 @@ export const Route = createFileRoute("/freshflix/search")({
     q: typeof s["q"] === "string" ? s["q"] : "",
     ...(typeof s["type"] === "string" && s["type"] !== "all" ? { type: s["type"] } : {}),
   }),
-  head: () => freshflixHead({ path: "/freshflix/search", title: "Search movies & series — Fresh TV", description: "Find movies, Luganda translations, TV series and trailers on Fresh TV with fuzzy title and VJ search.", noindex: true }),
+  loaderDeps: ({ search }) => ({ active: search.q.trim().length >= 2 && (!search.type || search.type === 'live') }),
+  loader: async ({ context, deps }) => {
+    if (deps.active) await context.queryClient.ensureQueryData(tvCatalogOptions());
+  },
+  errorComponent: CatalogError,
+  notFoundComponent: MissingMusic,
+  head: () => freshflixHead({ path: "/freshflix/search", title: "Search movies & series — Fresh TV", description: "Find movies, Luganda translations, TV series, live TV channels and trailers on Fresh TV with fuzzy title and VJ search.", noindex: true }),
   component: SearchPage,
 });
 
@@ -88,13 +98,16 @@ function SearchPage() {
       return true;
     });
   }, [data, localCards, remoteQuery, query]);
-  const groups = buildGroups(results, vjIntent).filter((g) => filter === "all" || g.id === filter);
-  const total = groups.reduce((n, g) => n + g.items.length, 0);
+  const groups = filter === "live" ? [] : buildGroups(results, vjIntent).filter((g) => filter === "all" || g.id === filter);
+  const { data: liveCatalog } = useQuery({ ...tvCatalogOptions(), enabled: query.length >= 2 && (filter === 'all' || filter === 'live') });
+  const channels = useMemo(() => (filter === "all" || filter === "live") ? searchLiveTvChannels(query, 60, liveCatalog) : [], [filter, query, liveCatalog]);
+  const shownChannels = filter === "all" ? channels.slice(0, 12) : channels;
+  const total = groups.reduce((n, g) => n + g.items.length, 0) + channels.length;
 
   return (
     <div className="px-5 pb-20 pt-28 sm:px-10">
       <h1 className="font-display text-4xl text-foreground">Search</h1>
-      <p className="mt-2 text-sm text-muted-foreground">Find movies, series and Luganda translators — even with a partial or misspelled name.</p>
+      <p className="mt-2 text-sm text-muted-foreground">Find movies, series, live TV channels and Luganda translators — even with a partial or misspelled name.</p>
       <form
         role="search"
         className="search-field mt-6"
@@ -108,11 +121,11 @@ function SearchPage() {
           enterKeyHint="search"
           autoComplete="off"
           spellCheck={false}
-          aria-label="Search Fresh TV movies, series and VJs"
+          aria-label="Search Fresh TV movies, series, live TV and VJs"
           value={text}
           onChange={(event) => setText(event.target.value)}
           onKeyDown={(event) => { if (event.key === "Escape") submit(""); }}
-          placeholder="Movies, series, VJs…"
+          placeholder="Movies, series, TV channels, VJs…"
           className="min-w-0 flex-1 bg-transparent text-lg text-foreground outline-none placeholder:text-muted-foreground"
         />
         {text && <Button type="button" variant="ghost" size="icon" aria-label="Clear search" onClick={() => { submit(""); inputRef.current?.focus(); }}><X /></Button>}
@@ -157,6 +170,21 @@ function SearchPage() {
       )}
       {hasQuery && (
         <div aria-live="polite">
+          {shownChannels.length > 0 && (
+            <section className="mt-10" aria-labelledby="search-group-live">
+              <h2 id="search-group-live" className="mb-4 font-display text-xl text-foreground">Live TV channels <span className="font-sans text-sm text-muted-foreground">({channels.length})</span></h2>
+              <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-[repeat(auto-fill,minmax(13rem,1fr))]">
+                {shownChannels.map((channel) => (
+                  <Link key={channel.id} to="/freshflix/live" search={{ channel: channel.id }} preload={false} className="live-tv-card" aria-label={`Watch ${channel.name} live`}>
+                    <LiveTvArtwork channel={channel} />
+                    <h3>{channel.name}</h3>
+                    <p>{channel.country} · {channel.category}</p>
+                  </Link>
+                ))}
+              </div>
+              {filter === "all" && channels.length > 12 && <Button type="button" variant="ghost" className="mt-3" onClick={() => void navigate({ search: (prev) => ({ ...prev, type: "live" }), replace: true })}>See all {channels.length} channels</Button>}
+            </section>
+          )}
           {groups.filter((g) => g.items.length).map((group, index) => (
             <section key={group.title} className="mt-10" aria-labelledby={`search-group-${index}`}>
               <h2 id={`search-group-${index}`} className="mb-4 font-display text-xl text-foreground">{group.title} <span className="font-sans text-sm text-muted-foreground">({group.items.length})</span></h2>
@@ -182,6 +210,7 @@ function SearchPage() {
 
 const FILTERS = [
   { id: "all", label: "All" },
+  { id: "live", label: "Live TV" },
   { id: "translated", label: "Translated" },
   { id: "series", label: "Series" },
   { id: "non-translated", label: "Non-Translated" },

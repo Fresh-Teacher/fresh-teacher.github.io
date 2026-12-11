@@ -2,8 +2,8 @@
 
 # North star
 
-Teachers get the lesson notes and documents they need for their classes.
+Viewers and listeners enjoy Ugandan TV, radio, music and movies that actually play.
 
 ## Metric
 
-Documents opened in the reader each week
+Total hours of TV, radio, music and movies streamed each week

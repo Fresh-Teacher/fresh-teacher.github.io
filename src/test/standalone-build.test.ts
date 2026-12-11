@@ -19,6 +19,10 @@ describe('standalone deployment media', () => {
     const url = 'https://github.com/Fresh-Teacher/Notes/raw/main/notes.pdf';
     expect(rewriteMedia(url, mapping)).toBe(url);
   });
+  it('preserves third-party station artwork using its own asset hosting', () => {
+    const url = 'https://webtv.smashradiott.com/__l5e/assets-v1/a6ab6eca-c330-4710-8e62-8dc07b29e91c/smash-logo.png';
+    expect(rewriteMedia(url, mapping)).toBe(url);
+  });
   it('downloads physical media and rewrites deployable references while ignoring test fixtures', async () => {
     const directory = await mkdtemp(join(tmpdir(), 'standalone-test-'));
     vi.stubGlobal('fetch', vi.fn(async () => new Response('image', { headers: { 'content-type': 'image/webp' } })));
