@@ -11,7 +11,10 @@ const textExtensions = /\.(tsx?|jsx?|css|json|html|webmanifest|md|svg|txt|xml)$/
 const assetPattern = /(?:https?:\/\/[^/\s"'<>]+)?(\/__l5e\/assets-v1\/[a-zA-Z0-9-]+\/[^\s"'<>?)\\;]+)/g;
 
 export function rewriteMedia(text, mapping) {
-  return text.replace(assetPattern, (_, path) => {
+  return text.replace(assetPattern, (reference, path) => {
+    // Other sites may use the same URL shape for their own hosted artwork.
+    // Only references backed by this project's pointers should be materialized.
+    if (!mapping.has(path) && /^https?:\/\//.test(reference)) return reference;
     if (!mapping.has(path)) throw new Error(`Media has no project pointer: ${path}`);
     return mapping.get(path);
   });
