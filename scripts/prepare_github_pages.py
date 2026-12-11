@@ -12,6 +12,14 @@ PUBLIC_ORIGIN = 'https://fresh-teacher.github.io'
 SITEMAP_NAMESPACE = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 
 
+def has_unresolved_lovable_media(text: str):
+    for reference in re.findall(r'''(?:https?://[^/\s"'<>]+)?/__l5e/assets-v1/''', text):
+        host = urlsplit(reference).hostname
+        if host is None or host == 'lovable.app' or host.endswith('.lovable.app'):
+            return True
+    return False
+
+
 def verify_sitemap(output: Path):
     sitemap = output / 'sitemap.xml'
     if sitemap.is_dir():
@@ -64,7 +72,7 @@ def prepare(output: Path, source: Path = ROOT):
     for path in output.rglob('*'):
         if path.is_file() and path.suffix in {'.html', '.js', '.css', '.json', '.webmanifest'}:
             text = path.read_text()
-            if '/__l5e/assets-v1/' in text:
+            if has_unresolved_lovable_media(text):
                 raise ValueError(f'Unresolved Lovable media in {path}; deployment refused.')
             # Inspect concrete HTML/CSS/manifest URLs, not resolver strings in JS bundles.
             if path.suffix in {'.html', '.css', '.webmanifest'}:
