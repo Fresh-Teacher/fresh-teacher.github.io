@@ -1,53 +1,109 @@
-import { lazy, Suspense, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { createPortal } from "react-dom";
 import { useLocation, useRouter } from "@tanstack/react-router";
 import { Maximize2, X } from "lucide-react";
-import { closeDock, updateDockTime, useDockItem } from "@/lib/freshflix/video-dock";
+import { Button } from "@/components/freshflix/ui/button";
+import { closeDock, switchDockChannel, useDockItem } from "@/lib/freshflix/video-dock";
 
-const MoviePlayer = lazy(() => import("./MoviePlayer"));
-const LiveTvPlayer = lazy(() => import("./LiveTvPlayer"));
+import { exitExternalVideoWindow, registerVideoHost, useExternalVideoWindow } from "@/lib/freshflix/video-pip";
 
-/** YouTube-style floating window that keeps a movie or live channel playing while the viewer browses the app. */
+const MoviePlayback = lazy(() => import("./MoviePlayer").then(module => ({ default: module.MoviePlayback })));
+const LiveTvPlayback = lazy(() => import("./LiveTvPlayer").then(module => ({ default: module.LiveTvPlayback })));
+
+/** One media instance, displayed over its page slot or in a compact top-layer window. */
 export function FloatingVideoDock() {
   const item = useDockItem();
+  const external = useExternalVideoWindow();
   const router = useRouter();
-  const pathname = useLocation({ select: (l) => l.pathname });
+  const pathname = useLocation({ select: location => location.pathname });
+  const floating = Boolean(item && (!item.slot?.isConnected || pathname !== item.path));
+  const [container, setContainer] = useState<HTMLDivElement | null>(null);
+  const frame = useRef<HTMLElement>(null);
+  const [rect, setRect] = useState<CSSProperties>({});
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
-  useEffect(() => { setOffset({ x: 0, y: 0 }); }, [item?.path]);
-  // Back on its own page the full player takes over (resuming from the saved time).
-  if (!item || pathname === item.path) return null;
+  useLayoutEffect(() => {
+    // A stable portal container carries React's event delegation into Document PiP.
+    const element = document.createElement("div");
+    document.body.append(element);
+    setContainer(element);
+    const unregister = registerVideoHost(element);
+    return () => { unregister(); element.remove(); };
+  }, []);
+  useEffect(() => { setOffset({ x: 0, y: 0 }); }, [item?.session]);
+  useLayoutEffect(() => {
+    const slot = item?.slot;
+    if (floating || external || !slot) return;
+    let scheduled = 0;
+    const position = () => {
+      scheduled = 0;
+      const box = slot.getBoundingClientRect();
+      setRect(previous => previous.left === box.left && previous.top === box.top && previous.width === box.width && previous.height === box.height
+        ? previous : { left: box.left, top: box.top, width: box.width, height: box.height });
+    };
+    const schedule = () => { if (!scheduled) scheduled = requestAnimationFrame(position); };
+    position();
+    const observer = new ResizeObserver(schedule);
+    observer.observe(slot);
+    window.addEventListener("scroll", schedule, true);
+    window.addEventListener("resize", schedule);
+    return () => { cancelAnimationFrame(scheduled); observer.disconnect(); window.removeEventListener("scroll", schedule, true); window.removeEventListener("resize", schedule); };
+  }, [item?.slot, floating, external]);
+  useLayoutEffect(() => {
+    const element = frame.current;
+    if (!element) return;
+    // Native popovers sit above even the document viewer's maximum z-index and fullscreen layer.
+    const raise = () => {
+      if (!element.showPopover || !element.hasAttribute('popover')) return;
+      if (element.matches(":popover-open")) element.hidePopover();
+      if (floating && !external) element.showPopover();
+    };
+    const scheduled = requestAnimationFrame(raise);
+    document.addEventListener("fullscreenchange", raise);
+    return () => { cancelAnimationFrame(scheduled); document.removeEventListener("fullscreenchange", raise); };
+  }, [floating, item?.session, pathname, external]);
+  if (!item || !container) return null;
   const title = item.kind === "movie" ? item.title : `${item.channel.name} live`;
-  const expand = () => { router.history.push(item.href); };
-  const onDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    drag.current = { x: e.clientX, y: e.clientY, ox: offset.x, oy: offset.y };
-    e.currentTarget.setPointerCapture(e.pointerId);
+  const onDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (external) return;
+    drag.current = { x: event.clientX, y: event.clientY, ox: offset.x, oy: offset.y };
+    event.currentTarget.setPointerCapture(event.pointerId);
   };
-  const onMove = (e: ReactPointerEvent<HTMLDivElement>) => {
-    const d = drag.current; if (!d) return;
-    setOffset({ x: d.ox + e.clientX - d.x, y: d.oy + e.clientY - d.y });
+  const onMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const start = drag.current;
+    const box = frame.current?.getBoundingClientRect();
+    if (!start || !box) return;
+    const bottom = document.querySelector('.app-bottom-nav')?.getBoundingClientRect().top ?? window.innerHeight;
+    const x = start.ox + event.clientX - start.x;
+    const y = start.oy + event.clientY - start.y;
+    setOffset({ x: Math.max(8 - (box.left - offset.x), Math.min(x, window.innerWidth - box.width - 8 - (box.left - offset.x))),
+      y: Math.max(8 - (box.top - offset.y), Math.min(y, bottom - box.height - 8 - (box.top - offset.y))) });
   };
-  return (
-    <aside
-      aria-label={`Mini player: ${title}`}
-      className="dark fixed left-3 z-[60] w-[min(180px,calc(100vw-24px))] overflow-hidden rounded-xl bg-black text-white shadow-2xl ring-1 ring-white/15 sm:w-[min(260px,calc(100vw-24px))]"
-      style={{ bottom: "calc(var(--app-bottom-nav-height) + 0.75rem)", transform: `translate(${offset.x}px, ${offset.y}px)` }}
-    >
-      <div className="grid cursor-grab touch-none grid-cols-[minmax(0,1fr)_auto] items-center gap-1 bg-neutral-900 px-[8px] py-[4px]" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={() => { drag.current = null; }}>
-        <p className="truncate text-[13px] font-medium">{title}</p>
-        <div className="flex shrink-0 items-center" onPointerDown={(e) => e.stopPropagation()}>
-          <button type="button" className="rounded border-0 bg-transparent p-[6px] text-white hover:bg-white/15" aria-label="Open full player" title="Open full player" onClick={expand}><Maximize2 className="size-[18px]" /></button>
-          <button type="button" className="rounded border-0 bg-transparent p-[6px] text-white hover:bg-white/15" aria-label="Close mini player" title="Close mini player" onClick={closeDock}><X className="size-[18px]" /></button>
-        </div>
+  const changeChannel = (id: string) => {
+    switchDockChannel(id);
+    if (!floating && !external) router.history.replace(`/freshflix/live?channel=${encodeURIComponent(id)}`);
+  };
+  return <>
+    {external && createPortal(<div className="external-video-app-controls" role="region" aria-label="Picture in Picture playback">
+      <p>{title}</p>
+      <Button variant="ghost" size="icon" aria-label="Return video to app" title="Return video to app" onClick={exitExternalVideoWindow}><Maximize2 /></Button>
+      <Button variant="ghost" size="icon" aria-label="Close video player" title="Close video player" onClick={closeDock}><X /></Button>
+    </div>, document.body)}
+    {createPortal(<aside ref={frame} popover={floating && !external ? "manual" : undefined}
+    aria-label={floating ? `Mini player: ${title}` : `Video player: ${title}`}
+    className={`persistent-video-frame dark ${external ? "persistent-video-external" : ""} ${floating ? "persistent-video-floating" : "persistent-video-full"}`}
+    style={floating ? { transform: `translate(${offset.x}px, ${offset.y}px)` } : rect}>
+    <div hidden={!floating && !external} className="persistent-video-header" onPointerDown={onDown} onPointerMove={onMove}
+      onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}>
+      <p>{title}</p><div onPointerDown={event => event.stopPropagation()}>
+        <Button variant="ghost" size="icon" aria-label="Open full player" title="Open full player" onClick={() => router.history.push(item.href)}><Maximize2 /></Button>
+        <Button variant="ghost" size="icon" aria-label="Close mini player" title="Close mini player" onClick={closeDock}><X /></Button>
       </div>
-      <div className="relative aspect-video w-full">
-        <Suspense fallback={null}>
-          {item.kind === "movie" ? (
-            <MoviePlayer key={item.src} mini src={item.src} title={item.title} youtube={item.youtube} startTime={item.time} onTime={updateDockTime} onError={closeDock} />
-          ) : (
-            <LiveTvPlayer key={item.channel.id} mini channel={item.channel} onError={closeDock} />
-          )}
-        </Suspense>
-      </div>
-    </aside>
-  );
+    </div>
+    <div className="persistent-video-content"><Suspense fallback={null}>
+      {item.kind === "movie" ? <MoviePlayback key={item.session} src={item.src} title={item.title} youtube={item.youtube} mini={floating || external} {...item.callbacks} />
+        : <LiveTvPlayback channel={item.channel} mini={floating || external} {...item.callbacks} onChannelChange={changeChannel} />}
+    </Suspense></div>
+  </aside>, container)}
+  </>;
 }

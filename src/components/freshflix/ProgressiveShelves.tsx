@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { homeMoreQuery } from "@/lib/freshflix/home-query";
 import { homeRows, type MediaRow } from "@/lib/freshflix/media-browsing";
@@ -6,8 +6,10 @@ import type { MediaCardData } from "@/lib/freshflix/movie-catalog";
 import { HOME_SHELF_BATCH } from "@/lib/freshflix/data-saving";
 import { LandscapeRow } from "./LandscapeCard";
 import { Button } from "./ui/button";
+import { FeedLoading } from "@/components/feed-loading";
 
-export function ProgressiveShelves({ initialRows, heroes }: { initialRows: MediaRow[]; heroes: MediaCardData[] }) {
+/** `interleave` shelves (live TV groups) appear after the first movie row and then every second one, then after the last row. */
+export function ProgressiveShelves({ initialRows, heroes, interleave = [] }: { initialRows: MediaRow[]; heroes: MediaCardData[]; interleave?: ReactNode[] }) {
   const [visible, setVisible] = useState(1);
   const [requestedMore, setRequestedMore] = useState(false);
   const sentinel = useRef<HTMLDivElement>(null);
@@ -32,10 +34,14 @@ export function ProgressiveShelves({ initialRows, heroes }: { initialRows: Media
     return () => observer.disconnect();
   }, [visible, rows.length, requestedMore, isFetching, hasMore]);
   return <>
-    {rows.slice(0, visible).map(row => <LandscapeRow key={row.title} title={row.title} items={row.items} />)}
+    {rows.slice(0, visible).map((row, i) => <Fragment key={row.title}>
+      <LandscapeRow title={row.title} items={row.items} />
+      {i % 2 === 0 && interleave[i / 2]}
+    </Fragment>)}
+    {!hasMore && interleave.slice(Math.ceil(Math.min(visible, rows.length) / 2))}
     <div ref={sentinel} className="mt-8 flex min-h-16 items-center justify-center">
       {isError ? <Button variant="secondary" onClick={() => void refetch()}>Retry loading movies</Button>
-        : isFetching ? <span role="status" className="text-sm text-muted-foreground">Loading movies…</span>
+        : isFetching ? <FeedLoading label="Loading more movies…" />
         : hasMore ? <Button variant="secondary" onClick={advance}>More movies</Button> : null}
     </div>
   </>;

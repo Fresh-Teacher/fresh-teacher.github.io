@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 import { MovieSeekButton } from '@/components/freshflix/MovieSeekButton';
 import { LiveTvControls } from '@/components/freshflix/LiveTvControls';
-import { defaultLiveTvChannel, liveTvChannels } from '@/lib/freshflix/live-tv';
+import { defaultLiveTvChannel, liveTvChannels, loadTvCatalog } from '@/lib/freshflix/live-tv';
 
 const media = vi.hoisted(() => ({
   state: { controlsVisible: true, liveEdge: true, paused: false, canPlay: true } as Record<string, boolean>,
@@ -57,20 +57,34 @@ describe('live broadcast controls', () => {
   it('prevents returning to live before the stream is ready', () => {
     media.state['canPlay'] = false;
     render(<LiveTvControls channel={defaultLiveTvChannel} />);
-    fireEvent.click(screen.getByRole('button'));
+    fireEvent.click(screen.getByRole('button', { name: 'At live broadcast' }));
     expect(media.remote.seekToLiveEdge).not.toHaveBeenCalled();
   });
-  it('switches to TV West from the complete channel tray without another play click', () => {
+  it('switches to TV West from the channel tray without another play click', () => {
     const change = vi.fn();
     render(<LiveTvControls channel={defaultLiveTvChannel} onChannelChange={change} />);
     fireEvent.click(screen.getByRole('button', { name: 'Switch TV channel' }));
-    expect(screen.getAllByRole('button', { name: /^Watch / })).toHaveLength(liveTvChannels.length);
+    const ugandaCount = liveTvChannels.filter(station => station.countryCode === 'UG').length;
+    expect(screen.getAllByRole('button', { name: /^Watch / })).toHaveLength(Math.min(24, ugandaCount));
     expect(media.remote.pauseControls).toHaveBeenCalledTimes(1);
     fireEvent.click(screen.getByRole('button', { name: 'Watch TV West' }));
     expect(change).toHaveBeenCalledWith('tv-west');
     expect(screen.queryByRole('region', { name: 'TV channels' })).not.toBeInTheDocument();
     expect(media.remote.resumeControls).toHaveBeenCalledTimes(1);
   });
+  it('reveals more tray channels without mounting the whole catalog', async () => {
+    const all = await loadTvCatalog();
+    const country = [...new Set(all.map(station => station.countryCode))].find(code => all.filter(station => station.countryCode === code).length > 24);
+    const start = all.find(station => station.countryCode === country);
+    if (!start) throw new Error('No country has more than 24 channels');
+    render(<LiveTvControls channel={start} channels={all} onChannelChange={vi.fn()} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Switch TV channel' }));
+    expect(screen.getAllByRole('button', { name: /^Watch / })).toHaveLength(24);
+    fireEvent.click(screen.getByRole('button', { name: 'More channels' }));
+    const mounted = screen.getAllByRole('button', { name: /^Watch / }).length;
+    expect(mounted).toBeGreaterThan(24);
+    expect(mounted).toBeLessThan(all.length);
+  }, 30000);
   it('closes the tray with Escape and restores the switcher focus', () => {
     render(<LiveTvControls channel={defaultLiveTvChannel} onChannelChange={vi.fn()} />);
     fireEvent.click(screen.getByRole('button', { name: 'Switch TV channel' }));

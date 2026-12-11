@@ -1,9 +1,13 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { useState, type ReactNode } from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LiveTvGuide } from '@/components/freshflix/LiveTvGuide';
-import LiveTvPlayer from '@/components/freshflix/LiveTvPlayer';
-import { defaultLiveTvChannel, featuredLiveTvChannels, heroLiveTvChannels, filterLiveTvChannels, liveTvChannels, validateLiveTvSearch, type LiveTvSearch } from '@/lib/freshflix/live-tv';
+import { LiveTvPlayback as LiveTvPlayer } from '@/components/freshflix/LiveTvPlayer';
+import { FloatingVideoDock } from '@/components/freshflix/FloatingVideoDock';
+import { closeDock } from '@/lib/freshflix/video-dock';
+import { PAUSE_VIDEO_EVENT } from '@/lib/playback';
+import liveStatus from '@/data/live-status.json';
+import { defaultLiveTvChannel, featuredLiveTvChannels, heroLiveTvChannels, filterLiveTvChannels, liveTvChannels, ugandaLiveTvChannels, liveTvCountryCounts, loadTvCatalog, validateLiveTvSearch, type LiveTvSearch } from '@/lib/freshflix/live-tv';
 
 const captured = vi.hoisted(() => ({ player: {} as Record<string, unknown>, layout: {} as Record<string, unknown> }));
 vi.mock('@vidstack/react', () => ({
@@ -11,34 +15,55 @@ vi.mock('@vidstack/react', () => ({
   MediaPlayer: (props: Record<string, unknown> & { children: ReactNode }) => { captured.player = props; return <div data-testid="live-player">{props.children}</div>; },
   MediaProvider: ({ children }: { children: ReactNode }) => children,
   isHLSProvider: () => true,
+  isVideoProvider: () => false,
+  useMediaPlayer: () => null,
+  PlayButton: ({ children }: { children: ReactNode }) => <button>{children}</button>,
+  MuteButton: ({ children }: { children: ReactNode }) => <button>{children}</button>,
+  PIPButton: ({ children }: { children: ReactNode }) => <button>{children}</button>,
   useMediaState: () => false,
   useMediaRemote: () => ({ pauseControls: vi.fn(), resumeControls: vi.fn(), seekToLiveEdge: vi.fn(), play: vi.fn() }),
 }));
 vi.mock('@vidstack/react/player/layouts/default', () => ({ DefaultVideoLayout: (props: Record<string, unknown>) => { captured.layout = props; return null; }, defaultLayoutIcons: {} }));
-vi.mock('@tanstack/react-router', () => ({ Link: ({ children, className }: { children: ReactNode; className?: string }) => <a href="/freshflix/live" className={className}>{children}</a> }));
+vi.mock('@tanstack/react-router', () => ({
+  Link: ({ children, className }: { children: ReactNode; className?: string }) => <a href="/freshflix/live" className={className}>{children}</a>,
+  useLocation: ({ select }: { select: (location: { pathname: string }) => string }) => select({ pathname: window.location.pathname }),
+  useRouter: () => ({ history: { push: vi.fn() } }),
+}));
 vi.mock('@/components/freshflix/VideoLoader', () => ({ VideoLoader: () => null }));
 
 function GuideHarness({ initialSearch = {} }: { initialSearch?: LiveTvSearch }) {
   const [search, setSearch] = useState<LiveTvSearch>(initialSearch);
-  return <LiveTvGuide search={search} onSearchChange={setSearch} />;
+  return <><LiveTvGuide search={search} onSearchChange={setSearch} /><FloatingVideoDock /></>;
 }
+
+beforeEach(() => {
+  captured.player = {};
+  captured.layout = {};
+  vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+});
+afterEach(() => { cleanup(); closeDock(); vi.unstubAllGlobals(); });
 
 describe('public live television catalog', () => {
   it('features the five agreed regional flagships in the homepage carousel', () => {
-    expect(heroLiveTvChannels.map(channel => channel.id)).toEqual(['bukedde-tv-1', 'tv-west', 'wan-luo-tv', 'tooro-tv', 'spark-tv']);
+    expect(heroLiveTvChannels.map(channel => channel.id)).toEqual(['bukedde-tv-1', 'spark-tv', 'tv-west', 'tooro-tv', 'wan-luo-tv', 'iptv-AlJazeera.qa-2995', 'iptv-AkiliKids.ke-2900', 'iptv-RedBullTV.at-13725']);
     expect(heroLiveTvChannels.filter(channel => channel.region === 'Central').map(channel => channel.name)).toEqual(['Bukedde TV 1', 'Spark TV']);
     expect(heroLiveTvChannels.filter(channel => channel.region === 'Western').map(channel => channel.name)).toEqual(['TV West', 'Tooro TV']);
     expect(heroLiveTvChannels.filter(channel => channel.region === 'Northern').map(channel => channel.name)).toEqual(['Wan Luo TV']);
   });
-  it('uses unique HTTPS streams and artwork for every selectable channel', () => {
-    expect(liveTvChannels).toHaveLength(16);
-    expect(new Set(liveTvChannels.map(channel => channel.id)).size).toBe(16);
-    expect(liveTvChannels.every(channel => channel.streamUrl.startsWith('https://') && channel.streamUrl.includes('.m3u8'))).toBe(true);
-    expect(liveTvChannels.every(channel => channel.logo.startsWith('https://'))).toBe(true);
-    expect(liveTvChannels.filter(channel => ['kbs-tv', 'spark-tv', 'fort-tv'].includes(channel.id)).map(channel => channel.name)).toEqual(['KBS TV', 'Spark TV', 'FORT TV']);
-  });
-  it('marks only Ark TV and Bukedde TV 2 as scheduled rather than continuous', () => {
-    expect(liveTvChannels.filter(channel => channel.schedule === 'scheduled').map(channel => channel.id)).toEqual(['bukedde-tv-2', 'ark-tv']);
+  it('uses unique HTTPS streams and artwork for every selectable channel', async () => {
+    const all = await loadTvCatalog();
+    expect(ugandaLiveTvChannels).toHaveLength(16);
+    expect(all.length).toBeGreaterThan(12000);
+    expect(liveTvChannels.length).toBeLessThan(all.length);
+    expect(new Set(all.map(channel => channel.id)).size).toBe(all.length);
+    expect(all.every(channel => channel.streamUrl.startsWith('https://') && channel.streamUrl.includes('.m3u8'))).toBe(true);
+    expect(all.every(channel => !channel.logo || channel.logo.startsWith('https://'))).toBe(true);
+    expect(all.filter(channel => ['kbs-tv', 'spark-tv', 'fort-tv'].includes(channel.id)).map(channel => channel.name)).toEqual(['KBS TV', 'Spark TV', 'FORT TV']);
+  }, 30000);
+  it('marks Ark TV, Bukedde TV 2 and streams failing the link check as scheduled', () => {
+    const failing = new Set(liveStatus.tv);
+    const expected = ugandaLiveTvChannels.filter(channel => ['bukedde-tv-2', 'ark-tv'].includes(channel.id) || failing.has(channel.id)).map(channel => channel.id);
+    expect(ugandaLiveTvChannels.filter(channel => channel.schedule === 'scheduled').map(channel => channel.id)).toEqual(expected);
   });
   it('keeps regional browsing and the homepage shelf regionally representative', () => {
     expect(filterLiveTvChannels('', 'Northern').map(channel => channel.id)).toEqual(['wan-luo-tv']);
@@ -46,15 +71,25 @@ describe('public live television catalog', () => {
     expect(new Set(featuredLiveTvChannels.map(channel => channel.region))).toEqual(new Set(['Central', 'Western', 'Northern']));
   });
   it('searches names, cities and languages and filters faith channels', () => {
-    expect(filterLiveTvChannels('tv west').map(channel => channel.id)).toEqual(['tv-west']);
-    expect(filterLiveTvChannels('gulu').map(channel => channel.id)).toEqual(['wan-luo-tv']);
+    expect(filterLiveTvChannels('tv west', 'Western', '', 'UG').map(channel => channel.id)).toEqual(['tv-west']);
+    expect(filterLiveTvChannels('gulu', 'Northern', '', 'UG').map(channel => channel.id)).toEqual(['wan-luo-tv']);
     expect(filterLiveTvChannels('rutooro').map(channel => channel.id)).toEqual(['tooro-tv', 'krc-tv', 'fort-tv']);
-    expect(filterLiveTvChannels('', '', 'Faith').every(channel => channel.category === 'Faith')).toBe(true);
+    expect(filterLiveTvChannels('', '', 'Faith').every(channel => channel.categories.includes('Faith'))).toBe(true);
     expect(filterLiveTvChannels('not-a-channel')).toEqual([]);
   });
   it('keeps all URL filter fields optional', () => {
     expect(validateLiveTvSearch({})).toEqual({});
     expect(validateLiveTvSearch({ channel: 'tv-west', region: 'Western', q: '', other: 'ignored' })).toEqual({ channel: 'tv-west', region: 'Western' });
+  });
+  it('includes uncapped country catalogs and searches country names', async () => {
+    const all = await loadTvCatalog();
+    const us = filterLiveTvChannels('', '', '', 'US', '', all);
+    expect(us.length).toBeGreaterThan(100);
+    expect(us.every(channel => channel.countryCode === 'US')).toBe(true);
+    expect(liveTvCountryCounts.get('US')).toBe(us.length);
+    expect(filterLiveTvChannels('United States', '', '', 'US', '', all)).toEqual(us);
+    expect(filterLiveTvChannels('', '', '', 'all', '', all)).toHaveLength(all.length);
+    expect(validateLiveTvSearch({ country: 'US' })).toEqual({ country: 'US' });
   });
 });
 
@@ -85,16 +120,15 @@ describe('live television playback', () => {
     act(fail);
     expect(onError).toHaveBeenCalledTimes(1);
   });
-  it('leaves manual Play available without retrying blocked autoplay recursively', () => {
-    const onError = vi.fn();
-    render(<LiveTvPlayer channel={defaultLiveTvChannel} onError={onError} />);
-    const play = vi.fn().mockRejectedValue(new Error('Autoplay blocked'));
-    const ref = captured.player['ref'] as { current: unknown };
-    ref.current = { play, muted: false };
-    act(() => (captured.player['onAutoPlayFail'] as () => void)());
-    act(() => (captured.player['onAutoPlayFail'] as () => void)());
-    expect(play).not.toHaveBeenCalled();
-    expect(onError).not.toHaveBeenCalled();
+  it('revokes delayed startup and retry autoplay when radio starts', () => {
+    vi.useFakeTimers();
+    render(<LiveTvPlayer channel={defaultLiveTvChannel} onError={vi.fn()} />);
+    expect(captured.player['autoPlay']).toBe(true);
+    act(() => window.dispatchEvent(new Event(PAUSE_VIDEO_EVENT)));
+    expect(captured.player['autoPlay']).toBe(false);
+    act(() => (captured.player['onError'] as () => void)());
+    act(() => vi.advanceTimersByTime(1000));
+    expect(captured.player['autoPlay']).toBe(false);
   });
   it('reconnects stalled playback after 30 seconds and eventually shows recovery', () => {
     vi.useFakeTimers();
@@ -148,14 +182,25 @@ describe('live television playback', () => {
     render(<GuideHarness initialSearch={{ channel: 'tv-west' }} />);
     expect(screen.getByRole('heading', { name: 'Other TV channels' })).toBeInTheDocument();
     expect(screen.queryByRole('searchbox', { name: 'Search TV channels' })).not.toBeInTheDocument();
-    expect(screen.getAllByRole('button', { name: /^Select / })).toHaveLength(liveTvChannels.length - 1);
+    expect(screen.getAllByRole('button', { name: /^Select / })).toHaveLength(Math.min(24, filterLiveTvChannels('', '', '', 'UG').length - 1));
     expect(screen.getByRole('link', { name: 'View all channels' })).toBeInTheDocument();
   });
   it('filters the all-channels page with region and category dropdowns', () => {
     render(<GuideHarness />);
     expect(screen.getByRole('searchbox', { name: 'Search TV channels' })).toBeInTheDocument();
     fireEvent.change(screen.getByRole('combobox', { name: 'Category' }), { target: { value: 'Faith' } });
-    const faith = filterLiveTvChannels('', '', 'Faith');
-    expect(screen.getAllByRole('button', { name: /^Select / })).toHaveLength(faith.length);
+    const faith = filterLiveTvChannels('', '', 'Faith', 'UG');
+    expect(screen.getAllByRole('button', { name: /^Select / })).toHaveLength(Math.min(24, faith.length));
+  });
+  it('browses international channels in incremental slices and resets search', () => {
+    render(<GuideHarness />);
+    fireEvent.change(screen.getByRole('combobox', { name: 'Country' }), { target: { value: 'all' } });
+    expect(screen.getAllByRole('button', { name: /^Select / })).toHaveLength(24);
+    fireEvent.click(screen.getByRole('button', { name: 'Show more channels' }));
+    expect(screen.getAllByRole('button', { name: /^Select / })).toHaveLength(48);
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search TV channels' }), { target: { value: 'this-does-not-exist-123' } });
+    expect(screen.queryAllByRole('button', { name: /^Select / })).toHaveLength(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Reset filters' }));
+    expect(screen.getAllByRole('button', { name: /^Select / })).toHaveLength(24);
   });
 });

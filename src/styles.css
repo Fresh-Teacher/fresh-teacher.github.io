@@ -6,6 +6,7 @@
 @import "./styles/class-hub.css";
 @import "./styles/radio.css";
 @import "./styles/live-tv.css";
+@import "./styles/video-dock.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -297,19 +298,6 @@
 }
 .library-brand svg { width: 1.5em; height: 1.5em; }
 .library-brand-caption { display: block; font-size: var(--sign-caption-size); letter-spacing: var(--sign-caption-spacing); line-height: 1.1; font-weight: 700; opacity: 1; -webkit-text-stroke: .35px currentColor; }
-/* Virus glyph standing in for the O in "COVID-19": sized to the caption's cap height and given a caterpillar-style squirm that inches forward and returns. */
-.library-brand-virus { display: inline-block; font-family: system-ui, sans-serif; font-size: .92em; line-height: 1; vertical-align: -0.04em; -webkit-text-stroke: 0; transform-origin: center bottom; animation: covid-wiggle 8s ease-in-out infinite; }
-@keyframes covid-wiggle {
-  0%, 100% { transform: translate(0, 0) scale(1, 1) skewX(0deg); }
-  3% { transform: translate(0, 0) scale(.85, 1.15) skewX(-6deg); }
-  6% { transform: translate(1.5px, -1px) scale(1.18, .85) skewX(8deg); }
-  9% { transform: translate(2px, -1.5px) scale(.88, 1.12) skewX(-8deg); }
-  12% { transform: translate(2px, 0) scale(1.15, .88) skewX(6deg); }
-  15% { transform: translate(1px, 0) scale(1, 1) skewX(0deg); }
-  18% { transform: translate(0, 0) scale(.92, 1.08) skewX(-4deg); }
-  21%, 100% { transform: translate(0, 0) scale(1, 1) skewX(0deg); }
-}
-@media (prefers-reduced-motion: reduce) { .library-brand-virus { animation: none; transform: none; } }
 .library-appbar-actions { display: flex; align-items: center; gap: 12px; margin-left: 0; justify-self: end; }
 /* Search control engraved into the wooden plank — same box as the install badge */
 .library-search-control {
@@ -1141,9 +1129,29 @@ html[data-app="freshflix"] .app-bottom-nav { --app-tab-accent: var(--freshflix-b
 .filter-select-control select:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .filter-select-control svg { position: absolute; right: .7rem; top: 50%; width: 1rem; height: 1rem; transform: translateY(-50%); pointer-events: none; opacity: .7; }
 
-/* Text brand with a pulsing live dot (Fresh TV and Fresh Radio top bars). */
-.live-brand { display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap; font-weight: 900; letter-spacing: .06em; line-height: 1; color: var(--foreground); }
-.live-brand__name { font-size: 1.25rem; }
+/* Text brand with a pulsing live dot (Fresh TV and Fresh Radio top bars).
+   Lettered like the Library sign: the Caveat handwriting font at the shared sign sizes. */
+.live-brand { display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap; font-family: var(--font-handwriting); font-weight: 700; letter-spacing: var(--sign-title-spacing); font-size: var(--sign-title-size); line-height: 1; color: var(--foreground); }
+.live-brand__name { font-size: 1em; }
 .live-brand__dot { position: relative; flex: 0 0 10px; width: 10px; height: 10px; border-radius: 50%; background: var(--app-live-indicator); animation: app-live-pulse 1.5s ease-in-out infinite; box-shadow: 0 0 0 0 var(--app-live-indicator); }
-@media (max-width: 380px) { .live-brand__name { font-size: 1.05rem; } }
 @media (prefers-reduced-motion: reduce) { .live-brand__dot { animation: none; } }
+
+/* Append-point feedback shared by scrolling catalogs. */
+.feed-loading { display:flex; align-items:center; justify-content:center; gap:.75rem; min-height:4.5rem; margin-top:1rem; padding:1rem; color:var(--foreground); background:var(--card); border:1px solid var(--border); border-radius:.75rem; font-size:.9rem; }
+.feed-loading svg { color:var(--primary); }
+:root { --movie-download:oklch(.48 .12 160); --movie-download-hover:oklch(.42 .11 160); --movie-download-foreground:oklch(1 0 0); }
+.movie-download-button { background:var(--movie-download); color:var(--movie-download-foreground); }
+.movie-download-button:hover { background:var(--movie-download-hover); }
+.movie-download-button:focus-visible { outline:2px solid var(--movie-download); outline-offset:3px; }
+
+/* Reference-inspired count cards retain their own high-contrast surface in both themes. */
+:root { --stats-surface:oklch(.255 .012 270); --stats-foreground:oklch(.985 0 0); --stats-label:oklch(.8 .006 270); --stats-accent:oklch(.8 .19 158); }
+.platform-stats { margin:28px auto 36px; padding-inline:20px; max-width:1060px; }
+.platform-stats-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:0; padding:0; list-style:none; }
+.platform-stat { display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:0; min-height:162px; height:100%; padding:24px 12px 20px; border-radius:8px; border-bottom:6px solid var(--stats-accent); background:var(--stats-surface); color:var(--stats-foreground); text-decoration:none; transition:background-color 160ms ease,transform 160ms ease; }
+.platform-stat:hover { background:color-mix(in oklab,var(--stats-surface) 88%,var(--stats-accent)); transform:translateY(-2px); }
+.platform-stat:focus-visible { outline:3px solid var(--stats-accent); outline-offset:3px; }
+.platform-stat-icon { width:28px; height:28px; color:var(--stats-accent); margin-bottom:16px; }
+.platform-stat-label { order:2; color:var(--stats-label); font-size:12px; font-weight:600; text-align:center; line-height:1.4; }
+.platform-stat-value { max-width:100%; margin:0 0 5px; font-size:28px; line-height:1.15; font-weight:800; letter-spacing:-.035em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+@media(max-width:480px) { .platform-stats { padding-inline:12px; margin-block:22px 28px; } .platform-stats-grid { gap:8px; } .platform-stat { min-height:136px; padding:18px 5px 14px; border-bottom-width:5px; } .platform-stat-value { font-size:clamp(16px,5vw,20px); } .platform-stat-label { font-size:10px; } .platform-stat-icon { width:24px; height:24px; margin-bottom:12px; } }

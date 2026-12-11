@@ -9,6 +9,7 @@ import { getCategoryBySlug, getSuggestedCategories } from "@/lib/freshflix/categ
 import { dedupeAppend, mediaKey } from "@/lib/freshflix/media-browsing";
 import { LandscapeCard } from "@/components/freshflix/LandscapeCard";
 import { FeedStatus, GridSkeleton, LoadMoreButton, LoadMoreError, useEmptyStreak, useScrollSentinel } from "@/components/freshflix/HomeInfiniteGrid";
+import { FeedLoading } from "@/components/feed-loading";
 import { AdSenseBanner } from "@/components/freshflix/AdSenseBanner";
 import { jsonLd } from "@/lib/freshflix/seo";
 import { canAutoLoadPage, categoryQuery, ensureCategoryDepth, validateFeedSearch } from "@/lib/freshflix/feed";
@@ -141,6 +142,7 @@ function CategoryPage() {
           ))}
           {isFetchingNextPage && <GridSkeleton count={8} />}
         </div>
+        {isFetchingNextPage && <FeedLoading />}
         {isFetchNextPageError && <LoadMoreError onRetry={() => void fetchNextPage()} />}
         {!isFetchNextPageError && hasNextPage && !finished && !autoLoad && (
           <LoadMoreButton loading={isFetchingNextPage} onClick={() => void fetchNextPage()} />
@@ -217,6 +219,7 @@ function ContinuationSection({
         ))}
         {(isPending || isFetchingNextPage) && <GridSkeleton count={8} />}
       </div>
+      {(isPending || isFetchingNextPage) && <FeedLoading />}
       {!isPending && !isError && items.length === 0 && (
         <p className="text-sm text-muted-foreground">No titles here yet.</p>
       )}

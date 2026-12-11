@@ -39,7 +39,7 @@ describe('Live TV carousel rotation', () => {
     vi.useFakeTimers(); motion(false);
     render(<LiveTvCarousel />);
     fireEvent.click(screen.getByRole('button', { name: 'Go to TV West' }));
-    expect(carousel.api.scrollTo).toHaveBeenCalledWith(1);
+    expect(carousel.api.scrollTo).toHaveBeenCalledWith(2);
     act(() => vi.advanceTimersByTime(14000));
     expect(carousel.api.scrollNext).not.toHaveBeenCalled();
   });

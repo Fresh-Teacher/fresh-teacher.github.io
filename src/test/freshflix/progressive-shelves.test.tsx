@@ -9,6 +9,25 @@ vi.mock("@/components/freshflix/LandscapeCard", () => ({ LandscapeRow: ({ title 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.clearAllMocks(); });
 
 describe("Progressive homepage data", () => {
+  it("keeps append loading visible until the movie request finishes", async () => {
+    let intersect: IntersectionObserverCallback | undefined;
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(callback: IntersectionObserverCallback) { intersect = callback; }
+      observe() {}
+      disconnect() {}
+    });
+    let finish: ((value: { rows: [] }) => void) | undefined;
+    mocks.getMore.mockImplementation(() => new Promise(resolve => { finish = resolve; }));
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(<QueryClientProvider client={client}><ProgressiveShelves initialRows={[]} heroes={[]} /></QueryClientProvider>);
+    act(() => {
+      if (!intersect) throw new Error("Missing scroll observer");
+      intersect([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver);
+    });
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Loading more movies…"));
+    await act(async () => { finish?.({ rows: [] }); });
+    await waitFor(() => expect(screen.queryByRole("status")).not.toBeInTheDocument());
+  });
   it("defers the extra request until scrolling through initial rows, then reveals two shelves at a time", async () => {
     let intersect: IntersectionObserverCallback | undefined;
     vi.stubGlobal("IntersectionObserver", class {

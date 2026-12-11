@@ -1,32 +1,44 @@
-import { useEffect, useRef, useState } from 'react';
+import { PlayerPictureInPicture, VideoPresentationBridge } from './PlayerPictureInPicture';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { isHLSProvider, isVideoProvider, MediaPlayer, MediaProvider, type MediaPlayerInstance } from '@vidstack/react';
 import type { LiveTvChannel } from '@/lib/freshflix/live-tv';
 import { VideoLoader } from './VideoLoader';
 import { PlayerGestures } from './PlayerGestures';
 import { LiveTvControls } from './LiveTvControls';
-import { dockOnLeave, rememberHref } from '@/lib/freshflix/video-dock';
+import { PersistentVideoSlot } from './PersistentVideoSlot';
+import { MiniVideoControls } from './MiniVideoControls';
+import { VideoMediaSession, VideoPauseListener, useVideoAutoPlay } from './VideoMediaSession';
 import type { ReactNode } from 'react';
+import { useDataSaver } from '@/hooks/use-data-saver';
+import { dataSaverLevelCap } from '@/lib/freshflix/data-saver';
 
-export default function LiveTvPlayer({ channel, onError, onChannelChange, mini = false, overlay }: { channel: LiveTvChannel; onError: () => void; onChannelChange?: (id: string) => void; mini?: boolean; overlay?: ReactNode }) {
-  const playing = useRef(false);
-  useEffect(() => {
-    if (mini) return;
-    const path = rememberHref();
-    return () => dockOnLeave(path, playing.current, (href, p) => ({ kind: 'live', channel, href, path: p }));
-  }, [channel.id]);
+type HlsLike = { levels: { height?: number }[]; autoLevelCapping: number; on: (event: string, cb: () => void) => void };
+
+type LivePlayerProps = { channel: LiveTvChannel; onError: () => void; onChannelChange?: (id: string) => void; mini?: boolean; overlay?: ReactNode };
+export default function LiveTvPlayer(props: LivePlayerProps) {
+  return <PersistentVideoSlot selection={{ ...props, kind: 'live' }} />;
+}
+export function LiveTvPlayback({ channel, onError, onChannelChange, mini = false, overlay }: LivePlayerProps) {
+  const autoPlay = useVideoAutoPlay(channel.id);
+  const source = useMemo(() => ({ src: channel.streamUrl, type: 'application/x-mpegurl' as const }), [channel.streamUrl]);
   const [loading, setLoading] = useState(true);
   const [restart, setRestart] = useState(0);
   const player = useRef<MediaPlayerInstance>(null);
   const retries = useRef(0);
   const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const failed = useRef(false);
+  const saver = useDataSaver();
+  const saverRef = useRef(saver);
+  const hls = useRef<HlsLike | null>(null);
+  useEffect(() => { saverRef.current = saver; if (hls.current) hls.current.autoLevelCapping = dataSaverLevelCap(hls.current.levels, saver); }, [saver]);
   const errorCallback = useRef(onError);
   useEffect(() => { errorCallback.current = onError; }, [onError]);
   useEffect(() => {
     failed.current = false;
     retries.current = 0;
+    retryTimer.current = null;
     setLoading(true);
-    return () => { if (retryTimer.current !== null) clearTimeout(retryTimer.current); };
+    return () => { if (retryTimer.current !== null) clearTimeout(retryTimer.current); retryTimer.current = null; };
   }, [channel.id]);
 
   const handleError = () => {
@@ -54,33 +66,36 @@ export default function LiveTvPlayer({ channel, onError, onChannelChange, mini =
 
   return (
     <MediaPlayer
-      key={`${channel.id}-${restart}`}
+      key={restart}
       ref={player}
       className="freshflix-player live-tv-player relative h-full w-full"
       title={`${channel.name} live`}
-      src={{ src: channel.streamUrl, type: 'application/x-mpegurl' }}
+      src={source}
       viewType="video"
       streamType="live"
-      autoPlay
+      autoPlay={autoPlay}
       playsInline
       controls={false}
       load="eager"
-      preload="auto"
+      preload="metadata"
       posterLoad="custom"
       onPlaying={() => setLoading(false)}
       onWaiting={() => setLoading(true)}
-      // A blocked autoplay attempt must leave Play available, not synchronously retry
-      // inside Vidstack's failure event (which can recurse before a feed is ready).
-      onAutoPlayFail={() => setLoading(false)}
-      onPlay={() => { playing.current = true; }}
-      onPause={() => { playing.current = false; setLoading(false); }}
+      onAutoPlayFail={() => {
+        if (!autoPlay) { setLoading(false); return; }
+        const instance = player.current;
+        if (!instance) return;
+        instance.muted = true;
+        void instance.play().catch(() => setLoading(false));
+      }}
+      onPause={() => setLoading(false)}
       onError={handleError}
       onProviderChange={provider => {
         if (isVideoProvider(provider)) provider.video.setAttribute('autopictureinpicture', '');
         if (!isHLSProvider(provider)) return;
         provider.library = () => import('hls.js');
         provider.config = {
-          startLevel: -1,
+          startLevel: saverRef.current ? 0 : -1,
           abrEwmaDefaultEstimate: 500000,
           capLevelToPlayerSize: true,
           maxBufferLength: 20,
@@ -88,12 +103,21 @@ export default function LiveTvPlayer({ channel, onError, onChannelChange, mini =
           liveSyncDurationCount: 3,
           liveMaxLatencyDurationCount: 6,
         };
+        provider.onInstance(instance => {
+          const live = instance as unknown as HlsLike;
+          hls.current = live;
+          live.on('hlsManifestParsed', () => { live.autoLevelCapping = dataSaverLevelCap(live.levels, saverRef.current); });
+        });
       }}
     >
       <MediaProvider />
+      <VideoPresentationBridge />
+      <VideoPauseListener />
+      <VideoMediaSession title={`${channel.name} live`} live />
       <PlayerGestures />
       <VideoLoader loading={loading} />
-      {mini ? overlay : <LiveTvControls channel={channel} {...(onChannelChange ? { onChannelChange } : {})} />}
+      {mini ? <MiniVideoControls live /> : <LiveTvControls channel={channel} {...(onChannelChange ? { onChannelChange } : {})} />}
+      {overlay}
     </MediaPlayer>
   );
 }

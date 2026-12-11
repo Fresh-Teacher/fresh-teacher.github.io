@@ -2,6 +2,7 @@ import { memo, useEffect, useRef, useState, type RefObject } from 'react';
 import { Menu, Search } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
+import { BrandSlogan } from '@/components/shared/brand-slogan';
 import { ThemeToggle } from './theme-toggle';
 import { QuickSearch } from './quick-search';
 import { preloadLibrarySearch } from '@/lib/library-search';
@@ -45,7 +46,7 @@ export const AppBar = memo(function AppBar({ triggerRef, menuExpanded, installOp
   }, []);
   return <><header className="library-appbar">
     <Button ref={triggerRef} variant="source" size="source" className="library-icon-control" aria-label="Toggle class menu" aria-controls="library-navigation" aria-expanded={menuExpanded} onClick={onToggleMenu} title="Class menu"><Menu /></Button>
-    <Button asChild variant="source" size="source" className="library-brand"><Link to="/"><span>FRESH TEACHER'S LIBRARY</span><span className="library-brand-caption" aria-label="Since COVID-19"><span aria-hidden="true">Since C<span className="library-brand-virus">🦠</span>VID-19</span></span></Link></Button>
+    <Button asChild variant="source" size="source" className="library-brand"><Link to="/"><span>FRESH TEACHER'S LIBRARY</span><BrandSlogan className="library-brand-caption" /></Link></Button>
     <div className="library-appbar-actions">
       <Button ref={searchTrigger} variant="source" size="source" className="library-icon-control library-search-control" aria-label="Search the library" aria-haspopup="dialog" aria-expanded={searchOpen} title={`Search the library (${shortcut})`} onPointerEnter={warmSearch} onFocus={warmSearch} onClick={() => { warmSearch(); onCloseInstall(); setSearchOpen(true); }}><Search /><kbd className="library-search-shortcut" aria-hidden="true">{shortcut}</kbd></Button>
       <ThemeToggle />

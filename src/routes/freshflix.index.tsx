@@ -1,6 +1,6 @@
 import { freshflixHead, freshflixHomeSchema, FRESHFLIX_TITLE, FRESHFLIX_DESCRIPTION } from "@/lib/freshflix/page-meta";
 import { jsonLd } from "@/lib/freshflix/seo";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, linkOptions } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { homeQuery } from "@/lib/freshflix/home-query";
@@ -9,9 +9,17 @@ import { validateFeedSearch } from "@/lib/freshflix/feed";
 import { featuredSlides, homeRows } from "@/lib/freshflix/media-browsing";
 import { LandscapeRow } from "@/components/freshflix/LandscapeCard";
 import { VjFilterBar } from "@/components/freshflix/HomeInfiniteGrid";
-import { LiveTvShelf } from "@/components/freshflix/LiveTvCard";
+import { LiveTvGroupShelf, LiveTvShelf } from "@/components/freshflix/LiveTvCard";
 import { LiveTvCarousel } from "@/components/freshflix/LiveTvCarousel";
-import { heroLiveTvChannels } from "@/lib/freshflix/live-tv";
+import { heroLiveTvChannels, liveTvShelfGroups, liveTvCountryCounts } from "@/lib/freshflix/live-tv";
+import { PlatformStats, tvStatIcons, type PlatformStat } from '@/components/PlatformStats';
+import catalogSummary from '@/data/freshflix/catalog-summary.json';
+
+const televisionStats: readonly PlatformStat[] = [
+  { label: 'Live TV Channels', value: [...liveTvCountryCounts.values()].reduce((sum, count) => sum + count, 0), icon: tvStatIcons.channels, link: linkOptions({ to: '/freshflix/live', search: { country: 'all' } }) },
+  { label: 'Countries Covered', value: liveTvCountryCounts.size, icon: tvStatIcons.countries, link: linkOptions({ to: '/freshflix/live', search: { country: 'all' } }) },
+  { label: 'Luganda Movies', value: catalogSummary.translatedTotal, icon: tvStatIcons.movies, link: linkOptions({ to: '/freshflix/category/$slug', params: { slug: 'luganda-translated' }, search: { page: 1 } }) },
+];
 
 export const Route = createFileRoute("/freshflix/")({
   staticData: { sitemap: true },
@@ -61,13 +69,25 @@ function Home() {
   }, [data.rows]);
   const rows = useMemo(() => homeRows(data.rows, heroes), [data.rows, heroes]);
   const lugandaRow = rows.find((r) => r.title === "Luganda Translated");
+  // Alternate genre and continent shelves so both kinds show while scrolling.
+  const tvShelves = useMemo(() => {
+    const { genres, continents } = liveTvShelfGroups();
+    const mixed = [];
+    for (let i = 0; i < Math.max(genres.length, continents.length); i++) {
+      const g = genres[i]; const c = continents[i];
+      if (g) mixed.push(<LiveTvGroupShelf key={g.id} group={g} />);
+      if (c) mixed.push(<LiveTvGroupShelf key={c.id} group={c} />);
+    }
+    return mixed;
+  }, []);
   return (
     <div className="pb-20 pt-16">
       <LiveTvCarousel />
+      <PlatformStats name="Fresh TV" stats={televisionStats} />
+      <LiveTvShelf />
       {lugandaRow && <LandscapeRow title={lugandaRow.title} items={lugandaRow.items} priority />}
       <VjFilterBar vjs={data.vjs} />
-      <LiveTvShelf />
-      <ProgressiveShelves initialRows={first.rows} heroes={heroes} />
+      <ProgressiveShelves initialRows={first.rows} heroes={heroes} interleave={tvShelves} />
     </div>
   );
 }

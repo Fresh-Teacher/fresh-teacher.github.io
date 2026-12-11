@@ -1,41 +1,56 @@
 import { useSyncExternalStore } from "react";
-import type { LiveTvChannel } from "./live-tv";
+import type { ReactNode } from "react";
+import { getLiveTvChannel, liveTvChannels, type LiveTvChannel } from "./live-tv";
+import { stopVideoPresentation } from "./video-pip";
 
-// Video that keeps playing in a floating mini player after the viewer leaves its page.
-export type DockItem =
-  | { kind: "movie"; src: string; title: string; youtube: boolean; time: number; href: string; path: string }
-  | { kind: "live"; channel: LiveTvChannel; href: string; path: string };
-
+type PlaybackCallbacks = { onError: () => void; onSlowLoadingChange?: (slow: boolean) => void; onChannelChange?: (id: string) => void; overlay?: ReactNode };
+export type DockItem = (
+  | { kind: "movie"; src: string; title: string; youtube: boolean }
+  | { kind: "live"; channel: LiveTvChannel }
+) & { href: string; path: string; session: number; slot: HTMLElement | null; callbacks: PlaybackCallbacks };
+export type VideoSelection = (
+  | { kind: "movie"; src: string; title: string; youtube: boolean }
+  | { kind: "live"; channel: LiveTvChannel }
+) & PlaybackCallbacks;
 let item: DockItem | null = null;
+let sequence = 0;
 const listeners = new Set<() => void>();
-const emit = () => { for (const l of listeners) l(); };
-
-export const openDock = (next: DockItem) => { item = next; emit(); };
-export const closeDock = () => { if (item) { item = null; emit(); } };
+const emit = () => { for (const listener of listeners) listener(); };
 export const peekDock = () => item;
-export const updateDockTime = (time: number) => { if (item?.kind === "movie") item = { ...item, time }; };
-/** Returns the saved position for a movie returning to its page, then closes the mini player. */
-export const takeDockTime = (src: string): number | undefined => {
-  if (item?.kind !== "movie" || item.src !== src) return undefined;
-  const time = item.time;
-  closeDock();
-  return time;
-};
-/** Called when a full-size player unmounts: dock it only when the viewer navigated away mid-playback. */
-export const dockOnLeave = (startPath: string, playing: boolean, build: (href: string, path: string) => DockItem) => {
-  if (typeof window === "undefined" || !playing) return;
-  if (window.location.pathname === startPath) return;
-  openDock(build(startHref.get(startPath) ?? startPath, startPath));
-};
-const startHref = new Map<string, string>();
-export const rememberHref = () => {
-  const path = window.location.pathname;
-  startHref.set(path, path + window.location.search);
-  return path;
-};
-
+export const closeDock = () => { stopVideoPresentation(); item = null; emit(); };
+/** Root-owned channel selection works even when the guide is no longer mounted. */
+export function switchDockChannel(id: string) {
+  const channel = getLiveTvChannel(id);
+  if (item?.kind !== "live" || !channel || item.channel.id === id) return;
+  const href = `/freshflix/live?channel=${encodeURIComponent(id)}`;
+  item = { ...item, channel, href, path: "/freshflix/live", slot: null,
+    callbacks: { onError: closeDock }, session: ++sequence };
+  emit();
+}
+export function stepDockChannel(direction: number) {
+  if (item?.kind !== "live") return;
+  const index = liveTvChannels.findIndex(channel => item?.kind === "live" && channel.id === item.channel.id);
+  const next = liveTvChannels[(index + direction + liveTvChannels.length) % liveTvChannels.length];
+  if (next) switchDockChannel(next.id);
+}
+export function attachVideo(selection: VideoSelection, slot: HTMLElement, href: string, path: string) {
+  const same = item?.kind === selection.kind && (selection.kind === "movie"
+    ? item.kind === "movie" && item.src === selection.src
+    : item.kind === "live" && item.channel.id === selection.channel.id);
+  const session = same && item ? item.session : ++sequence;
+  const { onError, onSlowLoadingChange, onChannelChange, overlay, ...media } = selection;
+  item = { ...media, href, path, session, slot, callbacks: { onError,
+    ...(onSlowLoadingChange ? { onSlowLoadingChange } : {}),
+    ...(onChannelChange ? { onChannelChange } : {}), ...(overlay ? { overlay } : {}) } };
+  emit();
+  return () => {
+    if (item?.slot !== slot) return;
+    // Detach presentation only: the root-owned media instance and its buffer survive.
+    item = { ...item, slot: null, callbacks: { onError: closeDock } };
+    emit();
+  };
+}
 export const useDockItem = () => useSyncExternalStore(
-  (l) => { listeners.add(l); return () => { listeners.delete(l); }; },
-  () => item,
-  () => null,
+  listener => { listeners.add(listener); return () => { listeners.delete(listener); }; },
+  () => item, () => null,
 );

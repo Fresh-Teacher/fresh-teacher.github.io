@@ -9,7 +9,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -23,16 +23,13 @@ import { earlyTapQueueScript } from '@/lib/early-tap-queue';
 import appIcon from '@/assets/icon-192.png.asset.json';
 import appleIcon from '@/assets/apple-touch-icon.png.asset.json';
 import { adsenseBootstrap } from '@/lib/adsense';
-import { themeBootstrap } from '@/lib/theme';
+import { themeBootstrap, syncSectionTheme } from '@/lib/theme';
 import { RouteProgressBar } from '@/components/route-progress-bar';
 import { AppBottomNav, appSection } from '@/components/app-bottom-nav';
 import { useLocation } from '@tanstack/react-router';
 import { appIdentities } from '@/lib/pwa-identity';
 import { MusicPlayerProvider, GlobalMusicPlayer } from '@/components/music/MusicPlayerProvider';
 import { FloatingVideoDock } from '@/components/freshflix/FloatingVideoDock';
-
-// Entertainment (Fresh TV) keeps its own theme: dark unless the visitor chose light.
-const freshflixThemeBootstrap = `(function(){try{var p=location.pathname;if(p!=='/freshflix'&&p.indexOf('/freshflix/')!==0)return;var t=localStorage.getItem('freshflix-theme');var d=t?t==='dark':true;document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){}})();`;
 
 function NotFoundComponent() {
   return <NotFoundPage />;
@@ -126,12 +123,12 @@ function RootShell({ children }: { children: ReactNode }) {
   const importedDocument = useImportedMatches({ select: matches => matches.at(-1)?.staticData.importedDocument });
   const section = useLocation({ select: location => appSection(location.pathname) });
   const entertainment = section === 'television';
+  useLayoutEffect(() => { syncSectionTheme(section); }, [section]);
   return (
     <html lang="en" suppressHydrationWarning {...importedDocument?.html} data-app={entertainment ? 'freshflix' : section}>
       <head>
         <style href="site-import-inline" precedence="imported-inline">{"@layer imported-inline;"}</style>
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
-        <script dangerouslySetInnerHTML={{ __html: freshflixThemeBootstrap }} />
         <script dangerouslySetInnerHTML={{ __html: earlyTapQueueScript }} />
         <script dangerouslySetInnerHTML={{ __html: staleChunkReloadScript }} />
         <script dangerouslySetInnerHTML={{ __html: adsenseBootstrap }} />
@@ -143,9 +140,11 @@ function RootShell({ children }: { children: ReactNode }) {
           <link rel="icon" type="image/png" href="/freshflix/icon-192.png" sizes="192x192" />
           <link rel="apple-touch-icon" href="/freshflix/icon-180.png" sizes="180x180" />
         </> : <>
-          {/* Icon font only for the library; Fresh TV uses inline icons and skips the render-blocking CDN CSS. */}
-          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/v4-shims.min.css" />
+          {/* Imported Library pages still use these icons; Radio does not. */}
+          {section === 'library' && <>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/v4-shims.min.css" />
+          </>}
           <link rel="icon" href={`${CATALOG_REPO_RAW}/public/favicon.ico`} sizes="16x16 32x32 48x48" />
           <link rel="icon" href={`${CATALOG_REPO_RAW}/public/favicon-48x48.png`} type="image/png" sizes="48x48" />
           <link rel="icon" href={`${CATALOG_REPO_RAW}/public/favicon-96x96.png`} type="image/png" sizes="96x96" />
@@ -165,6 +164,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const section = useLocation({ select: location => appSection(location.pathname) });
   const entertainment = section === 'television';
+  useLayoutEffect(() => { syncSectionTheme(section); }, [section]);
 
   return (
     <QueryClientProvider client={queryClient}>

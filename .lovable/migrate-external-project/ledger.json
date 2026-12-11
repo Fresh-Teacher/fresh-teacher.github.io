@@ -1,48 +1,62 @@
 {
-  "source": "https://github.com/Fresh-Teacher/class-compass-library",
-  "revision": "be7064e",
+  "source": "https://github.com/Fresh-Teacher/remix-of-remix-of-remix-of-remix-of-remix-of-class-compass-library",
+  "commit": "43c6e16",
   "capabilities": [
     {
-      "capability": "Application code and catalogs",
-      "source": "class-compass-library",
-      "outcome": "import",
-      "status": "in_progress",
-      "next_action": "Import changed app files"
+      "capability": "code",
+      "source": "Repository main commit 43c6e16",
+      "outcome": "Import all application routes and existing design",
+      "status": "verified",
+      "next_action": "None for code import; original public content sources retained."
     },
     {
-      "capability": "Live TV and radio streams",
-      "source": "class-compass-library",
-      "outcome": "preserve",
-      "status": "in_progress",
-      "next_action": "Test browsing and playback states; availability belongs to broadcasters"
+      "capability": "catalog records",
+      "source": "Bundled library and music catalogs",
+      "outcome": "Preserve bundled catalogs and external content sources",
+      "status": "verified",
+      "next_action": "None for code import; original public content sources retained."
     },
     {
-      "capability": "Floating music and video playback",
-      "source": "class-compass-library",
-      "outcome": "import",
-      "status": "in_progress",
-      "next_action": "Test dock and cross-section navigation"
+      "capability": "external asset bytes",
+      "source": "629 asset pointers and bundled public assets",
+      "outcome": "Preserve public assets; transfer 8 project-specific pointers",
+      "status": "verified",
+      "next_action": "None for code import; original public content sources retained."
     },
     {
-      "capability": "GitHub Pages publishing",
-      "source": "class-compass-library",
-      "outcome": "preserve",
-      "status": "in_progress",
-      "next_action": "Merge entry paths and verify publishing regression tests"
-    },
-    {
-      "capability": "Database and authentication",
-      "source": "class-compass-library",
-      "outcome": "not_detected",
-      "status": "not_applicable",
-      "next_action": "None: bundled catalogs and public streams"
-    },
-    {
-      "capability": "Cutover",
-      "source": "class-compass-library",
-      "outcome": "manual",
+      "capability": "external providers",
+      "source": "TMDB and public media sources",
+      "outcome": "Preserve; TMDB credential verification pending",
       "status": "pending",
-      "next_action": "Sync review PR, merge, then deploy GitHub Pages"
+      "next_action": "TMDB_API_KEY must be supplied securely; movie metadata calls and third-party audio/video playback remain unverified."
+    },
+    {
+      "capability": "public endpoints",
+      "source": "/api/public/movie-data and /sitemap.xml",
+      "outcome": "Preserve endpoint behavior",
+      "status": "partially_verified",
+      "next_action": "Sitemap and invalid public movie request verified; live TMDB response waits on TMDB_API_KEY."
+    },
+    {
+      "capability": "auth identities",
+      "source": "No account authentication call sites or database schema detected",
+      "outcome": "No account migration detected",
+      "status": "not_applicable",
+      "next_action": "No source account system or database detected; source browser-only preferences retained."
+    },
+    {
+      "capability": "cutover",
+      "source": "Existing source canonical address and external callers",
+      "outcome": "New published address not yet available",
+      "status": "pending",
+      "next_action": "Publish to obtain the final address, then update canonical address and external movie-data callers if moving them."
+    },
+    {
+      "capability": "verification",
+      "source": "Source tests and browser checks",
+      "outcome": "Build OK; 93 test files passed (549 tests, 4 skipped); desktop and phone entrance, shelves, class navigation, search, radio home/search, TV home/filter, sitemap, public validation and transferred asset exercised.",
+      "status": "partially_verified",
+      "next_action": "External playback and credential-backed TMDB remain unverified; one preview screenshot-related caret hydration warning was observed."
     }
   ]
 }

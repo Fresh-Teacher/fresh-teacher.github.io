@@ -1,0 +1,23 @@
+.persistent-video-frame { --media-background: oklch(0.12 0 0); --media-foreground: oklch(0.99 0 0); color-scheme: dark; position: fixed; margin: 0; padding: 0; border: 0; background: var(--media-background) !important; color: var(--media-foreground) !important; font-family: var(--font-sans); }
+.persistent-video-full { z-index: 35; overflow: hidden; }
+.persistent-video-floating { inset: auto; left: 8px; bottom: calc(var(--app-bottom-nav-height, 70px) + 12px); width: min(180px, calc(100vw - 24px)); z-index: 2147483647; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 32px color-mix(in oklab, var(--media-background) 50%, transparent); }
+.persistent-video-floating::backdrop { display: none; }
+.persistent-video-frame .persistent-video-header { --video-dock-header: color-mix(in oklab, var(--media-foreground) 12%, var(--media-background)); display: flex; align-items: center; justify-content: space-between; gap: 2px; padding: 4px 6px; cursor: grab; touch-action: none; background: var(--video-dock-header) !important; color: var(--media-foreground) !important; }
+.persistent-video-header[hidden] { display: none; }
+.persistent-video-frame .persistent-video-header p { min-width: 0; flex: 1; margin: 0; font-size: 13px; line-height: 18px; color: var(--media-foreground) !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.persistent-video-header > div { display: flex; flex-shrink: 0; }
+.persistent-video-frame .persistent-video-header button { appearance: none; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; border: 0; cursor: pointer; width: 28px; height: 28px; padding: 5px; color: var(--media-foreground) !important; background: transparent !important; }
+.persistent-video-header button svg { width: 18px; height: 18px; }
+.persistent-video-content { width: 100%; height: 100%; }
+.persistent-video-floating .persistent-video-content { height: auto; aspect-ratio: 16 / 9; }
+.mini-video-controls { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; padding: 2px 4px; background: color-mix(in oklab, var(--media-background) 65%, transparent); }
+.persistent-video-frame .mini-video-control { display: grid; place-items: center; width: 28px; height: 28px; padding: 4px; background: transparent !important; border: 0; color: var(--media-foreground) !important; }
+.mini-video-control svg { width: 20px; height: 20px; }
+@media (min-width: 640px) { .persistent-video-floating { width: 260px; } }
+.persistent-video-external { position: fixed !important; inset: 0 !important; width: 100% !important; height: 100% !important; transform: none !important; border-radius: 0; display: flex; flex-direction: column; }
+.persistent-video-external .persistent-video-header { cursor: default; }
+.persistent-video-external .persistent-video-content { flex: 1; min-height: 0; height: auto; }
+.video-pip-error { position: absolute; inset: 0 0 auto; padding: 6px; font-size: 12px; background: var(--media-background); color: var(--media-foreground); }
+
+.external-video-app-controls { position: fixed; inset: auto 8px calc(var(--app-bottom-nav-height, 70px) + 12px); z-index: 2147483647; display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: var(--background); color: var(--foreground); border: 1px solid var(--border); }
+.external-video-app-controls p { flex: 1; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
