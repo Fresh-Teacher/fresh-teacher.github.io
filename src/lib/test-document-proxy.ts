@@ -5,6 +5,8 @@ export { isLibraryDownloadLink } from './library-download-links';
 // Public library files that need same-origin access for readers and downloads.
 export const PREVIEW_PROXY_HOSTS = new Set(['www.asbatdigitallibrary.org', 'asbatdigitallibrary.org', 'sharebility.b-cdn.net', 'sharebility.net', 'www.sharebility.net', 'mukalele.net', 'www.mukalele.net', 'exoticnotes.com', 'api.tutorview.net', 'teacher.ac']);
 export const PREVIEW_PROXY_PATH = '/api/public/test-document';
+// Static hosts (GitHub Pages) have no server, so they reach the proxy on the hosted app's origin.
+export const DOCUMENT_PROXY_ORIGIN = String(import.meta.env['VITE_DOCUMENT_PROXY_ORIGIN'] || import.meta.env['VITE_MOVIE_DATA_ORIGIN'] || '').replace(/\/+$/, '');
 
 export function isPreviewProxyTarget(url: string) {
   try {
@@ -28,7 +30,7 @@ export function isPreviewProxyTarget(url: string) {
 
 /** Same-origin file access; original-file links and shares keep the source address. */
 export function testDocumentPreviewUrl(url: string) {
-  return isPreviewProxyTarget(url) ? `${PREVIEW_PROXY_PATH}?url=${encodeURIComponent(url)}` : url;
+  return isPreviewProxyTarget(url) ? `${DOCUMENT_PROXY_ORIGIN}${PREVIEW_PROXY_PATH}?url=${encodeURIComponent(url)}` : url;
 }
 
 export function dispositionFilename(disposition: string | null) {
