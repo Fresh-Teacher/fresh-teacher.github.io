@@ -1,7 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { documentResponseHeaders, isPreviewProxyTarget } from "@/lib/test-document-proxy";
 
+// Public, read-only, allow-listed files: static copies of the site on other origins may read them.
+const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS', 'Access-Control-Allow-Headers': 'Range', 'Access-Control-Expose-Headers': 'Content-Disposition, Content-Length, Content-Range, Accept-Ranges, Content-Type' };
+function withCors(response: Response) {
+  const headers = new Headers(response.headers);
+  for (const [name, value] of Object.entries(CORS)) headers.set(name, value);
+  return new Response(response.body, { status: response.status, headers });
+}
+
 async function serveDocument({ request }: { request: Request }) {
+  return withCors(await proxyDocument(request));
+}
+
+async function proxyDocument(request: Request) {
         // Streams public library PDFs from allow-listed hosts only; never an open proxy.
         let target = new URL(request.url).searchParams.get("url") ?? "";
         if (!isPreviewProxyTarget(target)) return new Response("Document not allowed", { status: 400 });
@@ -44,5 +56,5 @@ async function serveDocument({ request }: { request: Request }) {
 
 export const Route = createFileRoute("/api/public/test-document")({
   staticData: { sitemap: false },
-  server: { handlers: { GET: serveDocument, HEAD: serveDocument } },
+  server: { handlers: { GET: serveDocument, HEAD: serveDocument, OPTIONS: () => new Response(null, { status: 204, headers: CORS }) } },
 });
