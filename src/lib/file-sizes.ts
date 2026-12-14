@@ -1,4 +1,5 @@
 // Fetches remote file sizes via HEAD requests and caches them per URL.
+import { testDocumentPreviewUrl } from './test-document-proxy';
 
 const cache = new Map<string, Promise<number | null>>();
 let active = 0;
@@ -11,7 +12,7 @@ async function limited<T>(task: () => Promise<T>): Promise<T> {
 export function fileSize(url: string): Promise<number | null> {
   let cached = cache.get(url);
   if (!cached) {
-    cached = limited(() => fetch(url, { method: 'HEAD' }))
+    cached = limited(() => fetch(testDocumentPreviewUrl(url), { method: 'HEAD' }))
       .then(response => {
         if (!response.ok) return null;
         const length = response.headers.get('content-length');

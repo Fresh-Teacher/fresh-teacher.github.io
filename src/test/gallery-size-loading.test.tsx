@@ -5,6 +5,7 @@ import { DocumentGallery } from '@/components/document-gallery';
 const probe = vi.hoisted(() => vi.fn(async () => 2048));
 vi.mock('@/lib/file-sizes', () => ({ fileSize: probe, formatSize: (bytes: number) => `${bytes} B` }));
 vi.mock('@tanstack/react-router', () => ({
+  useNavigate: () => vi.fn(),
   useLocation: () => ({ pathname: '/PrimaryFiveMTCPastPapers.html' }),
   Link: ({ children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => <a href="#" {...props}>{children}</a>,
 }));

@@ -2,7 +2,8 @@ import { EqualizerBars } from './EqualizerBars';
 import { cloneElement, isValidElement, useEffect, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import { Link } from '@tanstack/react-router';
 import { useQueryClient } from '@tanstack/react-query';
-import { ArrowDown, ArrowRight, ChevronLeft, ChevronRight, LoaderCircle, Pause, Play, Shuffle } from 'lucide-react';
+import { ArrowDown, ArrowRight, LoaderCircle, Pause, Play, Shuffle } from 'lucide-react';
+import { ScrollableShelf } from '@/components/ScrollableShelf';
 import { Button } from '@/components/ui/button';
 import { Artwork, SongArtwork, SongCard, TrackRow } from './CatalogUI';
 import { DownloadButton } from './DownloadButton';
@@ -11,9 +12,7 @@ import { discoveryOptions, uniqueTracks, type HomeCollection } from '@/lib/music
 import type { MusicTrack } from '@/lib/music/types';
 
 export function HomeShelf({ title, eyebrow, children, artist = false, seeAll }: { title: string; eyebrow?: string; children: ReactNode; artist?: boolean; seeAll?: ReactNode }) {
-  const rail = useRef<HTMLDivElement>(null);
-  const scroll = (direction: number) => rail.current?.scrollBy({ left: direction * rail.current.clientWidth * .8, behavior: 'smooth' });
-  return <section className="home-section"><div className="home-section-heading"><div>{eyebrow && <p className="home-eyebrow">{eyebrow}</p>}<h2>{isValidElement(seeAll) ? cloneElement(seeAll as ReactElement<{ className?: string; children?: ReactNode }>, { className: 'home-title-link', children: title }) : title}</h2></div><div className="home-shelf-controls">{seeAll}<Button variant="ghost" size="icon" aria-label={`Previous ${title}`} onClick={() => scroll(-1)}><ChevronLeft /></Button><Button variant="ghost" size="icon" aria-label={`More ${title}`} onClick={() => scroll(1)}><ChevronRight /></Button></div></div><div ref={rail} className={`music-shelf home-rail ${artist ? 'home-artist-rail' : ''}`}>{children}</div></section>;
+  return <section className="home-section"><div className="home-section-heading"><div>{eyebrow && <p className="home-eyebrow">{eyebrow}</p>}<h2>{isValidElement(seeAll) ? cloneElement(seeAll as ReactElement<{ className?: string; children?: ReactNode }>, { className: 'home-title-link', children: title }) : title}</h2></div>{seeAll}</div><ScrollableShelf title={title} className={`music-shelf home-rail ${artist ? 'home-artist-rail' : ''}`}>{children}</ScrollableShelf></section>;
 }
 
 export function QuickPick({ track, queue }: { track: MusicTrack; queue: MusicTrack[] }) {

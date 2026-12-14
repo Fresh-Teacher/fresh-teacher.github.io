@@ -14,6 +14,8 @@ import { LiveTvCarousel } from "@/components/freshflix/LiveTvCarousel";
 import { heroLiveTvChannels, liveTvShelfGroups, liveTvCountryCounts } from "@/lib/freshflix/live-tv";
 import { PlatformStats, tvStatIcons, type PlatformStat } from '@/components/PlatformStats';
 import catalogSummary from '@/data/freshflix/catalog-summary.json';
+import { EducationShelf } from '@/components/freshflix/EducationShelf';
+import { educationShelfGroups, findEducationGroup, interleaveEducation } from '@/lib/freshflix/educational-videos';
 
 const televisionStats: readonly PlatformStat[] = [
   { label: 'Live TV Channels', value: [...liveTvCountryCounts.values()].reduce((sum, count) => sum + count, 0), icon: tvStatIcons.channels, link: linkOptions({ to: '/freshflix/live', search: { country: 'all' } }) },
@@ -69,6 +71,7 @@ function Home() {
   }, [data.rows]);
   const rows = useMemo(() => homeRows(data.rows, heroes), [data.rows, heroes]);
   const lugandaRow = rows.find((r) => r.title === "Luganda Translated");
+  const education = findEducationGroup('all');
   // Alternate genre and continent shelves so both kinds show while scrolling.
   const tvShelves = useMemo(() => {
     const { genres, continents } = liveTvShelfGroups();
@@ -78,13 +81,14 @@ function Home() {
       if (g) mixed.push(<LiveTvGroupShelf key={g.id} group={g} />);
       if (c) mixed.push(<LiveTvGroupShelf key={c.id} group={c} />);
     }
-    return mixed;
+    return interleaveEducation(mixed, educationShelfGroups.map(group => <EducationShelf key={`education-${group.slug}`} group={group} />));
   }, []);
   return (
     <div className="pb-20 pt-16">
       <LiveTvCarousel />
       <PlatformStats name="Fresh TV" stats={televisionStats} />
       <LiveTvShelf />
+      {education && <EducationShelf group={education} />}
       {lugandaRow && <LandscapeRow title={lugandaRow.title} items={lugandaRow.items} priority />}
       <VjFilterBar vjs={data.vjs} />
       <ProgressiveShelves initialRows={first.rows} heroes={heroes} interleave={tvShelves} />

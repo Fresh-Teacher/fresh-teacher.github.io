@@ -87,14 +87,14 @@ describe('Shared class navigation', () => {
     expect(screen.getByRole('button', { name: 'Nursery Section' })).toHaveAttribute('aria-expanded', 'false');
   });
 
-  it('collapses and reopens the desktop class menu', () => {
+  it('starts with the desktop class menu closed and toggles it', () => {
     render(<LibraryShell>Page content</LibraryShell>);
     const toggle = screen.getByRole('button', { name: 'Toggle class menu' });
-    expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    fireEvent.click(toggle);
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
     fireEvent.click(toggle);
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('closes the phone menu on Escape and returns focus to its toggle', () => {

@@ -22,7 +22,22 @@ vi.mock('@/components/navigation/nav-tree', async importOriginal => {
   };
 });
 
-afterEach(() => { cleanup(); treeRender.mockClear(); });
+afterEach(() => { cleanup(); treeRender.mockClear(); vi.restoreAllMocks(); });
+
+it.each([false, true])('keeps the menu closed until requested (mobile: %s)', (mobile) => {
+  vi.spyOn(window, 'matchMedia').mockImplementation(query => ({
+    matches: mobile, media: query, onchange: null,
+    addListener: vi.fn(), removeListener: vi.fn(), addEventListener: vi.fn(), removeEventListener: vi.fn(), dispatchEvent: vi.fn(),
+  }));
+  const view = render(<LibraryShell>Library page</LibraryShell>);
+  const trigger = screen.getByRole('button', { name: 'Toggle class menu' });
+  expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  expect(view.container.querySelector('.library-shell')).toHaveClass('library-desktop-closed');
+  fireEvent.click(trigger);
+  expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  fireEvent.click(trigger);
+  expect(trigger).toHaveAttribute('aria-expanded', 'false');
+});
 
 it('does not redraw the navigation tree for theme changes, drawer visibility, or page-content updates', () => {
   const view = render(<LibraryShell>Page one</LibraryShell>);

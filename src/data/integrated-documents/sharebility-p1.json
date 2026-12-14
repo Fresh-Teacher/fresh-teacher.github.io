@@ -1,0 +1,1623 @@
+[
+  {
+    "item": {
+      "title": "SST Primary Notes",
+      "description": "Primary One — Social Studies",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/September%202025/SST%20Primary%20Notes.pdf"
+    },
+    "path": "more/p1-notes",
+    "paths": [
+      "more/p1-notes",
+      "PrimaryOneLessonNotes.html"
+    ],
+    "class": "P1",
+    "resourceType": "Lesson Notes",
+    "subject": "Social Studies"
+  },
+  {
+    "item": {
+      "title": "P.4 Religious Education NOTES FOR TERM III",
+      "description": "Primary One — Religious Education",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/September%202025/P.4%20Religious%20Education%20NOTES%20FOR%20TERM%20III.pdf"
+    },
+    "path": "more/p1-notes",
+    "paths": [
+      "more/p1-notes",
+      "PrimaryOneLessonNotes.html"
+    ],
+    "class": "P1",
+    "resourceType": "Lesson Notes",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "KAZO DISTRICT LOCAL GOVERNMENT-PRIMARY ONE LITERACY ONE NOTES TERM II",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/August%202025/sharebility%20resources/KAZO%20DISTRICT%20LOCAL%20GOVERNMENT-PRIMARY%20ONE%20%20LITERACY%20ONE%20NOTES%20TERM%20II.pdf"
+    },
+    "path": "PrimaryOneEnglishLessonNotes.html",
+    "paths": [
+      "PrimaryOneEnglishLessonNotes.html",
+      "PrimaryOneLessonNotes.html"
+    ],
+    "class": "P1",
+    "resourceType": "Lesson Notes",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "P1 COMPUTER STUDIES NOTES",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/Isaac%20Resource/COMPUTER-LESSON-NOTES-FOR-TERM-TWO-2020.pdf"
+    },
+    "path": "PrimaryOneICTLessonNotes.html",
+    "paths": [
+      "PrimaryOneICTLessonNotes.html",
+      "PrimaryOneLessonNotes.html"
+    ],
+    "class": "P1",
+    "resourceType": "Lesson Notes",
+    "subject": "ICT"
+  },
+  {
+    "item": {
+      "title": "MATHEMATICS P.1 LESSON NOTES",
+      "description": "Primary One — Mathematics",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/NITA/MATHEMATICS%20P.1%20LESSON%20NOTES.pdf"
+    },
+    "path": "PrimaryOneMTCLessonNotes.html",
+    "paths": [
+      "PrimaryOneMTCLessonNotes.html",
+      "PrimaryOneLessonNotes.html"
+    ],
+    "class": "P1",
+    "resourceType": "Lesson Notes",
+    "subject": "Mathematics"
+  },
+  {
+    "item": {
+      "title": "A LEVEL PURE MATHEMATICS NOTES.pdf",
+      "description": "Primary One — Mathematics",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/Isaac%20Resource/Alevelpure.pdf"
+    },
+    "path": "PrimaryOneMTCLessonNotes.html",
+    "paths": [
+      "PrimaryOneMTCLessonNotes.html",
+      "PrimaryOneLessonNotes.html"
+    ],
+    "class": "P1",
+    "resourceType": "Lesson Notes",
+    "subject": "Mathematics"
+  },
+  {
+    "item": {
+      "title": "SIBLA EDUCATIONAL CONSULTANCY [SEC] KAMPALA PRIMARY ONE BEGINNING OF TERM III EXAMINATION 2026 LITERACY II [READING AND WRITING]",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/Sharebility%20Resources(KP)/share/SIBLA%20EDUCATIONAL%20CONSULTANCY%20%20%5BSEC%5D%20KAMPALA%20PRIMARY%20ONE%20BEGINNING%20OF%20TERM%20III%20EXAMINATION%202026%20LITERACY%20II%20%5BREADING%20AND%20WRITING%5D.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "RAPHA EXAMINATION BOARD MID TERM III ASSESSMENT 2026 PRIMARY ONE LITERACY 2 READING",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/26oct/RAPHA%20EXAMINATION%20BOARD%20MID%20TERM%20III%20ASSESSMENT%202026%20PRIMARY%20ONE%20LITERACY%202%20READING.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "THE CRANES EXAMINATIONS BOARD EVER FORWORD BEGINNING OF TERM TWO EXAMINATIONS 2026 PRIMARY ONE RELIGIOUS EDUCATION",
+      "description": "Primary One — Religious Education",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/share%202026-2027/THE%20CRANES%20EXAMINATIONS%20BOARD%20EVER%20FORWORD%20BEGINNING%20OF%20TERM%20TWO%20EXAMIAANTIONS%202026%20PRIMARY%20ONE%20RELIGIOUS%20EDUCATION.pdf"
+    },
+    "path": "PrimaryOneREPastPapers.html",
+    "paths": [
+      "PrimaryOneREPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "Religious Education"
+  },
+  {
+    "item": {
+      "title": "THE SPECRTRUM EDUCATION CONSULTANCY MID TERM ONE EXAMINATION 2026 PRIMARY ONE ENGLISH",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/share%202026-2027/THE%20SPECRTRUM%20EDUCATION%20CONSULTANCY%20MID%20TERM%20ONE%20EXAMINATION%202026%20PRIMARY%20ONE%20ENGLISH.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "THE SPECTRUM EDUCATION CONSULTANCY MID TERM 1 EXAMINATION 2026 PRIMARY ONE LITERACY 2 [READING AND WRITING]",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/16aug/THE%20SPECTRUM%20EDUCATION%20CONSULTANCY%20MID%20TERM%201%20EXAMINATION%202026%20PRIMARY%20ONE%20LITERACY%202%20%5BREADING%20AND%20WRITING%5D.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "THE SPECTRUM EXAMINATIONS HUB EKIBUUZO EKY'AMASEKATI G'OLUSOMA OLW'OKUBIRI EKIIBINA EKISOOKA [PRIMARY ONE ] 2025",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/share%202026-2027/THE%20SPECTRUM%20EXAMINATIONS%20HUB%20EKIBUUZO%20EKY'AMASEKATI%20G'OLUSOMA%20OLW'OKUBIRI%20EKIIBINA%20EKISOOKA%20%5BPRIMARY%20ONE%20%5D%202025.pdf"
+    },
+    "path": "more/p1-past-papers",
+    "paths": [
+      "more/p1-past-papers",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "THE SPECTRUM EDUCATION CONSULTANCY MID TERM 1 EXAMINATIONS 2026 PRIMARY ONE CHRISTIAN RELIOUS EDUCATIONS",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/share%202026-2027/THE%20SPECTRUM%20EDUCATION%20CONSULTANCY%20MID%20TERM%201%20EXAMINATIONS%202026%20PRIMARY%20ONE%20CHRISTIAN%20RELIOUS%20EDUCATIONS.pdf"
+    },
+    "path": "more/p1-past-papers",
+    "paths": [
+      "more/p1-past-papers",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "THE SPECTRUM EXAMINATIONS HUB MID TERM II ASSESSMENT 2025 PRIMARY ONE ENGLISH LANGUAGE",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/share%202026-2027/THE%20SPECTRUM%20EXAMINATIONS%20HUB%20MID%20TERM%20II%20ASSESSMENT%202025%20PRIMARY%20ONE%20ENGLISH%20LANGUAGE.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "SUREKEY EDUCATION SERVICES QUALITY CHECK SET ONE PRIMARY ONE EXAMINATION 2026 LITERACY ONE",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/share%202026-2027/SUREKEY%20EDUCATION%20SERVICES%20QUALITY%20CHECK%20SET%20ONE%20PRIMARY%20ONE%20EXAMINATION%202026%20LITERACY%20ONE.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "CREATIVE EDUCATION SERVICES KAMPALA MID TERM TWO EXAMS 2026 PRIMARY ONE CLASS READING AND WRITING",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/25june/CREATIVE%20EDUCATION%20SERVICES%20KAMPALA%20MID%20TERM%20TWO%20EXAMS%202026%20PRIMARY%20ONE%20CLASS%20READING%20AND%20WRITING.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "THE SPECTRUM EDUCATION CONSULTANCY MID TERM 1 EXAMINATION 2026 PRIMARY ONE LITERACY ONE",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/25june/THE%20SSPECTRUM%20EDUCATION%20CONSULTANCY%20MID%20TERM%201%20EXAMINATION%202026%20PRIMARY%20ONE%20LITERACY%20ONE.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "E-LEARNING EXAMINATIONS CONSULT EKIGEZO EKIKOMEKKEREZA OLUSOMA OLUSOOKA LUGANDA EKIBIINA EKISSOOKA 2026",
+      "description": "Primary One — Local Language",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/16aug/E-LEARNING%20EXAMINATIONS%20CONSULT%20EKIGEZO%20EKIKOMEKKEREZA%20OLUSOMA%20OLUSOOKA%20LUGANDA%20EKIBIINA%20EKISSOOKA%202026.pdf"
+    },
+    "path": "more/p1-past-papers",
+    "paths": [
+      "more/p1-past-papers",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "Local Language"
+  },
+  {
+    "item": {
+      "title": "THE SPECTURM EXAMINATION HUB MID TERM TWO EXAMINATION PRIMARY ONE ENGLISH",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/papers%202026/THE%20SPECTURM%20EXAMINATION%20HUB%20MID%20TERM%20TWO%20EXAMINATION%20PRIMARY%20ONE%20ENGLISH%20REVISION.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "THE SPECTRUM EXAMINATIONS HUB END OF TERM III ASSESSMENT 2025 PRIMARY ONE LITERACY 1B [SOCAIL STUDIES]",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/16aug/THE%20SPECTURM%20EXAMINATION%20HUB%20MID%20TERM%20II%20ASSESSMENT%202025%20PRIMARY%20TWO%20LITERACY%20IB%20%5BSOCIAL%20STUDIES%5D.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "THE SPECTRUM EXAMINATIONS HUB END OF TERM III ASSESSMENT 2025 PRIMARY ONE LITERACY 1A [SCIENCE]",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/papers%202026/THE%20SPECTRUM%20EXAMINATIONS%20HUB%20END%20OF%20TERM%20III%20ASSESSMENT%202025%20PRIMARY%20ONE%20LITERACY%201A%20%5BSCIENCE%5D.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "THE SPECTRUM EXAMINATIONS HUB END OF TERM III ASSESSMENT 2024 PRIMARY ONE LITERACY IB [SOCIAL STUDIES]",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/papers%202026/THE%20SPECTRUM%20EXAMINATIONS%20HUB%20END%20OF%20TERM%20III%20ASSESSMENT%202024%20PRIMARY%20ONE%20LITERACY%20IB%20%5BSOCIAL%20STUDIES%5D.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "THE SPECTRUM EXAMINATION HUB 2025 END OF TERM THERE ASSESSMENT PRMARY ONE LITERACY 1A [SCIENCE]",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/papers%202026/THE%20SPECTRUM%20EXAMINATION%20HUB%202025%20END%20OF%20TERM%20THERE%20ASSESSMENT%20PRMARY%20ONE%20LITERACY%201A%20%5BSCIENCE%5D.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "THE SPECTRUM EXAMINATION HUB 2025 END OF TERM THREE ASSESSMENT PRIMARY ONE MATHEMATICS",
+      "description": "Primary One — Mathematics",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/papers%202026/THE%20SPECTRUM%20EXAMINATION%20HUB%202025%20END%20OF%20TERM%20THERE%20ASSESSMENT%20%20PRIMARY%20ONE%20MATHEMATICS.pdf"
+    },
+    "path": "PrimaryOneMTCPastPapers.html",
+    "paths": [
+      "PrimaryOneMTCPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "Mathematics"
+  },
+  {
+    "item": {
+      "title": "THE SPECTRUM EXAMINATION HUB END OF TERM III ASSESSMENT 2025PRIMARY ONE ENGLISH LANGUAGE LANGUAGE",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/papers%202026/THE%20SPECTRUM%20EXAMINATION%20HUB%20%20END%20OF%20TERM%20III%20ASSESSMENT%202025%20PRIMARY%20ONE%20ENGLISH%20LANGUAGE.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "THE PEARL EDUCATIONAL CONSULT END OF YEAR EXAMINATION 2023 PRIMARY ONE MATHEMATICS",
+      "description": "Primary One — Mathematics",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/papers%202026/THE%20PEARL%20EDUCATIONAL%20CONSULT%20END%20OF%20YEAR%20EXAMINATION%202023%20PRIMARY%20ONE%20MATHEMATICS.pdf"
+    },
+    "path": "PrimaryOneMTCPastPapers.html",
+    "paths": [
+      "PrimaryOneMTCPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "Mathematics"
+  },
+  {
+    "item": {
+      "title": "TAAND EXAMINATIONS BOARD CONTINUOUS ASSESSMENT EXAMINATION 2025 MATHEMATICS PRIMARY ONE SECOND TERM",
+      "description": "Primary One — Mathematics",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/papers%202026/TAAND%20EXAMINATIONS%20BOARD%20CONTINUOUS%20ASSESSMENT%20EXAMINATION%202025%20MATHEMATICS%20PRIMARY%20ONE%20SECOND%20TERM.pdf"
+    },
+    "path": "PrimaryOneMTCPastPapers.html",
+    "paths": [
+      "PrimaryOneMTCPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "Mathematics"
+  },
+  {
+    "item": {
+      "title": "TAAND EXAMINATIONS BOARD CONTINUOUS ASSESSMENT EXAMINATION 2025 LITERACY ONE PRIMARY ONE SECOND TERM",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/papers%202026/TAAND%20EXAMINATIONS%20BOARD%20CONTINUOUS%20ASSESSMENT%20EXAMINATION%202025%20LITERACY%20ONE%20PRIMARY%20ONE%20SECOND%20TERM.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "SMILE EXAMINATIONS BOARD END OF TERM THREE 2025 PRIMARY ONE RELIGIOUS EDUCATION",
+      "description": "Primary One — Religious Education",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/papers%202026/SMILE%20EXAMINATIONS%20BOATD%20END%20OF%20TERM%20THERE%202025%20PRIMARY%20ONE%20RELIGIOUS%20EDUCATION.pdf"
+    },
+    "path": "PrimaryOneREPastPapers.html",
+    "paths": [
+      "PrimaryOneREPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "Religious Education"
+  },
+  {
+    "item": {
+      "title": "THE SPECTRUM EXAMINATIONS HUD END OF TERM III ASSESSMENT 2025 THE SPECTRUM EXAMINATIONS HUD END OF TERM III ASSESSMENT 2025 PRIMARY ONE ENGLISH LANGUAGE",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/papers%202026/THE%20SPECTRUM%20EXAMINATIONS%20HUD%20END%20OF%20TERM%20III%20ASSESSMENT%202025%20PRIMARY%20ONE%20ENGLISH%20LANGUAGE.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "TAAND EXAMINATIONS BOARD CONTINUOUS ASSESSMENT EXAMINATION 2023 MATHEMATICS PRIMARY ONE END OF YEAR",
+      "description": "Primary One — Mathematics",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/papers%202026/TAAND%20EXAMINATIONS%20BOARD%20CONTINUOUS%20ASSESSMENT%20EXAMINATION%202023%20MATHEMATICS%20PRIMARY%20ONE%20END%20OF%20YEAR.pdf"
+    },
+    "path": "PrimaryOneMTCPastPapers.html",
+    "paths": [
+      "PrimaryOneMTCPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "Mathematics"
+  },
+  {
+    "item": {
+      "title": "SMILE EDUCATION CONSULTANCY BUSUNJU PRIMARY ONE END OF TERM III EXAMINATION 2023 LITERACY II [SCIENCE",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/papers%202026/SMILE%20EDUCATION%20CONSULTANCY%20BUSUNJU%20PRIMARY%20ONE%20END%20OF%20TERM%20III%20EXAMINATION%202023%20LITERACY%20II%20%5BSCIENCE.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "ME EDUCATIONAL CONSULT PRIMARY ONE END OF TERM ONE 2025",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/papers%202026/ME%20EDUCATIONAL%20CONSULT%20PRIMARY%20ONE%20END%20OF%20TERM%20%20ONE%202025.pdf"
+    },
+    "path": "more/p1-past-papers",
+    "paths": [
+      "more/p1-past-papers",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "BROAD EXAMINATIONS BOARD PRIMARY ONE END OF TERM THREE 2025 RELIGIOUS EDUCATION CURRICULUM]",
+      "description": "Primary One — Religious Education",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/papers%202026/BROAD%20EXAMINATIONS%20BOARD%20PRIMARY%20ONE%20END%20OF%20TERM%20THERE%202025%20RELIGIOUS%20EDUCATION%20MA%5BTHEMATIC%20CURRICULUM%5D.pdf"
+    },
+    "path": "PrimaryOneREPastPapers.html",
+    "paths": [
+      "PrimaryOneREPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "Religious Education"
+  },
+  {
+    "item": {
+      "title": "SHINE STER EXAMINATIONS BOARD END OF TERM TWO ASSESSMENT 2025 PRIMARY ONE ISLAMIC RELIGIOUS EDUCATION",
+      "description": "Primary One — Religious Education",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/papers%202026/SHINE%20STER%20EXAMINATIONS%20BOARD%20END%20OF%20TERM%20TWO%20ASSESSMENT%202025%20PRIMARY%20ONE%20%20ISLAMIC%20RELIGIOUS%20EDUCATION.pdf"
+    },
+    "path": "PrimaryOneREPastPapers.html",
+    "paths": [
+      "PrimaryOneREPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "Religious Education"
+  },
+  {
+    "item": {
+      "title": "P.1 RELIGIOUS EDUCATION MID TERM 2026 CREATIVE EDUCATIONAL SERVICES KAMPALA",
+      "description": "Primary One — Religious Education",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/April%202026/P.1%20RELIGIOUS%20EDUCATION%20MID%20TERM%202026%20CREATIVE%20EDUCATIONAL%20SERVICES%20KAMPALA.docx"
+    },
+    "path": "PrimaryOneREPastPapers.html",
+    "paths": [
+      "PrimaryOneREPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "Religious Education"
+  },
+  {
+    "item": {
+      "title": "P.1 MATHEMATICS MID TERM 2026 CREATIVE EDUCATIONAL SERVICES KAMPALA",
+      "description": "Primary One — Mathematics",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/April%202026/P.1%20MATHEMATICS%20MID%20TERM%202026%20CREATIVE%20EDUCATIONAL%20SERVICES%20KAMPALA%20.docx"
+    },
+    "path": "PrimaryOneMTCPastPapers.html",
+    "paths": [
+      "PrimaryOneMTCPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "Mathematics"
+  },
+  {
+    "item": {
+      "title": "THE SPECTRUM EXAMINATION HUB-P.1 ENGLISH LANGUAGE MID TERM EXAMINATION",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/August%202025/sharebility%20resources/THE%20SPECTRUM%20EXAMINATION%20HUB-P.1%20ENGLISH%20LANGUAGE%20MID%20TERM%20EXAMINATION.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "P.1 LITERACY 1 A TERM EXAMINATIONS 2025",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/2025%20MAY/P.1%20LIT%201%20A%20TERM%20EXAMINATIONS%202025.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "ME EDUCATIONAL CONSULT EOT 1 P.1 LITERACY 1B TERM EXAMINATIONS 2025",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/2025%20MAY/ME%20EDUCATIONAL%20CONSULT%20EOT%201%20P.1%20LITERACY%201B%20TERM%20EXAMINATIONS%202025.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "ME EDUCATION CONSULT P.1 RELIGIOUS EDUCATION EOT 1 TERM EXAMINATIONS 2025",
+      "description": "Primary One — Religious Education",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/2025%20MAY/ME%20EDUCATION%20CONSULT%20P.1%20EOT%201%20TERM%20EXAMINATIONS%202025.pdf"
+    },
+    "path": "PrimaryOneREPastPapers.html",
+    "paths": [
+      "PrimaryOneREPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "Religious Education"
+  },
+  {
+    "item": {
+      "title": "ME EDUACTION CONSULT P.1 LUGANDA EOT 1 TERM EXAMINATIONS 2025",
+      "description": "Primary One — Local Language",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/2025%20MAY/ME%20EDUACTION%20CONSULT%20LUGANDA%20P.1%20EOT%201%20TERM%20EXAMINATIONS%202025.pdf"
+    },
+    "path": "more/p1-past-papers",
+    "paths": [
+      "more/p1-past-papers",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "Local Language"
+  },
+  {
+    "item": {
+      "title": "P1 SOCIAL STUDIES MID TERM 1 2024 HILLSIDE NAALYA",
+      "description": "Primary One — Social Studies",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/aug24/HILLSIDE%20NAALYA%20P.1%20SOCIAL%20STUDIES%20-%20MID%20TERM%201%202024.pdf"
+    },
+    "path": "more/p1-past-papers",
+    "paths": [
+      "more/p1-past-papers",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "Social Studies"
+  },
+  {
+    "item": {
+      "title": "P1 SCIENCE MID TERM 1 2024 HILLSIDE NAALYA",
+      "description": "Primary One — Science",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/aug24/HILLSIDE%20NAALYA%20P.1%20SCIENCE%20%20MID%20TERM%20ONE%2C%202024.pdf"
+    },
+    "path": "more/p1-past-papers",
+    "paths": [
+      "more/p1-past-papers",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "Science"
+  },
+  {
+    "item": {
+      "title": "P1 ENGLISH MID TERM 1 2024 HILLSIDE NAALYA",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/aug24/HILLSIDE%20NAALYA%20P.1%20ENGLISH%20MID%20TERM%20I%202024.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "P1 LITERACT 2 END OF TERM 2 2024 CREATIVE EDUCATION",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/aug24/CREATIVE%20EDUCATION%20P.1%20LITERACY%20II%20EOT%20II%202024.pdf"
+    },
+    "path": "more/p1-past-papers",
+    "paths": [
+      "more/p1-past-papers",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "P1 ENGLISH END OF TERM 2 2024 ASBAT EXAMINATION",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/aug24/ASBAT%20EXAMINATION%20EOT%202%20P1%20ENGLISH%202024.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "P.1 MATHEMATICS REVISION BOOKLET.",
+      "description": "Primary One — Mathematics",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/MOCK%20S.4/P.7/P.1%20MATHEMATICS%20REVISION%20BOOKLET.pdf"
+    },
+    "path": "PrimaryOneMTCPastPapers.html",
+    "paths": [
+      "PrimaryOneMTCPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "Mathematics"
+  },
+  {
+    "item": {
+      "title": "P1 LITERACY 2 MID-TERM 2 2023 KOLFRAM EDUCATIONAL SERVICES KAMPALA.",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/Isaac%20Resource/KOLFRAM%20P1%20LIT%20II%20MIDTERM%20II%202023.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "P1 READING EXAMINATION 2023 JIM JUNIOR SCHOOL-KIBUKU",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/Isaac%20Resource/JIM%20PPS%20P.1%20READING.docx"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "P1 MATHEMATICS EXAMINATION 2023 JIM JUNIOR SCHOOL-KIBUKU",
+      "description": "Primary One — Mathematics",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/Isaac%20Resource/JIM%20PPS%20P.1%20MATH.docx"
+    },
+    "path": "PrimaryOneMTCPastPapers.html",
+    "paths": [
+      "PrimaryOneMTCPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "Mathematics"
+  },
+  {
+    "item": {
+      "title": "P1 ENGLISH EXAMINATION 2023 JIM JUNIOR SCHOOL-KIBUKU",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/Isaac%20Resource/JIM%20PPS%20P.1%20ENG.docx"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "P1 MATHEMATICS EXAMINATION 2023 JIM JUNIOR SCHOOL-KIBUKU",
+      "description": "Primary One — Mathematics",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/Isaac%20Resource/JIM%20JUNIOR%20EOT%20P%201%20MTC.docx"
+    },
+    "path": "PrimaryOneMTCPastPapers.html",
+    "paths": [
+      "PrimaryOneMTCPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "Mathematics"
+  },
+  {
+    "item": {
+      "title": "KOLFRAM EDUCATIONAL SERVICES KAMPALA END OF TERM ONE EXAMINATION 2023 ENGLISH PRIMARY ONE",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/ALL%20NELSON/NELSON%20RESOURCES%20JUNE%20-2ND/p1%20kolfram%20English%20end%20of%20term%20one%20exams%202023.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "BEGINNING OF TERM II EXAMINATION 2023 P.1 READING",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/NELSON%20RESOURCE%20UPLOADS%20%20%20JUNE/BEGINNING%20OF%20TERM%20II%20%20EXAMINATION%202023.pdf"
+    },
+    "path": "PrimaryOneEnglishPastPapers.html",
+    "paths": [
+      "PrimaryOneEnglishPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "ST APOLLO NURSERY AND PRIMARY SCHOOL P.1 ICT EXAMINATIONS",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/NITA/ST%20APOLLO%20NURSERY%20AND%20PRIMARY%20SCHOOL%20P.1%20ICT%20EXAMINATIONS.pdf"
+    },
+    "path": "PrimaryOneICTPastPapers.html",
+    "paths": [
+      "PrimaryOneICTPastPapers.html",
+      "PrimaryOneClassPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Past Papers",
+    "subject": "ICT"
+  },
+  {
+    "item": {
+      "title": "Primary English-common-mistakes and how to over came them",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/papers%202026/English-primarycommon-mistakes%20and%20how%20to%20over%20came%20them-in-english-primary.pdf"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "PRIMESCHOLARS ASSESMENT BOOK P4 SST",
+      "description": "Primary One — Social Studies",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/August%202025/PRIMESCHOLARS%20ASSESMENT%20BOOK%20P4%20%20SST.pdf"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "ITEM WRITING NURSERY AND LOWER PRIMARY HINTS",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/aug24/ITEM%20WRITTING%20HINTS.docx"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "GLOBE EDUCATIONAL KAMPALA P.1 ENGLISH 2023.",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/MOCK%20S.4/GD/GLOBE%20EDUCATIONAL%20%20KAMPALA%20%20P.1%20ENGLISH%20%202023.pdf"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "20 Reading Comprehension Passages",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/ALL%20NELSON/NELSON%20RESOURCES%20JUNE%20-2ND/Reading%20comprehension%206.pdf"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "Reading comprehension",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/ALL%20NELSON/NELSON%20RESOURCES%20JUNE%20-2ND/Reading%20comprehension%204.pdf"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "SCIENCE SCHEME OF WORK FOR PRIMARY SIX TERM.",
+      "description": "Primary One — Science",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/YOURS/WEB/SCIENCE%20SCHEME%20OF%20WORK%20FOR%20PRIMARY%20SIX%20TERM.pdf"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "P.1-PRIMARY-ONE-THEMATIC-SCHEME-OF-WORK_TEACHER",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/ALL%20NELSON/primary/P.1-PRIMARY-ONE-THEMATIC-SCHEME-OF-WORK_TEACHER.AC_.pdf"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "TOPICAL BREAK DOWN FOR LITERACY ONE P.1 SCHEME AND LESSON NOTES",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/ALL%20NELSON/primary/P.1-Lit-2-Scheme-And-Lesson-Notes.pdf"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "LITERACY II LESSON NOTES FOR P.1 TERM I OUR SCHOOLlit",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/literacy-ii-lesson-notes-for-p-1-term-i-our-school/?wpdmdl=31254"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "Literacy"
+  },
+  {
+    "item": {
+      "title": "MATHEMATICS EXAMINATIONS P.1",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/MOCK%20S.4/P.7/MATHEMATICS%20P.1.pdf"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "Mathematics"
+  },
+  {
+    "item": {
+      "title": "P.1 LEGIT ENGLISH ZOOM CLASS NOTES",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/p-1-legit-english-zoom-class-notes-2/?wpdmdl=27443"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "P.1 LITERACY 1A HOLIDAY WORK NAMAGUNGA PRIMARY BOARDING SCHOOL",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/p-1-literacy-1a-holiday-work-namagunga-primary-boarding-school/?wpdmdl=26573"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "Literacy"
+  },
+  {
+    "item": {
+      "title": "P.1 LITERACY HORMISDALLEN PRIMARY SCHOOL- KYEBANDO MID TERM II EXAMINATION, 2015",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/p-1-literacy-hormisdallen-primary-school-kyebando-mid-term-ii-examination-2015/?wpdmdl=32498"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "Literacy"
+  },
+  {
+    "item": {
+      "title": "P.1 LITERACY SELF STUDY LESSONS SET ONE 30.5.2020 CORNERSTONE JUNIOR SCHOOL MUKONO",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/p-1-literacy-self-study-lessons-set-one-30-5-2020-cornerstone-junior-school-mukono/?wpdmdl=23219"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "Literacy"
+  },
+  {
+    "item": {
+      "title": "P.1 SCHEME OF WORK FOR TERM III TRANSPORT AND COMMUNICATION",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/p-1-scheme-of-work-for-term-iii-transport-and-communication/?wpdmdl=31396"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "P.1 RELIGIOUS EDUCATION TERM I–III DISCOVERING GOD’S GIFT TO ME NOTES",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/p-1-religious-education-term-i-iii-discovering-gods-gift-to-me-notes/?wpdmdl=31327"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "Religious Education"
+  },
+  {
+    "item": {
+      "title": "P.1 SCHEME OF WORK – TERM I ON WEATHER SYLLABUS",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/p-1-scheme-of-work-term-i-on-weather-syllabus/?wpdmdl=31329"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "P.1 TOPICAL BREAKDOWN FOR TERM I 2017",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/p-1-topical-breakdown-for-term-i-2017/?wpdmdl=31399"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "P.1 SUNSET JUNIOR SCHOOL, KAWANDA END OF TERM THREE 2019 COMPUTER (ICT) EXAMS",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/p-1-sunset-junior-school-kawanda-end-of-term-three-2019-computer-ict-exams/?wpdmdl=27483"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "ICT"
+  },
+  {
+    "item": {
+      "title": "P1 ENGLISH TOPICAL QUESTIONS TERM-2",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/p1-english-topical-questions-term-2/?wpdmdl=40721"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "P1 GRAMMAR SELF STUDY LESSONS SET TWO CORNERSTONE JUNIOR SCHOOL MUKONO",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/p1-grammar-self-study-lessons-set-two-cornerstone-junior-school-mukono/?wpdmdl=23523"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "P1 HOLIDAY WORK MIREMBE JUNIOR SCHOOL",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/p1-holiday-work-mirembe-junior-school-2/?wpdmdl=23515"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "P1 HOLIDAY WORK MIREMBE JUNIOR SCHOOL",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/p1-holiday-work-mirembe-junior-school/?wpdmdl=23513"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "P1 LITERACY 1B HOLIDAY WORK NAMAGUNGA PRIMARY BOARDING SCHOOL",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/p1-literacy-1b-holiday-work-namagunga-primary-boarding-school-2/?wpdmdl=26716"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "Literacy"
+  },
+  {
+    "item": {
+      "title": "P1 LITERACY 1B HOLIDAY WORK NAMAGUNGA PRIMARY BOARDING SCHOOL",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/p1-literacy-1b-holiday-work-namagunga-primary-boarding-school-3/?wpdmdl=26758"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "Literacy"
+  },
+  {
+    "item": {
+      "title": "P1 LITERACY 1B HOLIDAY WORK NAMAGUNGA PRIMARY BOARDING SCHOOL",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/p1-literacy-1b-holiday-work-namagunga-primary-boarding-school/?wpdmdl=26708"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "Literacy"
+  },
+  {
+    "item": {
+      "title": "P1 LITERACY SELF STUDY LESSON SET TWO CORNERSTONE JUNIOR SCHOOL MUKONO",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/p1-literacy-self-study-lesson-set-two-cornerstone-junior-school-mukono/?wpdmdl=23524"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "Literacy"
+  },
+  {
+    "item": {
+      "title": "P1 MATHEMATICS SELF STUDY LESSON SET ONE CORNERSTONE JUNIOR SCHOOL MUKONO",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/p1-mathematics-self-study-lesson-set-one-cornerstone-junior-school-mukono/?wpdmdl=23525"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "Mathematics"
+  },
+  {
+    "item": {
+      "title": "P1-P7 WORKBOOK",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/Isaac%20Resource/P1%20TO%20P7%20WORK%20BOOK.pdf"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "P1 READING SELF STUDY LESSON SET ONE CORNERSTONE JUNIOR SCHOOL MUKONO",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/p1-reading-self-study-lesson-set-one-cornerstone-junior-school-mukono/?wpdmdl=23526"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "P1 READING SELF STUDY MATERIAL FOR TERM 2 2020 CORNERSTONE JUNIOR SCHOOL MUKONO",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/p1-reading-self-study-material-for-term-2-2020-cornerstone-junior-school-mukono/?wpdmdl=23527"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "P1 RELIGIOUS EDUCATIONSELF STUDY LESSON SET TWO CORNERSTONE JUNIOR SCHOOL MUKONO",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/p1-religious-educationself-study-lesson-set-two-cornerstone-junior-school-mukono/?wpdmdl=23528"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "SUCCESS INTEGRATED PRIMARY SCHOOL END OF SEPTEMBER EXAMINATION 2020 P.1 ENGLISH",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/success-integrated-primary-school-end-of-september-examination-2020-p-1-english/?wpdmdl=27459"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "SUCCESS INTEGRATED PRIMARY SCHOOL END OF SEPTEMBER EXAMINATION 2020 P.1 LITERACY 1A",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/success-integrated-primary-school-end-of-september-examination-2020-p-1-literacy-1a/?wpdmdl=27485"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "Literacy"
+  },
+  {
+    "item": {
+      "title": "SUCCESS INTEGRATED PRIMARY SCHOOL END OF SEPTEMBER EXAMINATION 2020 P.1 LITERACY 1B",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/success-integrated-primary-school-end-of-september-examination-2020-p-1-literacy-1b/?wpdmdl=27487"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "Literacy"
+  },
+  {
+    "item": {
+      "title": "SUCCESS INTEGRATED PRIMARY SCHOOL END OF SEPTEMBER EXAMINATION 2020 P.1 MATHEMATICS",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/success-integrated-primary-school-end-of-september-examination-2020-p-1-mathematics/?wpdmdl=27489"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "Mathematics"
+  },
+  {
+    "item": {
+      "title": "SUCCESS INTEGRATED PRIMARY SCHOOL END OF SEPTEMBER EXAMINATION 2020 P.1 Religious Education",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/success-integrated-primary-school-end-of-september-examination-2020-p-1-religious-education/?wpdmdl=27493"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "Religious Education"
+  },
+  {
+    "item": {
+      "title": "SUCCESS INTEGRATED PRIMARY SCHOOL END OF SEPTEMBER EXAMINATION 2020 P.1 READING",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/success-integrated-primary-school-end-of-september-examination-2020-p-1-reading/?wpdmdl=27491"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "SUNSET JUNIOR SCHOOL, KAWANDA P.1 BEGINNING OF TERM ONE 2020 COMPUTER STUDY (ICT)",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.net/download/sunset-junior-school-kawanda-p-1-beginning-of-term-one-2020-computer-study-ict/?wpdmdl=27457"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "ICT"
+  },
+  {
+    "item": {
+      "title": "UACE UNEB 2023 S6 PHYSICS THEORY PAST PAPER P1 MARKING GUIDE.pdf",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/aug24/UACE_UNEB_2023_PHYSICS_PP1_GUIDE.pdf"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "UNEB COMPUTER STUDIES P 1 2022",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/resources/FEB%20RESOURCE/UNEB%20COMPUTER%20STUDIES%20P%201%202022.pdf"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "ICT"
+  },
+  {
+    "item": {
+      "title": "UNEB Subsidiary ICT 2023 P1.pdf",
+      "description": "Primary One",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/april2024/UNEB%20Subsidiary%20ICT%202023%20P1.pdf"
+    },
+    "path": "more/p1",
+    "paths": [
+      "more/p1"
+    ],
+    "class": "P1",
+    "resourceType": null,
+    "subject": "ICT"
+  },
+  {
+    "item": {
+      "title": "P1 ENGLISH HOLIDAY PACKAGE",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/Isaac%20Resource/P1_251_1586471224.pdf"
+    },
+    "path": "more/packages-p1",
+    "paths": [
+      "more/packages-p1",
+      "PrimaryOnePackagesPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Holiday Packages",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "P1 LITERACY1 HOLIDAY PACKAGE",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/Isaac%20Resource/P1%20Literacy%20One%20%20Holiday%20Work.pdf"
+    },
+    "path": "more/packages-p1",
+    "paths": [
+      "more/packages-p1",
+      "PrimaryOnePackagesPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Holiday Packages",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "P1 LITERACY HOLIDAY PACKAGE",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/Isaac%20Resource/LITERACY.............................................P.1.pdf"
+    },
+    "path": "more/packages-p1",
+    "paths": [
+      "more/packages-p1",
+      "PrimaryOnePackagesPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Holiday Packages",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "YUDESI DAY &#038; BOARDING NURSERY &#038; PRIMARY SCHOOL P.1 SOCIAL STUDIES HOLIDAY PACKAGE 2020",
+      "description": "Primary One — Social Studies",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/NITA/YUDESI%20DAY%20&%20BOARDING%20NURSERY%20&%20PRIMARY%20SCHOOL%20P.1%20SOCIAL%20STUDIES%20HOLIDAY%20PACKAGE%202020.pdf"
+    },
+    "path": "more/packages-p1",
+    "paths": [
+      "more/packages-p1",
+      "PrimaryOnePackagesPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Holiday Packages",
+    "subject": "Social Studies"
+  },
+  {
+    "item": {
+      "title": "P.1 ENGLISH HOLIDAY PACKAGE 1.",
+      "description": "Primary One — English",
+      "price": "",
+      "pdfUrl": "https://sharebility.b-cdn.net/NITA/P.1%20HOLIDAY%20PACKAGE-1.pdf"
+    },
+    "path": "more/packages-p1",
+    "paths": [
+      "more/packages-p1",
+      "PrimaryOnePackagesPastPapers.html"
+    ],
+    "class": "P1",
+    "resourceType": "Holiday Packages",
+    "subject": "English"
+  }
+]

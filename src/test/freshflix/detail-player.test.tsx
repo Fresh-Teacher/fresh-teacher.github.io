@@ -119,7 +119,6 @@ describe("Unavailable playback", () => {
 describe("Luganda movie playback", () => {
   it("can cancel and retry a slow movie without losing the selected stream", async () => {
     render(<DetailPage d={detail({ title: "Dr. Dolittle 2", year: "2001" })} rows={[]} />);
-    await userEvent.click(screen.getByRole("button", { name: /play movie/i }));
     const video = await screen.findByTitle("Dr. Dolittle 2 (VJ Emmy)");
     fireEvent.waiting(video);
     await userEvent.click(screen.getByRole("button", { name: "Retry Playback" }));
@@ -136,7 +135,6 @@ describe("Luganda movie playback", () => {
     render(<DetailPage d={detail({ title: "Dr. Dolittle 2", year: "2001", backdrop: "https://example.com/cover.jpg" })} rows={[]} />);
     const cover = screen.getByAltText("Dr. Dolittle 2");
     fireEvent.load(cover);
-    await userEvent.click(screen.getByRole("button", { name: /play movie/i }));
     const video = await screen.findByTitle("Dr. Dolittle 2 (VJ Emmy)");
     expect(screen.getByAltText("Dr. Dolittle 2")).toBe(cover);
     fireEvent.error(video);
@@ -144,15 +142,12 @@ describe("Luganda movie playback", () => {
     await screen.findByTitle("Dr. Dolittle 2 (VJ Emmy)");
     expect(screen.getByAltText("Dr. Dolittle 2")).toBe(cover);
   });
-  it("waits for a tap before loading the selected VJ Emmy cut from a shared link", async () => {
+  it("automatically loads the selected VJ Emmy cut from a shared link", async () => {
     render(<DetailPage d={detail({ title: "Evil Dead Rise", year: "2023" })} rows={[]} selectedVj="vj-emmy" />);
-    expect(screen.queryByTitle("Evil Dead Rise (VJ Emmy)")).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: /play movie/i }));
     expect(await screen.findByTitle("Evil Dead Rise (VJ Emmy)")).toHaveAttribute("src", findLugandaStreams("Evil Dead Rise", "2023")[1]?.href);
   });
   it("retries a failed movie without reloading the page", async () => {
     render(<DetailPage d={detail({ title: "Dr. Dolittle 2", year: "2001" })} rows={[]} />);
-    await userEvent.click(screen.getByRole("button", { name: /play movie/i }));
     fireEvent.error(await screen.findByTitle("Dr. Dolittle 2 (VJ Emmy)"));
     await userEvent.click(screen.getByRole("button", { name: "Retry Playback" }));
     expect(await screen.findByTitle("Dr. Dolittle 2 (VJ Emmy)")).toHaveAttribute("src", findLugandaStreams("Dr. Dolittle 2", "2001")[0]?.href);
@@ -172,9 +167,8 @@ describe("Luganda movie playback", () => {
     expect(onVjChange).toHaveBeenCalledWith("vj-emmy");
     expect(await screen.findByTitle("Evil Dead Rise (VJ Emmy)")).toHaveAttribute("src", findLugandaStreams("Evil Dead Rise", "2023")[1]?.href);
   });
-  it("starts the selected translation directly from idle without pressing Play Movie", async () => {
+  it("switches the automatically playing translation without pressing Play Movie", async () => {
     render(<DetailPage d={detail({ title: "Evil Dead Rise", year: "2023" })} rows={[]} selectedVj="vj-emmy" />);
-    expect(screen.queryByTitle("Evil Dead Rise (VJ Emmy)")).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "VJ Junior" }));
     expect(await screen.findByTitle("Evil Dead Rise (VJ Junior)")).toHaveAttribute("src", findLugandaStreams("Evil Dead Rise", "2023")[0]?.href);
   });
@@ -185,7 +179,6 @@ describe("Luganda movie playback", () => {
     const stream = findLugandaStreams(title, year)[0];
     expect(stream?.href).toContain("https://mobifliks.info/downloadmp4.php?file=luganda/");
     render(<DetailPage d={detail({ title, year })} rows={[]} />);
-    await userEvent.click(screen.getByRole("button", { name: /play movie/i }));
     const video = await screen.findByTitle(`${title} (${vj})`);
     expect(video).toHaveAttribute("src", stream?.href);
     expect(screen.queryByRole("button", { name: "Request Movie" })).not.toBeInTheDocument();
@@ -196,7 +189,6 @@ describe("Luganda movie playback", () => {
   });
   it("offers a movie request when an existing stream fails", async () => {
     render(<DetailPage d={detail({ title: "Dr. Dolittle 2", year: "2001" })} rows={[]} />);
-    await userEvent.click(screen.getByRole("button", { name: /play movie/i }));
     fireEvent.error(await screen.findByTitle("Dr. Dolittle 2 (VJ Emmy)"));
     await userEvent.click(screen.getByRole("button", { name: "Request Movie" }));
     const url = new URL(screen.getByRole("link", { name: /WhatsApp/ }).getAttribute("href") ?? "");
@@ -207,7 +199,6 @@ describe("Luganda movie playback", () => {
 
     expect(screen.getByText(/Luganda • VJ Emmy/i)).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole("button", { name: /play movie/i }));
 
     const video = await screen.findByTitle("Dr. Dolittle 2 (VJ Emmy)");
     expect(video.tagName).toBe("VIDEO");
@@ -222,7 +213,6 @@ describe("Luganda movie playback", () => {
   it("allows switching between multiple VJs when available", async () => {
     render(<DetailPage d={detail({ title: "Evil Dead Rise", year: "2023" })} rows={[]} />);
 
-    await userEvent.click(screen.getByRole("button", { name: /play movie/i }));
     expect(await screen.findByTitle("Evil Dead Rise (VJ Junior)")).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole("button", { name: "VJ Emmy" }));

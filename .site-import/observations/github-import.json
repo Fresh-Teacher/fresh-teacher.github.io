@@ -1,0 +1,99 @@
+{
+  "source": "GitHub source archive cb263a2; no source website capture requested",
+  "checks": [
+    {
+      "route": "http://localhost:8080/doc/ad1cbf73b7a6cca1-p-1-english-terms-1-2-3-notes?source=PrimaryOneEnglishLessonNotes.html&query=&page=1&type=all&subject=all&year=all&term=all&kind=all&size=all&sort=source&layout=grid",
+      "viewport": "desktop",
+      "trigger": "Open first P1 English document",
+      "status": "passed",
+      "evidence": "desktop-reader-settled.png"
+    },
+    {
+      "viewport": "desktop",
+      "trigger": "Listen to Galaxy FM live",
+      "status": "passed",
+      "result": "Audio time advanced"
+    },
+    {
+      "route": "http://localhost:8080/freshflix/live?channel=bukedde-tv-1",
+      "viewport": "desktop",
+      "trigger": "Watch Bukedde TV 1 live",
+      "status": "passed",
+      "result": "Selected TV watch page visible",
+      "playback": "unverified"
+    },
+    {
+      "route": "http://localhost:8080/doc/ad1cbf73b7a6cca1-p-1-english-terms-1-2-3-notes?source=PrimaryOneEnglishLessonNotes.html&query=&page=1&type=all&subject=all&year=all&term=all&kind=all&size=all&sort=source&layout=grid",
+      "viewport": "phone",
+      "trigger": "Open first P1 English document",
+      "status": "passed",
+      "evidence": "phone-reader-settled.png"
+    },
+    {
+      "viewport": "phone",
+      "trigger": "Listen to Galaxy FM live",
+      "status": "passed",
+      "result": "Audio time advanced"
+    },
+    {
+      "route": "http://localhost:8080/freshflix/live?channel=bukedde-tv-1",
+      "viewport": "phone",
+      "trigger": "Watch Bukedde TV 1 live",
+      "status": "passed",
+      "result": "Selected TV watch page visible",
+      "playback": "unverified"
+    },
+    {
+      "route": "/search",
+      "viewport": "desktop",
+      "trigger": "Search mathematics",
+      "status": "passed",
+      "result": "12 document results",
+      "evidence": "/tmp/browser/import-check/desktop-search-results.png"
+    },
+    {
+      "route": "/search",
+      "viewport": "phone",
+      "trigger": "Search mathematics",
+      "status": "passed",
+      "result": "12 document results",
+      "evidence": "/tmp/browser/import-check/phone-search-results.png"
+    },
+    {
+      "route": "/",
+      "viewport": "desktop",
+      "trigger": "Open library then Primary One",
+      "status": "passed",
+      "result": "Door settles and class menu opens",
+      "evidence": "/tmp/browser/import-check/desktop-entrance.png"
+    },
+    {
+      "route": "/",
+      "viewport": "phone",
+      "trigger": "Open library then Primary One",
+      "status": "passed",
+      "result": "Door settles and class menu opens",
+      "evidence": "/tmp/browser/import-check/phone-entrance.png"
+    },
+    {
+      "route": "/freshflix/live?channel=bukedde-tv-1",
+      "viewport": "phone",
+      "trigger": "Watch live",
+      "status": "partial",
+      "result": "Actual television frame visible; sustained advancement/pause not verified",
+      "evidence": "/tmp/browser/import-check/phone-tv-ready.png"
+    },
+    {
+      "route": "/doc/ad1cbf73b7a6cca1-p-1-english-terms-1-2-3-notes",
+      "viewport": "desktop",
+      "trigger": "Open document",
+      "status": "passed",
+      "result": "PDF page canvas rendered with 73-page count",
+      "evidence": "/tmp/browser/import-check/reader-final.png"
+    }
+  ],
+  "limitations": [
+    "No source-versus-preview live-site comparison; source imported directly",
+    "Exhaustive route, remote media and popup checks not performed"
+  ]
+}

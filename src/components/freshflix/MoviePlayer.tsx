@@ -1,6 +1,6 @@
 import { PlayerPictureInPicture, VideoPresentationBridge } from './PlayerPictureInPicture';
 import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { isVideoProvider, MediaPlayer, MediaProvider, type MediaPlayerInstance } from "@vidstack/react";
+import { isHLSProvider, isVideoProvider, MediaPlayer, MediaProvider, type MediaPlayerInstance, type PlayerSrc } from "@vidstack/react";
 import { DefaultVideoLayout, defaultLayoutIcons } from "@vidstack/react/player/layouts/default";
 import { VideoLoader } from "./VideoLoader";
 import { PersistentVideoSlot } from "./PersistentVideoSlot";
@@ -8,12 +8,15 @@ import { PlayerGestures } from "./PlayerGestures";
 import { MovieSeekButton } from "./MovieSeekButton";
 import { MiniVideoControls } from "./MiniVideoControls";
 import { VideoMediaSession, VideoPauseListener, useVideoAutoPlay } from "./VideoMediaSession";
+import { MoviePlaybackMenus, moviePlaybackRates } from "./MoviePlaybackMenus";
 
 // Vidstack's layout uses reactive refs; do not recreate its menu tree on loading updates.
 const MovieControls = memo(function MovieControls() {
   return <DefaultVideoLayout noGestures colorScheme="dark" icons={defaultLayoutIcons}
+    playbackRates={moviePlaybackRates} seekStep={10} menuGroup="top"
     smallLayoutWhen={({ width, height }) => width < 768 || height < 380}
-    slots={{ pipButton: <PlayerPictureInPicture />, smallLayout: { topControlsGroupEnd: <PlayerPictureInPicture /> }, downloadButton: null, bufferingIndicator: null,
+    slots={{ topControlsGroupEnd: <MoviePlaybackMenus />, pipButton: <PlayerPictureInPicture />,
+      smallLayout: { topControlsGroupEnd: <><MoviePlaybackMenus /><PlayerPictureInPicture /></> }, downloadButton: null, bufferingIndicator: null,
       beforePlayButton: <MovieSeekButton seconds={-10} />,
       afterPlayButton: <MovieSeekButton seconds={10} /> }} />;
 });
@@ -37,7 +40,7 @@ export default function MoviePlayer(props: MoviePlayerProps) {
 
 export function MoviePlayback({ src, title, youtube = false, onError, onSlowLoadingChange, mini = false, startTime, onTime, overlay }: MoviePlayerProps) {
   const autoPlay = useVideoAutoPlay(src);
-  const source = useMemo(() => youtube ? src : { src, type: "video/mp4" as const }, [src, youtube]);
+  const source = useMemo<PlayerSrc>(() => youtube ? src : { src, type: /\.m3u8(?:[?#]|$)/i.test(src) ? "application/x-mpegurl" : "video/mp4" }, [src, youtube]);
   const time = useRef(0);
   const resumeAt = useRef(startTime);
   const player = useRef<MediaPlayerInstance>(null);
@@ -101,11 +104,17 @@ export function MoviePlayback({ src, title, youtube = false, onError, onSlowLoad
       posterLoad="custom"
       onPlaying={() => { clearReadinessTimer(); setStarted(true); setLoading(false); }}
       onWaiting={() => setLoading(true)}
-      onAutoPlayFail={() => setLoading(false)}
+      onAutoPlayFail={() => {
+        const instance = player.current;
+        if (!autoPlay || !instance || instance.muted) { setLoading(false); return; }
+        instance.muted = true;
+        void instance.play().catch(() => setLoading(false));
+      }}
       onEnded={() => setLoading(false)}
       onContextMenu={(event) => event.preventDefault()}
       onError={handleError}
       onProviderChange={(provider) => {
+        if (isHLSProvider(provider)) provider.library = () => import('hls.js');
         if (isVideoProvider(provider)) {
           provider.video.controls = false;
           provider.video.removeAttribute("controls");

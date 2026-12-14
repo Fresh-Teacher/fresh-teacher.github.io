@@ -6,6 +6,7 @@ import { Button } from '@/components/freshflix/ui/button';
 import { FilterSelect } from '@/components/shared/FilterSelect';
 import { LiveTvArtwork, LiveTvChannelCard } from './LiveTvCard';
 import { defaultLiveTvChannel, filterLiveTvChannels, getLiveTvChannel, liveTvChannels, liveTvCategories, liveTvRegions, liveTvCountries, liveTvCountryCounts, liveTvChannelsInCountry, type LiveTvSearch, type LiveTvChannel } from '@/lib/freshflix/live-tv';
+import { closePageDock } from '@/lib/freshflix/video-dock';
 
 const LiveTvPlayer = lazy(() => import('./LiveTvPlayer'));
 const POPULAR = ['UG', 'KE', 'TZ', 'NG', 'ZA', 'QA', 'GB', 'US', 'FR', 'IN'];
@@ -17,6 +18,7 @@ export function LiveTvGuide({ search, onSearchChange, catalog = liveTvChannels }
   const selected = selectedChannel ?? defaultLiveTvChannel;
   const [watching, setWatching] = useState(false);
   const [failed, setFailed] = useState(false);
+  const fail = () => { closePageDock(window.location.pathname); setFailed(true); };
   const [attempt, setAttempt] = useState(0);
   const query = search.q ?? '';
   const region = search.region ?? '';
@@ -72,7 +74,7 @@ export function LiveTvGuide({ search, onSearchChange, catalog = liveTvChannels }
             </div>
           ) : (
             <Suspense fallback={<div className="live-tv-loading" role="status">Loading the live player…</div>}>
-              <LiveTvPlayer key={`${selected.id}-${attempt}`} channel={selected} onError={() => setFailed(true)} onChannelChange={id => update({ channel: id })} />
+              <LiveTvPlayer key={`${selected.id}-${attempt}`} channel={selected} onError={fail} onChannelChange={id => update({ channel: id })} />
             </Suspense>
           )}
         </div>

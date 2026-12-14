@@ -4,6 +4,7 @@ import { DocumentGallery } from '@/components/document-gallery';
 import { BROKEN_THUMB_URL } from '@/lib/document-formats';
 
 vi.mock('@tanstack/react-router', () => ({
+  useNavigate: () => vi.fn(),
   useLocation: () => ({ pathname: '/PrimaryFiveClassPastPapers.html' }),
   Link: ({ children, params }: { children: React.ReactNode; params: { slug: string } }) => <a href={`/doc/${params.slug}`}>{children}</a>,
 }));

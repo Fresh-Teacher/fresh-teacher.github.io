@@ -1,5 +1,7 @@
 import { convertedPdfUrl } from '@/lib/converted-documents';
 import { downloadFile } from '@/lib/file-download';
+import { googleDocument } from '@/lib/google-documents';
+import { youtubeLesson } from '@/lib/youtube-links';
 import { useRef, useState } from 'react';
 import { Download, LoaderCircle, Check, Link2, Share2, X } from 'lucide-react';
 import { toast } from 'sonner';
@@ -65,8 +67,8 @@ export function DocumentShare({ item }: { item: ResourceRecord }) {
   const link = () => {
     const url = new URL(`/doc/${documentSlug(item)}`, window.location.origin);
     const here = window.location.pathname.replace(/^\//, '');
-    const source = here.startsWith('more/') ? here : new URLSearchParams(window.location.search).get('source');
-    if (source?.startsWith('more/')) url.searchParams.set('source', source);
+    const source = here.startsWith('more/') || here.startsWith('new-documents/') ? here : new URLSearchParams(window.location.search).get('source');
+    if (source?.startsWith('more/') || source?.startsWith('new-documents/')) url.searchParams.set('source', source);
     return url.href;
   };
   const introduction = `Hello, I have discovered this useful resource from Fresh Teacher’s Library.\n\n${title}\n\nFollow this link to check it out:`;
@@ -91,6 +93,10 @@ export function DocumentShare({ item }: { item: ResourceRecord }) {
 }
 
 export function DocumentDownload({ item }: { item: ResourceRecord }) {
+  const video = youtubeLesson(item.pdfUrl);
+  if (video) return <Button asChild variant="source" size="source" className="dg-action"><a href={video.watchUrl} target="_blank" rel="noopener noreferrer">Watch on YouTube</a></Button>;
+  const google = googleDocument(item.pdfUrl);
+  if (google) return <Button asChild variant="source" size="source" className="dg-action dg-download"><a href={google.downloadUrl} target="_blank" rel="noopener noreferrer" aria-label={`Download ${resourceTitle(item)}`}><Download size={16} />Download</a></Button>;
   const pdf = convertedPdfUrl(item.pdfUrl);
   if (!pdf) return <FileDownload item={item} url={item.pdfUrl} />;
   return <><FileDownload item={item} url={pdf} label="PDF" /><FileDownload item={item} url={item.pdfUrl} label={(item.pdfUrl.split('.').pop() ?? 'Original').toUpperCase()} /></>;
@@ -100,17 +106,7 @@ function FileDownload({ item, url: fileUrl, label }: { item: ResourceRecord; url
   const [state, setState] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
   const download = async () => {
     setState('loading');
-    try {
-      const response = await fetch(fileUrl);
-      if (!response.ok) throw new Error('File unavailable');
-      const blob = await response.blob();
-      const url = URL.createObjectURL(blob);
-      const anchor = document.createElement('a');
-      anchor.href = url; anchor.download = decodeURIComponent(fileUrl.split('/').pop() ?? '') || 'document';
-      document.body.appendChild(anchor); anchor.click(); anchor.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 60000);
-      setState('done');
-    } catch { setState('error'); }
+    setState(await downloadFile(fileUrl) ? 'done' : 'error');
   };
   return <><Button variant="source" size="source" className="dg-action dg-download" disabled={state === 'loading'} onClick={() => void download()} aria-label={`Download ${resourceTitle(item)}${label ? ` as ${label}` : ''}`}>
     {state === 'loading' ? <LoaderCircle className="dg-spin" size={16} /> : state === 'done' ? <Check size={16} /> : <Download size={16} />}{state === 'loading' ? 'Downloading…' : state === 'done' ? 'Downloaded' : label ? `Download ${label}` : 'Download'}

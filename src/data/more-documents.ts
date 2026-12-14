@@ -77,12 +77,24 @@ export function packagesHrefForClass(key: string): string | null {
 export const PACKAGES_REPO: MoreDocumentsRepo = { repo: 'packages', label: 'Holiday Packages' };
 export const packagesHref = () => moreDocumentsHref(PACKAGES_REPO.repo);
 
+/** Overlay-only fallback shelves; never pretend these have hosted base records. */
+export const INTEGRATED_FALLBACK_REPOS: MoreDocumentsRepo[] = [
+  { repo: 'general', label: 'General Resources' },
+  { repo: 'primary-general', label: 'Primary — All Classes' },
+  { repo: 'olevel-general', label: 'O-Level — All Classes' },
+  { repo: 'alevel-general', label: 'A-Level — All Classes' },
+  { repo: 'nursery-general', label: 'Nursery — All Classes' },
+  { repo: 'tertiary', label: 'Tertiary Resources' },
+];
+
 export function findMoreDocumentsRepo(repo: string): MoreDocumentsRepo | null {
   for (const list of Object.values(MORE_DOCUMENTS)) {
     const hit = list.find(item => item.repo === repo);
     if (hit) return hit;
   }
   if (repo === PACKAGES_REPO.repo) return PACKAGES_REPO;
+  const fallback = INTEGRATED_FALLBACK_REPOS.find(item => item.repo === repo);
+  if (fallback) return fallback;
   return Object.values(EXAMS_REPOS).find(item => item.repo === repo)
     ?? Object.values(PACKAGES_REPOS).find(item => item.repo === repo)
     ?? null;

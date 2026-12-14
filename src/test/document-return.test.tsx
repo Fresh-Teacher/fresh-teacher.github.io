@@ -8,6 +8,7 @@ vi.mock('@tanstack/react-router', () => ({
     const query = search ? `?${new URLSearchParams(Object.entries(search).map(([key, value]) => [key, String(value)]))}` : '';
     return <a href={`${to}${query}`}>{children}</a>;
   },
+  useNavigate: () => vi.fn(),
   useLocation: () => ({ pathname: '/doc/example' }),
 }));
 vi.mock('@/components/document-viewer', () => ({ DocumentViewer: () => null }));
@@ -23,4 +24,13 @@ it('returns from a document to the complete full-search state', () => {
   };
   render(<DocumentDetail data={data} context={{ source: '/search', query: 'MTC P7', page: 7, sort: 'title-desc', type: 'PDF', layout: 'list' }} />);
   expect(screen.getByRole('link', { name: 'Back to search results' })).toHaveAttribute('href', '/search?query=MTC+P7&page=7&sort=title-desc&type=PDF&layout=list');
+});
+
+it.each(['newest', 'oldest'])('preserves %s when returning to search', sort => {
+  const data: DocumentData = {
+    item: { pdfUrl: 'https://fresh-teacher.github.io/P7-MTC.pdf', description: '', price: 5000 },
+    path: 'PrimarySevenPastPapers.html', category: 'Primary Seven Past Papers', related: [], slug: 'example',
+  };
+  render(<DocumentDetail data={data} context={{ source: '/search', query: 'MTC P7', sort }} />);
+  expect(screen.getByRole('link', { name: 'Back to search results' })).toHaveAttribute('href', `/search?query=MTC+P7&page=1&sort=${sort}&type=all&layout=grid`);
 });

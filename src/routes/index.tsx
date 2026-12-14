@@ -35,7 +35,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-export function Index() {
+function Index() {
   const [doorOpen, setDoorOpen] = useState(false);
   const [doorSettled, setDoorSettled] = useState(false);
   const opened = useRef(false);
@@ -91,18 +91,24 @@ export function Index() {
     <div className="container">
       <p className="homepage-instruction">Choose one class from the shelf to continue.</p>
       <div className="page-wrapper" inert={!doorOpen} suppressHydrationWarning>
-        {homepageShelves.map((shelf, shelfIndex) => <span className="shelf-row" key={shelfIndex}>
+        {[homepageShelves, homepageShelves.flat().reduce<typeof homepageShelves>((rows, book, index) => {
+          if (index % 6 === 0) rows.push([book]);
+          else rows[rows.length - 1]?.push(book);
+          return rows;
+        }, [])].map((shelves, layoutIndex) => <div className={`shelf-layout ${layoutIndex === 0 ? 'shelf-layout-compact' : 'shelf-layout-wide'}`} key={layoutIndex}>
+        {shelves.map((shelf, shelfIndex) => <span className="shelf-row" key={shelfIndex}>
           <div className="bookshelf">
             <div className="covers">
               {shelf.map(([href, src]) => <div className="thumb book-1" key={href}>
                 <a href={href} aria-label={`Open ${homepageClassNames[href ?? '']} resources`}>
-                  <img src={src} alt={homepageClassNames[href ?? '']} width="1654" height="2339" loading="lazy" decoding="async" />
+                  <img src={src} alt={homepageClassNames[href ?? '']} width="1654" height="2339" decoding="async" />
                 </a>
               </div>)}
             </div>
             <img className="shelf-img" src="https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/d6b9cd8e-7c3a-4252-bba6-23116b3f56e3/36bc42cbc31e7907.webp" alt="" width="1000" height="96" decoding="async" />
           </div>
         </span>)}
+        </div>)}
       </div>
       <audio ref={audio} id="audiocracker" src="https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/e1d1cbfa-6e74-41bd-ae2a-a1dfcccd56f8/door.mp3" preload="auto" suppressHydrationWarning />
     </div>

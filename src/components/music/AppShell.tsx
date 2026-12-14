@@ -8,6 +8,7 @@ import { SearchForm } from './CatalogUI';
 import { LiveBrand } from '@/components/shared/live-brand';
 import { BrandSlogan } from '@/components/shared/brand-slogan';
 import { SiteFooter } from '@/components/site-footer';
+import { WoodenTopBar } from '@/components/navigation/wooden-top-bar';
 
 function BrandText(){return <LiveBrand name="FRESH RADIO" />;}
 
@@ -18,15 +19,15 @@ export function AppShell({children}:{children:ReactNode}) {
   const searchRef = useRef<HTMLDivElement>(null);
   const wasOpen = useRef(false);
   const search=(q:string)=>{setSearchOpen(false);setMenuOpen(false);void navigate({to:'/radio/search',search:{q,page:1}});};
-  useEffect(()=>{setSearchOpen(false);},[path]);
+  useEffect(()=>{setSearchOpen(false);setMenuOpen(false);},[path]);
   useEffect(()=>{
     if(searchOpen) searchRef.current?.querySelector('input')?.focus();
     else if(wasOpen.current) searchRef.current?.querySelector<HTMLButtonElement>('.search-toggle')?.focus();
     wasOpen.current=searchOpen;
   },[searchOpen]);
-  return <><header className="site-header"><div className="header-inner">
+  return <><WoodenTopBar menu={
     <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-      <SheetTrigger asChild><Button variant="ghost" size="icon" className="shrink-0 md:hidden" aria-label="Open navigation menu" title="Open navigation menu"><Menu /></Button></SheetTrigger>
+      <SheetTrigger asChild><Button variant="ghost" size="icon" className="library-icon-control" aria-label="Open navigation menu" title="Open navigation menu"><Menu /></Button></SheetTrigger>
       <SheetContent side="left" className="side-navigation" aria-describedby={undefined}>
         <SheetTitle className="side-brand-title"><SheetClose asChild><Link to="/radio" className="brand side-brand" aria-label="Fresh Radio home"><span className="brand-text"><BrandText/><BrandSlogan className="brand-tagline" /></span></Link></SheetClose></SheetTitle>
         <div className="side-search"><SearchForm value="" onSearch={search}/></div>
@@ -64,14 +65,13 @@ export function AppShell({children}:{children:ReactNode}) {
         <footer className="side-footer"><p>Tuliku, Kwetuli</p><nav aria-label="Side menu information"><SheetClose asChild><Link to="/radio/about">About</Link></SheetClose><SheetClose asChild><Link to="/radio/privacy">Privacy</Link></SheetClose><SheetClose asChild><Link to="/radio/terms">Terms</Link></SheetClose><SheetClose asChild><Link to="/radio/copyright">Copyright</Link></SheetClose></nav></footer>
       </SheetContent>
     </Sheet>
-    <Link to="/radio" aria-label="Fresh Radio home" className="brand"><span className="brand-text"><BrandText/><BrandSlogan className="brand-tagline" /></span></Link>
-    <nav aria-label="Main navigation" className="desktop-links"><Link to="/radio" className={path==='/'?'active':''} aria-current={path==='/'?'page':undefined}>Discover</Link><Link to="/radio/live" className={path==='/live'?'active':''} aria-current={path==='/live'?'page':undefined}>Live radios</Link><Link to="/radio/artists" search={{letter:'All',q:'',page:1}} className={path.startsWith('/artist')?'active':''} aria-current={path.startsWith('/artist')?'page':undefined}>Artists</Link></nav>
-    <div className={searchOpen?'header-search is-open':'header-search'} ref={searchRef} onKeyDown={e=>{if(e.key==='Escape') setSearchOpen(false);}}>
-      <Button variant="ghost" size="icon" className="search-toggle shrink-0" aria-label="Open search" title="Search" onClick={()=>setSearchOpen(true)}><Search/></Button>
+    } brand={<Link to="/radio" aria-label="Fresh Radio home" className="library-brand"><span>FRESH RADIO</span><BrandSlogan className="library-brand-caption" /></Link>} actions={<>
+    <div className={searchOpen?'header-search wooden-radio-search is-open':'header-search wooden-radio-search'} ref={searchRef} onKeyDown={e=>{if(e.key==='Escape') setSearchOpen(false);}}>
+      <Button variant="ghost" size="icon" className="search-toggle library-icon-control library-search-control" aria-label="Open search" title="Search" onClick={()=>setSearchOpen(true)}><Search/></Button>
       {searchOpen && <SearchForm key={path} value="" onSearch={search}/>}
       {searchOpen && <Button variant="ghost" size="icon" className="search-close shrink-0" aria-label="Close search" title="Close search" onClick={()=>setSearchOpen(false)}><X/></Button>}
     </div>
     <ThemeToggle />
-  </div></header>
+  </>} />
   <main className="app-main">{children}<SiteFooter owner="Fresh Radio. All rights reserved." quickLinks={[{ to: '/radio', label: 'Home' }, { to: '/radio/about', label: 'About Us' }, { to: '/radio/live', label: 'Live radios' }]} legalLinks={[{ to: '/radio/terms', label: 'Terms of Use' }, { to: '/radio/privacy', label: 'Privacy Policy' }, { to: '/radio/copyright', label: 'Copyright' }]} /></main><BackToTop /></>;
 }

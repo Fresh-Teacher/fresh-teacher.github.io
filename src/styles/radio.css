@@ -562,8 +562,8 @@ nav[aria-label="Artist alphabet"] button { flex-shrink:0; }
 .queue-dialog-song { width:100%; height:56px; min-width:0; justify-content:flex-start; gap:8px; padding:6px; text-align:left; }
 /* Fresh Teacher's Platform: keep the player and floating buttons above the shared bottom tab bar. */
 .player { bottom: var(--app-bottom-nav-height); }
-.player-floating { bottom: calc(24px + var(--app-bottom-nav-height)); }
-.back-to-top { bottom: calc(24px + var(--app-bottom-nav-height)); }
+.player-floating { bottom: var(--float-left-bottom); }
+.back-to-top { right: 8px; bottom: var(--float-above-chat-bottom); }
 body:has(.player) .back-to-top { bottom: calc(var(--player-height) + 24px + var(--app-bottom-nav-height)); }
 }
 .live-radio-chips { display:flex; gap:8px; overflow-x:auto; margin-bottom:12px; padding-bottom:2px; }

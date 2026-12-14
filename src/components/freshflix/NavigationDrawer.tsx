@@ -48,7 +48,7 @@ export function NavigationDrawer() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="h-11 w-11 shrink-0 text-foreground" aria-label="Open navigation" title="Open navigation">
+        <Button variant="ghost" size="icon" className="library-icon-control" aria-label="Open navigation" title="Open navigation">
           <Menu className="h-5 w-5" />
         </Button>
       </SheetTrigger>

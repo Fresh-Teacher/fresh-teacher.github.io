@@ -18,6 +18,8 @@ const listeners = new Set<() => void>();
 const emit = () => { for (const listener of listeners) listener(); };
 export const peekDock = () => item;
 export const closeDock = () => { stopVideoPresentation(); item = null; emit(); };
+/** A player stopped or failed on its own page is closed rather than left floating there. */
+export const closePageDock = (path: string) => { if (item?.path === path) closeDock(); };
 /** Root-owned channel selection works even when the guide is no longer mounted. */
 export function switchDockChannel(id: string) {
   const channel = getLiveTvChannel(id);

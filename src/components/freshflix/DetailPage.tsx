@@ -10,9 +10,9 @@ import { useMovieImage } from "@/hooks/freshflix/use-movie-image";
 import { selectedStreamIndex, translatorNames, vjSlug } from "@/lib/freshflix/seo";
 import { AdSenseBanner } from "./AdSenseBanner";
 import { VideoLoader } from "./VideoLoader";
-import { useDockItem } from "@/lib/freshflix/video-dock";
+import { closePageDock, useDockItem } from "@/lib/freshflix/video-dock";
 
-// Fetch the player only when someone intends to watch, never on a detail-page visit.
+// Keep the player lazy; available movies begin loading after hydration.
 let playerChunk: Promise<typeof import("./MoviePlayer")> | null = null;
 export const preloadMoviePlayer = () => (playerChunk ??= import("./MoviePlayer").catch((error: unknown) => {
   playerChunk = null;
@@ -22,7 +22,7 @@ const warmMoviePlayer = () => { void preloadMoviePlayer().catch(() => {}); };
 let MoviePlayer = lazy(preloadMoviePlayer);
 const playerFallback = <VideoLoader />;
 
-// The player is mounted only after a hydrated interaction; a second client gate is unnecessary.
+// Playback mounts after hydration or interaction, keeping browser media out of SSR.
 class PlayerBoundary extends Component<{ children: ReactNode; onError: () => void }, { failed: boolean }> {
   override state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
@@ -117,6 +117,9 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
   const selectedIndex = selectedStreamIndex(streams, selectedVj);
   const [mode, setMode] = useState<"idle" | "trailer" | "movie">("idle");
   useEffect(() => {
+    if (streams.length > 0) setMode("movie");
+  }, [d.id]);
+  useEffect(() => {
     if (dock?.kind !== "movie" || dock.path !== window.location.pathname) return;
     if (streams.some(stream => stream.href === dock.src)) setMode("movie");
     else if (dock.youtube) setMode("trailer");
@@ -133,6 +136,9 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
     setSlowLoading(slow);
   };
   const [attempt, setAttempt] = useState(0);
+  // Notices sit above the page's player; a stopped or failed player must not float on its own page.
+  const fail = () => { closePageDock(window.location.pathname); setFailed(true); };
+  const cancel = () => { closePageDock(window.location.pathname); setMode("idle"); setFailed(false); setSlowLoading(false); };
   const selectMode = (next: "movie" | "trailer") => {
     if (failed && playerChunk === null) MoviePlayer = lazy(preloadMoviePlayer);
     setFailed(false);
@@ -181,15 +187,15 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
           />
         )}
         {showMovie && activeStream ? (
-          <PlayerBoundary key={attempt} onError={() => setFailed(true)}>
+          <PlayerBoundary key={attempt} onError={fail}>
             <Suspense fallback={playerFallback}>
-              <MoviePlayer key={activeStream.href} src={activeStream.href} title={activeStream.vj ? `${d.title} (${activeStream.vj})` : d.title} onError={() => setFailed(true)} onSlowLoadingChange={updateSlowLoading} />
+              <MoviePlayer key={activeStream.href} src={activeStream.href} title={activeStream.vj ? `${d.title} (${activeStream.vj})` : d.title} onError={fail} onSlowLoadingChange={updateSlowLoading} />
             </Suspense>
           </PlayerBoundary>
         ) : showTrailer ? (
-          <PlayerBoundary key={attempt} onError={() => setFailed(true)}>
+          <PlayerBoundary key={attempt} onError={fail}>
             <Suspense fallback={playerFallback}>
-              <MoviePlayer key={`trailer-${d.trailerKey}`} src={`https://www.youtube.com/watch?v=${d.trailerKey}`} title={`${d.title} trailer`} youtube onError={() => setFailed(true)} onSlowLoadingChange={updateSlowLoading} />
+              <MoviePlayer key={`trailer-${d.trailerKey}`} src={`https://www.youtube.com/watch?v=${d.trailerKey}`} title={`${d.title} trailer`} youtube onError={fail} onSlowLoadingChange={updateSlowLoading} />
             </Suspense>
           </PlayerBoundary>
         ) : mode === "idle" ? (
@@ -216,13 +222,13 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
           </>
         ) : null}
       {(showMovie || showTrailer) && slowLoading && (
-        <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-2 overflow-y-auto bg-background/85 p-3 text-center text-sm text-foreground sm:p-6">
+        <div className="absolute inset-0 z-[36] flex flex-col items-center justify-center gap-2 overflow-y-auto bg-background/85 p-3 text-center text-sm text-foreground sm:p-6">
           <p role="status">Connection seems slow</p>
           <div className="flex flex-wrap items-center justify-center gap-2">
           <Button variant="secondary" size="sm" className="min-h-11" onClick={() => selectMode(showMovie ? "movie" : "trailer")}>
             <RotateCcw />Retry Playback
           </Button>
-          <Button variant="secondary" size="sm" className="min-h-11" onClick={() => { setMode("idle"); setSlowLoading(false); }}>
+          <Button variant="secondary" size="sm" className="min-h-11" onClick={cancel}>
             <X />Cancel
           </Button>
           {showTrailer && d.trailerKey && (
@@ -237,13 +243,13 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
         </div>
       )}
       {mode !== "idle" && !showMovie && !showTrailer && (
-        <div role="alert" className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-2 overflow-y-auto bg-background/85 p-3 text-center text-sm text-foreground sm:p-6">
+        <div role="alert" className="absolute inset-0 z-[36] flex flex-col items-center justify-center gap-2 overflow-y-auto bg-background/85 p-3 text-center text-sm text-foreground sm:p-6">
           <p className="flex max-w-lg items-center gap-2">
             <AlertTriangle className="h-4 w-4 shrink-0 text-primary" />
             {failed ? mode === "trailer" ? "Trailer playback failed. You can try watching on YouTube." : "Playback failed. Please try again." : mode === "movie" ? "This movie is not yet available on Fresh TV." : "This trailer is not yet available on Fresh TV."}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <Button size="sm" variant="secondary" className="min-h-11" onClick={() => { setMode("idle"); setFailed(false); setSlowLoading(false); }}>
+            <Button size="sm" variant="secondary" className="min-h-11" onClick={cancel}>
               <X />Cancel
             </Button>
             {failed && mode === "trailer" && d.trailerKey && (
@@ -331,7 +337,7 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
           <div className="flex flex-wrap items-center gap-2">
             {d.kind === "movie" && (activeStream ? (
               <Button asChild size="sm" className="movie-download-button min-h-11">
-                <a href={activeStream.href} download={`${d.title}${activeStream.vj ? ` (${activeStream.vj})` : ""}.mp4`} target="_blank" rel="noopener noreferrer">
+                <a href={activeStream.href} download={`${d.title}${activeStream.vj ? ` (${activeStream.vj})` : ""}.mp4`} rel="noreferrer">
                   <Download />Download Movie
                 </a>
               </Button>
@@ -354,7 +360,7 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
         </div>
       )}
       {d.kind === "movie" && <p className="mt-2 px-4 text-xs text-muted-foreground sm:px-0">
-        {activeStream ? 'Downloads the selected version. If the provider opens the video, use its download or Save Video option.' : 'A download will be available when a full movie source is added.'}
+        {activeStream ? 'Downloads the selected version.' : 'A download will be available when a full movie source is added.'}
       </p>}
     </div>
   );

@@ -26,9 +26,16 @@
 /* Dialog */
 .install-dialog { z-index: 2301; max-height: calc(100dvh - 24px); overflow-y: auto; max-width: min(400px, calc(100vw - 24px)); padding: 24px; border-radius: 20px; text-align: center; }
 body > div:has(+ .install-dialog) { z-index: 2300; }
-.library-floating-install { position: fixed; right: 8px; bottom: calc(60px + var(--app-bottom-nav-height, 0px)); z-index: 2002; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: var(--primary); color: var(--primary-foreground); box-shadow: 0 4px 14px color-mix(in oklab, var(--foreground) 20%, transparent); }
-.library-floating-install:hover { background: var(--accent); color: var(--accent-foreground); }
-.library-floating-install svg { width: 22px; height: 22px; }
+/* Floating install button: left column, green, one slot up while the minimised audio player or floating video sits below it. */
+.library-floating-install { --install-green: #15803d; --install-green-strong: #166534; --install-on-green: #ffffff; position: fixed; left: 16px; right: auto; bottom: var(--float-left-bottom, 94px); z-index: 2002; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--install-green-strong); background: var(--install-green); color: var(--install-on-green); box-shadow: 0 4px 14px color-mix(in oklab, var(--install-green) 45%, transparent); transition: bottom .2s ease, background-color .15s ease; }
+.library-floating-install:hover, .library-floating-install:focus-visible { background: var(--install-green-strong); color: var(--install-on-green); }
+.library-floating-install:focus-visible { outline: 2px solid var(--install-on-green); outline-offset: -4px; }
+.library-floating-install svg { width: 22px; height: 22px; overflow: visible; }
+body:has(.player-floating) .library-floating-install { bottom: var(--float-left-second-bottom, 150px); }
+body:has(.persistent-video-floating) .library-floating-install { bottom: calc(var(--app-bottom-nav-height, 70px) + 24px + var(--video-dock-height, 150px)); }
+.library-floating-install .install-arrow { animation: install-arrow-drop 1.6s ease-in-out infinite; }
+@keyframes install-arrow-drop { 0%, 100% { transform: translateY(-3px); opacity: .75; } 55%, 75% { transform: translateY(1px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .library-floating-install { transition: none; } .library-floating-install .install-arrow { animation: none; } }
 .install-dialog > button[type="button"]:last-child { color: var(--iu-muted); }
 .install-dialog-hero { display: flex; justify-content: center; margin-bottom: 4px; }
 .install-dialog-mascot { width: 110px; height: auto; border-radius: 16px; border: 1px solid var(--iu-edge); }

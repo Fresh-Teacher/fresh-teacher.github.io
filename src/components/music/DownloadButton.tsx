@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Download, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { isDirectFileDownload, songDownloadUrl } from '@/lib/music/download';
+import { downloadLink, needsDirectDownloadLink } from '@/lib/download-file';
 import type { MusicTrack } from '@/lib/music/types';
 
 /** Starts the attachment download in a hidden frame so the page (and playback) stays put. */
@@ -16,14 +17,16 @@ function startDownload(url: string) {
 /** Cross-site links ignore the download attribute, so fetch the file and save it locally. */
 async function saveFile(url: string, title: string) {
   try {
+    const ext = /\.(mp3|m4a|wav|ogg)$/i.exec(new URL(url).pathname)?.[0] ?? '.mp3';
+    const filename = `${title.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'song'}${ext}`;
+    if (needsDirectDownloadLink()) { downloadLink(url, filename); return; }
     const response = await fetch(url);
     if (!response.ok) throw new Error('Download failed');
     const blob = await response.blob();
     const href = URL.createObjectURL(blob);
-    const ext = /\.(mp3|m4a|wav|ogg)$/i.exec(new URL(url).pathname)?.[0] ?? '.mp3';
     const link = document.createElement('a');
     link.href = href;
-    link.download = `${title.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'song'}${ext}`;
+    link.download = filename;
     document.body.appendChild(link);
     link.click();
     link.remove();

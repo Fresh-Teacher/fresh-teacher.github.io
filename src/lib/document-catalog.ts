@@ -7,6 +7,7 @@ import type { DocumentShard, StaticPage } from './static-catalog';
 import { resolveDocuments } from './static-catalog';
 import { isDocumentFile, isVisibleDocument } from './document-formats';
 import repositoryManifest from '@/data/catalog/repositories.json';
+import { loadIntegratedDocument } from './integrated-documents';
 
 type Entry = { id: string; path: string; kind: string; data: string };
 const indices = remoteGlob<Record<string, Entry>>('../data/catalog/document-index/');
@@ -20,9 +21,15 @@ async function shard(key: string) {
 export async function loadDocument(slug: string, source?: string) {
   const key = slug.split('-')[0] ?? '';
   if (!/^[a-f0-9]{16}$/.test(key)) return null;
+  if (!source?.startsWith('new-documents/')) {
+    const integrated = await loadIntegratedDocument(slug, source);
+    if (integrated) return integrated;
+  }
   const get = indices[`../data/catalog/document-index/${key.slice(0, 2)}.json`];
   const entry = get ? (await get().catch(() => null))?.default[key] : undefined;
-  if (!entry) return null;
+  if (!entry) {
+    return source?.startsWith('new-documents/') ? loadNewDocument(slug, source.slice(14)) : null;
+  }
   const item = (await shard(entry.id.slice(0, 2)))[entry.id];
   if (!item) throw new Error('Missing document');
   if (!isDocumentFile(item.pdfUrl)) return null;
@@ -41,3 +48,12 @@ export async function loadDocument(slug: string, source?: string) {
   return { item, path: origin.path ?? entry.path, category: page.title, related: siblings, slug: documentSlug(item) };
 }
 export type DocumentData = NonNullable<Awaited<ReturnType<typeof loadDocument>>>;
+
+async function loadNewDocument(slug: string, key: string) {
+  const { findNewDocumentsCategory, loadNewDocuments } = await import('./new-documents');
+  const category = findNewDocumentsCategory(key);
+  const related = category ? await loadNewDocuments(key) : null;
+  const item = related?.find(candidate => documentSlug(candidate) === slug);
+  if (!category || !related || !item) return null;
+  return { item, path: `new-documents/${key}`, category: category.label, related, slug };
+}
