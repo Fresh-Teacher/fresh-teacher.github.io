@@ -17,6 +17,7 @@ vi.mock("@vidstack/react", () => ({
   useMediaRemote: () => ({ play: vi.fn(), pause: vi.fn(), seek: vi.fn() }),
   useMediaState: () => false,
   isVideoProvider: (provider: unknown) => Boolean(provider && typeof provider === "object" && "video" in provider),
+  isHLSProvider: (provider: unknown) => Boolean(provider && typeof provider === "object" && "library" in provider),
 }));
 vi.mock("@vidstack/react/player/layouts/default", () => ({
   defaultLayoutIcons: {},
@@ -102,6 +103,38 @@ describe("Vidstack playback configuration", () => {
   it("explicitly treats extensionless catalog URLs as MP4", () => {
     render(<MoviePlayer src="https://example.com/downloadmp4.php?file=movie" title="Movie" onError={vi.fn()} />);
     expect(captured.player['src']).toEqual({ src: "https://example.com/downloadmp4.php?file=movie", type: "video/mp4" });
+  });
+
+  it('uses adaptive HLS sources so provider quality choices can be selected', () => {
+    render(<MoviePlayer src="https://example.com/movie.m3u8?token=public" title="Movie" onError={vi.fn()} />);
+    expect(captured.player['src']).toEqual({ src: 'https://example.com/movie.m3u8?token=public', type: 'application/x-mpegurl' });
+    const configure = captured.player['onProviderChange'];
+    if (typeof configure !== 'function') throw new Error('Missing provider configuration');
+    const provider = { library: null };
+    configure(provider);
+    expect(provider.library).toBeTypeOf('function');
+  });
+
+  it('retries blocked audible autoplay muted without requiring a Play Movie click', async () => {
+    render(<MoviePlayer src="https://example.com/movie.mp4" title="Movie" onError={vi.fn()} />);
+    const instance = { muted: false, play: vi.fn().mockResolvedValue(undefined) };
+    const ref = captured.player['ref'];
+    if (!ref || typeof ref !== 'object') throw new Error('Missing player ref');
+    Object.assign(ref, { current: instance });
+    playerEvent('onAutoPlayFail');
+    expect(instance.muted).toBe(true);
+    expect(instance.play).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not restart movie autoplay after radio takes over', () => {
+    render(<MoviePlayer src="https://example.com/movie.mp4" title="Movie" onError={vi.fn()} />);
+    const instance = { muted: false, play: vi.fn().mockResolvedValue(undefined) };
+    const ref = captured.player['ref'];
+    if (!ref || typeof ref !== 'object') throw new Error('Missing player ref');
+    Object.assign(ref, { current: instance });
+    act(() => window.dispatchEvent(new Event(PAUSE_VIDEO_EVENT)));
+    playerEvent('onAutoPlayFail');
+    expect(instance.play).not.toHaveBeenCalled();
   });
 
   it("passes YouTube URLs to the YouTube provider and forwards playback errors", () => {

@@ -15,7 +15,7 @@
 .live-tv-shelf-heading h2 svg { width: 1.25rem; height: 1.25rem; color: var(--primary); }
 .live-tv-all-link { flex-shrink: 0; color: var(--muted-foreground); font-size: .75rem; font-weight: 600; }
 .live-tv-all-link:hover { color: var(--primary); }
-.live-tv-rail { display: flex; gap: 1rem; overflow-x: auto; padding: .8rem 1rem .5rem; scroll-snap-type: x proximity; }
+.live-tv-rail { display: flex; gap: 1rem; overflow-x: auto; padding: .8rem 1rem .5rem; scroll-padding-inline: 1rem; scroll-snap-type: x proximity; }
 .live-tv-card { display: block; min-width: 0; color: var(--foreground); text-align: left; }
 .live-tv-rail-card { width: min(72vw, 17rem); flex-shrink: 0; scroll-snap-align: start; }
 .live-tv-artwork { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--border); border-radius: .9rem; background: radial-gradient(circle at 80% 15%, color-mix(in oklch, var(--primary) 22%, transparent), transparent 45%), var(--media-background); box-shadow: 0 12px 30px -16px var(--poster-shadow); }
@@ -81,6 +81,7 @@
 .live-tv-note { margin: 2rem 0 0; color: var(--muted-foreground); font-size: .7rem; line-height: 1.6; }
 @media (min-width: 640px) {
   .live-tv-shelf-heading, .live-tv-rail { padding-inline: 2.5rem; }
+  .live-tv-rail { scroll-padding-inline: 2.5rem; }
   .live-tv-page { padding-inline: 2.5rem; }
   .live-tv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8rem 1rem; }
 }

@@ -11,6 +11,8 @@ export interface ResourceRecord {
   sizeBytes?: number;
   thumbUrl?: string;
   pages?: number;
+  /** Relative addition batch, not an inferred remote upload date. */
+  libraryBatch?: number;
 }
 
 export interface ResourcePageData {

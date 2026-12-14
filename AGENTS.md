@@ -40,6 +40,9 @@ use the editor.
 
 - Section theme resolution lives in src/lib/theme.ts; share defaults across bootstrap and navigation, and ignore effects from outgoing sections retained by router suspense so they cannot overwrite the incoming theme.
 - Catalog append loading uses the shared FeedLoading status; keep it visible at the append point while requests are pending so scrolling does not appear stalled.
+- In Android app wrappers (needsDirectDownloadLink in src/lib/download-file.ts) every download hands over an http/https address, never a blob: link; the system download manager crashes the app on blob addresses.
+- Movie downloads start in the same tab (no target=_blank); the provider sends files as attachments, so the page stays open.
+- Lesson videos start playing after hydration like movies; the Play button remains only as the retry/fallback state.
 - Movie download links use the currently selected catalog release and the original provider; never buffer whole movies in the browser or add an unrestricted media proxy.
 - Live stations resolve as the `live-radio` artist built in src/lib/music/live-radio-artist.ts, and catalog reads treat any 4xx as a missing record, so station pages never depend on an on-disk artist file.
 - Search pages include live stations and TV channels via searchStations/searchLiveTvChannels, ranked by src/lib/live/rank.ts, so search and the live directories share one match rule.
@@ -48,3 +51,23 @@ use the editor.
 - Standalone media rewriting leaves absolute third-party asset URLs unchanged when no project pointer owns their path; provider sites can use the same URL shape.
 - Verify GitHub Pages exports in an isolated copy without DEV_SERVER__PROJECT_PATH or LOVABLE_SANDBOX; preview-only prerender settings disable redirects and are not representative of GitHub Actions.
 - Keep Radio entry pages and stats destinations in githubPagesPaths, including the sitemap-listed live directory; Pages has no SSR fallback for missing exported pages.
+
+## Updated library merge
+- Keep homepage collection covers in the shared shelf data and renderer, linking tertiary to its existing collection; this preserves identical shelf interactions without duplicating catalogs.
+- Render the phone bookcase from the grouped shelf rows in src/data/homepage-shelves.ts, centred, and balanced wide shelves of up to six books from the same ordered catalog, switching with CSS at 600px; one catalog keeps class order identical in both.
+- Keep document recency in the shared document-order helper and tag newly merged catalog additions with a relative library batch; older catalogs lack upload dates, so never infer dates from titles or provider URLs.
+- Store document sort selection in URL search state and preserve it through search/detail navigation, so order survives refresh and return.
+- Share top-bar presentation through WoodenTopBar slots while each section owns its menu, search and theme state; this prevents cross-catalog interactions.
+- Initialize the library menu closed and close it on navigation or viewport-mode changes; opening must be a deliberate menu-button action.
+- Keep the document proxy read-only and allow-listed by host and path (src/lib/test-document-proxy.ts), re-checking every redirect; it must never become an open proxy.
+- When merging another copy of this app, keep this project's package.json, lockfile, src/start.ts, GitHub Pages scripts/workflow and local public/site-assets files, and leave out the other project's backend files and .env; its unused backend and foreign asset pointers do not belong here.
+- Reference images that are not in this project's storage by absolute public URL constants rather than foreign-project pointer files, because the Pages export can only fetch pointers this project owns.
+
+## Movie playback and card rows
+- Mount available movie playback after hydration and retain the persistent video slot; this enables automatic playback without evaluating browser media during SSR.
+- Offer movie quality choices only from provider-reported renditions; fixed-resolution MP4 files cannot supply additional quality levels.
+- Use the shared ScrollableShelf for TV and radio card rows; native scrolling and resize-aware edge buttons keep desktop and touch navigation consistent.
+- The sync workflow's "Checkout latest Lovable app" step names this project's own Git-synced repository as its source; the production repository keeps its own protected copy of the workflow.
+- Flipbook side-arrow spacing is set in public/viewer-frame.css for the embedded reader and in src/styles.css for the pop-up viewer; the vendor script's inline offsets stack the first/last arrows onto the page-turn arrows.
+- Lesson videos use the shared movie player with the same startup, slow-connection and failure states (EducationPlayer mirrors DetailPage), so YouTube lessons never need a separate player path.
+- Player notices (slow connection, failure) render above the in-page video frame, and cancel/failure call closePageDock so a stopped video never floats on its own page; movies, series, lessons and live TV share this.

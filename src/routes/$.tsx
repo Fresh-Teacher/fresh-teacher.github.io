@@ -1,4 +1,6 @@
+import { browsingContext } from '@/lib/document-browsing';
 import { remoteGlob } from '@/lib/remote-catalog';
+import { integratePageDocuments } from '@/lib/integrated-documents';
 import { DocumentsSkeleton } from '@/components/documents-skeleton';
 import { MenuSkeleton, menuVariantFor } from '@/components/menu-skeleton';
 import { createFileRoute, notFound, redirect, useRouterState } from '@tanstack/react-router';
@@ -40,10 +42,11 @@ async function hydratePage<T extends { items: ResourceRecord[] }>(page: StaticPa
 }
 
 export const Route = createFileRoute('/$')({
+  validateSearch: browsingContext,
   staticData: { sitemap: true },
   loader: async ({ params }) => {
     const path = (params._splat ?? '').replace(/\/+$/, '');
-    if (path === 'index.html') throw redirect({ to: '/', statusCode: 301 });
+    if (path === 'index.html' || path === 'index') throw redirect({ to: '/', statusCode: 301 });
     const hub = classHubs[`../data/class-hubs/${path}.json`];
     if (hub) return { path, kind: 'hub' as const, data: hub.default };
     const entry = manifest[path as keyof typeof manifest];
@@ -66,7 +69,7 @@ export const Route = createFileRoute('/$')({
       void warmRouteStylesheets(page.links);
       // Fetch the page's code alongside its data so the lazy component never waits in a second round trip.
       const [data] = await Promise.all([
-        hydratePage<LegacyPageData>(page, legacyItems[`../data/catalog/page-items/legacy/${legacy.data}`]),
+        hydratePage<LegacyPageData>(page, legacyItems[`../data/catalog/page-items/legacy/${legacy.data}`]).then(async data => ({ ...data, items: await integratePageDocuments(path, data.items) })),
         Promise.all([read(page.template), read(page.styles)]),
         hasDirectDocumentLayout(page) ? Promise.resolve() : import('@/components/legacy-page'),
       ]);
@@ -75,7 +78,7 @@ export const Route = createFileRoute('/$')({
     const load = pages[`../data/catalog/pages/resources/${entry.data}`];
     if (!load) throw notFound();
     void warmRouteStylesheets(resourceStylesheets);
-    const data = await load().then(module => hydratePage<ResourcePageData>(module.default, resourceItems[`../data/catalog/page-items/resources/${entry.data}`]));
+    const data = await load().then(module => hydratePage<ResourcePageData>(module.default, resourceItems[`../data/catalog/page-items/resources/${entry.data}`])).then(async data => ({ ...data, items: await integratePageDocuments(path, data.items) }));
     return { path, kind: 'resource' as const, data };
   },
   // The catalog is static, so loaded pages never go stale; back/forward and hover-preloaded pages skip the skeleton.

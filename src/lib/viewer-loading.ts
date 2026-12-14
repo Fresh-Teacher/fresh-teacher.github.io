@@ -12,7 +12,7 @@ export function showViewerLoading() {
   if (overlay || typeof document === 'undefined') return;
   overlay = document.createElement('div');
   overlay.className = 'viewer-loading-overlay';
-  overlay.innerHTML = `<div class="logo-loader" role="status" aria-label="Opening document…"><span class="logo-loader-ring" aria-hidden="true"></span><img class="logo-loader-image" src="${logo.url}" alt="" aria-hidden="true"></div>`;
+  overlay.innerHTML = `<div class="logo-loader" role="status" aria-label="Opening document…"><span class="logo-loader-ring" aria-hidden="true"></span><img class="logo-loader-image" src="${logo.url}" alt="" aria-hidden="true"></div><p class="pdf-loading-text" aria-hidden="true">PDF Loading</p>`;
   document.body.appendChild(overlay);
   safety = window.setTimeout(hideViewerLoading, 30_000);
 }

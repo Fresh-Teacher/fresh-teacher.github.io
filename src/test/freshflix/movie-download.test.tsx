@@ -11,6 +11,8 @@ it('downloads the selected VJ release rather than the first stream', async () =>
   const streams = [{ vj: 'VJ Junior', href: 'https://example.com/junior.mp4' }, { vj: 'VJ Emmy', href: 'https://example.com/emmy.mp4' }];
   const view = render(<DetailPage d={{ ...base, streams }} rows={[]} selectedVj="vj-emmy" />);
   expect(screen.getByRole('link', { name: 'Download Movie' })).toHaveAttribute('href', streams[1]?.href);
+  expect(screen.getByRole('link', { name: 'Download Movie' })).not.toHaveAttribute('target');
+  expect(screen.queryByText(/Save Video/)).toBeNull();
   view.rerender(<DetailPage d={{ ...base, streams }} rows={[]} selectedVj="vj-junior" />);
   await waitFor(() => expect(screen.getByRole('link', { name: 'Download Movie' })).toHaveAttribute('href', streams[0]?.href));
 });

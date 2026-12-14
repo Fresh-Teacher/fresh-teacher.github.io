@@ -1,62 +1,89 @@
 {
-  "source": "https://github.com/Fresh-Teacher/remix-of-remix-of-remix-of-remix-of-remix-of-class-compass-library",
-  "commit": "43c6e16",
+  "source": "https://github.com/cornerstone666000333-hub/remix-of-garden-paths-atlas-10",
   "capabilities": [
     {
       "capability": "code",
-      "source": "Repository main commit 43c6e16",
-      "outcome": "Import all application routes and existing design",
+      "source": "Repository default branch",
+      "outcome": "Import all routes, components, styles, tests and scripts",
       "status": "verified",
-      "next_action": "None for code import; original public content sources retained."
+      "next_action": "None; build OK, 101 test files passed (602 tests, 4 skipped)."
     },
     {
       "capability": "catalog records",
-      "source": "Bundled library and music catalogs",
-      "outcome": "Preserve bundled catalogs and external content sources",
+      "source": "Bundled JSON catalogs in src/data and public/data",
+      "outcome": "Preserve as bundled files",
       "status": "verified",
-      "next_action": "None for code import; original public content sources retained."
+      "next_action": "None; library, radio and TV pages render from bundled catalogs."
     },
     {
-      "capability": "external asset bytes",
-      "source": "629 asset pointers and bundled public assets",
-      "outcome": "Preserve public assets; transfer 8 project-specific pointers",
-      "status": "verified",
-      "next_action": "None for code import; original public content sources retained."
-    },
-    {
-      "capability": "external providers",
-      "source": "TMDB and public media sources",
-      "outcome": "Preserve; TMDB credential verification pending",
-      "status": "pending",
-      "next_action": "TMDB_API_KEY must be supplied securely; movie metadata calls and third-party audio/video playback remain unverified."
-    },
-    {
-      "capability": "public endpoints",
-      "source": "/api/public/movie-data and /sitemap.xml",
-      "outcome": "Preserve endpoint behavior",
-      "status": "partially_verified",
-      "next_action": "Sitemap and invalid public movie request verified; live TMDB response waits on TMDB_API_KEY."
+      "capability": "schema",
+      "source": "No database detected",
+      "outcome": "None",
+      "status": "not_applicable",
+      "next_action": "None"
     },
     {
       "capability": "auth identities",
-      "source": "No account authentication call sites or database schema detected",
-      "outcome": "No account migration detected",
+      "source": "No sign-in detected",
+      "outcome": "None",
       "status": "not_applicable",
-      "next_action": "No source account system or database detected; source browser-only preferences retained."
+      "next_action": "None"
+    },
+    {
+      "capability": "authorization",
+      "source": "No protected data detected",
+      "outcome": "None",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "621 media pointers owned by the source Lovable project",
+      "outcome": "Transfer bytes into this project",
+      "status": "verified",
+      "next_action": "None now; all 621 pointers load from the public Fresh-Teacher/Assets GitHub repository, so media depends on that repository staying public."
+    },
+    {
+      "capability": "external providers",
+      "source": "TMDB and public radio/TV/media sources",
+      "outcome": "Preserve",
+      "status": "partially_verified",
+      "next_action": "TMDB live data returns 200; third-party audio/video playback not exercised."
+    },
+    {
+      "capability": "public endpoints",
+      "source": "/api/public/movie-data, /sitemap.xml",
+      "outcome": "Preserve",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "schedules",
+      "source": "None detected",
+      "outcome": "None",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "secrets",
+      "source": "TMDB_API_KEY",
+      "outcome": "Request securely",
+      "status": "verified",
+      "next_action": "None."
     },
     {
       "capability": "cutover",
-      "source": "Existing source canonical address and external callers",
-      "outcome": "New published address not yet available",
+      "source": "Canonical address and GitHub Pages export",
+      "outcome": "Keep existing settings",
       "status": "pending",
-      "next_action": "Publish to obtain the final address, then update canonical address and external movie-data callers if moving them."
+      "next_action": "Canonical address still https://fresh-teacher.github.io; update after choosing the final address."
     },
     {
       "capability": "verification",
       "source": "Source tests and browser checks",
-      "outcome": "Build OK; 93 test files passed (549 tests, 4 skipped); desktop and phone entrance, shelves, class navigation, search, radio home/search, TV home/filter, sitemap, public validation and transferred asset exercised.",
+      "outcome": "Build, tests and page checks",
       "status": "partially_verified",
-      "next_action": "External playback and credential-backed TMDB remain unverified; one preview screenshot-related caret hydration warning was observed."
+      "next_action": "Home, radio, TV, search and about opened on desktop and phone; playback and TMDB unverified."
     }
   ]
 }

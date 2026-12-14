@@ -1,4 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+// These assertions describe the original hosted catalog; overlay rules are tested separately.
+vi.mock('@/lib/integrated-documents', () => ({
+  integratePageDocuments: async (_path: string, existing: unknown[]) => existing,
+  loadIntegratedDocument: async () => null,
+}));
 import manifest from '@/data/catalog/repositories.json';
 import { EXAMS_REPOS, examsHrefForClass } from '@/data/more-documents';
 import { loadRepositoryDocuments } from '@/lib/repository-catalog';

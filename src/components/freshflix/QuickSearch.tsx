@@ -35,11 +35,10 @@ export function QuickSearch() {
       variant="ghost"
       aria-label="Search Fresh TV"
       aria-keyshortcuts="Meta+K Control+K /"
-      className="ml-auto h-11 w-11 shrink-0 sm:mx-auto sm:h-12 sm:w-full sm:max-w-xl sm:flex-1 sm:justify-start sm:gap-3 sm:rounded-full sm:border sm:border-border sm:bg-background sm:px-4"
+      className="library-icon-control library-search-control"
       onClick={openSearch}
     >
-      <Search aria-hidden="true" className="h-5 w-5 shrink-0 text-muted-foreground" />
-      <span className="hidden text-sm text-muted-foreground sm:block">Movies, series, VJs…</span>
+      <Search aria-hidden="true" />
     </Button>
   );
 }

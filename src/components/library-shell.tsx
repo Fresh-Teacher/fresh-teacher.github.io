@@ -12,25 +12,25 @@ export function LibraryShell({ children }: { children: ReactNode }) {
   const [openPath, setOpenPath] = useState<number[]>(() => activeBranch(menu, pathname));
   const previousPathname = useRef(pathname);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [desktopClosed, setDesktopClosed] = useState(false);
+  const [desktopClosed, setDesktopClosed] = useState(true);
   const [installOpen, setInstallOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const media = window.matchMedia('(max-width: 767px)');
-    const update = () => { setIsMobile(media.matches); setMobileOpen(false); };
+    const update = () => { setIsMobile(media.matches); setMobileOpen(false); setDesktopClosed(true); };
     update();
     media.addEventListener('change', update);
     return () => media.removeEventListener('change', update);
   }, []);
   useEffect(() => {
-    setMobileOpen(false); setInstallOpen(false);
+    setMobileOpen(false); setDesktopClosed(true); setInstallOpen(false);
     if (previousPathname.current !== pathname) {
       setOpenPath([]);
       previousPathname.current = pathname;
     }
   }, [pathname]);
-  const navigate = useCallback(() => { setOpenPath([]); setMobileOpen(false); setInstallOpen(false); }, []);
+  const navigate = useCallback(() => { setOpenPath([]); setMobileOpen(false); setDesktopClosed(true); setInstallOpen(false); }, []);
   const toggleBranch = useCallback((path: number[]) => {
     setOpenPath(current => path.every((index, level) => current[level] === index) ? path.slice(0, -1) : path);
   }, []);

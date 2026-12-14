@@ -74,5 +74,12 @@ export function InstallAppButton({ app, className, children, label = 'Install ap
 export function FloatingLibraryInstallButton() {
   const { installed } = useAppInstallation();
   if (installed) return null;
-  return <InstallAppButton app="library" className="library-floating-install" label="Install the Fresh App" />;
+  // Arrow and tray are separate shapes so only the arrow moves (see .install-arrow in install-ui.css).
+  return <InstallAppButton app="library" className="library-floating-install" label="Install the Fresh App">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path className="install-arrow" d="M12 3v12m-5-5 5 5 5-5" />
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+    </svg>
+    <span className="sr-only">Install the Fresh App</span>
+  </InstallAppButton>;
 }

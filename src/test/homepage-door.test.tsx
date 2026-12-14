@@ -1,6 +1,8 @@
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Index } from '@/routes/index';
+import { Route } from '@/routes/index';
+
+const Index = Route.options.component!;
 
 vi.mock('@tanstack/react-router', async importOriginal => {
   const original = await importOriginal<typeof import('@tanstack/react-router')>();

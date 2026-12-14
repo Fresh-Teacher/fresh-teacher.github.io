@@ -1,6 +1,6 @@
 import { readSectionTheme, syncSectionTheme } from '@/lib/theme';
 import { useEffect, useLayoutEffect, useState } from 'react';
-import { ArrowUp, Moon, Sun } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 // Only a device preference is stored here; music and catalog data stay unchanged.
@@ -18,8 +18,8 @@ export function ThemeToggle() {
     try { localStorage.setItem('ugatunes-theme', next); } catch { /* Optional preference persistence. */ }
   };
   const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
-  return <Button variant="ghost" size="icon" className="shrink-0" onClick={toggle} aria-label={label} title={label}>
-    {theme === 'dark' ? <Sun /> : <Moon />}
+  return <Button variant="ghost" size="icon" className="library-install-control library-theme-control" onClick={toggle} aria-label={label} title={label}>
+    <span aria-hidden="true">{theme === 'dark' ? '🌚' : '🌞'}</span>
   </Button>;
 }
 

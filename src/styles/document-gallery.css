@@ -80,7 +80,7 @@
 .dg-pagination { display:flex; justify-content:center; align-items:center; gap:8px; flex-wrap:wrap; margin:24px 0; font-size:16px; line-height:1.5; }
 .dg-pagination form { display:flex; align-items:center; gap:6px; }
 .dg-pagination input { width:64px; height:40px; padding:6px; font-size:16px; border:1px solid var(--catalog-border); border-radius:5px; background:var(--card); color:var(--foreground); }
-.dg-back-top { position:fixed; right:16px; bottom:90px; z-index:30; background:var(--catalog-link); color:var(--catalog-on-link); }
+.dg-back-top { position:fixed; right:8px; bottom:var(--float-above-chat-bottom, 134px); min-width:44px; height:44px; border-radius:50%; z-index:30; background:var(--catalog-link); color:var(--catalog-on-link); }
 .dg-spin { animation:dg-spin 1s linear infinite; }
 @keyframes dg-spin { to { transform:rotate(360deg); } }
 @media(max-width:575px) {

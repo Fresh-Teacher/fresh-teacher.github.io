@@ -1,3 +1,4 @@
+import { browsingContext } from '@/lib/document-browsing';
 import { remoteGlob } from '@/lib/remote-catalog';
 import { DocumentsSkeleton } from '@/components/documents-skeleton';
 import { createFileRoute, notFound } from '@tanstack/react-router';
@@ -19,6 +20,7 @@ const fragmentFiles = import.meta.glob<{ default: string }>('../data/legacy/frag
 const LegacyPage = lazy(() => import('@/components/legacy-page').then(module => ({ default: module.LegacyPage })));
 
 export const Route = createFileRoute('/more/$repo')({
+  validateSearch: browsingContext,
   staticData: { sitemap: false },
   ssr: false,
   loader: async ({ params }) => {

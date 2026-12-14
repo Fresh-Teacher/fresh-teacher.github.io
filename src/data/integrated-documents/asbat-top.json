@@ -1,0 +1,4437 @@
+[
+  {
+    "item": {
+      "title": "top class reading holiday package - term two, 2026",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=34a07841-3748-4b96-aee8-4eb9eef83ba1-%E2%AD%95Top-Holiday-Package-Term-Two-2026-%281%29.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "reading holiday work — kings school kabowa, week 1 — top class (2020)",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F08de606f-0081-4e56-b7b6-6f04dd24fdeb-Top-Class-Reading-Holiday-Work-Kings-School-Kabowa-Week-1-2020.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "numbers — top class, kings school kabowa, week 1 (2020)",
+      "description": "Top Class — Numbers",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fc93f9682-1f0a-4f9e-952d-3c9fa0c78e42-Top-Class-Numbers-Holiday-Work-Kings-School-Kabowa-Week-1-2020.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "literacy holiday work — kings school kabowa, week 1 — top class, kings schools kabowa (2020)",
+      "description": "Top Class — Literacy",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F41bbef06-7b63-4769-b595-22fcaf5fd934-Top-Class-Literacy-Holiday-Work-Kings-School-Kabowa-Week-1-2020.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": "Literacy"
+  },
+  {
+    "item": {
+      "title": "top class home work — light academy primary school, 2020",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fe91890ec-74d0-47f2-81fb-acd7c538ef05-Top-Class-Home-Work-Light-Academy-Primary-School-Term-1-Exams-2020.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "top class holiday package — light academy primary school (2020)",
+      "description": "Top Class",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fd403b00c-e587-4b1d-8c95-8368e1a659cc-Top-Class-Holiday-Package-Light-Academy-Primary-School-Term-1-Exams-2020.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class general holiday work — lohana schools, 2020 — lohana schools",
+      "description": "Top Class — English, Mathematics",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F24422da6-f128-499d-8340-d1d96ae5efba-Top-Class-General-Holiday-Work-Lohana-Schools-Activity-3-2020.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class general holiday work — lohana schools, 2020",
+      "description": "Top Class — English, Mathematics, Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fb921b8b8-d6dc-419b-aed5-7e2feb2a5bfa-Top-Class-General-Holiday-Work-Lohana-Schools-Activity-1-2020.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class general holiday work — light academy nursery and primary (2020)",
+      "description": "Top Class",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fc7dad02f-c925-4c5b-a6ae-b93d503d581b-Top-Class-General-Holiday-Work-Light-Academy-Nursery-and-Primary-Term-1-Set-2-2020.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "general holiday work — light academy nursery and primary — top class (2020)",
+      "description": "Top Class",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F18ae8e1c-61f2-4ec1-ac1e-ffc823c28230-Top-Class-General-Holiday-Work-Light-Academy-Nursery-and-Primary-Term-1-2020.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "general holiday work — kings school kabowa — top class (2020)",
+      "description": "Top Class",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F707d378e-b020-4843-9281-2744d9da36c0-Top-Class-General-Holiday-Work-Kings-School-Kabowa-2020-%282%29.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "reading — gershibon christian schools, term 1 — top class (2018)",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Ffafaa947-a447-417a-a14c-9b6ec0d1c88e-Top-Class-General-Holiday-Work-Gershibon-Christian-Schools-Term-1-2018.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "holiday package — juditah children’s centre, 2020 — top class",
+      "description": "Top Class",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Ff877984e-d020-4c7e-a0f6-a933faab9593-Top-Class-General-Holiday-Package-Juditah-Childrens-Centre-2020-%282%29.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "english holiday work — top class, light academy nursery and primary school (2020)",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F57f3b8cf-8848-4c6e-822c-74d7ff43046a-Top-Class-English-Holiday-Work-Light-Academy-Nursery-and-Primary-School-2020.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "english holiday work — kings school kabowa, week 1 — top class (2020)",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fd6c78360-ddb9-420f-998e-2fc463e1184e-Top-Class-English-Holiday-Work-Kings-School-Kabowa-Week-1-2020.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "social development top class revision work",
+      "description": "Top Class — Social Development",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F4d749731-3cf2-4f3e-b68d-1e02e4857b2c-Top-Class-Social-Development-Holiday-Work-Kyanja-Junior-School-2020.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "reading holiday work",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fad845f39-1761-4911-9a50-041e17d72027-Top-Class-Reading-Holiday-Work-Kyanja-Junior-School-2020.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class numbers holiday package - term 1 2020",
+      "description": "Top Class — Mathematics",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F6dabfc25-5a50-498c-abcf-b4a634dfc806-Top-Class-Numbers-Holiday-Package-Term-1-2020.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": "Mathematics"
+  },
+  {
+    "item": {
+      "title": "mathematics holiday work — unknown institution",
+      "description": "Top Class — Mathematics",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F4081d76f-0280-4d5e-935b-2112c2c84529-Top-Class-Mathematics-Holiday-Work-Kyanja-Junior-School-2020.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": "Mathematics"
+  },
+  {
+    "item": {
+      "title": "language development",
+      "description": "Top Class — Luganda",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F131df393-46b5-4049-9c24-e797c4cefe72-Top-Class-Holiday-Work-Little-Muheji-School-Set-1-2020.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": "Luganda"
+  },
+  {
+    "item": {
+      "title": "top class holiday package — unknown institution",
+      "description": "Top Class",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F618b9f99-d57c-4176-94f4-edee1620c20d-Top-Class-Holiday-Package-Light-Academy-Primary-School-Term-1-Exams-2020.docx"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "holiday package",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F48bf1f73-4182-4c40-8c19-4a8e19278a9a-Top-Class-Holiday-Package-Learn-With-Us-Daycare%2C-Nursery-and-Primary-Schools-Migadde-End-of-Term-II.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "top class holiday package",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F06646f3a-f9ab-46c2-a6be-10211cb02429-Top-Class-Holiday-Package-Learn-With-Us-Daycare%2C-Nursery-and-Primary-Schools-Migadde-End-of-Term-II.docx"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "health habits revision work",
+      "description": "Top Class — Health Habits",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F2095473e-4a46-4355-882b-d54ef23c7e54-Top-Class-Health-Habits-Holiday-Work-Kyanja-Junior-School-2020.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "general holiday work — twinkling tops",
+      "description": "Top Class",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Faa703d7d-1093-40fb-8b87-634c4de26312-Top-Class-General-Holiday-Work-Twinkling-Tops-Term-1-2020.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class general holiday work - term 1 2020",
+      "description": "Top Class",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fe7b85db4-e8ef-4c98-bbe5-566cd5c2632e-Top-Class-General-Holiday-Work-Term-1-2020.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "general holiday work — light academy nursery and primary",
+      "description": "Top Class",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F91f13140-745b-4ebc-895e-111a0d869dd0-Top-Class-General-Holiday-Work-Light-Academy-Nursery-and-Primary-Term-1-Set-2-2020.docx"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "half term holiday work for top class, term 1 2020",
+      "description": "Top Class",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F27de19c9-4690-47e3-bd86-357af8928aac-Top-Class-General-Holiday-Work-Hillside-Nursery-School-Naalya-Term-1-2020.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class general holiday package - term 1 2020",
+      "description": "Top Class",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F719be982-70e9-4570-a563-cfc300f63996-Top-Class-General-Holiday-Package-Term-1-2020.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "mathematical concepts",
+      "description": "Top Class — Mathematics",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fb6897957-cca9-45b6-8456-5beffc5a8cbd-Top-Class-General-Holiday-Package-Juditah-Childrens-Centre-2020.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": "Mathematics"
+  },
+  {
+    "item": {
+      "title": "english revision work — kyanja junior school",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F47b1485d-bd28-439d-88b4-4033c34a748e-Top-Class-English-Holiday-Work-Kyanja-Junior-School-2020.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "top class holiday package -rapha examination board book let term 1 2026",
+      "description": "Top Class — Holiday Package",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=6b373dfa-fd73-4d59-9b2b-660caf4b5017-TOP-HOLIDAY-PACKAGE-T1.pdf"
+    },
+    "path": "more/packages-top",
+    "paths": [
+      "more/packages-top",
+      "TopClassHolidayPackages.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Holiday Packages",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class all subjects - ibun taimiyyah islamic nur. & pri. sch. end of term one exams 2026",
+      "description": "Top Class",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=60664fab-87f9-47b3-bfba-becb47353512-TOP.zip"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class mathematical concepts - creative educational services kampala mid term two exams 2026",
+      "description": "Top Class — Mathematical Concepts",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=8d64033e-a3ef-4194-81e4-5af651020686-NUMBERS-TOP-CLASS-MID-II.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class language development - lesson guides for term two 2026",
+      "description": "Top Class — Language Development",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=466b16ac-c270-41fa-86df-0bdc204365b3-LANGAUAGE-DEVELOPMENT-%285---6-YEARS%29-1.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class language development - creative educational services kampala mid term two exams 2026",
+      "description": "Top Class — Language Development",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=dcaa4c8f-5362-407d-a0b1-799c72b89ee1-LAG-DEV-TWO-TOP-CLASS-MID-II.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class language development - creative educational services beginning of term three exams 2026",
+      "description": "Top Class — Language Development",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=45cd8985-eb36-4966-aab5-1d181f7f98ac-LAG-DEV-TWO-TOP-CLASS-BOT-III.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 4 - smile eot iii 2026",
+      "description": "Top Class — Learning Area 4",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=851936ca-5213-4998-b9c7-fa9ae73b8c07-03-SMILE-TOP-CLASS-NUMB.-EOT-III-2026-1.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 5 - seeta junior schools examinations board joint mid term iii assessment 2026",
+      "description": "Top Class — Learning Area 5",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=5375d7a9-65c6-43b0-bd48-7fe3c0291bc0-seeta-junior-school-mid-term-3-2026-top-class-writing-paper---1791366720554---ExoticNotes.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 5 - rapha examinations board 2026",
+      "description": "Top Class — Learning Area 5",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=20d614e9-95ea-4194-8268-0c6ed651f038-TOP-LA.5-MID-T2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 5 - seeta junior schools examinations board joint mid term iii assessment 2026",
+      "description": "Top Class — Learning Area 5",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=c7f27cd4-d58d-4988-875f-a99e94af19e2-seeta-junior-school-mid-term-3-2026-top-class-writing-paper---1791366720554---ExoticNotes.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 2 - seeta junior schools examinations board joint mid term iii examination 2026",
+      "description": "Top Class — Learning Area 2",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=35787814-3d85-4dc2-9a97-f6599876cd16-seeta-junior-school-mid-term-3-2026-top-class-social-development-paper---1791366682871---ExoticNotes.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 5 - seeta junior schools examinations board joint mid term iii examination 2026",
+      "description": "Top Class — Learning Area 5",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=902549a3-5b96-4fba-88ab-4665ad841ea2-seeta-junior-school-mid-term-3-2026-top-class-reading-paper---1791366704047---ExoticNotes.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 4 - seeta junior schools examinations board joint mid term iii examination 2026",
+      "description": "Top Class — Learning Area 4",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=445d7093-4cea-46ad-9b53-3a2b76e31d84-seeta-junior-school-mid-term-3-2026-top-class-numbers-paper---1791366643515---ExoticNotes.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 3 - seeta junior schools examinations board joint mid term iii examination 2026",
+      "description": "Top Class — Learning Area 3",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=a5cc3ad8-9305-4656-8b45-91f92100da62-seeta-junior-school-mid-term-3-2026-top-class-health-habits-paper---1791366628219---ExoticNotes.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 5 - seeta junior schools examinations board joint mid term iii examination 2026",
+      "description": "Top Class — Learning Area 5",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=d0b1373f-c3bb-474b-b9a4-0393738f681c-seeta-junior-school-mid-term-3-2026-top-class-english-paper---1791366609076---ExoticNotes.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 2 - seeta junior schools examinations board joint mid term iii examination 2026",
+      "description": "Top Class — Learning Area 2",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=71f7e521-57c4-4ae5-a59e-c52076c80b6c-seeta-junior-school-mid-term-3-2026-top-class-drawing-paper---1791366585483---ExoticNotes.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class all subjects - st. luke nakibanga primary school mid-term iii examinations 2026",
+      "description": "Top Class",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=61e51ceb-fa2f-4cac-b8e9-b351f707f3e2-TOP.rar"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 5 - peak education services - nakabugo beginning of term i examinations 2026",
+      "description": "Top Class — Learning Area 5",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=313336a8-80bf-4151-9e09-bff59d9e978c-PEAK-EDUCATION-SERVICES-NAKABUGO-TOP-CLASS-LA-5-BEGINNING-OF-TERM-I-2026..pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class literacy 2 - peak education services nakabugo beginning of term i 2026",
+      "description": "Top Class — Literacy 2",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=e380291b-8d20-4adb-941d-0c36e98da87b-PEAK-EDUCATION-SERVICES-NAKABUGO-TOP-CLASS-LA-4-BEGINNING-OF-TERM-I-2026..pdf"
+    },
+    "path": "TopClassLiteracyPastPapers.html",
+    "paths": [
+      "TopClassLiteracyPastPapers.html",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": "Literacy"
+  },
+  {
+    "item": {
+      "title": "top class learning area 2 : (social development) - peak education services beginning of term three examinations 2026",
+      "description": "Top Class — Learning Area 2 :  (Social Development)",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=21e3d049-b7ec-40c5-b967-43f7b25ee213-PEAK-TOP-CLASS-SOCIAL-DEVELOPMENT-BEGINNING-OF-TERM-III-2026..pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 1 - peak education services nakabugo beginning of term i examinations 2026",
+      "description": "Top Class — Learning Area 1",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=df80cc68-4afe-42a0-85a4-fea989dad082-PEAK-EDUCATION-SERVICES-NAKABUGO-TOP-CLASS-LA.1-BEGINNING-OF-TERM-I-2026..pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class mathematical concept - creative educational services kampala mid term two exams 2026",
+      "description": "Top Class — Mathematical Concept",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=3f3eaede-6c14-4ead-8c33-93a86509e26a-NUMBERS-TOP-CLASS-MID-II.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class reading - st asaph schools lesson notes for term i 2026",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=79f130df-4efa-4155-bc0a-ebf02d913afc-Llesson-notes-for-top-Reading.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class language development - lesson guides for term three 2026",
+      "description": "Top Class — Language Development",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=4a0ab1cd-bcb2-4e6b-9594-8ccbcda6b712-LANGUAGE-DEVELOPMENT-%285--6-%29-TOP-CLASS.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class lesson language development - guide for term one 2026",
+      "description": "Top Class — Language Development",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=2c9972c3-01c4-402a-ab79-746b00c42673-LANGAUGE-DEVELOPMENT-%28-4---5-YEARS%29-1.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class language development - lesson guides for term two 2026",
+      "description": "Top Class — Language Development",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=96bedead-f61d-4240-925c-f5799c19a5c1-LANGAUAGE-DEVELOPMENT-%285---6-YEARS%29-1.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class language development ii - creative educational services kampala mid term two exams 2026",
+      "description": "Top Class — Language Development Ii",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=41f5516e-75d6-4d6c-9edc-48dfdca9680d-LAG-DEV-TWO-TOP-CLASS-MID-II.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class language development ii - creative educational services beginning of term three exams 2026",
+      "description": "Top Class — Language Development Ii",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=fea4bce7-5bc6-4a97-9dd0-049ba29ff90c-LAG-DEV-TWO-TOP-CLASS-BOT-III.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 4: mathematical concepts - sibla educational consultancy kampala end of term i assessment 2026",
+      "description": "Top Class — Learning Area 4: Mathematical Concepts",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=13340e51-e9a2-4b03-9c1a-f768129d5302-FINAL-SIBLA-TOP-CLASS-MATHEMATICAL-CONCEPTS-%28NUMBERS%29-END-OF-TERM-I-EXAM-L.A4-2026.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 1 : social development - rapha examinations board 2026",
+      "description": "Top Class — Learning Area 1 : Social Development",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=71b7d838-ba6c-4730-ba59-b0ec7cb03ac0-TOP-SOCIAL-DEV%27T-BOT-T2-1.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 1: social development - rapha examinations board 2026",
+      "description": "Top Class — Learning Area 1: Social Development",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=3283e1fc-2bdd-4485-88e2-dc1ff99c2076-TOP-SOCIAL-DEV%27T-BOT-T2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 5: reading -the crane examinations board 2026",
+      "description": "Top Class — Learning Area 5: Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=2ab440e0-b603-4b61-9024-2687d88ca70c-TOP-LA-5-MID-2-CRANES.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 5:language development - rapha examinations board 2026",
+      "description": "Top Class — Learning Area 5:Language Development",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=34a2f15d-9e29-4361-90b4-11c8d6b1342e-TOP-LA.5-MID-T2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 4 - rapha examinations board 2026",
+      "description": "Top Class — Learning Area 4",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=58dbfba6-c871-49fd-b992-0efd1166de05-TOP-LA.4-MID-T2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 5 - asbat examinations board mid of term 2 examination 2026",
+      "description": "Top Class — Learning Area 5",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=91f163e0-633b-41cf-b3e2-f999dd53a245-TOP-LA-5-MID-II-2026.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 4 - asbat examinations board mid of term 2 examination 2026",
+      "description": "Top Class — Learning Area 4",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=967012a9-6349-4f14-a9f9-8262c1ebb432-TOP-LA-4-MID-II-2026.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 3 - asbat examinations board mid of term 2 examination-2026",
+      "description": "Top Class — Learning Area 3",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=edb78067-9d93-4f11-b549-3dddc72e99ae-TOP-LA-3-MID-II-2026.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 3 - rapha examinations board 2026",
+      "description": "Top Class — Learning Area 3",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=c72b8e9c-e9a4-483b-94d2-59178b4d4f32-TOP-health-habits-BOT-T2-1.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 3 - rapha examinations board 2026",
+      "description": "Top Class — Learning Area 3",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=5c08ffbe-89d4-4b08-a53e-a1adabe79dd2-TOP-health-habits-BOT-T2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 1 - fopec education consultants mid term two examination 2026",
+      "description": "Top Class — Learning Area 1",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=fed3210b-d661-439b-8da4-731b7581d8fc-TOP-CLASS-finalllll.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 3 - the cranes examinations board 2026",
+      "description": "Top Class — Learning Area 3",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=753d48fb-3724-4ff1-8bd1-36069017d807-TOP-CLASS-EOT--LA-3.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 1 - rapha examination board term three assessment 2026",
+      "description": "Top Class — Learning Area 1",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=ccf095ae-2b49-49b8-b7e7-70a7a97d64a2-TOP-SOCIAL-DEV%27T-BOT-T2-1.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 1 - rapha examination board term three assessment 2026",
+      "description": "Top Class — Learning Area 1",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=f07aafd0-1d55-4ddc-899f-aa5e87cf70c6-TOP-SOCIAL-DEV%27T-BOT-T2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 5 - rapha examination board mid of term ii assessment 2026",
+      "description": "Top Class — Learning Area 5",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=f839d7f5-bc65-4f75-a1fa-732f0416d371-TOP-LA.5-MID-T2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 4 - rapha examination board mid of term ii assessment 2026",
+      "description": "Top Class — Learning Area 4",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=f4e6f421-6fee-4c8f-9a2d-7be6f9c800a9-TOP-LA.4-MID-T2-1.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class mathematics - rapha examination board mid of term ii assessment 2026",
+      "description": "Top Class — Mathematics",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=4bf6b08e-444f-44f0-84c4-70f7ae4b8349-TOP-LA.4-MID-T2.pdf"
+    },
+    "path": "TopClassMathemeticalConceptsPastPapers.html",
+    "paths": [
+      "TopClassMathemeticalConceptsPastPapers.html",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": "Mathematics"
+  },
+  {
+    "item": {
+      "title": "top health habits - rapha examination board term two assessment 2026",
+      "description": "Top Class — Health Habits",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=19fa34d9-5d5e-443d-a8b3-e300fa4b077b-TOP-health-habits-BOT-T2-1.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 3 - rapha examination board term two assessment 2026",
+      "description": "Top Class — Learning Area 3",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=4868b0af-a909-45d8-95c7-928f4218a156-TOP-health-habits-BOT-T2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 1 - fopec education consultants mid term two examination 2026",
+      "description": "Top Class — Learning Area 1",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=9e042e9e-2e9e-462d-9a61-12816be32691-TOP-CLASS-finalllll.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 1 - the cranes examination board end of term i assessment 2026",
+      "description": "Top Class — Learning Area 1",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=9ffa7a73-1cef-4c0b-b716-d0db9a6209ea-TOP-CLASS-EOT--LA-3.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 5 - the cranes examinations board set 2 end of term one assessment 2026",
+      "description": "Top Class — Learning Area 5",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=d1d22194-453d-4a12-9b59-e349b4a70109-SET-2-TOP-LA-5-EOT-TERM-1.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "reading - success integrated nursery school end of first term examinations 2020 — top class (2020)",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F746f202d-0ad0-4b4f-92dd-bc0347f40486-Top-Class-Reading-Success-Integrated-Nursery-School-End-of-First-Term-Examinations-2020.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "reading — top class, little einsteins nursery and day care center, end of term 2 (2017)",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F9027d11b-457c-4567-9a9e-b631fa92439b-Top-Class-Reading-Little-Einsteins-Nursery-and-Day-Care-Center-End-of-Term-2-Examinations-2017.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "reading — little einsteins nursery and day care center, 2017 — top class",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fbc4f760a-efed-4bf2-bfe2-e45963d3d072-Top-Class-Reading-Little-Einsteins-Nursery-and-Day-Care-Center-End-of-Term-2-Examinations-2017-%282%29.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class reading - end of term 2 joint examination 2011",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fc1e29f3e-7133-4e66-8f01-6b22050ab298-Top-Class-Reading-End-of-Term-2-Joint-Examination-2011.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "reading examination — cleveland hill nursery school, 2019 — top class",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fd47110c2-547b-46cf-87f3-ff251d6a2464-Top-Class-Reading-Cleveland-Hill-Nursery-School-Mid-Term-2-Examination-2019.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "oral examination — success integrated nursery school, 2020 — top class",
+      "description": "Top Class — Oral",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F8f0560ee-3242-4789-966e-87528f1ffa03-Top-Class-Oral-Success-Integrated-Nursery-School-End-of-First-Term-Examinations-2020.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "numeracy - little einsteins nursery and day care center end of term ii examinations — top class (2017)",
+      "description": "Top Class — Numeracy",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F937e8b6d-0e02-4823-b4e7-86ad03364ce2-Top-Class-Numeracy-Little-Einsteins-Nursery-and-Day-Care-Center-End-of-Term-2-Examinations-2017.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "numbers — success integrated nursery school, 2020 — top class",
+      "description": "Top Class — Numbers",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F71904a4a-6064-485f-a9ba-4c0b919cfe99-Top-Class-Numbers-Success-Integrated-Nursery-School-End-of-First-Term-Examinations-2020-%282%29.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class numbers — cleveland hill nursery school, 2019",
+      "description": "Top Class — Numbers",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fe7a2253a-e554-439a-bafe-caf98fa11fed-Top-Class-Numbers-Cleveland-Hill-Nursery-School-Mid-Term-2-Examination-2019.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "internal end of first term examinations 2020 — top class, success integrated nursery school (2020)",
+      "description": "Top Class — Literacy",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F05e407e9-5e76-4660-9458-013a2e863bae-Top-Class-Literacy-Success-Integrated-Nursery-School-End-of-First-Term-Examinations-2020.pdf"
+    },
+    "path": "TopClassLiteracyPastPapers.html",
+    "paths": [
+      "TopClassLiteracyPastPapers.html",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": "Literacy"
+  },
+  {
+    "item": {
+      "title": "internal end of first term examinations — top class, success integrated nursery school (2020)",
+      "description": "Top Class — Literacy",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fddbdf607-6f04-4d9c-8587-5584bd8033de-Top-Class-Literacy-Success-Integrated-Nursery-School-End-of-First-Term-Examinations-2020-%282%29.pdf"
+    },
+    "path": "TopClassLiteracyPastPapers.html",
+    "paths": [
+      "TopClassLiteracyPastPapers.html",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": "Literacy"
+  },
+  {
+    "item": {
+      "title": "intelligence 5-6 years — top class, success integrated nursery school (2020)",
+      "description": "Top Class — Intelligence",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F0d3d6233-6b42-4319-80fd-5c21361697f6-Top-Class-Intelligence-Success-Integrated-Nursery-School-End-of-First-Term-Examinations-2020.docx"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "intelligence examinations — success integrated nursery school, 2020 — top class",
+      "description": "Top Class — Intelligence",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F5c7154e6-5e1c-446c-a138-bc00a0bf2964-Top-Class-Intelligence-Success-Integrated-Nursery-School-End-of-First-Term-Examinations-2020-%282%29.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "health habits — cleveland hill nursery school, 2019 — top class",
+      "description": "Top Class — Health Habits",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fa54c7f89-b664-44c3-bd36-43737331d05c-Top-Class-Health-Habits-Cleveland-Hill-Nursery-School-Mid-Term-2-Examination-2019.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "reading english iii — little einsteins nursery and day care center, 2017 — top class — little einsteins nursery and day care center",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F67e3c272-5aa1-4016-af83-b7f0a08b0302-Top-Class-Environmental-Studies-Little-Einsteins-Nursery-and-Day-Care-Center-End-of-Term-2-Examinations-2017.pdf"
+    },
+    "path": "TopClassEnglishPastPapers.html",
+    "paths": [
+      "TopClassEnglishPastPapers.html",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "nursery environment examination — cleveland hill nursery school, 2019 — top class",
+      "description": "Top Class — Environment",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F19e24f43-742e-4c3b-997e-f2ce912a8069-Top-Class-Environment-Cleveland-Hill-Nursery-School-Mid-Term-2-Examination-2019.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "english — success integrated nursery school, 2020 — top class",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F2b0cc036-5685-40ec-979e-c021d63ea98f-Top-Class-English-Success-Integrated-Nursery-School-End-of-First-Term-Examinations-2020-%282%29.docx"
+    },
+    "path": "TopClassEnglishPastPapers.html",
+    "paths": [
+      "TopClassEnglishPastPapers.html",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "top class english — mothers union nursery school, bunamwaya, term 2 examinations (2019)",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F58109686-cc1c-4044-990e-7950c9a55167-Top-Class-English-Mothers-Union-Nursery-School-Bunamwaya-End-of-Second-Term-2-Examinations-2019.pdf"
+    },
+    "path": "TopClassEnglishPastPapers.html",
+    "paths": [
+      "TopClassEnglishPastPapers.html",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "end of second term's examinations for top class — mother's union nursery school bunamwaya, 2019 — mother's union nursery school - bunamwaya",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F4c3edfe5-5517-4c0a-b33c-65f774bc9ce7-Top-Class-English-Mother%E2%80%99s-Union-Nursery-School-Bunamwaya-End-of-Second-Term-2-Examinations-2019.doc"
+    },
+    "path": "TopClassEnglishPastPapers.html",
+    "paths": [
+      "TopClassEnglishPastPapers.html",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "reading english iii — little einsteins nursery and day care center, 2017 — top class",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F92c86b76-9001-42db-b3af-626d82786faf-Top-Class-English-Little-Einsteins-Nursery-and-Day-Care-Center-End-of-Term-2-Examinations-2017.pdf"
+    },
+    "path": "TopClassEnglishPastPapers.html",
+    "paths": [
+      "TopClassEnglishPastPapers.html",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "english language examination — cleveland hill nursery school, 2019 — top class",
+      "description": "Top Class — English Language",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F209bf5f3-797f-481f-8251-554a218a2006-Top-Class-English-Language-Cleveland-Hill-Nursery-School-Mid-Term-2-Examination-2019.pdf"
+    },
+    "path": "TopClassEnglishPastPapers.html",
+    "paths": [
+      "TopClassEnglishPastPapers.html",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "drawing - little einsteins nursery and day care center examinations — top class (2017)",
+      "description": "Top Class — Drawing",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F9fb07a0f-b7c2-4325-99be-e3de49ae8180-Top-Class-Drawing-Little-Einsteins-Nursery-and-Day-Care-Center-End-of-Term-2-Examinations-2017.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "art - success integrated nursery school end of first term examinations — top class (2020)",
+      "description": "Top Class — Art",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fcf8037e4-6a16-4ff8-ae40-893f2cefa070-Top-Class-Art-Success-Integrated-Nursery-School-End-of-First-Term-Examinations-2020.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": "Art"
+  },
+  {
+    "item": {
+      "title": "top class learning area 5: reading - the cranes examinations board end of term one assessment 2026",
+      "description": "Top Class — Learning Area 5: Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=c94474a2-47f1-414d-9090-ee3aaa3a638e-SET-2-TOP-LA-5-EOT-TERM-1.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "reading",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Ff4fe0400-4a04-4bf3-89c0-ae38f5bf6683-Top-Class-Reading-Cleveland-Hill-Nursery-School-Mid-Term-2-Examination-2019.docx"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "numbers - success integrated nursery school end of first term examinations 2020",
+      "description": "Top Class — Numbers",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F93a531aa-d343-4b39-bca8-43880080e632-Top-Class-Numbers-Success-Integrated-Nursery-School-End-of-First-Term-Examinations-2020-%283%29.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "intelligence test for top class students",
+      "description": "Top Class — Intelligence",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fb3b26e6c-5e7b-4789-bd6b-4b9c8248dcc9-Top-Class-Intelligence-Success-Integrated-Nursery-School-End-of-First-Term-Examinations-2020.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "english-success integrated nursery school end of first term examinations 2020",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F44bee8d2-ff37-4dab-972a-6eaa4718d9c9-Top-Class-English-Success-Integrated-Nursery-School-End-of-First-Term-Examinations-2020-%282%29.pdf"
+    },
+    "path": "TopClassEnglishPastPapers.html",
+    "paths": [
+      "TopClassEnglishPastPapers.html",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "english language — cleveland hill nursery school",
+      "description": "Top Class — English Language",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F4a0a13c4-0726-4db3-a386-a7b6379b39a0-Top-Class-English-Language-Cleveland-Hill-Nursery-School-Mid-Term-2-Examination-2019.docx"
+    },
+    "path": "TopClassEnglishPastPapers.html",
+    "paths": [
+      "TopClassEnglishPastPapers.html",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "art 5-6 years",
+      "description": "Top Class — Art",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F99ba2aef-4789-48bc-adea-e086fba09993-Top-Class-Art-Success-Integrated-Nursery-School-End-of-First-Term-Examinations-2020.docx"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": "Art"
+  },
+  {
+    "item": {
+      "title": "top class litelacy 1 - scheme of work - term iii 2026",
+      "description": "Top Class — Literacy One",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=3ef176a8-48eb-470a-9bda-53585c0dc71f-Pre-Aptitude-scheme-Top-class-term-iii-scheme-of-work-%281%29.pdf"
+    },
+    "path": "TopClassLiteracyPastPapers.html",
+    "paths": [
+      "TopClassLiteracyPastPapers.html",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": "Literacy"
+  },
+  {
+    "item": {
+      "title": "top class learning area 3 - peak education services-nakabugo beginning of term i examinations 2026",
+      "description": "Top Class — Learning Area 3",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=212e32a9-43fb-40ab-97cc-19b7e3d815bd-PEAK-EDUCATION-SERVICES-TOP-CLASS-LA-3-BEGINNING-OF-TERM-I-2026..pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 1 - peak education services - nakabugo beginning of term i examinations 2026",
+      "description": "Top Class — Learning Area 1",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=54f5b0a6-ad39-47ae-9c4d-34778385b583-PEAK-EDUCATION-SERVICES-NAKABUGO-TOP-CLASS-LA.1-BEGINNING-OF-TERM-I-2026..pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 5 - peak education services - nakabugo beginning of term i examinations 2026",
+      "description": "Top Class — Learning Area 5",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=257b4689-d242-491a-80c3-6a0b2b7efdf0-PEAK-EDUCATION-SERVICES-NAKABUGO-TOP-CLASS-LA-5-BEGINNING-OF-TERM-I-2026..pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 4 - peak education services - nakabugo beginning of term i examinations 2026",
+      "description": "Top Class — Learning Area 4",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=2850006a-82c7-47fd-b105-b37aff1d1901-PEAK-EDUCATION-SERVICES-NAKABUGO-TOP-CLASS-LA-4-BEGINNING-OF-TERM-I-2026..pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 2 - peak education services - nakabugo beginning of term i examinations 2026",
+      "description": "Top Class — Learning Area 2",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=7124de94-8f9b-4cdb-88e7-afc7388dd9f4-PEAK-EDUCATION-SERVICES-NAKABUGO-TOP-CLASS-LA-2-BEGINNING-OF-TERM-I-2026..pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 1 - peak education services nakabugo beginning of term i examinations 2026",
+      "description": "Top Class — Learning Area 1",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=3883b067-7e75-41b7-8d9d-ca7314e09550-PEAK-EDUCATION-SERVICES-NAKABUGO-TOP-CLASS-LA.1-BEGINNING-OF-TERM-I-2026..pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 5 - peak education services nakabugo beginning of term i examinations 2026",
+      "description": "Top Class — Learning Area 5",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=a5a4f253-da07-439e-89fa-340d50ced45c-PEAK-EDUCATION-SERVICES-NAKABUGO-TOP-CLASS-LA-5-BEGINNING-OF-TERM-I-2026..pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 4 - peak education services nakabugo beginning of term i examinations 2026",
+      "description": "Top Class — Learning Area 4",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=68146f8b-0e56-4ffc-96a2-7b56a24677cf-PEAK-EDUCATION-SERVICES-NAKABUGO-TOP-CLASS-LA-4-BEGINNING-OF-TERM-I-2026..pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 2 - peak education services nakabugo beginning of term i examinations 2026",
+      "description": "Top Class — Learning Area 2",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=b2a8808b-b0e1-4b53-bd0a-a41aef6304af-PEAK-EDUCATION-SERVICES-NAKABUGO-TOP-CLASS-LA-2-BEGINNING-OF-TERM-I-2026..pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class development ii - creative educational services kampala mid term two exams 2026",
+      "description": "Top Class — Development Ii",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=5a4d0003-6e37-4456-a14e-d58bac107036-LAG-DEV-TWO-TOP-CLASS-MID-II.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 4 - educational consultancy (sec) kampala end of term i assessment 2026",
+      "description": "Top Class — Learning Area 4",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=0d7e1fac-175e-4d1c-aec5-d1ea59757370-FINAL-SIBLA-TOP-CLASS-MATHEMATICAL-CONCEPTS-%28NUMBERS%29-END-OF-TERM-I-EXAM-L.A4-2026.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class mathematical concepts - creative educational services kampala mid term two exams 2026",
+      "description": "Top Class — Mathematical Concepts",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=9f2f1aaa-635d-4f49-9ab3-afd765bf1f43-NUMBERS-BABY-CLASS-MID-II.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 4 - e-learn examinations consult end of term 1 examination - 2026",
+      "description": "Top Class — Learning Area 4",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=d1f807f9-0e16-436f-85e9-be3a0d9327eb-E-LEARNING-EXAMINATIONS-CONSULT-END-OF-TERM-1-EXAMINATIONS-2026-LEARNING-ARE-4-MATHEMATICAL-CONCEPTS-TOP-CLASS.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class language development ii - creative educational services kampala mid term two exams 2026",
+      "description": "Top Class — Language Development Ii",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=a81e3c0f-5928-41eb-8d28-2d6ce225d99c-LAG-DEV-TWO-TOP-CLASS-MID-II.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 4: mathematical concepts - sibla kampala (sec) educational consultancy",
+      "description": "Top Class — Learning Area 4:  Mathematical Concepts",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=ee4ff4d9-e17c-4627-b3bb-1e4821220f87-FINAL-SIBLA-TOP-CLASS-MATHEMATICAL-CONCEPTS-%28NUMBERS%29-END-OF-TERM-I-EXAM-L.A4-2026.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class all subjects - asbat examinations board beginning of term i examination 2025",
+      "description": "Top Class",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=259f9316-646c-4315-8478-f5c84a4dc3a5-TOP.rar"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top language - creative printers 2026",
+      "description": "Top Class — Language",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=3459b150-41db-49a8-933e-ee9b96c96ca7-Activity-book-top-language-term-2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 1 - rapha examination board term two assessmen 2026",
+      "description": "Top Class — Learning Area 1",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=c148aa60-3997-4046-8754-a8828b8ac5a8-TOP-SOCIAL-DEV%27T-BOT-T2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 1 - rapha examination board term two assessmen 2026",
+      "description": "Top Class — Learning Area 1",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=27a14c0d-ab8e-415d-86c1-b992d6431aba-TOP-SOCIAL-DEV%27T-BOT-T2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class lesson notes - divine education centre term i 2026",
+      "description": "Top Class — Divine Education Centre",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=6be6dad0-efb0-4de5-a8f1-7d3c25ce3daa-TOP-LEARNING-AREA-1-SOCIAL-DEVT-NOTES-TERM-1-%40-TR-MICAH.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 5 - the cranes examination board mid term two assessment 2026",
+      "description": "Top Class — Learning Area 5",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=534b6300-7ee8-4050-832c-9ef0acb0c60e-TOP-LA-5-MID-2-CRANES.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 5 - rapha examination board mid term two assessment 2026",
+      "description": "Top Class — Learning Area 5",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=7ff46f8c-abb0-44ff-93ab-4f7d106a8ddc-TOP-LA.5-MID-T2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 4 - rapha examination board mid term two assessment 2026",
+      "description": "Top Class — Learning Area 4",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=b498af0c-238d-4415-8f17-9bac485e8a08-TOP-LA.4-MID-T2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 3 - rapha examination board term two assessment 2026",
+      "description": "Top Class — Rapha Examination Board",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=3609d159-fc47-4098-9cf8-48f8adf384a8-TOP-health-habits-BOT-T2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 1 - fopec education consultants mid term two examination 2026",
+      "description": "Top Class — Learning Area 1",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=3da1f877-fe21-4bd4-af90-b5efcf54d884-TOP-CLASS-finalllll.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 5 - the cranes examinations board end of term one assessment 2026",
+      "description": "Top Class — Learning Area 5",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=9f19ea36-43c1-408a-9b59-38ecea4d0fc8-SET-2-TOP-LA-5-EOT-TERM-1.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 3 - peak education services-nakabugo beginning of term i examinations 2026",
+      "description": "Top Class — Learning Area 3",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=5eeabda7-d1fd-4927-8e48-e7b8fe88c747-PEAK-EDUCATION-SERVICES-TOP-CLASS-LA-3-BEGINNING-OF-TERM-I-2026..pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 1 - peak education services - nakabugo beginning of term i examinations 2026",
+      "description": "Top Class — Learning Area 1",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=68676bbf-0028-46c6-9321-fd083751d489-PEAK-EDUCATION-SERVICES-NAKABUGO-TOP-CLASS-LA.1-BEGINNING-OF-TERM-I-2026..pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 5 - peak education services - nakabugo beginning of term i examinations 2026",
+      "description": "Top Class — Learning Area 5",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=0ab21044-dca6-42a8-a52f-73ed0df01778-PEAK-EDUCATION-SERVICES-NAKABUGO-TOP-CLASS-LA-5-BEGINNING-OF-TERM-I-2026..pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 4 - peak education services - nakabugo beginning of term i examinations 2026",
+      "description": "Top Class — Learning Area 4",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=85732dcd-dced-4d6f-9dff-03d846b72d9d-PEAK-EDUCATION-SERVICES-NAKABUGO-TOP-CLASS-LA-4-BEGINNING-OF-TERM-I-2026..pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 2 - peak education services - nakabugo beginning of term i examinations 2026",
+      "description": "Top Class — Learning Area 2",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=a523f951-3ce8-46ed-96f2-6914b9d4838a-PEAK-EDUCATION-SERVICES-NAKABUGO-TOP-CLASS-LA-2-BEGINNING-OF-TERM-I-2026..pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "TOP CLASS MATHEMATICAL CONCEPTS - CREATIVE EDUCATIONAL SERVICES KAMPALA MID TERM 2 EXAMS 2026",
+      "description": "Top Class — Mathematics",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=44cf2c00-976b-4ba8-9101-81a3e8726847-NUMBERS-TOP-CLASS-MID-II.pdf"
+    },
+    "path": "TopClassMathemeticalConceptsPastPapers.html",
+    "paths": [
+      "TopClassMathemeticalConceptsPastPapers.html",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": "Mathematics"
+  },
+  {
+    "item": {
+      "title": "top class anguage activity book - creative printers term 2 2026",
+      "description": "Top Class — Anguage",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=38fea417-c00f-4abb-bfd4-19af047022bb-Activity-book-top-language-term-2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class rearning area 1 - rapha examination baord term two assessment 2026",
+      "description": "Top Class — Rapha  Examination Baord",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=b590b725-244b-4984-b1ac-0a22f3258854-TOP-SOCIAL-DEV%27T-BOT-T2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 1 - divine education centre 2026",
+      "description": "Top Class — Learning Area 1",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=ddb0d7ad-a18f-4516-a532-83f3f2f80b4a-TOP-LEARNING-AREA-1-SOCIAL-DEVT-NOTES-TERM-1-%40-TR-MICAH.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class rearning area 5 - the creanes examination board mid term two assessment 2026",
+      "description": "Top Class — Rearning Area 5",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=2d5a33d8-ee80-4a73-8255-c85e4b5552ab-TOP-LA-5-MID-2-CRANES.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 5 - rapha examination board mid term two assessment 2026",
+      "description": "Top Class — Learning Area 5",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=75f95043-2099-4568-a244-908bcceea3f4-TOP-LA.5-MID-T2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 4 - rapha examination board mid term two assessment 2026",
+      "description": "Top Class — Learning Area 4",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=f7a7cc1b-930c-4873-90d1-d0c5821e74b3-TOP-LA.4-MID-T2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class health habits - rapha examination board beginning of term two 2026",
+      "description": "Top Class — Health Habits",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=ad3e6ab2-bd80-469b-96b5-9115dbacfc62-TOP-health-habits-BOT-T2-1.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class health habits - rapha examination board term two assessment 2026",
+      "description": "Top Class — Health Habits",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=31f4cd8b-c2c4-437d-aac0-41c08b2d80f1-TOP-health-habits-BOT-T2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 1 - fopec education consultants standardized mid term two examination 2026",
+      "description": "Top Class — Learning Area 1",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=ae9ab691-0180-48ad-9181-714213f48512-TOP-CLASS-finalllll.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 3 - peak education services-nakabugo beginning of term i examinations 2026",
+      "description": "Top Class — Learning Area 3",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=e6c81eb0-5d59-4f0a-8cf5-cdbfb98499c2-PEAK-EDUCATION-SERVICES-TOP-CLASS-LA-3-BEGINNING-OF-TERM-I-2026..pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 1 - peak education services - nakabugo beginning of term i examinations 2026",
+      "description": "Top Class — Learning Area 1",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=7fbefe36-c7a5-4349-94d5-1eb70c3ddddf-PEAK-EDUCATION-SERVICES-NAKABUGO-TOP-CLASS-LA.1-BEGINNING-OF-TERM-I-2026..pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 5 - peak education services - nakabugo beginning of term i examinations 2026",
+      "description": "Top Class — Learning Area 5",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=ddad59ba-096d-4cb0-9b8f-d0bc5ca55a94-PEAK-EDUCATION-SERVICES-NAKABUGO-TOP-CLASS-LA-5-BEGINNING-OF-TERM-I-2026..pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 4 - peak education services - nakabugo beginning of term i examinations 2026",
+      "description": "Top Class — Learning Area 4",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=46cd6487-c2b3-45a6-8b5d-b42ef9c33fdd-PEAK-EDUCATION-SERVICES-NAKABUGO-TOP-CLASS-LA-4-BEGINNING-OF-TERM-I-2026..pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 2 - peak education services - nakabugo beginning of term i examinations 2026",
+      "description": "Top Class — Learning Area 2",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=b2f8907b-5e60-40cb-a019-eb58af2ee08b-PEAK-EDUCATION-SERVICES-NAKABUGO-TOP-CLASS-LA-2-BEGINNING-OF-TERM-I-2026..pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class mathematics - creative educational services kampala mid term two exams 2026",
+      "description": "Top Class — Mathematics",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=cf290daf-9b92-46f5-a79e-3487a2a9809e-NUMBERS-TOP-CLASS-MID-II.pdf"
+    },
+    "path": "TopClassMathemeticalConceptsPastPapers.html",
+    "paths": [
+      "TopClassMathemeticalConceptsPastPapers.html",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": "Mathematics"
+  },
+  {
+    "item": {
+      "title": "top class social development activity book - creative printers 2026",
+      "description": "Top Class — Social Development",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=f3908b6a-2893-4c77-8711-2ae73e14cf09-Activity-book-top-language-term-2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 1 - abdulatif learning centre mid-term examination 2026",
+      "description": "Top Class — Learning Area 1",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=2f000f2b-55a9-4f08-a7dc-53fbd16d83ab-Untitled-%2836%29.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 5 - abdulatif learning centre mid-term examination 2026",
+      "description": "Top Class — Learning Area 5",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=f7f920d3-c965-4d12-891c-1078c132a34a-Untitled-%2829%29.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 1 - abdulatif learning centre mid-term examination 2026",
+      "description": "Top Class — Learning Area 1",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=6401c0af-4cc7-4ae2-a27c-46f99c5b0e7d-Untitled-%2826%29.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 4 - abdulatif learning centre mid-term examination 2026",
+      "description": "Top Class — Learning Area 4",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=92a041b7-c0a3-4827-91b6-6df3c51b47de-Untitled-%286%29.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 5 - abdulatif learning centre mid-term examination 2026",
+      "description": "Top Class — Learning Area 5",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=d90f0e6d-22b3-4625-931b-c167690419fc-TOP-LEARNING-AREA-5.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 4 - abdulatif learning centre mid-term examination 2026",
+      "description": "Top Class — Learning Area 4",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=22abbf4f-09f2-4cb8-a983-852b8e58872b-TOP-LEARNING-AREA-4.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 3 - abdulatif learning centre mid-term examination 2026",
+      "description": "Top Class — Learning Area 3",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=7d8521e3-335b-4d57-898d-50748e0961d8-TOP-LEARNING-AREA-3.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 1 - abdulatif learning centre mid-term examination 2026",
+      "description": "Top Class — Learning Area 1",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=18aa4de6-e873-4d9a-bb43-8f6543dd1f97-TOP-LEARNING-AREA-1.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area - abdulatif learning centre mid-term test 2026",
+      "description": "Top Class — Learning Area",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=de0aa2e2-9e83-4fb0-a3c5-5b02e95e7a0d-TOP-LEARNING-AREA-1-%282%29.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class social development holiday package - the peak junior school pre-primary term 1 2026",
+      "description": "Top Class — Social Development",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=a8a468df-eabe-46fb-b3d0-ccc30d62fc1a-TOP-CLASS-HOLIDAY-PACKAGE-TERM-I-2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "p.1 religious education - sir apollo kaggwa schools mid term ii examination 2026",
+      "description": "Top Class — Religious Education",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=254a92f3-8804-4ba1-853e-be27e7aec20e-sir-apollo-kaggwa-p1-religious-education-mid-term-2-exams---exoticnotes.com.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class social development - sir apollo kaggwa schools mid term ii examination 2026",
+      "description": "Top Class — Social Development",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=a1f3296c-e3e3-4838-8169-1fd1a88a7c23-sir-apollo-kaggwa-nursery-top-class-mid-term-2-exams-learning-area-1-social-development---exoticnotes.com.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class social development - rapha examination board beginning of trem 2 2026",
+      "description": "Top Class — Social Development",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=9eda5e31-a784-4942-bdba-9c0e2929e686-TOP-SOCIAL-DEV%27T-BOT-T2-1.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class social development - rapha examination board beginning of trem 2 2026",
+      "description": "Top Class — Social Development",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=5871d67f-3b10-4e1d-a603-f7b09eecadf5-TOP-SOCIAL-DEV%27T-BOT-T2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area i lesson notes - term i 2026",
+      "description": "Top Class — Learning Area I",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=d9b680b5-e997-41c7-a059-3a904c785e5d-TOP-LEARNING-AREA-1-SOCIAL-DEVT-NOTES-TERM-1-%40-TR-MICAH.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learnning area 5 - the cranes examination board 2026",
+      "description": "Top Class — Learnning Area 5",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=7dfdd5d2-d6ef-40da-a159-f3630fedfe4e-TOP-LA-5-MID-2-CRANES.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 5 - rapha examination board mid term 2 assessment 2026",
+      "description": "Top Class — Learning Area 5",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=e4dcc6ef-021a-4835-b85e-01232789faab-TOP-LA.5-MID-T2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class mathematics - rapha examination board mid term 2 assessment 2026",
+      "description": "Top Class — Mathematics",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=e33d3317-1a96-46b3-a298-59c55d97ee40-TOP-LA.4-MID-T2.pdf"
+    },
+    "path": "TopClassMathemeticalConceptsPastPapers.html",
+    "paths": [
+      "TopClassMathemeticalConceptsPastPapers.html",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": "Mathematics"
+  },
+  {
+    "item": {
+      "title": "top class health habits - rapha examination board term ii assessment 2026",
+      "description": "Top Class — Health Habits",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=cc013186-ef04-4d02-adb8-e185a8435f75-TOP-health-habits-BOT-T2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 1 - fopec education consultants portal, uganda mid term two examination 2026",
+      "description": "Top Class — Learning Area 1",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=64b3c319-ecd5-4d79-b724-2ab2d4737bb6-TOP-CLASS-finalllll.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class health habits - the cranes examination board end of term one 2026",
+      "description": "Top Class — Health Habits",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=076268a4-a4ef-4346-b898-e4e06bacce75-TOP-CLASS-EOT--LA-3.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 5 - the cranes examinations board end of term one assessment 2026",
+      "description": "Top Class — Learning Area 5",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=e4fab737-1e67-4a49-a899-a220d6f741f4-SET-2-TOP-LA-5-EOT-TERM-1.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class development ii - creative educational services kampala beginning of term two exams 2026",
+      "description": "Top Class — Developmen",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=f179c115-2540-417f-8a1d-6acc18699b70-LAG-DEV-TWO-TOP-CLASS.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class health habits - the cranes examination boad mid term one assessment 2026",
+      "description": "Top Class — Health Habits",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=1ee2db6f-af56-47d0-afd2-46e96c304106-LA-3-HEALTH-H-TOP-BOT.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class english - the cranes examination boad mid term one assessment 2026",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=61638df0-173d-437d-a028-a2ed8eba3b0a-LA-2-ENG-TOP-SOCIAL-BOT.pdf"
+    },
+    "path": "TopClassEnglishPastPapers.html",
+    "paths": [
+      "TopClassEnglishPastPapers.html",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "top class health habits - the cranes examination boad mid term one assessment 2026",
+      "description": "Top Class — Health Habits",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=3af630ba-517c-489f-a281-a0a96ce4f7dc-LA-3-HEALTH-H-MID-TOP-CLASS.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class social development - rapha examination board term two assessment 2026",
+      "description": "Top Class — Social Development",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=676c37d5-da0b-4380-8339-fee820049233-TOP-SOCIAL-DEV%27T-BOT-T2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class reading holiday package - harshton junior school-mbale term i-2023",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=f785c85e-c3b9-44a2-a198-4a795659f794-TOP-READING-HOLIDAY-PACKAGE.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class health habits - rapha examination board term two assessment 2026",
+      "description": "Top Class — Health Habits",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=3474c163-cbf0-48f1-8803-9389d5a40923-TOP-health-habits-BOT-T2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class social development - rapha examinatiion board term two assessmente 2026",
+      "description": "Top Class — Social Development",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=fcfd459a-0713-4b16-b8b7-f59fec5d49fd-TOP-SOCIAL-DEV%27T-BOT-T2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class health habits - rapha examination board term two assessment 2026",
+      "description": "Top Class — Health Habits",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=91edbefa-48f5-48b3-9e14-61bf537f40b2-TOP-health-habits-BOT-T2.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class english - twinz school nursery and primary end of term 1 examination 2024",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=e686f072-d373-4b3a-ae12-2516e2543021-Area-2---language-development..pdf"
+    },
+    "path": "TopClassEnglishPastPapers.html",
+    "paths": [
+      "TopClassEnglishPastPapers.html",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "top class learning area 5 practical work - shalom nursery school & daycare term 1 2020",
+      "description": "Top Class — Learning Area 5  Practical Work",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=1a3ef0d9-c7d0-4565-a715-f6caed4dd50b-4_6019368713696840895.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class reading - outreach schools examination board midterm ii examination 2023",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=fafdf017-4055-43a7-bff2-f7c9343a5ad6-TOP-LA-5-MID-II.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class mathematical concepts - outreach schools examination board midterm ii examination 2023",
+      "description": "Top Class — Mathematical Concepts",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=f150e914-2cbd-4e9f-a7fc-be834a7be314-TOP-LA-4-MID-II.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class health habits outreach schools examination board midterm ii examination 2023",
+      "description": "Top Class — Health Habits",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=379f4be7-93d7-47ef-bb95-28db026d6d19-TOP-LA-3-MID-II.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class english - outreach schools examination board midterm ii examination 2023",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=bfe93921-39a0-4cd6-8697-c78761437420-TOP-LA-2-MID-II.pdf"
+    },
+    "path": "TopClassEnglishPastPapers.html",
+    "paths": [
+      "TopClassEnglishPastPapers.html",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "top class social development- outreach schools examination board midterm ii examination 2023",
+      "description": "Top Class — Social Developmen",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=8fc6fe64-cdc8-41ac-97ae-1c2d5fd8d916-TOP-LA-1-MID-II.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 5: reading outreach schools examination board midterm ii examination 2023",
+      "description": "Top Class — Learning Area 5: Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=9cd46c3c-f325-4600-a4e1-d5a0bfff4c21-TOP%20LA%205%20MID%20II.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 4: mathematical concepts outreach schools examination board midterm ii examination 2023",
+      "description": "Top Class — Learning Area 4: Mathematical Concepts",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=f2066949-74e0-4531-9e7a-ab014aa33674-TOP%20LA%204%20MID%20II.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 3: health habits outreach schools examination board midterm ii examination 2023",
+      "description": "Top Class — Learning Area 3: Health Habits",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=88cc89ab-cc3c-40ef-9bb3-525a38f68584-TOP%20LA%203%20MID%20II.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 2: english outreach schools examination board midterm ii examination 2023",
+      "description": "Top Class — Learning Area 2: English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=e47126ef-8f52-464f-8997-e1a6f3ae35f1-TOP%20LA%202%20MID%20II.pdf"
+    },
+    "path": "TopClassEnglishPastPapers.html",
+    "paths": [
+      "TopClassEnglishPastPapers.html",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "top class language development - lesson guides for term three 2026",
+      "description": "Top Class — Language Development",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=fc0b49cc-faf3-48a2-bd5c-40874f256099-LANGUAGE-DEVELOPMENT-%285--6-%29-TOP-CLASS.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class language development - lesson guides for term two wk i orientation week 2 2023our alphabet",
+      "description": "Top Class — Language Development",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=f0d1cd88-f748-4252-bad8-b4c75ca4f25b-LANGAUAGE-DEVELOPMENT-%285---6-YEARS%29.pdf"
+    },
+    "path": "more/top-class-past-papers",
+    "paths": [
+      "more/top-class-past-papers",
+      "TopClassPastPapers.html"
+    ],
+    "class": "Top Class",
+    "resourceType": "Past Papers",
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class english - st asaph schools lesson notes for term i 2026",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=ea9396d3-6ebf-4f96-a29d-a55466ed93e4-Lesson-notes-for-Top-class-for-English.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "top class english - st asaph schools lesson notes for term i 2026",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=07aa5af0-da6c-4fa8-8105-a8444ac97a14-Lesson-notes-for-Top-class-for-English.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "top class learning area 3 : health habits - notes for term iii 2026",
+      "description": "Top Class — Learning Area 3 : Health Habits",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=260a56ae-3ef1-4e0f-938e-e229e424232c-L.A-3-TOP-CLASS-HEALTH-HABITS-NOTES-TERM-III.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning 1 : social development - notes term 1 2026",
+      "description": "Top Class — Learning 1 : Social Development",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=c61084e7-e300-43fd-be5d-f4c21f0df91b-TOP-LEARNING-AREA-1-SOCIAL-DEVT-NOTES-TERM-1-%40-TR-MICAH.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area i lesson notes - creative educational term i 2026",
+      "description": "Top Class — Learning Area I",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=9c8c6b61-72a9-4256-8852-882cc34827e2-TOP-LEARNING-AREA-1-SOCIAL-DEVT-NOTES-TERM-1-%40-TR-MICAH.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "read to learn syllables of “u” sounds (nursery) — top class",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F72714718-cf6c-45fe-bc8c-f0dea8d596f3-Top-Class-Reading-Notes-Lesson-7.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "read to learn syllables of ‘o’ sound — top class, victorious education services (2019)",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fc82e0e37-ec5f-4d66-b110-57c1b55c582b-Top-Class-Reading-Notes-Lesson-6-2019.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "read and learn syllables of ‘i’ sound — top class, top class (2019)",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F29fa9784-548d-4f26-91e9-93ce4d246360-Top-Class-Reading-Notes-Lesson-5-2019.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "reading notes — top class, nursery (2019)",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fe8c5ca0b-1ac4-4ce2-b36a-c347b6d2871b-Top-Class-Reading-Notes-Lesson-3-2019.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "reading notes - lesson 2 — top class (2019)",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F8bc91a90-be2c-4665-8443-0062372c54e9-Top-Class-Reading-Notes-Lesson-2-2019.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "reading — top class, victorious education services (2019)",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F9d750e57-0555-4aea-97bd-df05f8622733-Top-Class-Reading-Notes-Lesson-1-2019.docx"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "phonics patterns for beginning readers part 3 — top class, jolly phonics",
+      "description": "Top Class — Phonics",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F95f09d28-888b-4dc5-b7c3-cd64df2aa064-Top-Class-Notes-Jolly-Phonics-Patterns-3-Sound-City-Reading-2020.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "exploring and knowing my immediate environment — top class, 2020 — victorious education services",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F9d69965f-88ae-49e9-bdaf-484e1086540a-Top-Class-Lesson-Notes-2020.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "read and learn syllables of ‘e’ sound and form words",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F586abb8e-195e-4e82-837f-7d495aa36271-Top-Class-Reading-Notes-Lesson-4-2019.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "reading notes: syllables of 'e' sound and word formation",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F333aa331-b8c6-480a-a967-4f4561680aa4-Top-Class-Reading-Notes-Lesson-4-2019.docx"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "reading notes: lesson 3",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F8a45b7ad-fccd-4f26-b437-65f66d1eed94-Top-Class-Reading-Notes-Lesson-3-2019.docx"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "reading notes: lesson 2",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F32468277-0a95-4e1b-912e-ffd233149737-Top-Class-Reading-Notes-Lesson-2-2019.docx"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "english notes: term 1 — unknown institution",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fa636376c-410d-4d66-bd2a-ac80f29bae9e-Top-Class-English-Notes-Term-1-2020.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "english notes: term 1",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F3297fc0b-4f74-4328-a44c-c1e82a8e397c-Top-Class-English-Notes-Term-1-2020.docx"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "top class lesson notes social development - term i 2026",
+      "description": "Top Class — Social Development",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=48cc92dd-b351-4527-abbd-a55709c41f17-wunna-TOP-CLASS-LESSON-NOTES-FOR-ALL-LEARNING-AREAS-6a115a7469e365.11776826.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class social development lesson notes - divine education centre term i 2026",
+      "description": "Top Class — Social Development",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=f1b73d17-a081-4584-93a6-0c0f4f049e5e-TOP-LEARNING-AREA-1-SOCIAL-DEVT-NOTES-TERM-1-%40-TR-MICAH.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class numeracy lesson notes - term i 2026",
+      "description": "Top Class — Numeracy",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=3ec2eedf-b329-4030-b613-97bbe8ab3da9-NOTES-TOP-CLASS-NUMERACY-2026.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class social development lesson notes - divine education centre term 1 2024",
+      "description": "Top Class — Social Development",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=888ee491-121e-4a07-adb9-0cbe63fc57a4-TOP-LEARNING-AREA-1-SOCIAL-DEVT-NOTES-TERM-1-%40-TR-MICAH.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class numeracy - lesson notes creative printrs term i 2026",
+      "description": "Top Class — Numeracy",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=846243cd-8171-4b8a-864a-3b9f1f1dfd24-NOTES-TOP-CLASS-NUMERACY-2026.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class teachers guiding notes - marketing acosma 2023",
+      "description": "Top Class — Teachers Guiding Notes",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=db901908-4604-4ea6-b971-371c8a817684-ACOSMA-WORKS-THE-TOP-CLASS-NEW-SALES-KANYANYA.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 2 - term i 2018",
+      "description": "Top Class — Learning Area 2",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=c28c2b5d-67f1-4ef3-b29b-bb7f398ea3cc-AATOP%60S-WORK-2018.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class lesson notes - term i 2024",
+      "description": "Top Class — Lesson Notes",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=ff8cef57-3740-4c76-a4b4-127b1ef68474-3-lesson-notes-for-top-for-number-2024.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class lerning area 3 - lesson notes term 2. 2026",
+      "description": "Top Class — Lerning Area 3",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=d91b5fa3-77c8-40ef-913c-75d332c3feeb-TOP-CLASS-LA-3-LESSON-NOTES-TM-2.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class all lesson - notes 2026",
+      "description": "Top Class — All Lesson",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=0df6a548-e133-4ef8-bf7c-968b27916fb7-TOP-CLASS-ALL-LESSON-NOTES.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class numbers - term ii 2026",
+      "description": "Top Class — Numbers",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=2539bab4-aad0-45ed-938e-fb11edd0ae53-Top-Class-Numbers-Term-2.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class writing - scheme of work term iii 2026",
+      "description": "Top Class — Writing",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=58d0e877-c91e-40ba-a0dd-5c5e743ce9e6-TOP-WRITING-SCHEME-TERM-III.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class religious education - scheme of work for third term 2026",
+      "description": "Top Class — Religious Education",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=2309c32b-df15-4e44-b4be-b07b50ab66cc-top-class-R.E-term-3-scheme-of-work.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": "Religious Education"
+  },
+  {
+    "item": {
+      "title": "top class english - scheme of work for third term 2026",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=577a58b5-1d03-469b-a292-f838b7695403-TOP-CLASS-ENGLISH-SCHEME-OF-WORK-FOR-THIRD-TERM-%28AGES-5-6%29.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "top class reading - scheme of work for term iii 2026",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=6dd88f38-0965-4fbe-a6be-0aeb2aed6dfb-SCHEME-OF-WORK-FOR-READING-FOR-TOP-CLASS-TERM-III.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area: developing and using mathematical concepts - scheme of work (numbers) for term iii 2026",
+      "description": "Top Class — Learning Area: Developing And Using Mathematical Concepts",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=8c0c4e94-7adb-496a-ab28-0b9bc278af42-SCHEME-NUMBERS-FOR-TOP-CLASS-term-iii.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class english - asbat education consult scheme of work for term one 2026",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=4549f4da-01f1-4d9f-bc08-71c1342a4b76-SCHEME-ENGLISH-FOR-TOP-CLASS-TERM-I.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "top class learning area 2 : interacting with exploring ,knowing & using my environment - sir apollo kaggwa schools scheme of work for aptitude for term i 2026",
+      "description": "Top Class — Learning Area 2 : Interacting  With Exploring ,Knowing  & Using My Environment",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=74e34e04-d25d-4a78-b00d-f099a298f86e-SCHEME-APTITUDE-FOR-TOP-CLASS-TERM-I-%281%29.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class (number) - scheme of work term iii 2026",
+      "description": "Top Class — (Number)",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=8b5e6698-55a6-41f1-a840-9e6f1a842618-SCHEME-NUMBERS-FOR-TOP-CLASS-2026.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class learning area 1 : scheme of work for term iii 2026",
+      "description": "Top Class — Learning Area 1",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=03aeb328-c72a-4bbd-8b6e-8a0457a78641-Pre-Aptitude-scheme-Top-class-term-iii-scheme-of-work.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class english - scheme of work for third term (ages 5-6) 2026",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=33b5fea4-df35-4cde-83c9-9de3a0f82984-Top-class-english-term-3.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "top class english scheme of work - third term 2025",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=c4132b74-0fb1-44a1-8c70-f12cda301cfe-Top-class-english-term-3.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "top class reading - scheme of work for term i 2026",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=8ebc933a-4840-41ca-b730-16121126c23c-SCHEME-READING-FOR-TOP-CLASS-TERM-I-%281%29.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class writing scheme of work - term three 2022",
+      "description": "Top Class — Writing",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=08c79dcd-126b-4583-9a52-29767ca6d7b9-Pre-Writing-scheme-Top-class-term-term-3.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class writing - scheme of work for term three 2026",
+      "description": "Top Class — Writing",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=9d971464-9826-4d7f-83bc-abd4d46eae34-Pre-Writing-scheme-Top-class-term-term-3.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class scheme of work - termly plan term 1 2024",
+      "description": "Top Class — Scheme Of Work",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=80b1df4c-9776-40b3-94cd-8adb8c3dfbbf-AATHE-WHOLE-YEAR-PLAN-FOR-BABY-CLASS.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class scheme of work - sir apollo kaggwa school term i 2026",
+      "description": "Top Class — Scheme Of Work",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=afc0a3db-dec2-42e0-a72d-9683e4cddb67-3-Pre-Aptitude-scheme-Top-class.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class scheme of work - term ii 2023",
+      "description": "Top Class — Scheme Of Work",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=d739a725-58be-418f-ae2a-d20430e71bdc-3-Pre-Aptitude-scheme-Top-class-2023.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class scheme of work - term ii 2023",
+      "description": "Top Class — Scheme Of Work",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=423accd8-2d01-4890-b3f9-dceb94dc845c-2-SCHEME-NUMBERS-FOR-TOP-CLASS-2023.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class scheme of work for reading (5 -6 years) - first term 2026",
+      "description": "Top Class — Scheme Of Work For Reading  (5 -6 Years)",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=8f63dcaa-6272-47df-b6e1-2b18d7fc3ea4-TOP-CLASS-READING-term-1-scheme-of-work-%281%29.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class scheme of work for numbers - term ii 2026",
+      "description": "Top Class — Scheme Of Work For Numbers",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=75ff1df8-1a6a-462d-8712-7eaa918dda37-Top-Class-Numbers-Scheme-Term-2.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "nursery class scheme of work - general knowledge learning area 2026",
+      "description": "Top Class — Scheme Of Work",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=77c6aba4-f259-44e4-bcff-cdf86085af79-NURSERY-GENERAL-KNOWLEDGE-2-scheme-of-work-1.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class writing scheme of work - for term i 2026",
+      "description": "Top Class — Writing  Scheme Of Work",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=e8b0a1b9-75d7-4f08-b028-777f61f87786-Writing-scheme-Top-class-term-I-III.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "spelling workbook phonics patterns part 1 — top class",
+      "description": "Top Class — Phonics",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fe032d970-2969-4de8-a895-fc3bf6462572-Top-Class-Notes-Jolly-Phonics-Patterns-1-Sound-City-Reading-2020.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "reading is fun work book chn reading",
+      "description": "Top Class — Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F4f009609-0a9c-4196-8a82-18164d6371f5-Top-Class-Reading-Notes-Lesson-1-2019.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "jolly phonics workbook 6",
+      "description": "Top Class — Literature",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F921248ca-3d59-4534-96d3-a4043702099a-Top-Class-Notes-Jolly-Phonics-Workbook-6-2020.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": "Literature"
+  },
+  {
+    "item": {
+      "title": "jolly phonics workbook 5 z w ng v oo",
+      "description": "Top Class — Literature",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F6d42f473-361d-4a64-abd4-f3cb33813520-Top-Class-Notes-Jolly-Phonics-Workbook-5-z-w-ng-v-oo-2020.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": "Literature"
+  },
+  {
+    "item": {
+      "title": "jolly phonics workbook 3 g o u l f b",
+      "description": "Top Class — Literature",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fdfa023cf-cbee-4277-b80f-ab7a4c7e56ce-Top-Class-Notes-Jolly-Phonics-Workbook-3-g-o-u-l-f-b-2020.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": "Literature"
+  },
+  {
+    "item": {
+      "title": "jolly phonics workbook 2 c k e h r m d",
+      "description": "Top Class — Literature",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fb11bd066-c392-4b38-919b-eed90d57ef99-Top-Class-Notes-Jolly-Phonics-Workbook-2-c-k-e-h-r-m-d-2020.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": "Literature"
+  },
+  {
+    "item": {
+      "title": "jolly phonics workbook 2 4 ai j oa ie ee or",
+      "description": "Top Class — Literature",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fc914eb6a-2872-436e-a3a7-1bf8fdd6d304-Top-Class-Notes-Jolly-Phonics-Workbook-2-4-ai-j-oa-ie-ee-or-2020.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": "Literature"
+  },
+  {
+    "item": {
+      "title": "jolly phonics workbook 1",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F5865d959-9ca7-4738-9d72-8cd8a853f208-Top-Class-Notes-Jolly-Phonics-Workbook-1-2020.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "spelling workbook phonics patterns part 2",
+      "description": "Top Class — Phonics",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F448da99f-fb8b-42cb-9979-eb32ce7b7b95-Top-Class-Notes-Jolly-Phonics-Patterns-2-Sound-City-Reading-2020.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "handwriting book",
+      "description": "Top Class — Handwriting",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2F0b02e5bf-f5bb-4766-b275-b46b784604e7-Top-Class-Handwriting-Book-Dream-Africa-Schools-Term-1-2020.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class english activity book - creative printers 2026",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=3d58256d-e617-42fa-b26b-25c7ac098fb2-Activity-book-top-language-term-2.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "top class social development activity book - creative printers 2026",
+      "description": "Top Class — Social Development",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=5dfc1802-0637-4e95-b437-dec84ad6da67-Activity-book-top-language-term-2.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class activity book - creative printers term 2 2026",
+      "description": "Top Class — Activity Book",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=b87eaa90-621f-45d1-a76f-a187a93a6c2a-Activity-book-top-language-term-2.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class homework - mirembe junior school 2026",
+      "description": "Top Class — Homework",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=3f07c54f-2729-4850-a87a-100576048cff-91297e5536e7c09ac2158e7ff6da43dd.pdf%23toolbar%3D0.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class health habits - asbat educational consult lesson plans booklet term iii 2026",
+      "description": "Top Class — Health Habits",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=f8e448d7-437c-4ad4-8e0c-2ab3f61eeb23-TOP-CLASS-HEALTH-HABITS-LESSON-PLANS-BOOKLET-TERM-III-2026.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class english lesson plan - 2026",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=68c651d0-ab0c-40f7-99d3-44bc19b5c063-%28QUALITY%29Top-Class-Nursery-GK-Lesson-Plan-Term1-2026.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "top class revision work — lohana schools, 2020",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fb5b981f9-43e0-4474-adf6-896845445a44-Top-Class-Revision-Work-Lohana-Schools-Activity-1-2020.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "general assessment for pre primary — victorious kindergarten and daycare, 2020 — top class",
+      "description": "Top Class",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Ff6252495-2fc8-44e8-8077-e65cf4428025-Top-Class-General-Victorious-Kindergarten-and-Daycare-Term1-2020-%282%29.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "general revision work — zainab junior school, term 1 — top class (2020)",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fe8237c04-4025-48be-8420-5634ad882434-Top-Class-General-Revision-Work-Zainab-Junior-School-Term-1-2020.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "top class general revision work — lohana schools, 2020 — lohana schools",
+      "description": "Top Class — English, Mathematics",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fb03d1aa5-0801-4c74-bdbf-bbb30ab5b011-Top-Class-General-Revision-Work-Lohana-Schools-Activity-3-2020.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class general revision work — lohana schools (2020)",
+      "description": "Top Class — English, Mathematics, Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fe60bbb6b-bdbc-4a54-b27d-e1a60f3fc1d4-Top-Class-General-Revision-Work-Lohana-Schools-Activity-1-2020.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class general revision work — lohana schools, 2020",
+      "description": "Top Class — English, Mathematics, Reading",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fec639447-b921-47dd-886a-f9d9cbe9171b-Top-Class-General-Revision-Work-Lohana-Schools-2020-%282%29.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "top class english revision work — lohana schools, 2020",
+      "description": "Top Class — English",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=autoupload%2Fc21606bc-48aa-447c-af8f-1a0f7d1651d3-Top-Class-English-Revision-Work-Lohana-Schools-2020.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": "English"
+  },
+  {
+    "item": {
+      "title": "top class health habits lesson plans booklet - asbat educational consult term iii 2026",
+      "description": "Top Class — Health Habbits",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=b5dd48a5-13ac-47c1-a662-4e8d88f7fd74-TOP-CLASS-HEALTH-HABITS-LESSON-PLANS-BOOKLET-TERM-III-2026.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  },
+  {
+    "item": {
+      "title": "nursery class rhymes - term two 2026",
+      "description": "Top Class — Rhymes",
+      "price": "",
+      "pdfUrl": "https://www.asbatdigitallibrary.org/api/cloudflare/view?key=faa534da-f377-4017-93c7-265a6c12ead3-Nursery-rhymes-term-two-scheme-of-work.pdf"
+    },
+    "path": "more/top",
+    "paths": [
+      "more/top"
+    ],
+    "class": "Top Class",
+    "resourceType": null,
+    "subject": null
+  }
+]

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@tanstack/react-start', () => ({
   createServerFn: () => {
@@ -12,13 +12,17 @@ vi.mock('@tanstack/react-start', () => ({
 
 afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.useRealTimers(); });
 
+let catalog: typeof import('@/lib/freshflix/movie-catalog');
+// Import the large, bundled catalog before fake clocks and per-test network mocks.
+beforeAll(async () => { catalog = await import('@/lib/freshflix/movie-catalog'); }, 60000);
+
 describe('Upstream movie cache', () => {
   it('reuses successful requests and refreshes after ten minutes', async () => {
     vi.useFakeTimers();
     vi.stubEnv('TMDB_API_KEY', 'test-key');
     const fetcher = vi.fn(async () => ({ ok: true, json: async () => ({ id: 982001, title: 'Cached Film', videos: { results: [] } }) }));
     vi.stubGlobal('fetch', fetcher);
-    const { getDetail } = await import('@/lib/freshflix/movie-catalog');
+    const { getDetail } = catalog;
     const input = { data: { kind: 'movie' as const, id: 982001 } };
     const first = await getDetail(input);
     expect((await getDetail(input)).title).toBe(first.title);
@@ -34,7 +38,7 @@ describe('Upstream movie cache', () => {
       .mockResolvedValueOnce({ ok: false, status: 503 })
       .mockResolvedValueOnce({ ok: true, json: async () => ({ id: 982002, title: 'Recovered Film' }) });
     vi.stubGlobal('fetch', fetcher);
-    const { getDetail } = await import('@/lib/freshflix/movie-catalog');
+    const { getDetail } = catalog;
     const input = { data: { kind: 'movie' as const, id: 982002 } };
     await expect(getDetail(input)).rejects.toThrow('503');
     expect((await getDetail(input)).title).toBe('Recovered Film');

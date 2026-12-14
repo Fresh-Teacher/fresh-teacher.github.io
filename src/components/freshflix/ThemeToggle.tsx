@@ -1,4 +1,3 @@
-import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/freshflix/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useTheme } from "./ThemeProvider";
@@ -10,8 +9,8 @@ export function ThemeToggle() {
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger asChild>
-          <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={label} className="h-10 w-10 rounded-full text-foreground hover:bg-secondary hover:text-foreground">
-            {theme === "dark" ? <Sun /> : <Moon />}
+          <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={label} className="library-install-control library-theme-control">
+            <span aria-hidden="true">{theme === "dark" ? '🌚' : '🌞'}</span>
           </Button>
         </TooltipTrigger>
         <TooltipContent>{label}</TooltipContent>

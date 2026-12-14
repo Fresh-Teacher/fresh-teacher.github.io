@@ -281,6 +281,15 @@
   color: var(--updates-ink); filter: drop-shadow(var(--updates-plank-shadow));
 }
 .library-appbar::after { display: none; }
+/* Section-owned controls share the same plank, without inheriting catalog styling. */
+.wooden-top-bar .library-brand { color: var(--updates-ink); }
+.wooden-top-bar .library-icon-control { width: 44px; height: 44px; padding: 0; color: var(--updates-ink); background-color: transparent; flex-shrink: 0; }
+.wooden-top-bar-fixed { position: fixed; inset: 0 0 auto; }
+.wooden-radio-search { position: static; margin: 0; }
+.wooden-radio-search.is-open { position: absolute; top: calc(100% + 8px); right: 12px; width: min(440px, calc(100vw - 24px)); padding: 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--background); box-shadow: 0 4px 16px var(--updates-shadow); color: var(--foreground); }
+.wooden-top-bar .wooden-radio-search .search-form { width: auto; flex: 1; min-width: 0; }
+.wooden-top-bar .wooden-radio-search > .search-toggle { width: 44px; height: 44px; }
+
 .library-icon-control {
   position: relative; display: inline-flex; align-items: center; justify-content: center;
   width: 2.75em; height: 2.75em; border-radius: 9999px; color: inherit; background: transparent; border: 0; cursor: pointer;
@@ -651,8 +660,16 @@
 .viewer-loading-overlay .logo-loader { width:72px; height:72px; border-radius:50%; background:#fff; box-shadow:0 2px 12px rgb(0 0 0 / 0.3); }
 .viewer-loading-overlay .logo-loader-ring { animation:logo-loader-turn 1s linear infinite, logo-loader-ring-colors 4s linear infinite; }
 .flipbook-preloader { background:var(--background); }
+/* Pop-up viewer side arrows: keep a clear gap between the page-turn arrow and the first/last arrow below it. */
+.flipbook-nav .flipbook-first-arrow, .flipbook-nav .flipbook-last-arrow { margin-top:52px !important; }
 .flipbook-preloader .cssload-speeding-wheel { position:absolute !important; inset:0 !important; margin:auto !important; width:72px !important; height:72px !important; border:0 !important; border-radius:50%; background:var(--loader-surface) url("https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/9e5c96b0-dec0-4875-bb52-c501228167ec/app-logo-loader.webp") center/var(--loader-image-size) no-repeat !important; animation:none !important; }
 .flipbook-preloader .cssload-speeding-wheel::after { content:""; position:absolute; inset:0; border-radius:50%; background:var(--loader-brand-ring); -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - var(--loader-ring-width)), #000 calc(100% - var(--loader-ring-width))); mask:radial-gradient(farthest-side, transparent calc(100% - var(--loader-ring-width)), #000 calc(100% - var(--loader-ring-width))); animation:logo-loader-turn 1.1s linear infinite; }
+/* "PDF Loading" label with dots that appear one, two, three while a document opens. */
+.pdf-loading-text, .flipbook-preloader::after { margin:0; padding-right:1.3em; font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:.01em; white-space:nowrap; color:var(--foreground); background-image:radial-gradient(circle closest-side, currentColor 92%, transparent),radial-gradient(circle closest-side, currentColor 92%, transparent),radial-gradient(circle closest-side, currentColor 92%, transparent); background-size:.22em .22em; background-repeat:no-repeat; background-position:calc(100% - .9em) 78%, calc(100% - .5em) 78%, calc(100% - .1em) 78%; animation:pdf-loading-dots 1.2s step-end infinite; }
+@keyframes pdf-loading-dots { 0% { clip-path:inset(0 .8em 0 0); } 33.3% { clip-path:inset(0 .4em 0 0); } 66.6%, 100% { clip-path:inset(0); } }
+@media (prefers-reduced-motion: reduce) { .pdf-loading-text, .flipbook-preloader::after { animation:none; } }
+.flipbook-preloader::after { content:"PDF Loading"; position:absolute; left:50%; top:calc(50% + 50px); transform:translateX(-50%); z-index:4; }
+.viewer-loading-overlay, .document-reader-loading { align-content:center; gap:14px; }
 .document-reader-frame { position:relative; }
 .document-reader-loading { position:absolute; inset:0; display:grid; place-items:center; background:var(--background); pointer-events:none; }
 .document-reader-loading .logo-loader { border-radius:50%; background:#fff; box-shadow:0 2px 12px rgb(0 0 0 / 0.2); }
@@ -1090,11 +1107,17 @@ html[data-app="freshflix"] input[type="search"]::-webkit-search-cancel-button { 
 
 /* ===== App-wide bottom navigation (Library / Entertainment) ===== */
 :root { --app-bottom-nav-height: calc(70px + env(safe-area-inset-bottom)); --app-live-indicator: oklch(0.63 0.25 27); }
+/*
+ * Floating buttons share two columns so none can cover another.
+ * Right: WhatsApp at the bottom, the back-to-top button one slot above it.
+ * Left: minimised audio player at the bottom, the install button in the first free slot above it.
+ */
+:root { --float-chat-bottom: calc(8px + var(--app-bottom-nav-height)); --float-above-chat-bottom: calc(64px + var(--app-bottom-nav-height)); --float-left-bottom: calc(24px + var(--app-bottom-nav-height)); --float-left-second-bottom: calc(80px + var(--app-bottom-nav-height)); }
 body { padding-bottom: var(--app-bottom-nav-height); }
 .library-sidenav { bottom: var(--app-bottom-nav-height); }
-.whatsapp-chat a.africaVotesChat { bottom: calc(8px + var(--app-bottom-nav-height)) !important; }
+.whatsapp-chat a.africaVotesChat { bottom: var(--float-chat-bottom) !important; }
 .whatsapp-chat #africavotes-chat { bottom: calc(90px + var(--app-bottom-nav-height)) !important; }
-html[data-app="freshflix"] .scroll-top-button { bottom: calc(64px + var(--app-bottom-nav-height)); }
+.scroll-top-button { right: 8px; bottom: var(--float-above-chat-bottom); }
 .app-bottom-nav { position: fixed; inset-inline: 0; bottom: 0; z-index: 2100; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: var(--app-bottom-nav-height); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in oklab, var(--background) 88%, transparent); backdrop-filter: blur(16px); border-top: 1px solid var(--border); color: var(--muted-foreground); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .app-bottom-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 13px; font-weight: 600; line-height: 1.15; letter-spacing: .01em; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .app-bottom-nav a:hover { color: var(--foreground); text-decoration: none; }

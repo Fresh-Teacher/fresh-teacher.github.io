@@ -1,4 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+// Preserve assertions about the original hosted catalog independently of additions.
+vi.mock('@/lib/integrated-documents', () => ({
+  integratePageDocuments: async (_path: string, existing: unknown[]) => existing,
+}));
 import { findMoreDocumentsRepo, moreDocumentsClass, packagesHrefForClass } from '@/data/more-documents';
 import { loadRepositoryDocuments } from '@/lib/repository-catalog';
 import type { ClassHubData } from '@/lib/class-hubs';

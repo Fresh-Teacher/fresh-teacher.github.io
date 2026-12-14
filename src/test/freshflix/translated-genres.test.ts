@@ -11,13 +11,15 @@ vi.mock("@tanstack/react-start", () => ({
 }));
 
 describe("Translated genre paging", () => {
-  beforeAll(() => {
+  let catalog: typeof import('@/lib/freshflix/movie-catalog');
+  beforeAll(async () => {
+    catalog = await import('@/lib/freshflix/movie-catalog');
     vi.stubEnv("TMDB_API_KEY", "test-key");
     vi.stubGlobal("fetch", vi.fn(() => Promise.reject(new Error("Genre browsing must stay local"))));
-  });
+  }, 60000);
 
   it("uses the pre-indexed genre and local movie identity without TMDB calls", async () => {
-    const { getCategoryPage } = await import("@/lib/freshflix/movie-catalog");
+    const { getCategoryPage } = catalog;
     const page = await getCategoryPage({ data: { slug: "translated-action-movies", page: 1 } });
     expect(page?.items).toHaveLength(24);
     expect(page?.items.every((movie) => movie.genreIds?.includes(28) && Boolean(movie.lugandaVj))).toBe(true);
@@ -27,7 +29,7 @@ describe("Translated genre paging", () => {
   });
 
   it("paginates translated genres in disjoint local batches", async () => {
-    const { getCategoryPage } = await import("@/lib/freshflix/movie-catalog");
+    const { getCategoryPage } = catalog;
     const first = await getCategoryPage({ data: { slug: "translated-action-movies", page: 1 } });
     const second = await getCategoryPage({ data: { slug: "translated-action-movies", page: 2 } });
     expect(first?.nextPage).toBe(2);
