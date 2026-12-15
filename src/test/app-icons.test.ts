@@ -1,6 +1,7 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { appIdentities } from '@/lib/pwa-identity';
 
 const read = (path: string) => readFileSync(resolve(process.cwd(), path), 'utf8');
 const manifest = JSON.parse(read('public/manifest.webmanifest'));
@@ -19,7 +20,7 @@ describe('Installable app icons', () => {
     expect(entries).toContain('512x512 maskable');
   });
 
-  it('points every manifest and shortcut icon at an asset pointer that exists here', () => {
+  it('points every manifest and shortcut icon at a file this site serves or an asset pointer that exists here', () => {
     const known = new Set(pointerUrls());
     const srcs: string[] = [
       ...manifest.icons.map((icon: { src: string }) => icon.src),
@@ -27,8 +28,23 @@ describe('Installable app icons', () => {
     ];
     expect(srcs.length).toBeGreaterThan(0);
     for (const src of srcs) {
-      expect(known.has(src), `no pointer file for ${src}`).toBe(true);
+      const backed = src.startsWith('/') ? existsSync(resolve(process.cwd(), `public${src}`)) : known.has(src);
+      expect(backed, `nothing backs ${src}`).toBe(true);
     }
+  });
+
+  it('is one Fresh App for the whole site, with the laptop icon and shortcuts into Fresh TV and Radio', () => {
+    expect(manifest.name).toBe('Fresh App');
+    expect(manifest.scope).toBe('/');
+    expect(manifest.start_url).toBe('/');
+    const laptop = JSON.parse(read('public/icons/icon-192.png.asset.json')).url;
+    expect(manifest.icons.map((icon: { src: string }) => icon.src)).toContain(laptop);
+    const urls = manifest.shortcuts.map((shortcut: { url: string }) => shortcut.url);
+    expect(urls).toEqual(expect.arrayContaining(['/freshflix', '/radio']));
+    // A second manifest would install a section-only app that drops users into the browser when they leave it.
+    expect(existsSync(resolve(process.cwd(), 'public/freshflix/manifest.webmanifest'))).toBe(false);
+    expect(appIdentities.freshflix).toBe(appIdentities.library);
+    expect(appIdentities.freshflix.manifest).toBe('/manifest.webmanifest');
   });
 
 

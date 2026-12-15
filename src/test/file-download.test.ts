@@ -44,6 +44,20 @@ describe('Full-file download', () => {
     expect(URL.createObjectURL).not.toHaveBeenCalled();
   });
 
+  it.each(['pdf', 'docx'])('gives the Android app a library %s address that ends in the file name', async extension => {
+    serve('whole document');
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(appUserAgent);
+    const stop = watchClicks();
+    const source = `https://www.asbatdigitallibrary.org/api/cloudflare/view?key=folder%2FMy%20Notes.${extension}`;
+    expect(await downloadFile(source)).toBe(true);
+    stop();
+    const address = new URL(clicked[0]?.href ?? '');
+    expect(address.pathname).toBe(`/api/public/test-document/My%20Notes.${extension}`);
+    expect(address.searchParams.get('url')).toBe(source);
+    expect(clicked[0]?.download).toBe(`My Notes.${extension}`);
+    expect(URL.createObjectURL).not.toHaveBeenCalled();
+  });
+
   it('gives the Android app the original address when the page cannot read the file', async () => {
     serve('unused');
     vi.mocked(fetch).mockRejectedValue(new TypeError('Failed to fetch'));

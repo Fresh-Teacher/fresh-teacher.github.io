@@ -1,10 +1,13 @@
+// Install UI colour theme only; every section installs the same app.
 export type AppIdentity = 'library' | 'freshflix';
 
-export const appIdentities = {
-  library: { name: 'Fresh App', manifest: '/manifest.webmanifest', prefix: 'ft', icon: '', description: 'Lesson notes & past papers' },
-  freshflix: { name: 'Fresh TV', manifest: '/freshflix/manifest.webmanifest', prefix: 'freshflix', icon: '/freshflix/icon-192.png', description: 'Luganda movies & series' },
+// One installable app for the whole site: a per-section manifest would scope the app to that
+// section, and leaving it (Library ↔ Fresh TV ↔ Radio) would drop the user back into the browser.
+export const appIdentity = {
+  name: 'Fresh App',
+  manifest: '/manifest.webmanifest',
+  prefix: 'ft',
+  description: 'Library, Fresh TV & Fresh Radio',
 } as const;
 
-export function appIdentityForPath(path: string): AppIdentity {
-  return path === '/freshflix' || path.startsWith('/freshflix/') ? 'freshflix' : 'library';
-}
+export const appIdentities: Record<AppIdentity, typeof appIdentity> = { library: appIdentity, freshflix: appIdentity };

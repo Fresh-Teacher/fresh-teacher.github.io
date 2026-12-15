@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { documentResponseHeaders, isPreviewProxyTarget, testDocumentPreviewUrl } from '@/lib/test-document-proxy';
+import { documentResponseHeaders, isPreviewProxyTarget, testDocumentDownloadUrl, testDocumentPreviewUrl } from '@/lib/test-document-proxy';
 import { documentViewer } from '@/lib/document-viewer';
 
 const asbat = 'https://www.asbatdigitallibrary.org/api/cloudflare/view?key=abc-NOTES.pdf';
@@ -126,5 +126,18 @@ describe('test document proxy', () => {
   });
   it.each(['https://sharebility.b-cdn.net/notes.docx', 'https://www.mukalele.net/sharebility/uploads/notes.docx'])('offers working original file controls for %s', source => {
     expect(documentViewer(source)).toEqual({ kind: 'download', format: 'DOCX' });
+  });
+});
+
+describe('named download address', () => {
+  const asbatFile = 'https://www.asbatdigitallibrary.org/api/cloudflare/view?key=folder%2FP3%20MTC.docx';
+  it('puts the file name before the query', () => {
+    expect(testDocumentDownloadUrl(asbatFile, 'P3 MTC.docx')).toBe(`/api/public/test-document/P3%20MTC.docx?url=${encodeURIComponent(asbatFile)}`);
+  });
+  it('adds the missing file type and keeps the name to one path segment', () => {
+    expect(testDocumentDownloadUrl(asbatFile, 'a/b?c')).toBe(`/api/public/test-document/a-b-c.docx?url=${encodeURIComponent(asbatFile)}`);
+  });
+  it('leaves files that already have their own address alone', () => {
+    expect(testDocumentDownloadUrl('https://fresh-teacher.github.io/p6/P.6-SST.pdf', 'P.6-SST.pdf')).toBe('https://fresh-teacher.github.io/p6/P.6-SST.pdf');
   });
 });
