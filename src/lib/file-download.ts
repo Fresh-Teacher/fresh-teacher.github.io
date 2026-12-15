@@ -1,4 +1,4 @@
-import { dispositionFilename, testDocumentPreviewUrl } from './test-document-proxy';
+import { dispositionFilename, testDocumentDownloadUrl, testDocumentPreviewUrl } from './test-document-proxy';
 import { googleDocument } from './google-documents';
 import { documentMimeType } from './document-formats';
 import { downloadLink, needsDirectDownloadLink } from './download-file';
@@ -7,7 +7,7 @@ export function downloadFileName(fileUrl: string) {
   try {
     const parsed = new URL(fileUrl, window.location.origin);
     const source = parsed.searchParams.get('url');
-    if (parsed.pathname === '/api/public/test-document' && source) return downloadFileName(source);
+    if ((parsed.pathname === '/api/public/test-document' || parsed.pathname.startsWith('/api/public/test-document/')) && source) return downloadFileName(source);
     const key = parsed.searchParams.get('key');
     if (key) return key.split('/').pop() || 'document';
     if (parsed.hostname === 'api.tutorview.net' && parsed.pathname === '/api/v1/main/r2_file') {
@@ -48,7 +48,8 @@ export async function downloadFile(fileUrl: string) {
     if (direct) {
       // Only the headers were needed to check the file; the app downloads it from the address itself.
       void response.body?.cancel().catch(() => undefined);
-      downloadLink(address, filename);
+      // The app names the saved file from the address path, so the name goes there.
+      downloadLink(testDocumentDownloadUrl(fileUrl, filename), filename);
       return true;
     }
     const original = await response.blob();

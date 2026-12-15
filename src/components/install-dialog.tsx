@@ -9,22 +9,15 @@ import { useAppInstallation } from '@/hooks/use-app-installation';
 import { appIdentities, type AppIdentity } from '@/lib/pwa-identity';
 import '@/styles/install-ui.css';
 
-const COPY: Record<AppIdentity, { title: string; text: string; benefits: string[] }> = {
-  library: {
-    title: 'Get the Fresh App',
-    text: 'Take Fresh Teacher’s Library with you — one tap to notes, schemes of work and past papers.',
-    benefits: ['Opens straight from your home screen', 'Full-screen, no browser bars', 'Free — no app store needed'],
-  },
-  freshflix: {
-    title: 'Get Fresh TV',
-    text: 'Keep translated movies one tap away, right from your home screen.',
-    benefits: ['Launch movies in one tap', 'Full-screen cinema view', 'Free — no app store needed'],
-  },
+const COPY = {
+  title: 'Get the Fresh App',
+  text: 'Take Fresh Teacher’s Library, Fresh TV and Fresh Radio with you — one tap to notes, movies and live radio.',
+  benefits: ['Opens straight from your home screen', 'Full-screen, no browser bars', 'Free — no app store needed'],
 };
 
 export function InstallDialog({ app, open, onOpenChange }: { app: AppIdentity; open: boolean; onOpenChange: (open: boolean) => void }) {
   const identity = appIdentities[app];
-  const copy = COPY[app];
+  const copy = COPY;
   const { available } = useAppInstallation();
   const [apple, setApple] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -44,7 +37,7 @@ export function InstallDialog({ app, open, onOpenChange }: { app: AppIdentity; o
       <div className="install-dialog-hero">
         {app === 'library'
           ? <img src={installCardMascot.url} alt="" width={480} height={683} className="install-dialog-mascot" />
-          : <img src={identity.icon || appIcon.url} alt="" width={96} height={96} className="install-dialog-icon" />}
+          : <img src={appIcon.url} alt="" width={96} height={96} className="install-dialog-icon" />}
       </div>
       <DialogTitle className="install-dialog-title">{copy.title}</DialogTitle>
       <DialogDescription className="install-dialog-text">{copy.text}</DialogDescription>

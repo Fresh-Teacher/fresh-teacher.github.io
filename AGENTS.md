@@ -41,6 +41,7 @@ use the editor.
 - Section theme resolution lives in src/lib/theme.ts; share defaults across bootstrap and navigation, and ignore effects from outgoing sections retained by router suspense so they cannot overwrite the incoming theme.
 - Catalog append loading uses the shared FeedLoading status; keep it visible at the append point while requests are pending so scrolling does not appear stalled.
 - In Android app wrappers (needsDirectDownloadLink in src/lib/download-file.ts) every download hands over an http/https address, never a blob: link; the system download manager crashes the app on blob addresses.
+- App-wrapper downloads of proxied library files use testDocumentDownloadUrl, which puts the file name in the address path (/api/public/test-document/<name>?url=…); Android names saved files from the path and ignores the download attribute, so a name in the query is saved as .bin. Browsers keep the blob download.
 - Movie downloads start in the same tab (no target=_blank); the provider sends files as attachments, so the page stays open.
 - Lesson videos start playing after hydration like movies; the Play button remains only as the retry/fallback state.
 - Movie download links use the currently selected catalog release and the original provider; never buffer whole movies in the browser or add an unrestricted media proxy.
@@ -71,3 +72,4 @@ use the editor.
 - Flipbook side-arrow spacing is set in public/viewer-frame.css for the embedded reader and in src/styles.css for the pop-up viewer; the vendor script's inline offsets stack the first/last arrows onto the page-turn arrows.
 - Lesson videos use the shared movie player with the same startup, slow-connection and failure states (EducationPlayer mirrors DetailPage), so YouTube lessons never need a separate player path.
 - Player notices (slow connection, failure) render above the in-page video frame, and cancel/failure call closePageDock so a stopped video never floats on its own page; movies, series, lessons and live TV share this.
+- The site is one installable app: a single manifest at /manifest.webmanifest with site-wide scope, linked from every section (src/lib/pwa-identity.ts); sections only theme the install UI and are reached through manifest shortcuts, because a section-scoped manifest drops users into the browser when they move between sections.

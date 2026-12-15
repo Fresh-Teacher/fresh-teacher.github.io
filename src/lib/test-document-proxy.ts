@@ -5,8 +5,6 @@ export { isLibraryDownloadLink } from './library-download-links';
 // Public library files that need same-origin access for readers and downloads.
 export const PREVIEW_PROXY_HOSTS = new Set(['www.asbatdigitallibrary.org', 'asbatdigitallibrary.org', 'sharebility.b-cdn.net', 'sharebility.net', 'www.sharebility.net', 'mukalele.net', 'www.mukalele.net', 'exoticnotes.com', 'api.tutorview.net', 'teacher.ac']);
 export const PREVIEW_PROXY_PATH = '/api/public/test-document';
-// Static hosts (GitHub Pages) have no server, so they reach the proxy on the hosted app's origin.
-export const DOCUMENT_PROXY_ORIGIN = String(import.meta.env['VITE_DOCUMENT_PROXY_ORIGIN'] || import.meta.env['VITE_MOVIE_DATA_ORIGIN'] || '').replace(/\/+$/, '');
 
 export function isPreviewProxyTarget(url: string) {
   try {
@@ -30,7 +28,20 @@ export function isPreviewProxyTarget(url: string) {
 
 /** Same-origin file access; original-file links and shares keep the source address. */
 export function testDocumentPreviewUrl(url: string) {
-  return isPreviewProxyTarget(url) ? `${DOCUMENT_PROXY_ORIGIN}${PREVIEW_PROXY_PATH}?url=${encodeURIComponent(url)}` : url;
+  return isPreviewProxyTarget(url) ? `${PREVIEW_PROXY_PATH}?url=${encodeURIComponent(url)}` : url;
+}
+
+/**
+ * Download address with the file name as the last path segment (…/test-document/Notes.pdf?url=…).
+ * App wrappers name the saved file from the path, so a name hidden in the query is saved as ".bin".
+ */
+export function testDocumentDownloadUrl(url: string, filename: string) {
+  if (!isPreviewProxyTarget(url)) return url;
+  let name = filename.replace(/[\\/?#%\x00-\x1f]+/g, '-').replace(/^[.\s-]+/, '').trim();
+  const extension = documentExtension(url);
+  if (extension && !/\.[a-z0-9]{1,5}$/i.test(name)) name = `${name || 'document'}.${extension}`;
+  if (!name) return testDocumentPreviewUrl(url);
+  return `${PREVIEW_PROXY_PATH}/${encodeURIComponent(name)}?url=${encodeURIComponent(url)}`;
 }
 
 export function dispositionFilename(disposition: string | null) {

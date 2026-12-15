@@ -27,7 +27,7 @@ import { themeBootstrap, syncSectionTheme } from '@/lib/theme';
 import { RouteProgressBar } from '@/components/route-progress-bar';
 import { AppBottomNav, appSection } from '@/components/app-bottom-nav';
 import { useLocation } from '@tanstack/react-router';
-import { appIdentities } from '@/lib/pwa-identity';
+import { appIdentity } from '@/lib/pwa-identity';
 import { MusicPlayerProvider, GlobalMusicPlayer } from '@/components/music/MusicPlayerProvider';
 import { FloatingVideoDock } from '@/components/freshflix/FloatingVideoDock';
 
@@ -133,24 +133,18 @@ function RootShell({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: staleChunkReloadScript }} />
         <script dangerouslySetInnerHTML={{ __html: adsenseBootstrap }} />
         <HeadContent />
-        <link rel="manifest" href={appIdentities[entertainment ? 'freshflix' : 'library'].manifest} />
-        {entertainment ? <>
-          <link rel="icon" type="image/png" href="/favicon.png" sizes="64x64" />
-          <link rel="icon" type="image/png" href="/freshflix/icon-32.png" sizes="32x32" />
-          <link rel="icon" type="image/png" href="/freshflix/icon-192.png" sizes="192x192" />
-          <link rel="apple-touch-icon" href="/freshflix/icon-180.png" sizes="180x180" />
-        </> : <>
-          {/* Imported Library pages still use these icons; Radio does not. */}
-          {section === 'library' && <>
-            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/v4-shims.min.css" />
-          </>}
-          <link rel="icon" href={`${CATALOG_REPO_RAW}/public/favicon.ico`} sizes="16x16 32x32 48x48" />
-          <link rel="icon" href={`${CATALOG_REPO_RAW}/public/favicon-48x48.png`} type="image/png" sizes="48x48" />
-          <link rel="icon" href={`${CATALOG_REPO_RAW}/public/favicon-96x96.png`} type="image/png" sizes="96x96" />
-          <link rel="icon" href={appIcon.url} type="image/png" sizes="192x192" />
-          <link rel="apple-touch-icon" href={appleIcon.url} sizes="180x180" />
+        {/* One app for the whole site: same manifest and laptop icon in every section. */}
+        <link rel="manifest" href={appIdentity.manifest} />
+        {/* Imported Library pages still use these icons; Radio and Fresh TV do not. */}
+        {section === 'library' && <>
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/v4-shims.min.css" />
         </>}
+        <link rel="icon" href={`${CATALOG_REPO_RAW}/public/favicon.ico`} sizes="16x16 32x32 48x48" />
+        <link rel="icon" href={`${CATALOG_REPO_RAW}/public/favicon-48x48.png`} type="image/png" sizes="48x48" />
+        <link rel="icon" href={`${CATALOG_REPO_RAW}/public/favicon-96x96.png`} type="image/png" sizes="96x96" />
+        <link rel="icon" href={appIcon.url} type="image/png" sizes="192x192" />
+        <link rel="apple-touch-icon" href={appleIcon.url} sizes="180x180" />
       </head>
       <body {...importedDocument?.body}>
         {children}
