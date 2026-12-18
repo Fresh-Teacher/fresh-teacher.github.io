@@ -4,6 +4,10 @@ name: Sync Latest Code from Lovable
 on:
   workflow_dispatch:
     inputs:
+      source_repository:
+        description: Lovable source repository to sync from (owner/repo)
+        type: string
+        default: Fresh-Teacher/remix-of-remix-of-remix-of-remix-of-remix-of-fresh-library-radio-tv-2d240d95
       dry_run:
         description: Validate sync without pushing a branch or opening a pull request
         type: boolean
@@ -31,7 +35,7 @@ jobs:
       - name: Checkout latest Lovable app
         uses: actions/checkout@v4
         with:
-          repository: Fresh-Teacher/garden-paths-atlas
+          repository: ${{ inputs.source_repository || 'Fresh-Teacher/remix-of-remix-of-remix-of-remix-of-remix-of-fresh-library-radio-tv-2d240d95' }}
           path: source
           persist-credentials: false
       - uses: actions/setup-python@v5
