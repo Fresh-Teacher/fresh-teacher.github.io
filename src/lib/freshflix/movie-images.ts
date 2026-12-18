@@ -1,3 +1,4 @@
+import { withCloudflareImages } from "@/lib/cloudflare-media";
 export function movieImageSources(movie: {
   kind: "movie" | "tv";
   title: string;
@@ -9,5 +10,6 @@ export function movieImageSources(movie: {
 }, landscape = false): string[] {
   const thumbnail = movie.thumbnail ?? null;
   const candidates = landscape ? [movie.backdrop, movie.poster, thumbnail] : [movie.poster, thumbnail];
-  return [...new Set(candidates.filter((src): src is string => Boolean(src)))];
+  // Saved posters and lesson thumbnails load from storage first; the original stays as the next choice.
+  return withCloudflareImages(candidates.filter((src): src is string => Boolean(src)));
 }

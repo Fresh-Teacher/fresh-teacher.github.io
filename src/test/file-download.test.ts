@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { downloadFile } from '@/lib/file-download';
+import { cloudflareDocumentUrl, forgetDocumentChecks } from '@/lib/cloudflare-documents';
 
 const clicked: HTMLAnchorElement[] = [];
 const watchClicks = () => {
@@ -20,14 +21,30 @@ describe('Full-file download', () => {
     expect(fetch).toHaveBeenCalledWith(`/api/public/test-document?url=${encodeURIComponent(source)}`);
     expect(clicked[0]?.download).toBe('My Notes.pdf');
   });
+  it('downloads a migrated document from Cloudflare under its original filename', async () => {
+    serve('%PDF-1.4 whole document', true);
+    const stop = watchClicks();
+    const source = 'https://www.asbatdigitallibrary.org/api/cloudflare/view?key=folder%2FMy%20Notes.pdf';
+    const stored = cloudflareDocumentUrl(source);
+    expect(stored).not.toBeNull();
+    expect(await downloadFile(source)).toBe(true);
+    stop();
+    expect(fetch).toHaveBeenNthCalledWith(1, stored, expect.objectContaining({ method: 'HEAD' }));
+    expect(fetch).toHaveBeenNthCalledWith(2, stored);
+    expect(clicked[0]?.download).toBe('My Notes.pdf');
+  });
+
   afterEach(() => {
     vi.unstubAllGlobals();
+    forgetDocumentChecks();
     vi.restoreAllMocks();
     clicked.length = 0;
   });
 
-  const serve = (body: string) => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, blob: async () => new Blob([body]) }));
+  const serve = (body: string, stored = false) => {
+    vi.stubGlobal('fetch', vi.fn().mockImplementation(async (_input, init) => init?.method === 'HEAD'
+      ? { ok: stored }
+      : { ok: true, blob: async () => new Blob([body]) }));
     vi.stubGlobal('URL', class extends URL { static override createObjectURL = vi.fn(() => 'blob:sharebility/file'); static override revokeObjectURL = vi.fn(); });
   };
 
@@ -56,6 +73,18 @@ describe('Full-file download', () => {
     expect(address.searchParams.get('url')).toBe(source);
     expect(clicked[0]?.download).toBe(`My Notes.${extension}`);
     expect(URL.createObjectURL).not.toHaveBeenCalled();
+  });
+
+  it('gives the Android app a named address even when the document has a stored copy', async () => {
+    serve('whole document', true);
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(appUserAgent);
+    const stop = watchClicks();
+    const source = 'https://www.asbatdigitallibrary.org/api/cloudflare/view?key=folder%2FMy%20Notes.pdf';
+    expect(await downloadFile(source)).toBe(true);
+    stop();
+    const address = new URL(clicked[0]?.href ?? '');
+    expect(address.pathname).toBe('/api/public/test-document/My%20Notes.pdf');
+    expect(address.searchParams.get('url')).toBe(source);
   });
 
   it('gives the Android app the original address when the page cannot read the file', async () => {
@@ -122,12 +151,13 @@ describe('Full-file download', () => {
     expect(URL.createObjectURL).not.toHaveBeenCalled();
   });
 
-  it('hands Google downloads to the browser without fetching an interstitial as a file', async () => {
+  it('checks Cloudflare before handing an unmigrated Google download to the browser', async () => {
     vi.stubGlobal('fetch', vi.fn());
     const stop = watchClicks();
-    expect(await downloadFile('https://drive.google.com/open?id=abc_123')).toBe(true);
+    const source = 'https://drive.google.com/open?id=abc_123';
+    expect(await downloadFile(source)).toBe(true);
     stop();
-    expect(fetch).not.toHaveBeenCalled();
+    expect(fetch).toHaveBeenCalledWith(cloudflareDocumentUrl(source), expect.objectContaining({ method: 'HEAD' }));
     expect(clicked[0]?.href).toBe('https://drive.google.com/uc?export=download&id=abc_123');
     expect(clicked[0]?.target).toBe('_blank');
     expect(clicked[0]?.hasAttribute('download')).toBe(false);

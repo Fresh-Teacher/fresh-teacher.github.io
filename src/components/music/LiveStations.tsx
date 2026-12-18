@@ -1,17 +1,19 @@
 import { Link } from '@tanstack/react-router';
 import { Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useState } from 'react';
+import { useImageSources } from '@/hooks/use-image-sources';
+import { withCloudflareImages } from '@/lib/cloudflare-media';
 import { featuredStations, liveStations, radioCatalogMetadata, type StationShelfGroup } from '@/lib/music/live-stations';
 import type { MusicTrack } from '@/lib/music/types';
 import { openFullPlayer, useMusicPlayer } from './MusicPlayerProvider';
 import { EqualizerBars } from './EqualizerBars';
 import { HomeShelf } from './HomeShelves';
 
+// Only the worldwide directory's logos were copied to storage; Ugandan stations keep their own addresses.
 function StationLogo({ station }: { station: MusicTrack }) {
-  const [failed, setFailed] = useState(false);
-  if (!station.cover || failed) return <div className="artwork live-station-fallback" aria-hidden="true">{station.title.split(/\s+/).slice(0, 2).map(w => w[0] ?? '').join('').toUpperCase()}</div>;
-  return <img className="artwork live-station-logo" src={station.cover} alt={`${station.title} logo`} width={160} height={160} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />;
+  const { src, onError, imgRef } = useImageSources(!station.cover ? [] : station.station?.region ? [station.cover] : withCloudflareImages([station.cover], 'radio'));
+  if (!src) return <div className="artwork live-station-fallback" aria-hidden="true">{station.title.split(/\s+/).slice(0, 2).map(w => w[0] ?? '').join('').toUpperCase()}</div>;
+  return <img className="artwork live-station-logo" key={src} ref={imgRef} src={src} alt={`${station.title} logo`} width={160} height={160} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={onError} />;
 }
 
 export function StationCards({ stations = liveStations, variant = 'grid' }: { stations?: MusicTrack[]; variant?: 'grid' | 'row' }) {

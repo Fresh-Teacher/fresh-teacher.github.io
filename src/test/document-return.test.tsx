@@ -12,7 +12,7 @@ vi.mock('@tanstack/react-router', () => ({
   useLocation: () => ({ pathname: '/doc/example' }),
 }));
 vi.mock('@/components/document-viewer', () => ({ DocumentViewer: () => null }));
-vi.mock('@/components/document-actions', () => ({ DocumentDownload: () => null, DocumentShare: () => null }));
+vi.mock('@/components/document-actions', () => ({ DocumentDownload: () => null, DocumentShare: () => null, DocumentPrint: () => null }));
 vi.mock('@/lib/file-sizes', () => ({ fileSize: async () => null, formatSize: () => '' }));
 
 afterEach(cleanup);

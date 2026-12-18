@@ -13,6 +13,7 @@ import { QueueDialog } from './QueueDialog';
 import { artworkFallback, resolveArtwork } from '@/lib/music/artwork';
 import { playbackFeatures } from '@/lib/music/playback-policy';
 import { pauseAllVideos } from '@/lib/playback';
+import { cloudflareSongUrl } from '@/lib/cloudflare-media';
 export type { MusicTrack };
 interface Player {
  queue: MusicTrack[]; currentTrack: MusicTrack | undefined; nextTrack: MusicTrack | undefined; currentIndex: number; isPlaying: boolean; isLoading: boolean;
@@ -75,6 +76,23 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
  const currentTrack = queue[index];
  const liveRef = useRef(false);
  liveRef.current = playbackFeatures(currentTrack).live;
+ // Songs play from saved storage first; a copy that fails hands over to the original address unnoticed.
+ const [storedFailure, setStoredFailure] = useState('');
+ const original = currentTrack?.audioUrl;
+ const stored = original && !liveRef.current && storedFailure !== original ? cloudflareSongUrl(original) : null;
+ const audioSrc = stored ?? original;
+ const storedRef = useRef<{ original: string; stored: string } | null>(null);
+ storedRef.current = stored && original ? { original, stored } : null;
+ const handedOver = useRef('');
+ const useOriginal = useCallback(() => {
+  const current = storedRef.current;
+  // The failure is reported twice (the element and the play request); both belong to the same handover.
+  if (!current) return handedOver.current !== '' && ref.current?.getAttribute('src') === handedOver.current;
+  storedRef.current = null;
+  handedOver.current = current.stored;
+  setStoredFailure(current.original);
+  return true;
+ }, []);
  const nextIndex = shuffle ? remaining[0] : index + 1 < queue.length ? index + 1 : undefined;
  const nextTrack = currentTrack ? repeat ? currentTrack : nextIndex === undefined ? undefined : queue[nextIndex] : undefined;
  const fail = useCallback(() => {
@@ -95,9 +113,10 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
   }).catch((cause: unknown) => {
    if (attempt !== request.current || !wantsPlayback.current) return;
    if (cause instanceof DOMException && cause.name === 'AbortError') return;
+   if ((audio.error || (cause instanceof DOMException && cause.name === 'NotSupportedError')) && useOriginal()) return;
    fail();
   });
- }, [fail]);
+ }, [fail, useOriginal]);
  const select = useCallback((tracks: MusicTrack[], selected: number) => {
   if (!tracks[selected]?.audioUrl) return;
   ++request.current;
@@ -210,7 +229,7 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
   const audio = ref.current;
   if (!audio || !currentTrack || !wantsPlayback.current) return;
   audio.load(); audio.playbackRate = liveRef.current ? 1 : playbackRate; start();
- }, [currentTrack?.audioUrl, selection, start]);
+ }, [audioSrc, selection, start]);
  // A loudness taper makes each slider step audible instead of crowding the loud end.
  useEffect(() => { if (ref.current) ref.current.volume = volume ** 2; }, [volume]);
  useEffect(() => { if (ref.current) ref.current.playbackRate = liveRef.current ? 1 : playbackRate; }, [playbackRate]);
@@ -231,7 +250,7 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
  const timeline = useMemo(() => ({ time, duration, buffered }), [time, duration, buffered]);
  return <Context.Provider value={controls}><TimelineContext.Provider value={timeline}>
   {children}
-  <audio ref={ref} src={currentTrack?.audioUrl} preload="none"
+  <audio ref={ref} src={audioSrc} preload="none"
    onPlay={() => { if (wantsPlayback.current) setPlaying(true); }}
    onPlaying={() => { if (wantsPlayback.current) { setPlaying(true); setLoading(false); } }}
    onPause={() => setPlaying(false)}
@@ -244,7 +263,7 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
    onDurationChange={event => { const value = event.currentTarget.duration; setDuration(Number.isFinite(value) ? value : 0); updateBuffer(event.currentTarget); }}
    onProgress={event => updateBuffer(event.currentTarget)}
    onEmptied={() => setBuffered([])}
-   onError={() => { if (ref.current?.getAttribute('src')) fail(); }}
+   onError={() => { if (ref.current?.getAttribute('src') && !useOriginal()) fail(); }}
    onEnded={() => {
     setLoading(false);
     if (liveRef.current) { fail(); return; }

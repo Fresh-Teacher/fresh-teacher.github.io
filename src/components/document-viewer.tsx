@@ -1,3 +1,4 @@
+import { responseDocumentExtension } from '@/lib/document-delivery-format';
 import { readerIsReady, readerReadyScript } from '@/lib/reader-readiness';
 import { useEffect, useRef, useState } from 'react';
 import { BookOpen, ExternalLink, Maximize, Minimize, RotateCcw, Rows3 } from 'lucide-react';
@@ -12,25 +13,36 @@ import media from '@/data/resource-media.json';
 import { DocumentDownload } from './document-actions';
 import { dispositionFilename } from '@/lib/test-document-proxy';
 import { documentExtension } from '@/lib/document-formats';
+import { cloudflareDocumentUrl, resolveDocumentUrl } from '@/lib/cloudflare-documents';
 
 export function DocumentViewer({ item }: { item: ResourceRecord }) {
-  const initialViewer = documentViewer(item.pdfUrl);
+  const [delivery, setDelivery] = useState<{ source: string; url: string } | null>(null);
+  const deliveryUrl = delivery?.source === item.pdfUrl ? delivery.url : item.pdfUrl;
+  // The reader waits for the storage check so a document never starts loading twice.
+  const settled = delivery?.source === item.pdfUrl || !cloudflareDocumentUrl(item.pdfUrl);
+  const initialViewer = documentViewer(item.pdfUrl, deliveryUrl);
   const [resolved, setResolved] = useState<{ url: string; viewer: ReturnType<typeof documentViewer> } | null>(null);
-  const viewer = resolved?.url === item.pdfUrl ? resolved.viewer : initialViewer;
+  const viewer = resolved?.url === deliveryUrl ? resolved.viewer : initialViewer;
   useEffect(() => {
-    if (initialViewer.kind !== 'library') return;
+    let active = true;
+    void resolveDocumentUrl(item.pdfUrl, undefined, 4000).then(url => { if (active) setDelivery({ source: item.pdfUrl, url }); });
+    return () => { active = false; };
+  }, [item.pdfUrl]);
+  const librarySource = initialViewer.kind === 'library' ? initialViewer.src : '';
+  useEffect(() => {
+    if (!librarySource) return;
     const controller = new AbortController();
-    void fetch(initialViewer.src, { method: 'HEAD', signal: controller.signal }).then(response => {
+    void fetch(librarySource, { method: 'HEAD', signal: controller.signal }).then(response => {
       if (!response.ok) throw new Error('Library source unavailable');
       const filename = dispositionFilename(response.headers.get('content-disposition')) ?? '';
-      const extension = documentExtension(`https://library.invalid/${encodeURIComponent(filename)}`);
+      const extension = responseDocumentExtension(response.headers) || documentExtension(`https://library.invalid/${encodeURIComponent(filename)}`);
       const next = response.headers.get('content-type')?.split(';')[0] === 'application/pdf'
-        ? { kind: 'pdf' as const, src: initialViewer.src }
+        ? { kind: 'pdf' as const, src: librarySource }
         : { kind: 'download' as const, format: extension.toUpperCase() || 'Original' };
-      setResolved({ url: item.pdfUrl, viewer: next });
-    }).catch(() => { if (!controller.signal.aborted) setResolved({ url: item.pdfUrl, viewer: { kind: 'download', format: 'Original' } }); });
+      setResolved({ url: deliveryUrl, viewer: next });
+    }).catch(() => { if (!controller.signal.aborted) setResolved({ url: deliveryUrl, viewer: { kind: 'download', format: 'Original' } }); });
     return () => controller.abort();
-  }, [item.pdfUrl]);
+  }, [item.pdfUrl, deliveryUrl, librarySource]);
   const [text, setText] = useState('');
   const [error, setError] = useState('');
   const [mode, setMode] = useState<ReadingMode>('book');
@@ -90,17 +102,17 @@ export function DocumentViewer({ item }: { item: ResourceRecord }) {
       if (!ownsSource(event.source)) return;
       const data = event.data as { type?: unknown; url?: unknown };
       if (data?.type !== 'sharebility:download' || data.url !== downloadSource) return;
-      void downloadFile(downloadSource).then(saved => {
+      void downloadFile(item.pdfUrl, true, resourceTitle(item)).then(saved => {
         if (saved) toast.success('Download started');
         else {
-          window.open(downloadSource, '_blank', 'noopener,noreferrer');
+          window.open(item.pdfUrl, '_blank', 'noopener,noreferrer');
           toast.error('The file could not be saved directly, so it opened in a new tab.');
         }
       });
     };
     window.addEventListener('message', receive);
     return () => window.removeEventListener('message', receive);
-  }, [downloadSource]);
+  }, [downloadSource, item.pdfUrl]);
   const title = `Viewer for ${resourceTitle(item)}`;
   const fullscreen = async () => {
     try {
@@ -109,6 +121,7 @@ export function DocumentViewer({ item }: { item: ResourceRecord }) {
       else setExpanded(value => !value);
     } catch { setExpanded(value => !value); }
   };
+  if (!settled) return <div className="document-reader"><div className="document-reader-frame"><div className="document-reader-loading"><LogoLoader label="Loading document…" /></div></div></div>;
   if (viewer.kind === 'library') return <p role="status">Checking the library file… <a href={item.pdfUrl} target="_blank" rel="noopener noreferrer">Open original file</a></p>;
   if (viewer.kind === 'video') return <section aria-label="Video lesson"><iframe className="document-viewer" title={title} src={viewer.src} loading="lazy" style={{ width: '100%', aspectRatio: '16 / 9', height: 'auto' }} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen /><p>If playback is unavailable here, <a href={viewer.watchUrl} target="_blank" rel="noopener noreferrer">watch on YouTube</a>.</p></section>;
   if (viewer.kind === 'pdf' || viewer.kind === 'office' || viewer.kind === 'google') {
@@ -125,7 +138,7 @@ export function DocumentViewer({ item }: { item: ResourceRecord }) {
         </div>}
         <div className="document-reader-tools">
           <Button variant="source" size="source" className="document-reader-control" title="Reload preview" aria-label="Reload preview" onClick={() => setRevision(value => value + 1)}><RotateCcw size={18} /></Button>
-          <Button asChild variant="source" size="source" className="document-reader-control" title="Open viewer in new tab"><a aria-label="Open viewer in new tab" href={viewer.kind === 'pdf' ? item.pdfUrl : viewer.src} target="_blank" rel="noopener noreferrer"><ExternalLink size={18} /></a></Button>
+          <Button asChild variant="source" size="source" className="document-reader-control" title="Open viewer in new tab"><a aria-label="Open viewer in new tab" href={viewer.src} target="_blank" rel="noopener noreferrer"><ExternalLink size={18} /></a></Button>
           <Button variant="source" size="source" className="document-reader-control" title={expanded ? 'Exit fullscreen' : 'Fullscreen'} aria-label={expanded ? 'Exit fullscreen' : 'Fullscreen'} onClick={() => void fullscreen()}>{expanded ? <Minimize size={18} /> : <Maximize size={18} />}</Button>
         </div>
       </div>

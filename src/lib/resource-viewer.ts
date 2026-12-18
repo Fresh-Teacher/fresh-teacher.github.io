@@ -4,6 +4,7 @@ import { testDocumentDownloadUrl, testDocumentPreviewUrl } from './test-document
 import media from '@/data/resource-media.json';
 import { downloadBlob, downloadLink, needsDirectDownloadLink } from './download-file';
 import { hideViewerLoading, hideViewerLoadingWhenReady } from './viewer-loading';
+import { resolveDocumentUrl } from './cloudflare-documents';
 
 let currentDownload: { url: string; name: string } | undefined;
 let downloadListener = false;
@@ -66,7 +67,7 @@ async function openViewer(element: HTMLElement, item: ResourceRecord, allowPageE
   const jquery = (window as unknown as { jQuery?: (node: HTMLElement) => { flipBook: (options: Record<string, unknown>) => unknown; trigger: (event: string) => void } }).jQuery;
   if (!jquery) throw new Error('The file viewer is unavailable.');
   const button = jquery(element);
-  const pdfUrl = convertedPdfUrl(item.pdfUrl) ?? item.pdfUrl;
+  const pdfUrl = convertedPdfUrl(item.pdfUrl) ?? await resolveDocumentUrl(item.pdfUrl);
   currentDownload = { url: pdfUrl, name: pdfFileName(item, pdfUrl) };
   installDownloadHandler();
   if (!element.dataset['viewerReady']) {

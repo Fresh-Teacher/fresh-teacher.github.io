@@ -1,7 +1,9 @@
+import { responseDocumentExtension } from './document-delivery-format';
 import { dispositionFilename, testDocumentDownloadUrl, testDocumentPreviewUrl } from './test-document-proxy';
 import { googleDocument } from './google-documents';
-import { documentMimeType } from './document-formats';
+import { documentExtension, documentMimeType } from './document-formats';
 import { downloadLink, needsDirectDownloadLink } from './download-file';
+import { resolveDocumentUrl } from './cloudflare-documents';
 
 export function downloadFileName(fileUrl: string) {
   try {
@@ -18,8 +20,9 @@ export function downloadFileName(fileUrl: string) {
 }
 
 // Saves the whole file, not single pages. Google handles its own download/permission prompts.
-export async function downloadFile(fileUrl: string) {
-  const google = googleDocument(fileUrl);
+export async function downloadFile(fileUrl: string, preferCloudflare = true, title?: string) {
+  const deliveryUrl = preferCloudflare ? await resolveDocumentUrl(fileUrl) : fileUrl;
+  const google = googleDocument(deliveryUrl);
   if (google) {
     const anchor = document.createElement('a');
     anchor.href = google.downloadUrl;
@@ -31,25 +34,36 @@ export async function downloadFile(fileUrl: string) {
     return true;
   }
   const direct = needsDirectDownloadLink();
-  const address = testDocumentPreviewUrl(fileUrl);
+  const address = testDocumentPreviewUrl(deliveryUrl);
   let response: Response;
   try {
     response = await fetch(address);
   } catch {
+    if (deliveryUrl !== fileUrl) return downloadFile(fileUrl, false, title);
     // The app can still fetch a file this page is not allowed to read, so give it the original address.
     if (!direct || !/^https?:/i.test(fileUrl)) return false;
     downloadLink(fileUrl, downloadFileName(fileUrl).split('?')[0] || 'document');
     return true;
   }
   try {
-    if (!response.ok) throw new Error('File unavailable');
-    if (/text\/html|application\/json/i.test(response.headers?.get('content-type') ?? '')) throw new Error('Source returned a web page');
-    const filename = dispositionFilename(response.headers?.get('content-disposition') ?? null) || downloadFileName(fileUrl).split('?')[0] || 'document';
+    if (!response.ok || /text\/html|application\/json/i.test(response.headers?.get('content-type') ?? '')) {
+      if (deliveryUrl !== fileUrl) return downloadFile(fileUrl, false, title);
+      throw new Error('File unavailable');
+    }
+    const format = responseDocumentExtension(response.headers) || documentExtension(fileUrl);
+    const googleSource = googleDocument(fileUrl);
+    const cleanTitle = title?.replace(/[\\/:*?"<>|\x00-\x1f]+/g, ' ').replace(/\.(pdf|docx?|pptx?|xlsx?)$/i, '').trim() || 'Document';
+    const filename = googleSource
+      ? `${cleanTitle}${format ? `.${format}` : ''}`
+      : dispositionFilename(response.headers?.get('content-disposition') ?? null) || downloadFileName(fileUrl).split('?')[0] || 'document';
     if (direct) {
       // Only the headers were needed to check the file; the app downloads it from the address itself.
       void response.body?.cancel().catch(() => undefined);
-      // The app names the saved file from the address path, so the name goes there.
-      downloadLink(testDocumentDownloadUrl(fileUrl, filename), filename);
+      // The app names the saved file from the address path, so the name goes there. A stored copy's
+      // address ends in a code, so the app is given the named address of the original instead.
+      const named = testDocumentDownloadUrl(googleSource ? deliveryUrl : fileUrl, filename);
+      const namedPath = named !== (googleSource ? deliveryUrl : fileUrl) || documentExtension(fileUrl) !== '';
+      downloadLink(namedPath ? named : deliveryUrl, filename);
       return true;
     }
     const original = await response.blob();
@@ -65,6 +79,7 @@ export async function downloadFile(fileUrl: string) {
     window.setTimeout(() => URL.revokeObjectURL(url), 60000);
     return true;
   } catch {
+    if (deliveryUrl !== fileUrl) return downloadFile(fileUrl, false, title);
     return false;
   }
 }
