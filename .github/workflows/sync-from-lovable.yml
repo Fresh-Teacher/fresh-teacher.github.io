@@ -35,7 +35,7 @@ jobs:
       - name: Checkout latest Lovable app
         uses: actions/checkout@v4
         with:
-          repository: ${{ inputs.source_repository || 'Fresh-Teacher/remix-of-remix-of-remix-of-remix-of-remix-of-fresh-library-radio-tv-2d240d95' }}
+          repository: ${{ inputs.source_repository || 'cornerstone666000333-hub/remix-of-garden-paths-atlas-10.git' }}
           path: source
           persist-credentials: false
       - uses: actions/setup-python@v5
