@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Download, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { isDirectFileDownload, songDownloadUrl } from '@/lib/music/download';
+import { isDirectFileDownload, songDownloadUrls } from '@/lib/music/download';
 import { downloadLink, needsDirectDownloadLink } from '@/lib/download-file';
 import type { MusicTrack } from '@/lib/music/types';
 
@@ -15,29 +15,42 @@ function startDownload(url: string) {
 }
 
 /** Cross-site links ignore the download attribute, so fetch the file and save it locally. */
-async function saveFile(url: string, title: string) {
-  try {
-    const ext = /\.(mp3|m4a|wav|ogg)$/i.exec(new URL(url).pathname)?.[0] ?? '.mp3';
-    const filename = `${title.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'song'}${ext}`;
-    if (needsDirectDownloadLink()) { downloadLink(url, filename); return; }
-    const response = await fetch(url);
-    if (!response.ok) throw new Error('Download failed');
-    const blob = await response.blob();
-    const href = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = href;
-    link.download = filename;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(href), 60_000);
-  } catch {
-    window.open(url, '_blank', 'noopener');
+async function saveFile(urls: string[], title: string) {
+  for (const [index, url] of urls.entries()) {
+    if (!isDirectFileDownload(url)) { startDownload(url); return; }
+    try {
+      const ext = /\.(mp3|m4a|wav|ogg|aac)$/i.exec(new URL(url).pathname)?.[0] ?? '.mp3';
+      const filename = `${title.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'song'}${ext}`;
+      if (needsDirectDownloadLink()) {
+        // A WebView cannot retry a failed system download, so verify a stored copy before handing it over.
+        if (urls.length > 1) {
+          const probe = await fetch(url, { method: 'HEAD' });
+          if (!probe.ok) continue;
+        }
+        downloadLink(url, filename);
+        return;
+      }
+      const response = await fetch(url);
+      if (!response.ok) continue;
+      const blob = await response.blob();
+      const href = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = href;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(href), 60_000);
+      return;
+    } catch { /* Try the next source. */ }
   }
+  const last = urls.at(-1);
+  if (last) startDownload(last);
 }
 
 export function DownloadButton({ track, player = false, iconOnly = false }: { track: MusicTrack; player?: boolean; iconOnly?: boolean }) {
-  const url = songDownloadUrl(track);
+  const urls = songDownloadUrls(track);
+  const url = urls[0];
   const label = `Download ${track.title}`;
   const [downloading, setDownloading] = useState(false);
   const timer = useRef<number | undefined>(undefined);
@@ -61,7 +74,7 @@ export function DownloadButton({ track, player = false, iconOnly = false }: { tr
     onClick={() => {
       setDownloading(true);
       if (isDirectFileDownload(url)) {
-        void saveFile(url, track.title).finally(() => setDownloading(false));
+        void saveFile(urls, track.title).finally(() => setDownloading(false));
         return;
       }
       startDownload(url);

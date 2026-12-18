@@ -1,5 +1,6 @@
+import { storedDocumentExtension } from './document-delivery-format';
 import { googleDocument } from './google-documents';
-import { isLibraryDownloadLink } from './library-download-links';
+import { isExodusPdfLink, isLibraryDownloadLink } from './library-download-links';
 
 // Compressed folders are listed alongside documents and open as downloads.
 export const archiveExtensions = ['zip', 'rar', '7z', 'tar', 'gz', 'tgz', 'bz2', 'xz', 'zipx'];
@@ -25,6 +26,7 @@ export function documentMimeType(filename: string) {
 }
 
 export function documentExtension(url: string) {
+  if (isExodusPdfLink(url)) return 'pdf';
   try {
     const parsed = new URL(url);
     if (!['https:', 'http:'].includes(parsed.protocol)) return '';
@@ -49,7 +51,7 @@ export function isDocumentFile(url: string) {
 
 /** Provider-aware display/filter type, separate from downloadable file extensions. */
 export function documentTypeLabel(url: string) {
-  return googleDocument(url) ? 'Google Drive' : documentExtension(url).toUpperCase() || 'FILE';
+  return (storedDocumentExtension(url) || documentExtension(url)).toUpperCase() || 'FILE';
 }
 
 /** Marker the thumbnail pipeline stamps on records whose source file returned 404. */

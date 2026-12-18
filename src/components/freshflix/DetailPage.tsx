@@ -1,3 +1,5 @@
+import { useImageSources } from "@/hooks/use-image-sources";
+import { withCloudflareImages } from "@/lib/cloudflare-media";
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { AlertTriangle, Download, ExternalLink, Film, Mail, MessageCircle, Phone, Play, RotateCcw, Star, X } from "lucide-react";
 import type { MediaDetail } from "@/lib/freshflix/tmdb.functions";
@@ -23,6 +25,13 @@ let MoviePlayer = lazy(preloadMoviePlayer);
 const playerFallback = <VideoLoader />;
 
 // Playback mounts after hydration or interaction, keeping browser media out of SSR.
+/** Actor photo from saved storage first, then the original, then initials. */
+function CastPhoto({ name, photo }: { name: string; photo: string | null }) {
+  const { src, onError, imgRef } = useImageSources(photo ? withCloudflareImages([photo], "cast") : []);
+  if (!src) return <span className="flex h-full items-center justify-center font-display text-2xl text-muted-foreground" aria-hidden="true">{name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("")}</span>;
+  return <img key={src} ref={imgRef} src={src} alt={name} loading="lazy" decoding="async" className="h-full w-full object-cover" onError={onError} />;
+}
+
 class PlayerBoundary extends Component<{ children: ReactNode; onError: () => void }, { failed: boolean }> {
   override state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
@@ -76,15 +85,7 @@ export function DetailPage({ d, rows, selectedVj, onVjChange }: { d: MediaDetail
             {d.cast.map((c) => (
               <div key={c.name + c.character} className="w-24 shrink-0 text-center">
                 <div className="mx-auto h-24 w-24 overflow-hidden rounded-full bg-muted">
-                  {c.photo ? (
-                    <img
-                      src={c.photo}
-                      alt={c.name}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover"
-                    />
-                  ) : <span className="flex h-full items-center justify-center font-display text-2xl text-muted-foreground" aria-hidden="true">{c.name.split(/\s+/).map((name) => name[0]).slice(0, 2).join("")}</span>}
+                  <CastPhoto name={c.name} photo={c.photo} />
                 </div>
                 <p className="mt-2 truncate text-xs font-semibold text-foreground">{c.name}</p>
                 <p className="truncate text-[11px] text-muted-foreground">{c.character}</p>

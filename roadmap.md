@@ -56,3 +56,23 @@
 
 - [x] Bring in movie autoplay with muted fallback, speed and quality menus, scrolling card-row arrows and widescreen lesson thumbnails.
 - [x] Point the sync workflow at Fresh-Teacher/garden-paths-atlas.
+
+# Native documents and PDF covers
+- [x] Load Cloudflare prebaked covers first; generate missing accessible PDF covers lazily.
+- [x] Use verified Google-file formats in native reading and named downloads; keep source backup.
+- [x] Verify focused and full tests, running document cards, reader, and download paths.
+
+# Offline library document audit
+- [x] Add read-only resumable Cloudflare/upstream scan and CSV/JSON classifications.
+- [ ] Verify inventory coverage, retry safety, report generation and a small live scan.
+
+# Exodus library integration
+- [ ] Add the 329 verified public PDFs to existing class and subject shelves without replacing catalogs.
+- [ ] Support native PDF covers, reading and named downloads with a narrowly allowed public endpoint.
+- [ ] Verify catalog placement, search, reader, downloads and build checks.
+
+# Document printing
+- [x] Replace the document detail Open original action with Print, preserving Download and Share.
+- [x] Prepare every PDF page in a document-only print preview; explain unsupported formats and honour PDF printing restrictions.
+- [x] Verify focused tests and a real four-page Exodus PDF on desktop, plus the phone action layout.
+- [x] Confirm full regression tests (866 passed, 4 skipped), six focused printing checks, final build checks and four-page printed output.

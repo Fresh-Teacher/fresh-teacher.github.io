@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useImageSources } from '@/hooks/use-image-sources';
+import { withCloudflareImages } from '@/lib/cloudflare-media';
 import { Link } from '@tanstack/react-router';
 import { ChevronRight, RadioTower } from 'lucide-react';
 import { ugandaLiveTvChannels, type LiveTvChannel, type LiveTvShelfGroup } from '@/lib/freshflix/live-tv';
@@ -9,12 +10,13 @@ function initials(name: string) {
   return name.split(/\s+/).slice(0, 2).map(word => word[0] ?? '').join('').toUpperCase();
 }
 
+// Only the worldwide directory's logos were copied to storage; channels with a region keep their own addresses.
 export function LiveTvArtwork({ channel, eager = false }: { channel: LiveTvChannel; eager?: boolean }) {
-  const [failed, setFailed] = useState(false);
+  const { src, onError, imgRef } = useImageSources(!channel.logo ? [] : channel.region ? [channel.logo] : withCloudflareImages([channel.logo], 'tv'));
   return (
     <div className="live-tv-artwork">
-      {channel.logo && !failed ? (
-        <img src={channel.logo} alt={`${channel.name} logo`} width={320} height={180} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
+      {src ? (
+        <img key={src} ref={imgRef} src={src} alt={`${channel.name} logo`} width={320} height={180} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" referrerPolicy="no-referrer" onError={onError} />
       ) : (
         <span className="live-tv-artwork-fallback" aria-hidden="true">{initials(channel.name)}</span>
       )}

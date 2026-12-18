@@ -7,6 +7,7 @@ import { isVisibleDocument } from '@/lib/document-formats';
 import { isLibraryDownloadLink, isPreviewProxyTarget } from '@/lib/test-document-proxy';
 import { searchLibrary } from '@/lib/library-search';
 import { fileSize } from '@/lib/file-sizes';
+import { cloudflareDocumentUrl } from '@/lib/cloudflare-documents';
 
 vi.mock('@tanstack/react-start/server', () => ({ getRequest: () => new Request('http://localhost:8080/') }));
 vi.mock('@/lib/remote-catalog', async () => {
@@ -26,10 +27,10 @@ beforeAll(() => {
 afterAll(() => vi.restoreAllMocks());
 
 describe('Sharebility integration', () => {
-  it('reads provider file sizes through same-origin access instead of a blocked cross-origin request', async () => {
+  it('reads stored provider file sizes from Cloudflare with source fallback', async () => {
     const url = 'https://sharebility.b-cdn.net/metadata-check.pdf';
     await fileSize(url);
-    expect(fetch).toHaveBeenCalledWith(`/api/public/test-document?url=${encodeURIComponent(url)}`, { method: 'HEAD' });
+    expect(fetch).toHaveBeenCalledWith(cloudflareDocumentUrl(url), expect.objectContaining({ method: 'HEAD' }));
   });
   it('loads both providers without replacing the original Google overlays', async () => {
     expect(provider).toHaveLength(5863);

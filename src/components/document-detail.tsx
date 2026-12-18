@@ -1,9 +1,9 @@
 import { librarySort } from '@/lib/library-search';
 import { useEffect, useState } from 'react';
 import { Link } from '@tanstack/react-router';
-import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { DocumentDownload, DocumentShare } from './document-actions';
+import { DocumentDownload, DocumentPrint, DocumentShare } from './document-actions';
 import { DocumentGallery } from './document-gallery';
 import { documentContent } from '@/lib/document-content';
 import { DocumentInformation } from './document-information';
@@ -32,7 +32,7 @@ export function DocumentDetail({ data, context }: { data: DocumentData; context:
   };
   return <main className="document-detail"><Button asChild variant="source" size="source" className="document-back">{context.source === '/search' || context.source === 'search' ? <Link to="/search" search={{ query: context.query ?? '', page: context.page ?? 1, sort: librarySort(context.sort), type: context.type ?? 'all', layout: context.layout === 'list' ? 'list' : 'grid' }}><ArrowLeft size={18} />Back to search results</Link> : <Link search={context} {...(data.path.startsWith('new-documents/') ? { to: '/new-documents/$category' as const, params: { category: data.path.slice(14) } } : data.path.startsWith('more/') ? { to: '/more/$repo' as const, params: { repo: data.path.slice(5) } } : { to: '/$' as const, params: { _splat: data.path } })}><ArrowLeft size={18} />{data.category}</Link>}</Button>
     <section className="document-overview"><h1>{resourceTitle(data.item)}</h1>
-      <div className="dg-card-actions"><DocumentDownload item={data.item} /><DocumentShare item={data.item} /><a className="document-original" href={data.item.pdfUrl} target="_blank" rel="noopener noreferrer"><ExternalLink size={18} aria-hidden="true" />Open original</a></div>
+      <div className="dg-card-actions"><DocumentDownload item={data.item} /><DocumentShare item={data.item} /><DocumentPrint item={data.item} /></div>
     </section>
     <AdBanner key={`${data.slug}-actions`} placement="document" identity={`${data.slug}-actions`} />
     {isPackage ? <p className="document-package-note">This ZIP contains all {data.related.length} files listed below. View or download any single file, or download the complete ZIP above.</p> : <DocumentViewer key={data.item.pdfUrl} item={data.item} />}
