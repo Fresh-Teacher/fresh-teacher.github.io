@@ -33,6 +33,17 @@ export function cloudflareDocumentUrl(source: string) {
   return `${PUBLIC_BASE}/docs/${hash}${extension}`;
 }
 
+/** True only for an exact file address in our own document storage (no query, fragment or other path). */
+export function isStoredDocumentUrl(value: string) {
+  if (typeof value !== 'string' || !value.startsWith(`${PUBLIC_BASE}/docs/`)) return false;
+  try {
+    const url = new URL(value);
+    if (url.origin !== PUBLIC_BASE || url.search || url.hash || value.includes('?') || value.includes('#')) return false;
+    const match = url.pathname.match(/^\/docs\/[0-9a-f]{20}(\.[a-z0-9]+)?$/);
+    return !!match && (!match[1] || EXTENSIONS.has(match[1]));
+  } catch { return false; }
+}
+
 /** Owner-reported complete providers; ExoticNotes still requires per-file confirmation. */
 export function isCloudflareOnlyDocument(source: string) {
   const url = migratedSource(source);
@@ -73,3 +84,6 @@ export async function resolveDocumentUrl(source: string, fetcher?: typeof fetch,
 const checked = new Map<string, Promise<string>>();
 /** Forget earlier storage checks (tests, or after connectivity returns). */
 export function forgetDocumentChecks() { checked.clear(); }
+```
+
+Replace the whole file with this, commit it, and run the workflow again.
