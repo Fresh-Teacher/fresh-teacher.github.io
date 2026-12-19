@@ -9,8 +9,9 @@ import { openFullPlayer, useMusicPlayer } from './MusicPlayerProvider';
 import { EqualizerBars } from './EqualizerBars';
 import { HomeShelf } from './HomeShelves';
 
+// Only the worldwide directory's logos were copied to storage; Ugandan stations keep their own addresses.
 function StationLogo({ station }: { station: MusicTrack }) {
-  const { src, onError, imgRef } = useImageSources(station.cover ? withCloudflareImages([station.cover], 'radio') : []);
+  const { src, onError, imgRef } = useImageSources(!station.cover ? [] : station.station?.region ? [station.cover] : withCloudflareImages([station.cover], 'radio'));
   if (!src) return <div className="artwork live-station-fallback" aria-hidden="true">{station.title.split(/\s+/).slice(0, 2).map(w => w[0] ?? '').join('').toUpperCase()}</div>;
   return <img className="artwork live-station-logo" key={src} ref={imgRef} src={src} alt={`${station.title} logo`} width={160} height={160} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={onError} />;
 }

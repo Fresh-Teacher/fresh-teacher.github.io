@@ -10,8 +10,9 @@ function initials(name: string) {
   return name.split(/\s+/).slice(0, 2).map(word => word[0] ?? '').join('').toUpperCase();
 }
 
+// Only the worldwide directory's logos were copied to storage; channels with a region keep their own addresses.
 export function LiveTvArtwork({ channel, eager = false }: { channel: LiveTvChannel; eager?: boolean }) {
-  const { src, onError, imgRef } = useImageSources(channel.logo ? withCloudflareImages([channel.logo], 'tv') : []);
+  const { src, onError, imgRef } = useImageSources(!channel.logo ? [] : channel.region ? [channel.logo] : withCloudflareImages([channel.logo], 'tv'));
   return (
     <div className="live-tv-artwork">
       {src ? (

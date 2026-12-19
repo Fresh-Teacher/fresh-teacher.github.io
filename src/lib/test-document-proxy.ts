@@ -1,15 +1,17 @@
+import { isStoredDocumentUrl } from './cloudflare-documents';
 import { documentExtension, documentMimeType, isDocumentFile } from './document-formats';
-import { isLibraryDownloadLink } from './library-download-links';
+import { isExodusPdfLink, isLibraryDownloadLink } from './library-download-links';
 export { isLibraryDownloadLink } from './library-download-links';
 
 // Public library files that need same-origin access for readers and downloads.
-export const PREVIEW_PROXY_HOSTS = new Set(['www.asbatdigitallibrary.org', 'asbatdigitallibrary.org', 'sharebility.b-cdn.net', 'sharebility.net', 'www.sharebility.net', 'mukalele.net', 'www.mukalele.net', 'exoticnotes.com', 'api.tutorview.net', 'teacher.ac']);
+export const PREVIEW_PROXY_HOSTS = new Set(['www.asbatdigitallibrary.org', 'asbatdigitallibrary.org', 'sharebility.b-cdn.net', 'sharebility.net', 'www.sharebility.net', 'mukalele.net', 'www.mukalele.net', 'exoticnotes.com', 'api.tutorview.net', 'teacher.ac', 'exoduspublishers.org']);
 export const PREVIEW_PROXY_PATH = '/api/public/test-document';
 
 export function isPreviewProxyTarget(url: string) {
   try {
     const parsed = new URL(url);
     if (parsed.protocol !== 'https:' || !PREVIEW_PROXY_HOSTS.has(parsed.hostname) || parsed.username || parsed.password || parsed.port) return false;
+    if (parsed.hostname === 'exoduspublishers.org') return isExodusPdfLink(url) && parsed.searchParams.get('download') === 'true';
     if (parsed.hostname === 'teacher.ac') {
       const path = decodeURIComponent(parsed.pathname);
       return url.startsWith('https://teacher.ac/') && !/[\\\x00-\x1f]/.test(path) && !path.split('/').some(segment => segment === '.' || segment === '..') && parsed.pathname.startsWith('/wp-content/uploads/') && isDocumentFile(`${parsed.origin}${parsed.pathname}`);
@@ -36,7 +38,7 @@ export function testDocumentPreviewUrl(url: string) {
  * App wrappers name the saved file from the path, so a name hidden in the query is saved as ".bin".
  */
 export function testDocumentDownloadUrl(url: string, filename: string) {
-  if (!isPreviewProxyTarget(url)) return url;
+  if (!isPreviewProxyTarget(url) && !isStoredDocumentUrl(url)) return url;
   let name = filename.replace(/[\\/?#%\x00-\x1f]+/g, '-').replace(/^[.\s-]+/, '').trim();
   const extension = documentExtension(url);
   if (extension && !/\.[a-z0-9]{1,5}$/i.test(name)) name = `${name || 'document'}.${extension}`;
@@ -55,7 +57,7 @@ export function documentResponseHeaders(source: string, upstream: Headers, final
   const final = new URL(finalUrl);
   let pathName = final.pathname.split('/').pop() || 'document';
   try { pathName = decodeURIComponent(pathName); } catch { /* Keep encoded name. */ }
-  const filename = target.searchParams.get('key')?.split('/').pop() || dispositionFilename(upstream.get('content-disposition')) || (target.hostname === 'api.tutorview.net' ? target.searchParams.get('file') : null) || pathName;
+  const filename = target.searchParams.get('key')?.split('/').pop() || dispositionFilename(upstream.get('content-disposition')) || (target.hostname === 'api.tutorview.net' ? target.searchParams.get('file') : null) || (target.hostname === 'exoduspublishers.org' ? target.searchParams.get('id') : null) || pathName;
   const headers = new Headers({ 'Cache-Control': 'public, max-age=3600' });
   for (const name of ['content-type', 'content-length', 'content-range', 'accept-ranges', 'etag', 'last-modified']) {
     const value = upstream.get(name);
