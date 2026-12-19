@@ -1,19 +1,22 @@
-import { CLOUDFLARE_MUSIC_BASE, cloudflareSongUrl } from '@/lib/cloudflare-media';
 import type { MusicTrack } from './types';
+import { cloudflareSongUrl, CLOUDFLARE_MUSIC_BASE, isCloudflareOnlySong } from '../cloudflare-media';
 
 const FRESH_TEACHER_PREFIX = '/Fresh-Teacher/Fresh-Teacher-s-Radio/';
 
-/** Audio files can be fetched and named locally; provider download pages cannot. */
+/** Owned GitHub audio and stored tracks are downloadable files rather than provider landing pages. */
 export function isDirectFileDownload(url: string): boolean {
   try {
     const u = new URL(url);
-    if (u.origin === CLOUDFLARE_MUSIC_BASE && /^\/tracks\/[a-f0-9]{20}\.(?:mp3|wav|m4a|aac|ogg)$/.test(u.pathname)) return true;
-    return u.protocol === 'https:' && u.hostname === 'raw.githubusercontent.com' && u.pathname.startsWith(FRESH_TEACHER_PREFIX);
+    return u.protocol === 'https:' && ((u.hostname === 'raw.githubusercontent.com' && u.pathname.startsWith(FRESH_TEACHER_PREFIX)) || (u.origin === CLOUDFLARE_MUSIC_BASE && u.pathname.startsWith('/tracks/')));
   } catch { return false; }
 }
 
-function providerDownloadUrl(track: Pick<MusicTrack, 'id' | 'audioUrl'>): string | undefined {
-  if (!track.audioUrl || isDirectFileDownload(track.audioUrl)) return track.audioUrl || undefined;
+/** Catalog IDs retain the source song ID before their local index suffix. */
+export function songDownloadUrl(track: Pick<MusicTrack, 'id' | 'audioUrl'>): string | undefined {
+  if (!track.audioUrl) return undefined;
+  const stored = cloudflareSongUrl(track.audioUrl);
+  if (stored && isCloudflareOnlySong(track.audioUrl)) return stored;
+  if (isDirectFileDownload(track.audioUrl)) return track.audioUrl;
   const songId = /^(\d+)-\d+$/.exec(track.id)?.[1];
   if (!songId) return undefined;
   try {
@@ -26,14 +29,16 @@ function providerDownloadUrl(track: Pick<MusicTrack, 'id' | 'audioUrl'>): string
   } catch { return undefined; }
 }
 
-/** Stored MP3 first, then the provider's download address as a quiet backup. */
-export function songDownloadUrls(track: Pick<MusicTrack, 'id' | 'audioUrl'>): string[] {
-  if (!track.audioUrl) return [];
-  const stored = cloudflareSongUrl(track.audioUrl);
-  const provider = providerDownloadUrl(track);
-  return [...new Set([stored, provider].filter((url): url is string => Boolean(url)))];
-}
-
-export function songDownloadUrl(track: Pick<MusicTrack, 'id' | 'audioUrl'>): string | undefined {
-  return songDownloadUrls(track)[0];
+/** Check unverified copies on demand; a missing copy keeps its existing download behaviour. */
+export async function resolveSongDownloadUrl(track: Pick<MusicTrack, 'id' | 'audioUrl'>, fetcher: typeof fetch = fetch) {
+  const source = track.audioUrl;
+  const stored = source ? cloudflareSongUrl(source) : null;
+  if (stored) {
+    if (source && isCloudflareOnlySong(source)) return stored;
+    try {
+      const response = await fetcher(stored, { method: 'HEAD', signal: AbortSignal.timeout(8000) });
+      if (response.ok) return stored;
+    } catch { /* Retain the source only for an unverified file. */ }
+  }
+  return songDownloadUrl(track);
 }

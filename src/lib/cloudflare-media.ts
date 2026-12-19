@@ -1,12 +1,13 @@
 import { sha1 } from '@noble/hashes/legacy.js';
 import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js';
+import { isVerifiedCloudflareUrl } from './cloudflare-verified';
 
 // Keys must stay identical to scripts/r2-migration/migrate-images.mjs of the migration project.
 export const CLOUDFLARE_MUSIC_BASE = 'https://pub-c4490965054a47848aebc93781fbb89f.r2.dev';
 export const CLOUDFLARE_IMAGE_BASE = 'https://pub-7b75faf17883423fb426cb533f205a42.r2.dev';
 
 const MEDIA_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.ico', '.avif', '.mp3', '.wav', '.m4a', '.aac', '.ogg']);
-const SONG_HOSTS = new Set(['www.howwe.ug', 'www.djerycom.ug']);
+const SONG_HOSTS = new Set(['www.howwe.ug', 'www.djerycom.ug', 'maasokulutimbe.b-cdn.net']);
 const ASSETS_MEDIA = 'https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/';
 const LESSON_THUMBNAIL = /^https:\/\/i\.ytimg\.com\/vi\/([A-Za-z0-9_-]{6,20})\/mqdefault\.jpg$/;
 const IMAGE_PREFIXES = { radio: 'radio/stations/', tv: 'tv/channels/', cast: 'movies/cast/' } as const;
@@ -24,9 +25,18 @@ function hashedKey(prefix: string, source: string) {
 export function cloudflareSongUrl(source: string) {
   try {
     const url = new URL(source);
-    if (url.protocol !== 'https:' || !SONG_HOSTS.has(url.hostname)) return null;
+    const ownAudio = url.hostname === 'raw.githubusercontent.com' && url.pathname.startsWith('/Fresh-Teacher/Fresh-Teacher-s-Radio/');
+    if (url.protocol !== 'https:' || url.username || url.password || url.port || (!SONG_HOSTS.has(url.hostname) && !ownAudio)) return null;
   } catch { return null; }
   return `${CLOUDFLARE_MUSIC_BASE}/${hashedKey('tracks/', source)}`;
+}
+
+/** Howwe's reported complete upload and individually verified tracks need no source fallback. */
+export function isCloudflareOnlySong(source: string) {
+  const stored = cloudflareSongUrl(source);
+  if (!stored) return false;
+  const url = new URL(source);
+  return (url.hostname === 'www.howwe.ug' && url.pathname.startsWith('/_fxs_/_upls_/_sngs_/')) || isVerifiedCloudflareUrl(stored);
 }
 
 /** The stored copy of a picture, or null when the address belongs to no migrated collection. */
@@ -45,6 +55,6 @@ export function cloudflareImageUrl(source: string, kind?: StoredImageKind) {
 export function withCloudflareImages(sources: string[], kind?: StoredImageKind) {
   return [...new Set(sources.flatMap(source => {
     const stored = cloudflareImageUrl(source, kind);
-    return stored ? [stored, source] : [source];
+    return stored ? isVerifiedCloudflareUrl(stored) ? [stored] : [stored, source] : [source];
   }))];
 }

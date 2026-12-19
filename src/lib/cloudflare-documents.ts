@@ -1,23 +1,14 @@
-import { rememberDocumentFormat, forgetDocumentFormats } from './document-delivery-format';
 import { sha1 } from '@noble/hashes/legacy.js';
 import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js';
+import { isVerifiedCloudflareUrl } from './cloudflare-verified';
 
 const PUBLIC_BASE = 'https://pub-4ab2914c29a241a28534647438d7d180.r2.dev';
 const EXTENSIONS = new Set(['.pdf', '.doc', '.docx', '.ppt', '.pptx', '.xls', '.xlsx', '.rtf', '.zip', '.rar']);
 const SOURCE_HOSTS = new Set([
   'api.tutorview.net', 'docs.google.com', 'drive.google.com', 'drive.usercontent.google.com',
   'exoticnotes.com', 'raw.githubusercontent.com', 'sharebility.b-cdn.net', 'sharebility.net',
-  'teacher.ac', 'www.asbatdigitallibrary.org', 'www.mukalele.net',
+  'teacher.ac', 'www.asbatdigitallibrary.org', 'www.mukalele.net', 'tutorview.net',
 ]);
-
-/** Public migrated objects only, never arbitrary R2 buckets or paths. */
-export function isStoredDocumentUrl(source: string) {
-  try {
-    const url = new URL(source);
-    return url.origin === PUBLIC_BASE && !url.username && !url.password && !url.port && !url.search && !url.hash
-      && /^\/docs\/[a-f0-9]{20}(?:\.(?:pdf|docx?|pptx?|xlsx?|rtf|zip|rar))?$/.test(url.pathname);
-  } catch { return false; }
-}
 
 function migratedSource(source: string) {
   try {
@@ -42,10 +33,24 @@ export function cloudflareDocumentUrl(source: string) {
   return `${PUBLIC_BASE}/docs/${hash}${extension}`;
 }
 
-/** Use stored storage when it exists, otherwise retain the catalogue source without a user-facing error. */
+/** Owner-reported complete providers; ExoticNotes still requires per-file confirmation. */
+export function isCloudflareOnlyDocument(source: string) {
+  const url = migratedSource(source);
+  const stored = cloudflareDocumentUrl(source);
+  return !!url && !!stored && (url.hostname !== 'exoticnotes.com' || isVerifiedCloudflareUrl(stored));
+}
+
+/** Direct link for complete providers and individually verified files. */
+export function verifiedDocumentUrl(source: string) {
+  const stored = cloudflareDocumentUrl(source);
+  return stored && isCloudflareOnlyDocument(source) ? stored : source;
+}
+
+/** Complete providers resolve directly; incomplete batches check storage before retaining their source. */
 export async function resolveDocumentUrl(source: string, fetcher?: typeof fetch, timeoutMs = 8000) {
   const stored = cloudflareDocumentUrl(source);
   if (!stored) return source;
+  if (isCloudflareOnlyDocument(source)) return stored;
   // One check per document serves its cover, size, reader and download, which keeps storage requests low.
   const remembered = fetcher ? undefined : checked.get(source);
   if (remembered) return remembered;
@@ -54,7 +59,6 @@ export async function resolveDocumentUrl(source: string, fetcher?: typeof fetch,
   const result = (async () => {
     try {
       const response = await (fetcher ?? fetch)(stored, { method: 'HEAD', redirect: 'follow', signal: controller.signal });
-      if (response.ok) rememberDocumentFormat(source, response.headers);
       return response.ok ? stored : source;
     } catch { return source; }
     finally { clearTimeout(timeout); }
@@ -68,4 +72,4 @@ export async function resolveDocumentUrl(source: string, fetcher?: typeof fetch,
 
 const checked = new Map<string, Promise<string>>();
 /** Forget earlier storage checks (tests, or after connectivity returns). */
-export function forgetDocumentChecks() { checked.clear(); forgetDocumentFormats(); }
+export function forgetDocumentChecks() { checked.clear(); }
