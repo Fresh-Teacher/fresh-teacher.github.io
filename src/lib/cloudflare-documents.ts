@@ -84,6 +84,3 @@ export async function resolveDocumentUrl(source: string, fetcher?: typeof fetch,
 const checked = new Map<string, Promise<string>>();
 /** Forget earlier storage checks (tests, or after connectivity returns). */
 export function forgetDocumentChecks() { checked.clear(); }
-```
-
-Replace the whole file with this, commit it, and run the workflow again.
