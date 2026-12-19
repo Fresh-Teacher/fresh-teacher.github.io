@@ -1,8 +1,9 @@
 import { convertedPdfUrl } from '@/lib/converted-documents';
 import { downloadFile } from '@/lib/file-download';
+import { verifiedDocumentUrl } from '@/lib/cloudflare-documents';
 import { youtubeLesson } from '@/lib/youtube-links';
 import { useRef, useState } from 'react';
-import { Download, LoaderCircle, Check, Link2, Printer, Share2, X } from 'lucide-react';
+import { Download, LoaderCircle, Check, Link2, Share2, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
@@ -99,36 +100,13 @@ export function DocumentDownload({ item }: { item: ResourceRecord }) {
   return <><FileDownload item={item} url={pdf} label="PDF" /><FileDownload item={item} url={item.pdfUrl} label={(item.pdfUrl.split('.').pop() ?? 'Original').toUpperCase()} /></>;
 }
 
-export function DocumentPrint({ item }: { item: ResourceRecord }) {
-  const [preparing, setPreparing] = useState(false);
-  const [error, setError] = useState('');
-  const print = async () => {
-    // Reserve the window during the click, before async work can trigger popup blocking.
-    const preview = window.open('about:blank', '_blank');
-    if (!preview) { setError('Allow pop-ups to open the print preview.'); return; }
-    preview.opener = null;
-    setPreparing(true);
-    setError('');
-    try {
-      const { printDocument } = await import('@/lib/document-print');
-      await printDocument(item, preview);
-    } catch (cause) {
-      if (!preview.closed) preview.close();
-      setError(cause instanceof Error ? cause.message : 'Printing is unavailable. You can still download this file.');
-    } finally { setPreparing(false); }
-  };
-  return <><Button variant="source" size="source" className="dg-action" disabled={preparing} aria-label={`Print ${resourceTitle(item)}`} onClick={() => void print()}>
-    {preparing ? <LoaderCircle className="dg-spin" size={16} /> : <Printer size={16} aria-hidden="true" />}{preparing ? 'Preparing print…' : 'Print'}
-  </Button>{error && <span role="alert" className="dg-download-error">{error}</span>}</>;
-}
-
 function FileDownload({ item, url: fileUrl, label }: { item: ResourceRecord; url: string; label?: string }) {
   const [state, setState] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
   const download = async () => {
     setState('loading');
-    setState(await downloadFile(fileUrl, true, resourceTitle(item)) ? 'done' : 'error');
+    setState(await downloadFile(fileUrl) ? 'done' : 'error');
   };
   return <><Button variant="source" size="source" className="dg-action dg-download" disabled={state === 'loading'} onClick={() => void download()} aria-label={`Download ${resourceTitle(item)}${label ? ` as ${label}` : ''}`}>
     {state === 'loading' ? <LoaderCircle className="dg-spin" size={16} /> : state === 'done' ? <Check size={16} /> : <Download size={16} />}{state === 'loading' ? 'Downloading…' : state === 'done' ? 'Downloaded' : label ? `Download ${label}` : 'Download'}
-  </Button>{state === 'error' && <span role="alert" className="dg-download-error">Download unavailable. <a href={fileUrl} target="_blank" rel="noopener noreferrer">Open original file</a></span>}</>;
+  </Button>{state === 'error' && <span role="alert" className="dg-download-error">Download unavailable. <a href={verifiedDocumentUrl(fileUrl)} target="_blank" rel="noopener noreferrer">Open original file</a></span>}</>;
 }
