@@ -1,3 +1,4 @@
+import { cloudflareAssetUrl } from '@/lib/cloudflare-media';
 import lockedCover from '@/assets/locked-pdf.jpeg.asset.json';
 import { searchDocuments } from './document-search';
 import { isVisibleDocument, LOCKED_THUMB_URL } from './document-formats';
@@ -53,8 +54,8 @@ export const THUMB_CDN = 'https://cdn.jsdelivr.net/gh/Springing-Starz/garden-pat
 const repairedCovers = import.meta.glob<{ url: string }>('../assets/document-covers/*.asset.json', { eager: true, import: 'default' });
 
 export function thumbSrc(url: string) {
-  if (url === LOCKED_THUMB_URL) return lockedCover.url;
+  if (url === LOCKED_THUMB_URL) return cloudflareAssetUrl(lockedCover.url);
   const repaired = repairedCovers[`../assets/document-covers/${url.split('/').pop()}.asset.json`];
-  if (repaired) return repaired.url;
+  if (repaired) return cloudflareAssetUrl(repaired.url);
   return url.startsWith('/thumbs/') ? THUMB_CDN + url : url;
 }

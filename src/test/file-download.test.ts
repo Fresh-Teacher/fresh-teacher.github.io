@@ -18,7 +18,7 @@ describe('Full-file download', () => {
     const source = 'https://api.tutorview.net/api/v1/main/r2_file?file=My%20Notes.pdf&cat=pdf';
     expect(await downloadFile(source)).toBe(true);
     stop();
-    expect(fetch).toHaveBeenCalledExactlyOnceWith(cloudflareDocumentUrl(source));
+    expect(fetch).toHaveBeenCalledWith(`/api/public/test-document?url=${encodeURIComponent(source)}`);
     expect(clicked[0]?.download).toBe('My Notes.pdf');
   });
   it('downloads a migrated document from Cloudflare under its original filename', async () => {
@@ -29,7 +29,8 @@ describe('Full-file download', () => {
     expect(stored).not.toBeNull();
     expect(await downloadFile(source)).toBe(true);
     stop();
-    expect(fetch).toHaveBeenCalledExactlyOnceWith(stored);
+    expect(fetch).toHaveBeenNthCalledWith(1, stored, expect.objectContaining({ method: 'HEAD' }));
+    expect(fetch).toHaveBeenNthCalledWith(2, stored);
     expect(clicked[0]?.download).toBe('My Notes.pdf');
   });
 
@@ -68,13 +69,13 @@ describe('Full-file download', () => {
     expect(await downloadFile(source)).toBe(true);
     stop();
     const address = new URL(clicked[0]?.href ?? '');
-    expect(address.href).toBe(cloudflareDocumentUrl(source));
-    expect(address.searchParams.has('url')).toBe(false);
+    expect(address.pathname).toBe(`/api/public/test-document/My%20Notes.${extension}`);
+    expect(address.searchParams.get('url')).toBe(source);
     expect(clicked[0]?.download).toBe(`My Notes.${extension}`);
     expect(URL.createObjectURL).not.toHaveBeenCalled();
   });
 
-  it('gives the Android app the stored address instead of fetching the original document again', async () => {
+  it('gives the Android app a named address even when the document has a stored copy', async () => {
     serve('whole document', true);
     vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(appUserAgent);
     const stop = watchClicks();
@@ -82,8 +83,8 @@ describe('Full-file download', () => {
     expect(await downloadFile(source)).toBe(true);
     stop();
     const address = new URL(clicked[0]?.href ?? '');
-    expect(address.href).toBe(cloudflareDocumentUrl(source));
-    expect(address.searchParams.has('url')).toBe(false);
+    expect(address.pathname).toBe('/api/public/test-document/My%20Notes.pdf');
+    expect(address.searchParams.get('url')).toBe(source);
   });
 
   it('gives the Android app the original address when the page cannot read the file', async () => {
@@ -150,16 +151,16 @@ describe('Full-file download', () => {
     expect(URL.createObjectURL).not.toHaveBeenCalled();
   });
 
-  it('downloads approved Google documents from Cloudflare without visiting Google', async () => {
-    serve('whole document');
+  it('checks Cloudflare before handing an unmigrated Google download to the browser', async () => {
+    vi.stubGlobal('fetch', vi.fn());
     const stop = watchClicks();
     const source = 'https://drive.google.com/open?id=abc_123';
     expect(await downloadFile(source)).toBe(true);
     stop();
-    expect(fetch).toHaveBeenCalledExactlyOnceWith(cloudflareDocumentUrl(source));
-    expect(clicked[0]?.href).toBe('blob:sharebility/file');
-    expect(clicked[0]?.target).toBe('');
-    expect(clicked[0]?.hasAttribute('download')).toBe(true);
+    expect(fetch).toHaveBeenCalledWith(cloudflareDocumentUrl(source), expect.objectContaining({ method: 'HEAD' }));
+    expect(clicked[0]?.href).toBe('https://drive.google.com/uc?export=download&id=abc_123');
+    expect(clicked[0]?.target).toBe('_blank');
+    expect(clicked[0]?.hasAttribute('download')).toBe(false);
   });
 
   it.each(['pdf', 'docx', 'zip', 'rar'])('downloads Asbat %s files through same-origin access with the correct filename', async extension => {
@@ -168,7 +169,7 @@ describe('Full-file download', () => {
     const source = `https://www.asbatdigitallibrary.org/api/cloudflare/view?key=folder%2FMy%20Notes.${extension}`;
     expect(await downloadFile(source)).toBe(true);
     stop();
-    expect(fetch).toHaveBeenCalledExactlyOnceWith(cloudflareDocumentUrl(source));
+    expect(fetch).toHaveBeenCalledWith(`/api/public/test-document?url=${encodeURIComponent(source)}`);
     expect(clicked[0]?.download).toBe(`My Notes.${extension}`);
   });
   it.each([

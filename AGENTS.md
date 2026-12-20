@@ -74,3 +74,6 @@ use the editor.
 - Player notices (slow connection, failure) render above the in-page video frame, and cancel/failure call closePageDock so a stopped video never floats on its own page; movies, series, lessons and live TV share this.
 - The site is one installable app: a single manifest at /manifest.webmanifest with site-wide scope, linked from every section (src/lib/pwa-identity.ts); sections only theme the install UI and are reached through manifest shortcuts, because a section-scoped manifest drops users into the browser when they move between sections.
 - Migrated documents, songs and pictures resolve to Cloudflare storage first by the migration's deterministic key (src/lib/cloudflare-documents.ts, src/lib/cloudflare-media.ts) and fall back to the original address silently; only collections the migration covered take the stored address (worldwide station and channel logos, not the Ugandan ones), so pages do not wait on copies that do not exist.
+
+## R2 migration tooling
+- Keep migration tooling isolated in scripts/r2-migration and manually dispatched GitHub workflows; credentials belong only in Actions secrets, and upload/thumbnail object keys must match the app resolvers.

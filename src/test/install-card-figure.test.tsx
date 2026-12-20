@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { InstallCard, LibraryShare } from '@/components/navigation/install-card';
+import { cloudflareAssetUrl } from '@/lib/cloudflare-media';
 
 // jsdom ships neither PointerEvent nor the pointer-capture helpers Radix calls.
 const globals = globalThis as Record<string, unknown>;
@@ -38,7 +39,7 @@ describe('Install card mascot picture', () => {
     openCard();
     const figure = screen.getByRole('img', { name: 'Fresh App mascot holding a phone' });
     expect(figure).toBeInTheDocument();
-    expect(figure.getAttribute('src')).toBe(pointer.url);
+    expect(figure.getAttribute('src')).toBe(cloudflareAssetUrl(pointer.url));
   });
 
   it('ships the mascot as a lightweight external WebP pointer', () => {

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from '@tanstack/react-router';
-const adminPhoto = { url: 'https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/e4117b7b-05f0-4c6f-8feb-7f1c479328ee/51de6e3f-admin-photo.webp' };
+const adminPhoto = { url: 'https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/e4117b7b-05f0-4c6f-8feb-7f1c479328ee/51de6e3f-admin-photo.webp' };
 import { legacyGreeting } from '@/lib/legacy-pages';
 import { isEntertainmentPath } from '@/components/app-bottom-nav';
 import { WHATSAPP_CONTACT_NUMBER } from '@/lib/freshflix/config';

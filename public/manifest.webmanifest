@@ -32,7 +32,7 @@
       "url": "/radio",
       "icons": [
         {
-          "src": "https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/d68e2eef-b084-4451-9b95-5af330384f21/icon-192.png",
+          "src": "https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/d68e2eef-b084-4451-9b95-5af330384f21/icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -44,7 +44,7 @@
       "url": "/PrimaryFiveLessonNotes.html",
       "icons": [
         {
-          "src": "https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/d68e2eef-b084-4451-9b95-5af330384f21/icon-192.png",
+          "src": "https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/d68e2eef-b084-4451-9b95-5af330384f21/icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -56,7 +56,7 @@
       "url": "/BabyClassPastPapers.html",
       "icons": [
         {
-          "src": "https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/d68e2eef-b084-4451-9b95-5af330384f21/icon-192.png",
+          "src": "https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/d68e2eef-b084-4451-9b95-5af330384f21/icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -69,19 +69,19 @@
   "theme_color": "#1b2437",
   "icons": [
     {
-      "src": "https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/d68e2eef-b084-4451-9b95-5af330384f21/icon-192.png",
+      "src": "https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/d68e2eef-b084-4451-9b95-5af330384f21/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/3b57c9d7-7644-4498-ad6b-70162729937b/icon-512.png",
+      "src": "https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/3b57c9d7-7644-4498-ad6b-70162729937b/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/73aefb30-b591-4377-94a4-1948fb2809ad/icon-maskable-512.png",
+      "src": "https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/73aefb30-b591-4377-94a4-1948fb2809ad/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

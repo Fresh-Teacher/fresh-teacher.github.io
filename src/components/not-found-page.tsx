@@ -1,3 +1,4 @@
+import { cloudflareAssetUrl } from '@/lib/cloudflare-media';
 import { useEffect } from "react";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { ArrowLeft, Cat, Home } from "lucide-react";
@@ -25,7 +26,7 @@ export function NotFoundPage() {
       </div>
 
       <img
-        src={cat404.url}
+        src={cloudflareAssetUrl(cat404.url)}
         alt="Curious explorer in trouble"
         className="mb-8 h-32 w-32 rounded-full border-4 border-primary object-cover shadow-lg md:h-40 md:w-40"
       />
@@ -43,7 +44,7 @@ export function NotFoundPage() {
           </p>
           <div className="mb-4 flex justify-center">
             <img
-              src={curiosityCat.url}
+              src={cloudflareAssetUrl(curiosityCat.url)}
               alt="Curious cat animation"
               loading="lazy"
               className="h-40 w-40 rounded-xl border-4 border-destructive object-cover shadow-lg md:h-48 md:w-48"

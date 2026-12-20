@@ -1,10 +1,14 @@
-# Cloudflare file migration
+# Eid celebration
+- [x] Add matching lanterns, crescents and golden sparkles for both Eid holidays.
+- [x] Verify lunar scheduling, reduced motion and phone/desktop placement across all sections (12 focused tests and browser checks).
+- Calendar dates use Umm al-Qura estimates; Uganda's local moon-sighting announcements may differ.
 
-- [ ] Independently verify complete storage inventory; owner-reported provider completion is not a full inventory audit.
-- [x] Use Cloudflare-only delivery for owner-approved complete document providers and Howwe; retain incomplete-batch fallbacks and individual verification for images.
-- [x] Route song downloads and Android document downloads to the selected stored copy.
-- [x] Verify direct-provider rules, incomplete-batch fallbacks and Android addresses in focused tests; real Cloudflare PDF/MP3 downloads, song playback and desktop/phone document rendering passed.
-- [ ] Finish inventory and upload missing files (awaits complete storage inventory and remaining uploads).
+# Christmas celebration
+- [x] Raise lights beneath the slogan on the plank; verified Library, Radio and Fresh TV at 360px and 1280px, six focused tests and build checks.
+- [x] Add site-wide string lights and gentle snowfall without remote media or scripts.
+- [x] Keep reduced-motion support and stop rendering in background tabs, without a snow button.
+- [x] Verify dates, phone/desktop navigation and build checks.
+- [x] Verify bottom-rim lights and uninterrupted snowfall on phone and desktop (four focused tests and browser navigation checks).
 
 # Homepage counters
 
@@ -64,3 +68,37 @@
 
 - [x] Bring in movie autoplay with muted fallback, speed and quality menus, scrolling card-row arrows and widescreen lesson thumbnails.
 - [x] Point the sync workflow at Fresh-Teacher/garden-paths-atlas.
+
+# Native documents and PDF covers
+- [x] Load Cloudflare prebaked covers first; generate missing accessible PDF covers lazily.
+- [x] Use verified Google-file formats in native reading and named downloads; keep source backup.
+- [x] Verify focused and full tests, running document cards, reader, and download paths.
+
+# Offline library document audit
+- [x] Add read-only resumable Cloudflare/upstream scan and CSV/JSON classifications.
+- [ ] Verify inventory coverage, retry safety, report generation and a small live scan.
+
+# Exodus library integration
+- [ ] Add the 329 verified public PDFs to existing class and subject shelves without replacing catalogs.
+- [ ] Support native PDF covers, reading and named downloads with a narrowly allowed public endpoint.
+- [ ] Verify catalog placement, search, reader, downloads and build checks.
+
+# Document printing
+- [x] Replace the document detail Open original action with Print, preserving Download and Share.
+- [x] Prepare every PDF page in a document-only print preview; explain unsupported formats and honour PDF printing restrictions.
+- [x] Verify focused tests and a real four-page Exodus PDF on desktop, plus the phone action layout.
+- [x] Confirm full regression tests (866 passed, 4 skipped), six focused printing checks, final build checks and four-page printed output.
+
+# Cloudflare migration workflows
+- [x] Import and adapt the four manual workflows with repository-only secrets.
+- [x] Refresh document and PDF cover lists from current catalogs, including all 329 Exodus documents.
+- [x] Check workflow syntax with actionlint, migration coverage, real PDF rendering and app resolver tests.
+- [x] Restore the original account default, support repository ID variables, and report individual missing R2 credentials safely.
+- [ ] Owner: save a fresh matching R2 key pair in repository Actions settings and start a new migration run after sync; no uploads triggered here.
+
+# Confirmed Cloudflare media links
+- [x] Check existing non-movie GitHub assets against their public R2 keys.
+- [x] Point confirmed media copies and imported artwork consumers at R2 without changing catalog source hashes or movie providers.
+- [x] Verify focused tests and library entrance in the running app (99 passed, phone and desktop, all 17 covers).
+- [x] Resolve Tertiary and Google Drive graphics to their verified alternate R2 filenames.
+- [ ] Upload missing door/page-turn audio and fonts (awaits owner migration credentials/workflow).

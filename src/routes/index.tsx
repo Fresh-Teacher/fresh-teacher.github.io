@@ -79,14 +79,14 @@ function Index() {
     <style>{repairCSS}</style>
     <h1 style={visuallyHidden}>Fresh Teacher's Platform – Uganda Lesson Notes, Past Papers &amp; Schemes of Work</h1>
     <Button {...doorProps} className={`leftcurtain${doorState}`}>
-      <img src="https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/05202c7a-1caf-4280-9631-fe59ca4f1e68/7c2eea45ca9862de.webp" alt="" fetchPriority="high" decoding="async" />
+      <img src="https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/05202c7a-1caf-4280-9631-fe59ca4f1e68/7c2eea45ca9862de.webp" alt="" fetchPriority="high" decoding="async" />
     </Button>
     <Button {...doorProps} className={`rightcurtain${doorState}`}>
-      <img src="https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/44ecd231-8c10-412a-8c5c-30cdc919adcf/d52f1d3e4b7ea8ab.webp" alt="" fetchPriority="high" decoding="async" />
+      <img src="https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/44ecd231-8c10-412a-8c5c-30cdc919adcf/d52f1d3e4b7ea8ab.webp" alt="" fetchPriority="high" decoding="async" />
     </Button>
     <Button {...doorProps} className={`rope${doorState}`}>
       <b className="door-instruction">Tap on the door to enter</b>
-      <img className="door-arrow" src="https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/25714b73-7540-4491-a16a-bf60a923c976/243d7d09dd033233.webp" alt="" width="70" fetchPriority="high" decoding="async" />
+      <img className="door-arrow" src="https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/25714b73-7540-4491-a16a-bf60a923c976/243d7d09dd033233.webp" alt="" width="70" fetchPriority="high" decoding="async" />
     </Button>
     <div className="container">
       <p className="homepage-instruction">Choose one class from the shelf to continue.</p>
@@ -105,7 +105,7 @@ function Index() {
                 </a>
               </div>)}
             </div>
-            <img className="shelf-img" src="https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/d6b9cd8e-7c3a-4252-bba6-23116b3f56e3/36bc42cbc31e7907.webp" alt="" width="1000" height="96" decoding="async" />
+            <img className="shelf-img" src="https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/d6b9cd8e-7c3a-4252-bba6-23116b3f56e3/36bc42cbc31e7907.webp" alt="" width="1000" height="96" decoding="async" />
           </div>
         </span>)}
         </div>)}
