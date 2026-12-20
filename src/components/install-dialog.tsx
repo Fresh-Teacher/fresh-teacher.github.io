@@ -1,3 +1,4 @@
+import { cloudflareAssetUrl } from '@/lib/cloudflare-media';
 import { useEffect, useState } from 'react';
 import { Download, Share2 } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
@@ -36,8 +37,8 @@ export function InstallDialog({ app, open, onOpenChange }: { app: AppIdentity; o
     <DialogContent className="install-ui install-dialog" data-app={app}>
       <div className="install-dialog-hero">
         {app === 'library'
-          ? <img src={installCardMascot.url} alt="" width={480} height={683} className="install-dialog-mascot" />
-          : <img src={appIcon.url} alt="" width={96} height={96} className="install-dialog-icon" />}
+          ? <img src={cloudflareAssetUrl(installCardMascot.url)} alt="" width={480} height={683} className="install-dialog-mascot" />
+          : <img src={cloudflareAssetUrl(appIcon.url)} alt="" width={96} height={96} className="install-dialog-icon" />}
       </div>
       <DialogTitle className="install-dialog-title">{copy.title}</DialogTitle>
       <DialogDescription className="install-dialog-text">{copy.text}</DialogDescription>

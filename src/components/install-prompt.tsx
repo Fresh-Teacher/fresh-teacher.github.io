@@ -1,3 +1,4 @@
+import { cloudflareAssetUrl } from '@/lib/cloudflare-media';
 import { useEffect, useState } from 'react';
 import { Download, X } from 'lucide-react';
 import appIcon from '@/assets/icon-192.png.asset.json';
@@ -63,7 +64,7 @@ export function InstallPrompt({ app = 'library' }: { app?: AppIdentity }) {
   if (!open || !available || installed) return null;
   return <>
     <aside className="install-ui install-banner" data-app={app} aria-label={`Install the ${identity.name}`}>
-      <img src={appIcon.url} width={48} height={48} alt="" />
+      <img src={cloudflareAssetUrl(appIcon.url)} width={48} height={48} alt="" />
       <div className="install-banner-copy"><strong>{identity.name}</strong><span>{identity.description}</span><button type="button" onClick={() => setGuide(true)}>Why install?</button></div>
       <button type="button" className="install-ui-primary" disabled={busy} onClick={() => void install()}><Download size={18} aria-hidden />Install</button>
       <button type="button" className="install-ui-ghost" aria-label="Remind me later" onClick={close}><X size={20} /></button>

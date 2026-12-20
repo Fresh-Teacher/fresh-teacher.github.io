@@ -3,6 +3,10 @@ import { toRemoteAssetUrl } from "@/lib/remote-assets";
 import { listLugandaSeries, seriesCard } from "@/lib/freshflix/luganda-series";
 
 describe("External Assets repository", () => {
+  it('resolves confirmed library images to Cloudflare', () => {
+    expect(toRemoteAssetUrl('/local-media/05202c7a-1caf-4280-9631-fe59ca4f1e68/7c2eea45ca9862de.webp'))
+      .toBe('https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/05202c7a-1caf-4280-9631-fe59ca4f1e68/7c2eea45ca9862de.webp');
+  });
   it("resolves media to the user-provided repository", () => {
     expect(toRemoteAssetUrl("/local-media/movies/poster.webp")).toBe("https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/movies/poster.webp");
   });

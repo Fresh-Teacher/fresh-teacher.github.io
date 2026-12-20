@@ -1,3 +1,4 @@
+import { cloudflareAssetUrl } from '@/lib/cloudflare-media';
 import { memo, useEffect, useRef, useState } from 'react';
 import { Download, Share2, X } from 'lucide-react';
 import { toast } from 'sonner';
@@ -57,7 +58,7 @@ export const InstallCard = memo(function InstallCard({ open, onClose }: { open: 
       <h2>Get the Fresh App</h2>
     </div>
     <div className="library-install-overview">
-      <img src={installCardMascot.url} alt="Fresh App mascot holding a phone" width={480} height={683} className="library-install-figure" />
+      <img src={cloudflareAssetUrl(installCardMascot.url)} alt="Fresh App mascot holding a phone" width={480} height={683} className="library-install-figure" />
       <p className="library-install-text" id="library-install-description">
         Take Fresh Teacher’s Library with you — install the Fresh App on your phone or tablet for one-tap access to notes, schemes of work and past papers.
       </p>

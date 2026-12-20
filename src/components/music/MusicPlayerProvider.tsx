@@ -13,7 +13,7 @@ import { QueueDialog } from './QueueDialog';
 import { artworkFallback, resolveArtwork } from '@/lib/music/artwork';
 import { playbackFeatures } from '@/lib/music/playback-policy';
 import { pauseAllVideos } from '@/lib/playback';
-import { cloudflareSongUrl, isCloudflareOnlySong } from '@/lib/cloudflare-media';
+import { cloudflareSongUrl } from '@/lib/cloudflare-media';
 export type { MusicTrack };
 interface Player {
  queue: MusicTrack[]; currentTrack: MusicTrack | undefined; nextTrack: MusicTrack | undefined; currentIndex: number; isPlaying: boolean; isLoading: boolean;
@@ -76,7 +76,7 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
  const currentTrack = queue[index];
  const liveRef = useRef(false);
  liveRef.current = playbackFeatures(currentTrack).live;
- // Complete providers stay on storage; incomplete batches can hand over to their source.
+ // Songs play from saved storage first; a copy that fails hands over to the original address unnoticed.
  const [storedFailure, setStoredFailure] = useState('');
  const original = currentTrack?.audioUrl;
  const stored = original && !liveRef.current && storedFailure !== original ? cloudflareSongUrl(original) : null;
@@ -88,7 +88,6 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
   const current = storedRef.current;
   // The failure is reported twice (the element and the play request); both belong to the same handover.
   if (!current) return handedOver.current !== '' && ref.current?.getAttribute('src') === handedOver.current;
-  if (isCloudflareOnlySong(current.original)) return false;
   storedRef.current = null;
   handedOver.current = current.stored;
   setStoredFailure(current.original);

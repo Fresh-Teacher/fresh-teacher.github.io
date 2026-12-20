@@ -10,6 +10,15 @@
 
 @custom-variant dark (&:is(.dark *));
 
+.christmas-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1100;
+}
+
 /*
  * Design system definition.
  *
@@ -276,7 +285,7 @@
 .library-appbar {
   position: sticky; top: 0; z-index: 50; display: grid; grid-template-columns: 2.75em minmax(0, 1fr) auto; align-items: center; gap: 1em;
   height: var(--library-appbar-height); padding: 0 1em;
-  background: url('https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/3db2e339-9769-4e6c-bb91-38df63d4f14f/updates-wooden-plank.webp') center / 100% 100% no-repeat;
+  background: url('https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/3db2e339-9769-4e6c-bb91-38df63d4f14f/updates-wooden-plank.webp') center / 100% 100% no-repeat;
   background-color: transparent;
   color: var(--updates-ink); filter: drop-shadow(var(--updates-plank-shadow));
 }
@@ -303,7 +312,7 @@
   text-align: var(--sign-align); overflow: hidden; text-decoration: none;
   -webkit-text-stroke: .5px currentColor;
   text-shadow: 0 0 7px var(--updates-wood-highlight), 0 1px 0 var(--updates-wood-highlight);
-  white-space: nowrap; transform: rotate(-1deg);
+  white-space: nowrap; transform: rotate(-1deg); transform-origin: left center;
 }
 .library-brand svg { width: 1.5em; height: 1.5em; }
 .library-brand-caption { display: block; font-size: var(--sign-caption-size); letter-spacing: var(--sign-caption-spacing); line-height: 1.1; font-weight: 700; opacity: 1; -webkit-text-stroke: .35px currentColor; }
@@ -315,7 +324,7 @@
   /* Hollow gouged out of the plank: same wood grain, sunk and shaded */
   background:
     radial-gradient(circle at 50% 38%, oklch(0.22 0.05 45 / 0.10) 0 35%, oklch(0.18 0.05 40 / 0.42) 72%, oklch(0.14 0.04 40 / 0.62) 100%),
-    url('https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/3db2e339-9769-4e6c-bb91-38df63d4f14f/updates-wooden-plank.webp') 30% 50% / 900% 260% no-repeat;
+    url('https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/3db2e339-9769-4e6c-bb91-38df63d4f14f/updates-wooden-plank.webp') 30% 50% / 900% 260% no-repeat;
   filter: saturate(1.15) brightness(.82);
   box-shadow:
     inset 0 3px 4px oklch(0.12 0.04 40 / 0.85),
@@ -662,7 +671,7 @@
 .flipbook-preloader { background:var(--background); }
 /* Pop-up viewer side arrows: keep a clear gap between the page-turn arrow and the first/last arrow below it. */
 .flipbook-nav .flipbook-first-arrow, .flipbook-nav .flipbook-last-arrow { margin-top:52px !important; }
-.flipbook-preloader .cssload-speeding-wheel { position:absolute !important; inset:0 !important; margin:auto !important; width:72px !important; height:72px !important; border:0 !important; border-radius:50%; background:var(--loader-surface) url("https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/9e5c96b0-dec0-4875-bb52-c501228167ec/app-logo-loader.webp") center/var(--loader-image-size) no-repeat !important; animation:none !important; }
+.flipbook-preloader .cssload-speeding-wheel { position:absolute !important; inset:0 !important; margin:auto !important; width:72px !important; height:72px !important; border:0 !important; border-radius:50%; background:var(--loader-surface) url("https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/9e5c96b0-dec0-4875-bb52-c501228167ec/app-logo-loader.webp") center/var(--loader-image-size) no-repeat !important; animation:none !important; }
 .flipbook-preloader .cssload-speeding-wheel::after { content:""; position:absolute; inset:0; border-radius:50%; background:var(--loader-brand-ring); -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - var(--loader-ring-width)), #000 calc(100% - var(--loader-ring-width))); mask:radial-gradient(farthest-side, transparent calc(100% - var(--loader-ring-width)), #000 calc(100% - var(--loader-ring-width))); animation:logo-loader-turn 1.1s linear infinite; }
 /* "PDF Loading" label with dots that appear one, two, three while a document opens. */
 .pdf-loading-text, .flipbook-preloader::after { margin:0; padding-right:1.3em; font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:.01em; white-space:nowrap; color:var(--foreground); background-image:radial-gradient(circle closest-side, currentColor 92%, transparent),radial-gradient(circle closest-side, currentColor 92%, transparent),radial-gradient(circle closest-side, currentColor 92%, transparent); background-size:.22em .22em; background-repeat:no-repeat; background-position:calc(100% - .9em) 78%, calc(100% - .5em) 78%, calc(100% - .1em) 78%; animation:pdf-loading-dots 1.2s step-end infinite; }

@@ -1,4 +1,4 @@
-const logo = { url: 'https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/9e5c96b0-dec0-4875-bb52-c501228167ec/app-logo-loader.webp' };
+const logo = { url: 'https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/9e5c96b0-dec0-4875-bb52-c501228167ec/app-logo-loader.webp' };
 
 // Tap feedback only while the engine starts; the original flipbook owns PDF loading.
 
