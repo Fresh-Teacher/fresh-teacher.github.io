@@ -7,7 +7,7 @@ on:
       source_repository:
         description: Lovable source repository to sync from (owner/repo)
         type: string
-        default: Fresh-Teacher/remix-of-remix-of-remix-of-remix-of-remix-of-fresh-library-radio-tv-2d240d95
+        default: cornerstone666000333-hub/remix-of-garden-paths-atlas-10
       dry_run:
         description: Validate sync without pushing a branch or opening a pull request
         type: boolean
@@ -32,31 +32,38 @@ jobs:
         with:
           fetch-depth: 0
           path: target
+
       - name: Checkout latest Lovable app
         uses: actions/checkout@v4
         with:
-          repository: ${{ inputs.source_repository || 'cornerstone666000333-hub/remix-of-garden-paths-atlas-10.git' }}
+          repository: ${{ inputs.source_repository || 'cornerstone666000333-hub/remix-of-garden-paths-atlas-10' }}
           path: source
           persist-credentials: false
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
       - name: Test publishing-file preservation
         working-directory: target
         run: python3 -m unittest discover -s src/test -p 'test_lovable_sync.py'
+
       - name: Copy app and verify protected publishing files
         run: python3 target/scripts/sync_from_lovable.py source target
+
       - name: Verify publishing tests after sync
         working-directory: target
         run: |
           python3 -m unittest discover -s src/test -p 'test_lovable_sync.py'
           python3 -m unittest discover -s src/test -p 'test_github_pages.py'
+
       - name: Summarize validation without changing the repository
         if: ${{ inputs.dry_run }}
         working-directory: target
         run: |
           echo 'Publishing files and commands were preserved. No branch, pull request, or deployment was created.' >> "$GITHUB_STEP_SUMMARY"
           git diff --stat >> "$GITHUB_STEP_SUMMARY"
+
       - name: Push review branch and open pull request
         if: ${{ !inputs.dry_run }}
         working-directory: target
