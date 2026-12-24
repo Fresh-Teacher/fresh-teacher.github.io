@@ -2,7 +2,7 @@ import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, render } from '@testing-library/react';
 import { MusicPlayerProvider, useMusicPlayer } from '@/components/music/MusicPlayerProvider';
 import { playbackFeatures } from '@/lib/music/playback-policy';
-import { countryStationCounts, filterStations, heroStations, liveStations, loadRadioCatalog, radioCatalogMetadata, radioCountries, ugandaStations } from '@/lib/music/live-stations';
+import { countryStationCounts, filterStations, heroStations, localFeaturedStations, liveStations, loadRadioCatalog, radioCatalogMetadata, radioCountries, ugandaStations } from '@/lib/music/live-stations';
 import type { MusicTrack } from '@/lib/music/types';
 import { buildRadioSnapshot, type DirectoryStation } from '../../scripts/radio-catalog';
 
@@ -10,10 +10,16 @@ const station: MusicTrack = { id: 'station', artistId: 'live-radio', title: 'Sta
 const song: MusicTrack = { id: 'song', artistId: 'artist', title: 'Song', artist: 'Artist', cover: '', audioUrl: 'https://example.com/song.mp3' };
 
 describe('live radio playback policy', () => {
-  it('keeps all 85 existing Uganda presets alongside the international catalog', () => {
-    expect(ugandaStations).toHaveLength(85);
-    expect(filterStations('', '', '', 'Uganda').slice(0, 85).map(track => track.id)).toEqual(ugandaStations.map(track => track.id));
+  it('keeps all 85 original Uganda presets alongside the verified additions', () => {
+    expect(ugandaStations).toHaveLength(289);
+    expect(filterStations('', '', '', 'Uganda').slice(0, 85).map(track => track.id)).toEqual(ugandaStations.slice(0, 85).map(track => track.id));
     expect(ugandaStations.find(track => track.id === 'galaxy-fm')?.audioUrl).toBe('https://stream.zeno.fm/ahtmyttw5mftv');
+  });
+  it('includes both CBS FM channels with secure streams and their Kampala details', () => {
+    const emmanduso = ugandaStations.find(track => track.id === 'cbs-emmanduso');
+    const eyobujjajja = ugandaStations.find(track => track.id === 'cbs-eyobujjajja');
+    expect(emmanduso).toMatchObject({ title: 'CBS Emmanduso', audioUrl: 'https://s5.voscast.com:9905/EMMANDUSO', artist: '89.2 FM · Kampala', station: { frequency: '89.2 FM', location: 'Kampala, Uganda', region: 'Central', countryCode: 'UG' } });
+    expect(eyobujjajja).toMatchObject({ title: "CBS Ey'Obujjajja", audioUrl: 'https://s5.voscast.com:9909/EYOBUJJAJJA', artist: '88.8 FM · Kampala', station: { frequency: '88.8 FM', location: 'Kampala, Uganda', region: 'Central', countryCode: 'UG' } });
   });
   it('provides all 249 ISO country and territory categories without inventing streams', () => {
     expect(radioCountries).toHaveLength(249);
@@ -41,11 +47,17 @@ describe('live radio playback policy', () => {
     const international = all.filter(track => track.id.startsWith('rb-'));
     expect(new Set(international.map(track => `${track.station?.countryCode}:${track.audioUrl.replace(/\/$/, '')}`)).size).toBe(international.length);
   });
-  for (const region of ['Central', 'Eastern', 'Northern', 'Western']) {
-    it(`shows exactly one ${region} station in the slideshow`, () => {
-      expect(heroStations.filter(track => track.station?.region === region)).toHaveLength(1);
-    });
-  }
+  it('starts the slideshow with CBS Emmanduso followed by Galaxy and removes Radio Pacis', () => {
+    expect(heroStations.slice(0, 2).map(track => track.id)).toEqual(['cbs-emmanduso', 'galaxy-fm']);
+    expect(heroStations.map(track => track.id)).not.toContain('radio-pacis');
+    expect(heroStations).toHaveLength(4);
+  });
+  it('keeps the local shelf bounded and exclusively Ugandan with both leading favorites', () => {
+    expect(localFeaturedStations).toHaveLength(16);
+    expect(localFeaturedStations.every(track => track.station?.countryCode === 'UG')).toBe(true);
+    expect(localFeaturedStations.slice(0, 2).map(track => track.id)).toEqual(['cbs-emmanduso', 'galaxy-fm']);
+    expect(new Set(localFeaturedStations.map(track => track.id)).size).toBe(16);
+  });
   for (const feature of ['seek', 'download', 'queue', 'shuffle', 'repeat', 'speed', 'skip'] as const) {
     it(`removes music-specific ${feature} for radio only`, () => {
       expect(playbackFeatures(station)[feature]).toBe(false);

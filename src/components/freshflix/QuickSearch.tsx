@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { Button } from "@/components/freshflix/ui/button";
+import { SearchShortcut } from '@/components/navigation/search-shortcut';
 
 /** All entry points share the dedicated search page; no parallel popup search. */
 export function QuickSearch() {
@@ -39,6 +40,7 @@ export function QuickSearch() {
       onClick={openSearch}
     >
       <Search aria-hidden="true" />
+      <SearchShortcut />
     </Button>
   );
 }

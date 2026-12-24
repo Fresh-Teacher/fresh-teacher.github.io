@@ -1,3 +1,4 @@
+import { PageAd } from '@/components/page-ad';
 import { browsingContext } from '@/lib/document-browsing';
 import { remoteGlob } from '@/lib/remote-catalog';
 import { integratePageDocuments } from '@/lib/integrated-documents';
@@ -126,7 +127,8 @@ function LegacyResource() {
     : <ResourcePage key={result.path} data={result.data} />;
   return (
     <>
-      <div className="route-fade route-fade--in"><Suspense fallback={<PageSkeleton />}>{page}</Suspense></div>
+      <div className="route-fade route-fade--in"><Suspense fallback={<PageSkeleton />}>{page}</Suspense>
+        {(result.kind === "hub" || (result.kind === "legacy" && result.data.mode === "static")) && <PageAd />}</div>
     </>
   );
 }

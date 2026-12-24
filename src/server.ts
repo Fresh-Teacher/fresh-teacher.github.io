@@ -7,15 +7,15 @@ type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
 };
 
-let serverEntryPromise: Promise<ServerEntry> | undefined;
+let serverEntry: ServerEntry | undefined;
 
+// Cache the loaded module, not the pending import: on Workers a promise shared across
+// requests never settles if the request that created it is cancelled.
 async function getServerEntry(): Promise<ServerEntry> {
-  if (!serverEntryPromise) {
-    serverEntryPromise = import("@tanstack/react-start/server-entry").then(
-      (m) => (m.default ?? m) as ServerEntry,
-    );
-  }
-  return serverEntryPromise;
+  if (serverEntry) return serverEntry;
+  const m = await import("@tanstack/react-start/server-entry");
+  serverEntry = (m.default ?? m) as ServerEntry;
+  return serverEntry;
 }
 
 // h3 swallows in-handler throws into a normal 500 Response with body

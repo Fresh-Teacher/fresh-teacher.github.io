@@ -7,6 +7,7 @@ import { ThemeToggle } from './theme-toggle';
 import { QuickSearch } from './quick-search';
 import { preloadLibrarySearch } from '@/lib/library-search';
 import { WoodenTopBar } from './wooden-top-bar';
+import { SearchShortcut } from './search-shortcut';
 
 interface AppBarProps {
   triggerRef: RefObject<HTMLButtonElement | null>;
@@ -50,7 +51,7 @@ export const AppBar = memo(function AppBar({ triggerRef, menuExpanded, installOp
     } brand={
     <Button asChild variant="source" size="source" className="library-brand"><Link to="/"><span>FRESH TEACHER'S LIBRARY</span><BrandSlogan className="library-brand-caption" /></Link></Button>
     } actions={<>
-      <Button ref={searchTrigger} variant="source" size="source" className="library-icon-control library-search-control" aria-label="Search the library" aria-haspopup="dialog" aria-expanded={searchOpen} title={`Search the library (${shortcut})`} onPointerEnter={warmSearch} onFocus={warmSearch} onClick={() => { warmSearch(); onCloseInstall(); setSearchOpen(true); }}><Search /><kbd className="library-search-shortcut" aria-hidden="true">{shortcut}</kbd></Button>
+      <Button ref={searchTrigger} variant="source" size="source" className="library-icon-control library-search-control" aria-label="Search the library" aria-keyshortcuts="Control+K Meta+K /" aria-haspopup="dialog" aria-expanded={searchOpen} title={`Search the library (${shortcut})`} onPointerEnter={warmSearch} onFocus={warmSearch} onClick={() => { warmSearch(); onCloseInstall(); setSearchOpen(true); }}><Search /><SearchShortcut /></Button>
       <ThemeToggle />
     </>} /><QuickSearch open={searchOpen} onOpenChange={setSearchOpen} triggerRef={searchTrigger} /></>;
 });

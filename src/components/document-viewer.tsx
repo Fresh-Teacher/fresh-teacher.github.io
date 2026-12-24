@@ -1,3 +1,4 @@
+import { responseDocumentExtension } from '@/lib/document-delivery-format';
 import { readerIsReady, readerReadyScript } from '@/lib/reader-readiness';
 import { useEffect, useRef, useState } from 'react';
 import { BookOpen, ExternalLink, Maximize, Minimize, RotateCcw, Rows3 } from 'lucide-react';
@@ -12,12 +13,12 @@ import media from '@/data/resource-media.json';
 import { DocumentDownload } from './document-actions';
 import { dispositionFilename } from '@/lib/test-document-proxy';
 import { documentExtension } from '@/lib/document-formats';
-import { cloudflareDocumentUrl, resolveDocumentUrl, verifiedDocumentUrl } from '@/lib/cloudflare-documents';
+import { cloudflareDocumentUrl, resolveDocumentUrl } from '@/lib/cloudflare-documents';
 
 export function DocumentViewer({ item }: { item: ResourceRecord }) {
   const [delivery, setDelivery] = useState<{ source: string; url: string } | null>(null);
-  const deliveryUrl = delivery?.source === item.pdfUrl ? delivery.url : verifiedDocumentUrl(item.pdfUrl);
-  // Mount after hydration; complete providers resolve immediately without a storage probe.
+  const deliveryUrl = delivery?.source === item.pdfUrl ? delivery.url : item.pdfUrl;
+  // The reader waits for the storage check so a document never starts loading twice.
   const settled = delivery?.source === item.pdfUrl || !cloudflareDocumentUrl(item.pdfUrl);
   const initialViewer = documentViewer(item.pdfUrl, deliveryUrl);
   const [resolved, setResolved] = useState<{ url: string; viewer: ReturnType<typeof documentViewer> } | null>(null);
@@ -34,7 +35,7 @@ export function DocumentViewer({ item }: { item: ResourceRecord }) {
     void fetch(librarySource, { method: 'HEAD', signal: controller.signal }).then(response => {
       if (!response.ok) throw new Error('Library source unavailable');
       const filename = dispositionFilename(response.headers.get('content-disposition')) ?? '';
-      const extension = documentExtension(`https://library.invalid/${encodeURIComponent(filename)}`);
+      const extension = responseDocumentExtension(response.headers) || documentExtension(`https://library.invalid/${encodeURIComponent(filename)}`);
       const next = response.headers.get('content-type')?.split(';')[0] === 'application/pdf'
         ? { kind: 'pdf' as const, src: librarySource }
         : { kind: 'download' as const, format: extension.toUpperCase() || 'Original' };
@@ -101,17 +102,17 @@ export function DocumentViewer({ item }: { item: ResourceRecord }) {
       if (!ownsSource(event.source)) return;
       const data = event.data as { type?: unknown; url?: unknown };
       if (data?.type !== 'sharebility:download' || data.url !== downloadSource) return;
-      void downloadFile(item.pdfUrl).then(saved => {
+      void downloadFile(item.pdfUrl, true, resourceTitle(item)).then(saved => {
         if (saved) toast.success('Download started');
         else {
-          window.open(deliveryUrl, '_blank', 'noopener,noreferrer');
+          window.open(item.pdfUrl, '_blank', 'noopener,noreferrer');
           toast.error('The file could not be saved directly, so it opened in a new tab.');
         }
       });
     };
     window.addEventListener('message', receive);
     return () => window.removeEventListener('message', receive);
-  }, [downloadSource, item.pdfUrl, deliveryUrl]);
+  }, [downloadSource, item.pdfUrl]);
   const title = `Viewer for ${resourceTitle(item)}`;
   const fullscreen = async () => {
     try {
@@ -121,10 +122,10 @@ export function DocumentViewer({ item }: { item: ResourceRecord }) {
     } catch { setExpanded(value => !value); }
   };
   if (!settled) return <div className="document-reader"><div className="document-reader-frame"><div className="document-reader-loading"><LogoLoader label="Loading document…" /></div></div></div>;
-  if (viewer.kind === 'library') return <p role="status">Checking the library file… <a href={deliveryUrl} target="_blank" rel="noopener noreferrer">Open original file</a></p>;
+  if (viewer.kind === 'library') return <p role="status">Checking the library file… <a href={item.pdfUrl} target="_blank" rel="noopener noreferrer">Open original file</a></p>;
   if (viewer.kind === 'video') return <section aria-label="Video lesson"><iframe className="document-viewer" title={title} src={viewer.src} loading="lazy" style={{ width: '100%', aspectRatio: '16 / 9', height: 'auto' }} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen /><p>If playback is unavailable here, <a href={viewer.watchUrl} target="_blank" rel="noopener noreferrer">watch on YouTube</a>.</p></section>;
   if (viewer.kind === 'pdf' || viewer.kind === 'office' || viewer.kind === 'google') {
-    const pdfSrc = viewer.kind === 'pdf' ? viewer.src : deliveryUrl;
+    const pdfSrc = viewer.kind === 'pdf' ? viewer.src : item.pdfUrl;
     const options = JSON.stringify({ ...flipbookOptions(pdfSrc), assets: { preloader: media['images/preloader.jpg'], overlay: media['images/overlay.png'], flipMp3: media['mp3/turnPage.mp3'], spinner: media['images/spinner.gif'] } }).replace(/</g, '\\u003c');
     const escapedUrl = pdfSrc.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const verticalHtml = `<!doctype html><html class="vertical-reader"><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/viewer-frame.css"></head><body data-pdf-url="${escapedUrl}"><div id="reader-status" role="status">Loading document…</div><main id="reader" aria-label="Document pages"></main><script>document.body.dataset.pdfUrl=new URL(document.body.dataset.pdfUrl,parent.location.href).href;</script><script src="/resource-source/js/pdf.min.js"></script><script src="/reader-vertical.js"></script>${readerReadyScript}</body></html>`;
@@ -147,16 +148,16 @@ export function DocumentViewer({ item }: { item: ResourceRecord }) {
           : mounted.map(m => <iframe key={`${m}-${revision}`} ref={el => { frames.current[m] = el; }} className="document-viewer" title={title} hidden={m !== mode} aria-hidden={m !== mode} style={m !== mode ? { display: 'none' } : undefined} srcDoc={m === 'vertical' ? verticalHtml : html} allow="fullscreen" />)}
         {frameLoading && <div className="document-reader-loading"><LogoLoader label="Loading document…" /><p className="pdf-loading-text" aria-hidden="true">{viewer.kind === 'pdf' ? 'PDF Loading' : 'Document Loading'}</p></div>}
       </div>
-      {viewer.kind !== 'pdf' && <p className="document-viewer-note">Preview unavailable? <a href={viewer.src} target="_blank" rel="noopener noreferrer">Open the viewer in a new tab</a> or <a href={deliveryUrl} target="_blank" rel="noopener noreferrer">open the original file</a>.{viewer.kind === 'google' && ' Google may require sign-in or the owner’s permission; downloads may require confirmation.'}</p>}
+      {viewer.kind !== 'pdf' && <p className="document-viewer-note">Preview unavailable? <a href={viewer.src} target="_blank" rel="noopener noreferrer">Open the viewer in a new tab</a> or <a href={item.pdfUrl} target="_blank" rel="noopener noreferrer">open the original file</a>.{viewer.kind === 'google' && ' Google may require sign-in or the owner’s permission; downloads may require confirmation.'}</p>}
     </div>;
   }
   if (viewer.kind === 'download') return <section aria-label="Original file access">
     <h2>{viewer.format} file</h2>
     <p>{resourceTitle(item)}</p>
     <p role="status">This provider does not support a reliable online preview for this file. Download the original and open it in PowerPoint, Word, Excel, LibreOffice, or a compatible app.</p>
-    <div className="dg-card-actions"><DocumentDownload item={item} /><Button asChild variant="source" size="source"><a href={deliveryUrl} target="_blank" rel="noopener noreferrer"><ExternalLink size={18} />Open original {viewer.format} file</a></Button></div>
+    <div className="dg-card-actions"><DocumentDownload item={item} /><Button asChild variant="source" size="source"><a href={item.pdfUrl} target="_blank" rel="noopener noreferrer"><ExternalLink size={18} />Open original {viewer.format} file</a></Button></div>
   </section>;
   if (viewer.kind === 'image') return <div className="document-image-viewer"><img src={viewer.src} alt={resourceTitle(item)} /></div>;
   if (viewer.kind === 'text') return <pre className="document-text-viewer">{error || text || 'Loading document…'}</pre>;
-  return <p role="status">This file format cannot be previewed here. <a href={deliveryUrl} target="_blank" rel="noopener noreferrer">Open the original file</a> or download it.</p>;
+  return <p role="status">This file format cannot be previewed here. <a href={item.pdfUrl} target="_blank" rel="noopener noreferrer">Open the original file</a> or download it.</p>;
 }

@@ -1,0 +1,47 @@
+/*
+ * Fresh Games inside the shared app. The imported portal styles live beside this file and load
+ * from src/styles.css, because section layouts switch off every other local stylesheet;
+ * this one only carries the imported project's design tokens (scoped to the section, so
+ * its dialogs and drawer look as they did) and keeps its fixed parts clear of the tab bar.
+ */
+html[data-app="games"] {
+  --radius: 0.625rem;
+  --background: oklch(0.96914 0.01606 293.76);
+  --foreground: oklch(0 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: oklch(0.93903 0.03257 295.32);
+  --primary-foreground: oklch(0.145 0 0);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.48951 0.06056 292.46);
+  --accent: oklch(0.52356 0.25285 286.47);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --font-sans: "Proxima Soft", "Proxima Soft Fallback", Arial, Helvetica, "Times New Roman", Times, "serif", "sans-serif";
+}
+html[data-app="games"] body { margin: 0; font-family: var(--font-sans); background-color: var(--background); color: var(--foreground); }
+
+/* The shared tab bar sits where the portal's fixed parts used to reach the screen edge. */
+html[data-app="games"] .portal-sidebar { bottom: var(--app-bottom-nav-height); }
+html[data-app="games"] .game-player-back-to-game { bottom: calc(16px + var(--app-bottom-nav-height)); }
+html[data-app="games"] .fresh-mobile-drawer { padding-bottom: calc(24px + var(--app-bottom-nav-height)) !important; }
+
+/* Shared wooden controls keep their presentation; the catalog remains section-owned. */
+html[data-app="games"] .portal-sidebar { top: var(--library-appbar-height); }
+html[data-app="games"] .wooden-top-bar { font-size: 16px; }
+.games-header-search { position: absolute; top: calc(100% + 8px); right: 12px; width: min(440px, calc(100vw - 24px)); display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--fresh-border); border-radius: 12px; background: var(--fresh-surface); color: var(--fresh-ink); box-shadow: var(--fresh-shadow); }
+.games-header-search input { min-width: 0; width: 100%; flex: 1; background: transparent; color: inherit; border: 0; outline-offset: 2px; }
+html[data-app="games"] .games-header-search .library-icon-control { color: var(--fresh-ink); }
+html[data-app="games"][data-theme="dark"] { --footer-surface: oklch(0.2 0.01 270); --footer-foreground: oklch(0.94 0.005 270); --footer-muted: oklch(0.76 0.01 270); --footer-border: oklch(0.36 0.01 270); --footer-social-surface: oklch(0.29 0.015 270); --footer-accent: oklch(0.78 0.1 248); }
+@media (max-width: 399px) {
+  html[data-app="games"] .library-appbar-actions { gap: 4px; }
+  html[data-app="games"] .library-brand-caption { font-size: 11px; }
+}

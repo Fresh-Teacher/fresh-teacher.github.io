@@ -1,3 +1,4 @@
+import { PageAd } from '@/components/page-ad';
 import { EqualizerBars } from '@/components/music/EqualizerBars';
 import { PlatformStats, getRadioStats } from '@/components/PlatformStats';
 import { createFileRoute, Link } from '@tanstack/react-router';
@@ -11,7 +12,7 @@ import { HomeShelf, HomeCountdown, HomeDiscovery, QuickPick, HomeMix } from '@/c
 import { openFullPlayer, useMusicPlayer } from '@/components/music/MusicPlayerProvider';
 import { Button } from '@/components/ui/button';
 import { LazyMount } from '@/components/LazyMount';
-import { LiveRadioShelf, StationGroupShelf } from '@/components/music/LiveStations';
+import { LocalRadioShelf, LiveRadioShelf, StationGroupShelf } from '@/components/music/LiveStations';
 import { heroStations, stationShelfGroups } from '@/lib/music/live-stations';
 
 export const Route = createFileRoute('/radio/')({ staticData: { sitemap: false },
@@ -60,7 +61,9 @@ function Discover() {
       </div>
     </section>
     <PlatformStats name="Fresh Radio" stats={getRadioStats(data.totalTracks, data.totalArtists)} />
+    <LocalRadioShelf />
     <LiveRadioShelf />
+    <PageAd />
     <header className="home-intro"><div><p className="home-eyebrow"><AudioLines className="size-4" />The sound of Uganda</p><h2>Explore Fresh Radio</h2></div><Link to="/radio/artists" search={{ letter: 'All', q: '', page: 1 }} className="home-catalog-link"><span>{data.totalTracks.toLocaleString()} songs<br />{data.totalArtists.toLocaleString()} artists</span><ArrowRight className="size-4" /></Link></header>
     <section className="home-quick-section" aria-label="Quick picks"><h2>Quick picks</h2><div className="home-quick-grid">{data.quick.map(track => <QuickPick key={`${track.artistId}-${track.id}`} track={track} queue={data.quick} />)}</div></section>
     <LazyMount>{radio(genres.slice(0, 2))}</LazyMount>

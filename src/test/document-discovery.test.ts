@@ -9,6 +9,7 @@ import { documentViewer } from '@/lib/document-viewer';
 import { isDocumentFile, isVisibleDocument, BROKEN_THUMB_URL, LOCKED_THUMB_URL } from '@/lib/document-formats';
 import { thumbSrc } from '@/lib/resources';
 import lockedCover from '@/assets/locked-pdf.jpeg.asset.json';
+import { cloudflareAssetUrl } from '@/lib/cloudflare-media';
 import { flipbookOptions, readingModes } from '@/lib/flipbook-options';
 
 // The reviewed overlay is fetched as a static asset; these rules cover the bundled catalogs only.
@@ -77,7 +78,7 @@ describe('Document discovery rules', () => {
     const broken = { ...maths, thumbUrl: BROKEN_THUMB_URL };
     expect(isVisibleDocument(broken)).toBe(true);
     expect(isVisibleDocument({ ...maths, thumbUrl: LOCKED_THUMB_URL })).toBe(true);
-    expect(thumbSrc(LOCKED_THUMB_URL)).toBe(lockedCover.url);
+    expect(thumbSrc(LOCKED_THUMB_URL)).toBe(cloudflareAssetUrl(lockedCover.url));
     expect(thumbSrc(BROKEN_THUMB_URL)).toContain('/thumbs/broken-link.webp');
     expect(isVisibleDocument(maths)).toBe(true);
     expect(isVisibleDocument({ ...maths, thumbUrl: '/thumbs/real-cover.webp' })).toBe(true);

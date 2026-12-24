@@ -40,8 +40,8 @@ use the editor.
 
 - Section theme resolution lives in src/lib/theme.ts; share defaults across bootstrap and navigation, and ignore effects from outgoing sections retained by router suspense so they cannot overwrite the incoming theme.
 - Catalog append loading uses the shared FeedLoading status; keep it visible at the append point while requests are pending so scrolling does not appear stalled.
-- In Android app wrappers (needsDirectDownloadLink in src/lib/download-file.ts) every download hands over an http/https address, never a blob: link; the system download manager crashes the app on blob addresses.
-- App-wrapper downloads of proxied library files use testDocumentDownloadUrl, which puts the file name in the address path (/api/public/test-document/<name>?url=…); Android names saved files from the path and ignores the download attribute, so a name in the query is saved as .bin. Browsers keep the blob download.
+- Every download hands over an http/https address, never a blob: link or hidden download frame; Android WebView's system download manager crashes on blob addresses, and one link-based flow keeps browsers and wrappers consistent.
+- Proxied library downloads use testDocumentDownloadUrl, which puts the file name in the address path (/api/public/test-document/<name>?url=…); named addresses return Content-Disposition attachment while plain preview addresses remain inline. Android names saved files from the path and ignores the download attribute, so a name in the query is saved as .bin.
 - Movie downloads start in the same tab (no target=_blank); the provider sends files as attachments, so the page stays open.
 - Lesson videos start playing after hydration like movies; the Play button remains only as the retry/fallback state.
 - Movie download links use the currently selected catalog release and the original provider; never buffer whole movies in the browser or add an unrestricted media proxy.
@@ -74,3 +74,13 @@ use the editor.
 - Player notices (slow connection, failure) render above the in-page video frame, and cancel/failure call closePageDock so a stopped video never floats on its own page; movies, series, lessons and live TV share this.
 - The site is one installable app: a single manifest at /manifest.webmanifest with site-wide scope, linked from every section (src/lib/pwa-identity.ts); sections only theme the install UI and are reached through manifest shortcuts, because a section-scoped manifest drops users into the browser when they move between sections.
 - Migrated documents, songs and pictures resolve to Cloudflare storage first by the migration's deterministic key (src/lib/cloudflare-documents.ts, src/lib/cloudflare-media.ts) and fall back to the original address silently; only collections the migration covered take the stored address (worldwide station and channel logos, not the Ugandan ones), so pages do not wait on copies that do not exist.
+
+## R2 migration tooling
+- Keep migration tooling isolated in scripts/r2-migration and manually dispatched GitHub workflows; credentials belong only in Actions secrets, and upload/thumbnail object keys must match the app resolvers.
+
+## Fresh Games
+- Fresh Games is the fourth app section, mounted under /games (src/routes/games*.tsx, src/components/games, src/lib/games, src/styles/games) with its public files under public/fresh-games; namespacing keeps its routes, catalog data and fonts from colliding with the Library's.
+- Game catalog reads go through createCatalogReader (src/lib/games/catalog-reader.ts): server functions read the files through the asset binding, and github.io builds read the same files from the browser, since Pages has no server.
+- Section stylesheets load from src/styles.css, and Fresh Games' design tokens are scoped to html[data-app="games"]; section layouts switch off every other local stylesheet, so a stylesheet imported from a component would be muted.
+- Fresh Games keeps its own data-theme switch and never takes the shared dark class (src/lib/theme.ts), so its imported look does not depend on another section's theme choice.
+

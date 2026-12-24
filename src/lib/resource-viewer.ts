@@ -1,8 +1,10 @@
+import { toast } from 'sonner';
+import { openPrintPdf, printPdf } from './document-print';
 import type { ResourceRecord } from './resources';
 import { convertedPdfUrl } from './converted-documents';
 import { testDocumentDownloadUrl, testDocumentPreviewUrl } from './test-document-proxy';
 import media from '@/data/resource-media.json';
-import { downloadBlob, downloadLink, needsDirectDownloadLink } from './download-file';
+import { downloadLink } from './download-file';
 import { hideViewerLoading, hideViewerLoadingWhenReady } from './viewer-loading';
 import { resolveDocumentUrl } from './cloudflare-documents';
 
@@ -14,16 +16,17 @@ function installDownloadHandler() {
   downloadListener = true;
   const handle = (event: Event) => {
     const target = event.target as Element | null;
-    if (!target?.closest?.('[data-name="btnDownloadPdf"]') || !currentDownload) return;
+    const print = target?.closest?.('[data-name="btnPrint"]');
+    if ((!print && !target?.closest?.('[data-name="btnDownloadPdf"]')) || !currentDownload) return;
     event.stopImmediatePropagation();
     event.preventDefault();
     if (event.type !== 'click' && event.type !== 'touchend') return;
     const { url, name } = currentDownload;
-    if (needsDirectDownloadLink()) { downloadLink(testDocumentDownloadUrl(url, name), name); return; }
-    fetch(url)
-      .then(response => { if (!response.ok) throw new Error(String(response.status)); return response.blob(); })
-      .then(blob => downloadBlob(new Blob([blob], { type: 'application/pdf' }), name))
-      .catch(() => { window.open(url, '_blank', 'noopener'); });
+    if (print) {
+      void printPdf(url, name).then(result => {
+        toast.info('If no print dialog appears, open the PDF and use its Print option.', { action: { label: 'Open PDF', onClick: () => openPrintPdf(result.url) } });
+      }).catch(() => toast.error('Printing is unavailable. Open the PDF in a compatible viewer to print it.'));
+    } else downloadLink(testDocumentDownloadUrl(url, name), name);
   };
   for (const type of ['touchend', 'click']) document.addEventListener(type, handle, true);
 }
@@ -62,7 +65,7 @@ export function preloadResourceViewer() {
   return loading;
 }
 
-async function openViewer(element: HTMLElement, item: ResourceRecord, allowPageExport: boolean) {
+async function openViewer(element: HTMLElement, item: ResourceRecord, _allowPageExport: boolean) {
   await preloadResourceViewer();
   const jquery = (window as unknown as { jQuery?: (node: HTMLElement) => { flipBook: (options: Record<string, unknown>) => unknown; trigger: (event: string) => void } }).jQuery;
   if (!jquery) throw new Error('The file viewer is unavailable.');
@@ -76,8 +79,9 @@ async function openViewer(element: HTMLElement, item: ResourceRecord, allowPageE
       currentPage: { vAlign: 'bottom', hAlign: 'left', title: 'Go to page' },
       btnFirst: { enabled: true, title: 'First page', hideOnMobile: true }, btnLast: { enabled: true, title: 'Last page', hideOnMobile: true },
       btnSearch: { enabled: true, title: 'Search document' }, btnSelect: { enabled: false },
-      btnShare: { enabled: false }, btnPrint: { enabled: allowPageExport }, btnDownloadPages: { enabled: false },
+      btnShare: { enabled: false }, btnPrint: { enabled: true, title: 'Print PDF' }, btnDownloadPages: { enabled: false },
       btnDownloadPdf: { enabled: true, title: 'Download PDF', icon: 'fa-download', icon2: 'file_download', hideOnMobile: false, url: pdfUrl, forceDownload: false },
+      printMenu: false,
       btnBookmark: { enabled: false },
       btnColor: 'rgb(255,120,60)', sideBtnColor: 'rgb(255,120,60)', sideBtnSize: 60,
       sideBtnBackground: 'rgba(0,0,0,.7)', sideBtnRadius: 60,

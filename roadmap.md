@@ -1,66 +1,88 @@
-# Cloudflare file migration
+# Repository import (Fresh-Teacher/fresh-teacher.github.io)
 
-- [ ] Independently verify complete storage inventory; owner-reported provider completion is not a full inventory audit.
-- [x] Use Cloudflare-only delivery for owner-approved complete document providers and Howwe; retain incomplete-batch fallbacks and individual verification for images.
-- [x] Route song downloads and Android document downloads to the selected stored copy.
-- [x] Verify direct-provider rules, incomplete-batch fallbacks and Android addresses in focused tests; real Cloudflare PDF/MP3 downloads, song playback and desktop/phone document rendering passed.
-- [ ] Finish inventory and upload missing files (awaits complete storage inventory and remaining uploads).
+# Search shortcut consistency
 
-# Homepage counters
+- [ ] Make the keyboard hint readable in both themes across all four wooden top bars.
+- [ ] Verify section-specific keyboard search, typing safeguards and desktop/phone appearance.
 
-- [x] Add reference-inspired counter cards below Radio and Fresh TV heroes.
-- [x] Verify animated totals, reduced motion, phone layout, and the full test suite (584 passed, 4 skipped).
-- [x] Confirm Fresh TV totals: owner chose actual catalog counts.
-- [x] Replace Radio totals with catalog totals in Radio Stations, Songs, Musicians order.
-- [x] Make every Radio and Fresh TV counter card open its matching collection.
-- [x] Verify counter values, navigation links, desktop/phone layout (320px and 360px), and the full test suite (590 passed, 4 skipped).
-- [x] Archive eight invalid imported asset pointers; verify all 620 deployable media pointers without local downloads.
-- [x] Preserve external station artwork in both publishing checks and update the protected GitHub files.
-- [ ] Verify the complete Pages export under GitHub-style settings; Lovable preview-only prerender settings disable redirects.
+# Fresh Games Cloudflare covers
 
-# Repository import
+- [x] Resolve GameMonetize covers to uploaded Cloudflare WebP images first across cards, history, recommendations and player posters; retain MacVG assets and provider fallback.
+- [x] All 33 Fresh Games tests pass, including missing-image fallback; desktop and phone load real Cloudflare covers on the homepage and player without provider-cover requests.
 
-- [x] Import all repository routes, styles, bundled content, and existing external sources.
-- [x] Transfer all eight project-specific asset pointers and verify their bytes.
-- [x] Resolve preview catalog compatibility and confirm build OK.
-- [x] Run existing tests: 93 files passed, 549 tests passed, 4 skipped.
-- [x] Exercise desktop and phone entrance, class navigation, search, radio, TV guide, sitemap, and transferred images.
-- [x] Verify TMDB metadata: live movie data returns results with the saved key.
-- [x] Confirm third-party audio/video playback: a movie played end to end (58 min), live TV "Watch live" started a stream, live stations now play, and song pages load.
-- [ ] Update canonical address and external callers (awaits publishing and the chosen final address).
+- [x] Copy the app's pages, styles, bundled catalogs, tests and scripts; keep this project's platform files.
+- [x] Build OK; library, Radio, Fresh TV and About open on desktop and phone.
+- [ ] Add the TMDB key so Fresh TV movie details load live (waits on the owner's key).
+- [ ] Check audio/video playback and document downloads.
+- [ ] One source test fails unchanged: the GitHub Pages export list lacks the /freshflix/education pages (owner to decide whether to export them).
+- [ ] Update the canonical address (still https://fresh-teacher.github.io) once the final address is chosen.
+- The repository's .github workflows and its roadmap were left in the source repository.
 
-# Browsing experience
+# Fresh Games speed-up (low-data visitors)
 
-- [x] Show loading feedback during infinite scrolling.
-- [x] Put Ugandan TV stations first, with translated movies below.
-- [x] Stabilize section themes and honour explicit toggles.
-- [x] Add a distinct movie download control for the selected release.
-- [x] Check desktop and phone browsing and focused tests.
+- [x] Small copies of the 450 oversized covers, used everywhere in the catalog (4.9 MB combined).
+- [x] Cards: no blurred second picture when the cover already fills the card; later pictures load only near the screen.
+- [x] Smaller search list (about 1.35 MB compressed, only on search) and game detail files under 39 KB; browser lists read as static files. Persistent cache reuse depends on hosting headers and is not guaranteed.
+- [x] Game page shows the cover with a Play button; no provider request or iframe before the tap. Verified on desktop and phone, including throttled phone search.
+- [ ] End-to-end third-party gameplay remains unverified: Tetris provider responds successfully, but the initial frame was blank in the check. Other providers and devices require real gameplay checks.
 
-# Live radio stations (found while verifying playback)
+# Fresh Games shared navigation and footer
 
-- [x] Tapping a live station (Galaxy FM, Baba FM, Radio Pacis, Crooze FM) opens "Music couldn't be loaded" instead of the station. All 236 station links on the radio home are affected.
-- [x] A missing catalog file must show the clean "Not in the collection" page, not a server error: the preview answers `accept: application/json` requests for absent files with 406, which `readCatalog` treats as a generic failure.
-- [x] Movies play end to end; live TV "Watch live" starts a stream; ordinary song pages return 200.
+- [x] Match the wooden top bar and menu/search/theme icons, keeping actions specific to Fresh Games.
+- [x] Use the shared footer with working existing page links and light/dark colors.
+- [x] Verify desktop and phone navigation, game search, theme and the tap-to-play screen.
 
-# Low-data performance
+# Christmas decoration
 
-- [ ] Keep full international catalogs out of startup; retain directories, search and station links.
-- [ ] Defer Radio's lower shelves and artwork until needed.
-- [ ] Default live TV to low-data quality and smaller buffers; offer a quality choice.
-- [ ] Remove Radio's unnecessary icon-font requests while preserving Library icons.
-- [ ] Verify focused tests, phone browsing and playback.
+- [x] Match Munowatch's hanging string, glowing lights and snowflakes without star, gift or tree icons.
+- [x] Check desktop and phone appearance and reduced-motion behavior.
 
-# Updated library merge (from remix-of-remix-of-class-compass-library)
+# Festive library sound
 
-- [x] Bring in updated pages, documents, lessons, wooden top bar, document sorting and tests; keep Pages publishing files, dependencies and local site assets.
-- [x] Leave out the other project's unused backend files and private settings file.
-- [x] Replace stand-in Tertiary cover and Google Drive thumbnail with the owner's own images.
-- [x] Verify build, full test suite and key pages on desktop and phone.
-- [ ] Shared wooden navigation (carried over as open from the other project): library menu closed on arrival; section searches and themes unaffected.
-- [ ] Document previews for the new libraries use a same-site helper address that does not exist on GitHub Pages; decide how the live site should open them.
+- [x] Play the uploaded Christmas song instead of the door creak from December 18 through January 5; retain the creak outside the season.
+- [x] Keep the song as a project-local asset, not in Lovable Cloud or hosted asset storage, and recheck playback.
+- [ ] Keep door audio mounted across page changes and use non-preloaded in-app bookcase links; verify desktop and throttled phone navigation.
 
-# Follow-up merge (from the corrected repository, remix-of-remix-of-remix-of-remix-of-class-compass-library)
+# Ugandan radio catalog expansion
 
-- [x] Bring in movie autoplay with muted fallback, speed and quality menus, scrolling card-row arrows and widescreen lesson thumbnails.
-- [x] Point the sync workflow at Fresh-Teacher/garden-paths-atlas.
+- [x] Audit all 319 Radio-Uganda directory listings and compare them with existing Uganda presets and international stations.
+- [x] Test every new HTTPS stream for a real audio response; exclude HTTP-only, duplicate and unavailable listings.
+- [x] Add 204 verified stations, including CBS Emmanduso and CBS Ey'Obujjajja, with their listed locations, frequencies and artwork.
+- [x] Update catalog tests and verify Uganda filtering, station search, details and CBS playback on desktop and phone.
+
+# Radio homepage update
+
+- [x] Put CBS Emmanduso first and Galaxy second in the carousel, removing Radio Pacis.
+- [x] Add Local radios before Live radios, with Ugandan stations and a link to the full local directory.
+- [x] Verify desktop, phone and current preview size, including real CBS carousel playback; all 40 focused tests pass.
+- [x] Run the full suite: 920 pass, 4 skipped; only the already-listed Fresh TV static education export test fails.
+
+# Radio directory browsing
+
+- [x] Automatically append station batches while scrolling instead of requiring Show more stations.
+- [x] Make station thumbnails open their dedicated pages while preserving the separate play button.
+- [x] Verify scrolling, filters and station navigation at 1280px, 390px and 889px; all 28 focused tests pass.
+
+# Universal direct downloads
+
+- [x] Replace Library document, embedded-viewer, flipbook and song blob/iframe downloads with direct web links in browsers and Android WebView.
+- [x] Send Content-Disposition attachment from every named document download address while keeping plain preview addresses inline.
+- [x] All 95 focused download tests pass; real PDF and MP3 downloads save successfully in desktop and Android-WebView-like Chromium, with valid contents and filenames.
+- [x] Run the full suite: 916 pass, 4 skipped; only the already-listed Fresh TV static education export test fails. Subsequent song attachment change passes its focused tests.
+- [ ] Confirm the native Android wrapper on a physical phone (waits on the owner's installed Android app); browser emulation cannot test its native DownloadManager.
+
+# Native document printing
+
+- [x] Replace canvas-page preparation and blank popups with native PDF printing and a direct PDF-viewer fallback.
+- [x] Remove flipbook print page-selection menus and use the same PDF print flow.
+- [x] All 10 focused tests pass; desktop document and popup-flipbook buttons request native PDF printing without a submenu. Android-like Chromium exposes the PDF-viewer fallback; no canvas pages or blank popups.
+- [ ] Verify Android system printing and downloads on a physical phone (waits on the owner's installed app).
+
+
+# AdSense coverage and navigation
+
+- [x] Remove document-only ad eligibility; production defaults on without relying on an unset build flag, preserving preview and legal-page safeguards.
+- [x] Use one shared script and visible-slot request flow across all four sections; navigation gets fresh elements, without timed refreshes.
+- [x] Add Radio, TV, Games and Library homepage placements outside players and controls; remove fixed-height creative clipping.
+- [ ] Verify focused ad tests and desktop/phone placements and navigation.
+- [ ] Verify live ad serving and earnings after the owner syncs and manually deploys to GitHub Pages; preview cannot generate real ad impressions.
