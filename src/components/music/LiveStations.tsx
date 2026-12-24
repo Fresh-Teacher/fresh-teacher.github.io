@@ -3,7 +3,7 @@ import { Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useImageSources } from '@/hooks/use-image-sources';
 import { cloudflareAssetUrl, withCloudflareImages } from '@/lib/cloudflare-media';
-import { featuredStations, liveStations, radioCatalogMetadata, type StationShelfGroup } from '@/lib/music/live-stations';
+import { featuredStations, liveStations, localFeaturedStations, ugandaStations, radioCatalogMetadata, type StationShelfGroup } from '@/lib/music/live-stations';
 import type { MusicTrack } from '@/lib/music/types';
 import { openFullPlayer, useMusicPlayer } from './MusicPlayerProvider';
 import { EqualizerBars } from './EqualizerBars';
@@ -23,7 +23,7 @@ export function StationCards({ stations = liveStations, variant = 'grid' }: { st
     const busy = active && (player.isPlaying || player.isLoading);
     return <article className="live-station-card min-w-0" key={station.id}>
       <div className="group relative">
-        <StationLogo station={station} />
+        <Link to="/radio/song/$artistId/$songId" params={{ artistId: station.artistId, songId: station.id }} preload={false} className="block" aria-label={`Open ${station.title} radio page`}><StationLogo station={station} /></Link>
         {station.station?.status && <span className={`absolute left-2 top-2 rounded-full px-2 py-0.5 text-[11px] font-bold ${station.station.status === 'live' ? 'bg-red-600 text-white' : 'bg-background/85 text-foreground'}`}>{station.station.status === 'live' ? 'Live' : 'Scheduled'}</span>}
         <Button size="icon" className="absolute bottom-2 right-2 rounded-full" aria-label={`${busy ? 'Pause' : 'Listen to'} ${station.title}`} title={`${busy ? 'Pause' : 'Listen to'} ${station.title}`} onClick={() => {
           if (active) { player.toggle(); if (!busy) openFullPlayer(); }
@@ -35,6 +35,12 @@ export function StationCards({ stations = liveStations, variant = 'grid' }: { st
     </article>;
   });
   return variant === 'row' ? <>{cards}</> : <div className="home-discovery-grid live-station-grid">{cards}</div>;
+}
+
+export function LocalRadioShelf() {
+  return <HomeShelf title="Local radios" eyebrow="The voices of Uganda" seeAll={<Link to="/radio/live" preload={false} search={{ country: 'Uganda' }} className="see-all-link">All {ugandaStations.length.toLocaleString('en')} local stations</Link>}>
+    <StationCards stations={localFeaturedStations} variant="row" />
+  </HomeShelf>;
 }
 
 export function LiveRadioShelf() {

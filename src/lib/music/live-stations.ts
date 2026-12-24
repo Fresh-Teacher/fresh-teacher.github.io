@@ -13,16 +13,16 @@ import { continentOf, continents } from '@/lib/live/continents';
 export const stationRegions = ['Central', 'Eastern', 'Northern', 'Western'] as const;
 export const stationGenres = ['Music', 'News & Talk', 'Faith', 'Sports'] as const;
 
-// Catalog rows: [id, title, frequency, region, genre, streamUrl, logo, website, language].
-// Built from public Radio Browser listings; only HTTPS streams that answered with audio on 2026-12-08.
-type Row = [string, string, string, string, string, string, string, string, string];
+// Catalog rows: [id, title, frequency, region, genre, streamUrl, logo, website, language, city?].
+// Radio Browser presets plus Radio-Uganda additions whose HTTPS streams returned audio on 2026-12-23.
+type Row = [string, string, string, string, string, string, string, string, string, string?];
 const cities: Record<string, string> = { Central: 'Kampala', Eastern: 'Eastern Uganda', Northern: 'Northern Uganda', Western: 'Western Uganda' };
 
-export const ugandaStations: MusicTrack[] = (catalog as Row[]).map(([id, title, frequency, region, genre, audioUrl, logo, website, language]) => ({
+export const ugandaStations: MusicTrack[] = (catalog as Row[]).map(([id, title, frequency, region, genre, audioUrl, logo, website, language, city]) => ({
   id, title, audioUrl, artistId: 'live-radio', kind: 'radio',
-  artist: `${frequency} · ${cities[region] ?? 'Uganda'}`,
+  artist: `${frequency} · ${city ?? cities[region] ?? 'Uganda'}`,
   cover: logo,
-  station: { frequency, location: `${region} Uganda`, language: language || 'Uganda', website, region, genre, country: 'Uganda', countryCode: 'UG', status: offlineRadio.has(id) ? 'scheduled' : 'live' },
+  station: { frequency, location: city ? `${city}, Uganda` : `${region} Uganda`, language: language || 'Uganda', website, region, genre, country: 'Uganda', countryCode: 'UG', status: offlineRadio.has(id) ? 'scheduled' : 'live' },
 }));
 
 export const radioCountries = countries;
@@ -43,17 +43,17 @@ export async function loadRadioCatalog(): Promise<MusicTrack[]> {
 }
 export const countryStationCounts = new Map(countries.map(country => [country.name,
   (countryCounts as Record<string, number>)[country.code] ?? 0]));
-countryStationCounts.set('Uganda', (countryStationCounts.get('Uganda') ?? 0) + ugandaStations.length);
+// The Uganda filter intentionally shows the curated local presets, not Radio Browser's mislabeled UG rows.
+countryStationCounts.set('Uganda', ugandaStations.length);
 
 const featuredIds = ['galaxy-fm', 'radio-simba', 'crooze-fm', 'capital-fm', 'bukedde-fm', 'kfm', 'radio-maria', 'pearl-fm', 'nbs-fm', 'baba-fm', 'busoga-one-fm', 'radio-pacis'];
 export const featuredStations = featuredIds.flatMap(id => liveStations.filter(s => s.id === id));
 
-// Keep the slideshow region-balanced without changing the featured station shelf.
-export const heroStations = stationRegions.flatMap(region => {
-  const station = featuredStations.find(track => track.station?.region === region)
-    ?? liveStations.find(track => track.station?.region === region);
-  return station ? [station] : [];
-});
+// Lead with Uganda's requested favorites; keep the other regional highlights.
+const heroIds = ['cbs-emmanduso', 'galaxy-fm', 'baba-fm', 'crooze-fm'];
+export const heroStations = heroIds.flatMap(id => ugandaStations.filter(station => station.id === id));
+// A bounded homepage preview; the Uganda directory contains every local station.
+export const localFeaturedStations = [...heroStations, ...ugandaStations.filter(station => !heroIds.includes(station.id))].slice(0, 16);
 
 const haystacks = new WeakMap<MusicTrack, string>();
 function haystack(s: MusicTrack) {

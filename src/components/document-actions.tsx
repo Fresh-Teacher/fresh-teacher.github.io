@@ -9,6 +9,8 @@ import { Button } from '@/components/ui/button';
 import { resourceTitle, type ResourceRecord } from '@/lib/resources';
 import { documentSlug } from '@/lib/document-metadata';
 import { classMenuAnimations } from '@/lib/class-hubs';
+import { documentExtension } from '@/lib/document-formats';
+import { storedDocumentExtension } from '@/lib/document-delivery-format';
 
 export const shareAnimations = [...new Set(Object.values(classMenuAnimations))];
 
@@ -99,27 +101,33 @@ export function DocumentDownload({ item }: { item: ResourceRecord }) {
   return <><FileDownload item={item} url={pdf} label="PDF" /><FileDownload item={item} url={item.pdfUrl} label={(item.pdfUrl.split('.').pop() ?? 'Original').toUpperCase()} /></>;
 }
 
+/** Listing eligibility uses only local metadata; never fetch a file while browsing. */
+export function DocumentCardPrint({ item }: { item: ResourceRecord }) {
+  if (youtubeLesson(item.pdfUrl)) return null;
+  const format = storedDocumentExtension(item.pdfUrl) || documentExtension(item.pdfUrl);
+  if (format && format !== 'pdf' && !convertedPdfUrl(item.pdfUrl)) return null;
+  return <DocumentPrint item={item} />;
+}
+
 export function DocumentPrint({ item }: { item: ResourceRecord }) {
   const [preparing, setPreparing] = useState(false);
   const [error, setError] = useState('');
+  const [printUrl, setPrintUrl] = useState('');
   const print = async () => {
-    // Reserve the window during the click, before async work can trigger popup blocking.
-    const preview = window.open('about:blank', '_blank');
-    if (!preview) { setError('Allow pop-ups to open the print preview.'); return; }
-    preview.opener = null;
     setPreparing(true);
     setError('');
+    setPrintUrl('');
     try {
       const { printDocument } = await import('@/lib/document-print');
-      await printDocument(item, preview);
+      const result = await printDocument(item);
+      setPrintUrl(result.url);
     } catch (cause) {
-      if (!preview.closed) preview.close();
       setError(cause instanceof Error ? cause.message : 'Printing is unavailable. You can still download this file.');
     } finally { setPreparing(false); }
   };
   return <><Button variant="source" size="source" className="dg-action" disabled={preparing} aria-label={`Print ${resourceTitle(item)}`} onClick={() => void print()}>
     {preparing ? <LoaderCircle className="dg-spin" size={16} /> : <Printer size={16} aria-hidden="true" />}{preparing ? 'Preparing print…' : 'Print'}
-  </Button>{error && <span role="alert" className="dg-download-error">{error}</span>}</>;
+  </Button>{printUrl && <span role="status" className="dg-download-error">If the print dialog does not appear, <a href={printUrl} target="_blank" rel="noopener noreferrer">open PDF to print</a> using its viewer’s Print option.</span>}{error && <span role="alert" className="dg-download-error">{error}</span>}</>;
 }
 
 function FileDownload({ item, url: fileUrl, label }: { item: ResourceRecord; url: string; label?: string }) {

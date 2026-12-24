@@ -32,6 +32,7 @@ import { appIdentity } from '@/lib/pwa-identity';
 import { MusicPlayerProvider, GlobalMusicPlayer } from '@/components/music/MusicPlayerProvider';
 import { FloatingVideoDock } from '@/components/freshflix/FloatingVideoDock';
 import { SeasonalOverlay } from '@/components/christmas-overlay';
+import { LibraryDoorAudio } from '@/components/library-door-audio';
 
 function NotFoundComponent() {
   return <NotFoundPage />;
@@ -166,6 +167,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <MusicPlayerProvider>
+      <LibraryDoorAudio />
       {section === 'library' ? <LibraryShell><Outlet /></LibraryShell> : <Outlet />}
       <GlobalMusicPlayer />
       <FloatingVideoDock />

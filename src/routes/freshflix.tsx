@@ -1,3 +1,4 @@
+import { PageAd } from '@/components/page-ad';
 import { useLayoutEffect } from "react";
 import { useIsolateFromLibraryStyles } from "@/lib/isolate-library-styles";
 import { createFileRoute, Outlet, useRouterState } from "@tanstack/react-router";
@@ -44,6 +45,7 @@ function FreshflixLayout() {
       <Navbar />
       <main>
         <Outlet />
+        <AdditionalPageAd />
       </main>
       <SiteFooter
         owner="Fresh TV. All rights reserved."
@@ -58,4 +60,11 @@ function FreshflixLayout() {
 function RouteProgress() {
   const loading = useRouterState({ select: (s) => s.isLoading });
   return loading ? <div className="ff-route-progress" role="progressbar" aria-label="Loading page" /> : null;
+}
+
+function AdditionalPageAd() {
+  const path = useRouterState({ select: state => state.location.pathname });
+  // Existing movie, channel, category and search slots already use the shared flow.
+  if (/^\/freshflix\/(?:movie|tv|category|search)(?:\/|$)/.test(path) || /^\/freshflix\/?$/.test(path)) return null;
+  return <div className="px-4 sm:px-10"><PageAd placement={/\/(?:series|lesson)\//.test(path) ? 'document' : 'catalog'} /></div>;
 }

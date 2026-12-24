@@ -1,12 +1,12 @@
-# Remix of Remix of Remix of Remix of Remix of Class Compass Library
+# Remix of Remix of Remix of Remix of Remix of Fresh Teacher Hub
 
-Imported website: https://github.com/Fresh-Teacher/remix-of-remix-of-remix-of-remix-of-remix-of-class-compass-library
+Imported website: https://github.com/Fresh-Teacher/fresh-teacher.github.io
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/2b76661d-a0e8-4672-87eb-ab60b2cf62b9).
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/c2afb8fe-641c-49a0-9886-ca1490942752).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
 - **Stay in sync**: every change made in Lovable is committed straight to this repository.
