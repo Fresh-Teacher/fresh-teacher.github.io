@@ -1,7 +1,7 @@
 import { Link, useRouterState } from '@tanstack/react-router';
-import { LibraryBig, Radio, Tv } from 'lucide-react';
+import { Gamepad2, LibraryBig, Radio, Tv } from 'lucide-react';
 
-export type AppSection = 'library' | 'radio' | 'television';
+export type AppSection = 'library' | 'radio' | 'television' | 'games';
 
 /** Television is Fresh TV; the name is kept for existing callers. */
 export function isEntertainmentPath(pathname: string) {
@@ -12,7 +12,12 @@ export function isRadioPath(pathname: string) {
   return pathname === '/radio' || pathname.startsWith('/radio/');
 }
 
+export function isGamesPath(pathname: string) {
+  return pathname === '/games' || pathname.startsWith('/games/');
+}
+
 export function appSection(pathname: string): AppSection {
+  if (isGamesPath(pathname)) return 'games';
   if (isEntertainmentPath(pathname)) return 'television';
   if (isRadioPath(pathname)) return 'radio';
   return 'library';
@@ -22,9 +27,10 @@ const tabs = [
   { section: 'library', to: '/', label: 'Library', Icon: LibraryBig },
   { section: 'radio', to: '/radio', label: 'Fresh Radio', Icon: Radio },
   { section: 'television', to: '/freshflix', label: 'Fresh TV', Icon: Tv },
+  { section: 'games', to: '/games', label: 'Fresh Games', Icon: Gamepad2 },
 ] as const;
 
-/** Sticky WhatsApp-style tab bar switching between the Library, Radio and Television. */
+/** Sticky WhatsApp-style tab bar switching between the Library, Radio, Television and Games. */
 export function AppBottomNav() {
   // state.location is the destination as soon as a navigation starts, so the tab flips on tap.
   const pathname = useRouterState({ select: s => s.location.pathname });
@@ -39,7 +45,7 @@ export function AppBottomNav() {
             <span className="app-bottom-nav-icon"><Icon strokeWidth={2.25} aria-hidden="true" /></span>
             <span className="app-bottom-nav-label">
               {label}
-              {section !== 'library' && <><span className="app-bottom-nav-live" aria-hidden="true" /><span className="sr-only"> — Live</span></>}
+              {(section === 'radio' || section === 'television') && <><span className="app-bottom-nav-live" aria-hidden="true" /><span className="sr-only"> — Live</span></>}
             </span>
           </Link>
         );

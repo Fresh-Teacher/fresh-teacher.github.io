@@ -37,4 +37,15 @@ describe('Section-specific theme rules', () => {
     new Function(themeBootstrap)();
     expect(document.documentElement.classList.contains('dark')).toBe(dark);
   });
+  it('keeps the shared dark class off Fresh Games, whatever the other sections chose', () => {
+    localStorage.setItem('ft-theme', 'dark');
+    window.history.replaceState({}, '', '/');
+    syncSectionTheme('library');
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    window.history.replaceState({}, '', '/games/game/tetris');
+    syncSectionTheme('library');
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    syncSectionTheme('games');
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
+  });
 });

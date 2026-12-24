@@ -1,7 +1,76 @@
 import { useEffect, useRef, useState } from 'react';
 import { getCelebration, type Celebration } from '@/lib/seasonal';
 
-const bulbColors = ['#ff4d4d', '#ffd54a', '#42d392', '#4da3ff', '#e056fd'];
+// Christmas artwork adapted from Init HTML's MIT-licensed Init Seasonal v1.0.0,
+// the decoration used by munowatch.com. Only lights, crystals and snowdots.
+const bulbColors = ['#ff4d4d', '#ffd54a', '#4caf50', '#40c4ff', '#ff80ab'];
+
+function decorationSprite(size: number, pad: number, draw: (ctx: CanvasRenderingContext2D, radius: number) => void) {
+  const canvas = document.createElement('canvas');
+  const width = size + 2 * Math.ceil(size * pad);
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = canvas.height = Math.ceil(width * ratio);
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    ctx.setTransform(ratio, 0, 0, ratio, width / 2 * ratio, width / 2 * ratio);
+    draw(ctx, size / 2);
+  }
+  return { canvas, width };
+}
+
+function crystalSprite() {
+  return decorationSprite(26, 0.15, (ctx, radius) => {
+    const arm = 0.92 * radius;
+    ctx.shadowColor = 'rgba(140,190,255,0.85)';
+    ctx.shadowBlur = 0.3 * radius;
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineCap = 'round';
+    ctx.lineWidth = Math.max(1, 0.1 * radius);
+    for (let branch = 0; branch < 6; branch++) {
+      ctx.save();
+      ctx.rotate(Math.PI / 3 * branch);
+      ctx.beginPath();
+      ctx.moveTo(0, 0); ctx.lineTo(0, -arm);
+      ctx.moveTo(0, -0.42 * arm); ctx.lineTo(-0.24 * arm, -0.64 * arm);
+      ctx.moveTo(0, -0.42 * arm); ctx.lineTo(0.24 * arm, -0.64 * arm);
+      ctx.moveTo(0, -0.7 * arm); ctx.lineTo(-0.15 * arm, -0.86 * arm);
+      ctx.moveTo(0, -0.7 * arm); ctx.lineTo(0.15 * arm, -0.86 * arm);
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(0, 0, 0.14 * radius, 0, Math.PI * 2); ctx.fill();
+  });
+}
+
+function snowdotSprite() {
+  return decorationSprite(Math.round(26 * 0.35), 0, (ctx, radius) => {
+    const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, radius);
+    glow.addColorStop(0, 'rgba(255,255,255,1)');
+    glow.addColorStop(0.45, 'rgba(255,255,255,0.95)');
+    glow.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(0, 0, radius, 0, Math.PI * 2); ctx.fill();
+  });
+}
+
+function bulbSprite(color: string, scale: number) {
+  return decorationSprite(Math.round(34 * scale), 0.1, (ctx, radius) => {
+    const glow = ctx.createRadialGradient(0, 0.15 * radius, 0, 0, 0.15 * radius, radius);
+    glow.addColorStop(0, color); glow.addColorStop(0.25, color);
+    glow.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.globalAlpha = 0.55;
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(0, 0.15 * radius, radius, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#3a3a3a';
+    ctx.fillRect(-0.1 * radius, -0.42 * radius, 0.2 * radius, 0.2 * radius);
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.ellipse(0, 0.08 * radius, 0.17 * radius, 0.27 * radius, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+    ctx.beginPath(); ctx.ellipse(-0.05 * radius, 0, 0.05 * radius, 0.1 * radius, 0, 0, Math.PI * 2); ctx.fill();
+  });
+}
 
 /** Self-contained decoration: no remote scripts, images or media requests. */
 export function SeasonalOverlay() {
@@ -34,7 +103,12 @@ export function SeasonalOverlay() {
     let frame = 0;
     let previous = 0;
     let elapsed = 0;
-    let flakes: { x: number; y: number; size: number; speed: number; phase: number; crystal: boolean }[] = [];
+    let lightScale = 1;
+    let lightSprites: ReturnType<typeof bulbSprite>[] = [];
+    let wire: ReturnType<typeof decorationSprite> | null = null;
+    let bulbs: { x: number; y: number; phase: number; speed: number }[] = [];
+    const snowSprites = !eid && !reducedMotion ? [crystalSprite(), snowdotSprite()] : [];
+    let flakes: { x: number; y: number; size: number; speed: number; phase: number; crystal: boolean; rotation: number; spin: number; alpha: number; swing: number }[] = [];
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
@@ -42,10 +116,39 @@ export function SeasonalOverlay() {
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      flakes = Array.from({ length: Math.min(eid ? 32 : 90, Math.round(width / (eid ? 30 : 15))) }, () => ({
+      if (!eid) {
+        lightScale = Math.max(0.6, Math.min(1, width / 1200));
+        const span = Math.max(220, Math.min(420, width / 4));
+        const wireY = (x: number) => 4 + 22 * lightScale * Math.sin(Math.PI * ((x % span) / span));
+        const wireCanvas = document.createElement('canvas');
+        wireCanvas.width = Math.ceil(width * ratio);
+        wireCanvas.height = Math.ceil((22 * lightScale + 40) * ratio);
+        const wireCtx = wireCanvas.getContext('2d');
+        if (wireCtx) {
+          wireCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+          wireCtx.strokeStyle = 'rgba(40,50,40,0.85)';
+          wireCtx.lineWidth = 1.6;
+          wireCtx.beginPath();
+          for (let x = 0; x <= width; x += 4) {
+            if (x === 0) wireCtx.moveTo(x, wireY(x)); else wireCtx.lineTo(x, wireY(x));
+          }
+          wireCtx.stroke();
+        }
+        wire = { canvas: wireCanvas, width };
+        lightSprites = bulbColors.map(color => bulbSprite(color, lightScale));
+        bulbs = [];
+        for (let x = 23 * lightScale; x < width; x += 46 * lightScale) {
+          bulbs.push({ x, y: wireY(x) + 6 * lightScale, phase: Math.random() * Math.PI * 2, speed: 1.2 + Math.random() * 1.8 });
+        }
+      }
+      const count = eid ? Math.min(32, Math.round(width / 30)) : Math.max(6, Math.round(56 * Math.max(0.35, Math.min(1, width * height / 1_296_000))));
+      flakes = Array.from({ length: reducedMotion ? 0 : count }, () => ({
         x: Math.random() * width, y: Math.random() * height,
-        size: 1.5 + Math.random() * 3, speed: 14 + Math.random() * 24,
-        phase: Math.random() * Math.PI * 2, crystal: Math.random() > 0.7,
+        size: eid ? 1.5 + Math.random() * 3 : 0.6 + Math.random() * 0.4,
+        speed: eid ? 14 + Math.random() * 24 : 35 + Math.random() * 35,
+        phase: Math.random() * Math.PI * 2, crystal: Math.random() < 4 / 11,
+        rotation: Math.random() * Math.PI * 2, spin: Math.random() * 1.8 - 0.9,
+        alpha: 0.9 * (0.75 + Math.random() * 0.25), swing: 12 + Math.random() * 22,
       }));
       draw(0);
     };
@@ -59,6 +162,29 @@ export function SeasonalOverlay() {
         });
       if (barElement) {
         const bar = barElement.getBoundingClientRect();
+        if (!eid && wire) {
+          // Lift the tie points onto the plank while keeping the rounded swags below it.
+          // Sprites and wire are cached at resize, not redrawn for every frame.
+          const wireTop = bar.bottom - 10 * lightScale;
+          ctx.globalAlpha = 0.9;
+          ctx.drawImage(wire.canvas, bar.left, wireTop, width, 22 * lightScale + 40);
+          const span = Math.max(220, Math.min(420, width / 4));
+          ctx.fillStyle = '#706454';
+          ctx.strokeStyle = '#e2d3b8';
+          ctx.lineWidth = 0.8;
+          for (let x = 0; x <= bar.width; x += span) {
+            ctx.beginPath();
+            ctx.arc(bar.left + x, wireTop + 4, 2 * lightScale, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+          bulbs.forEach((bulb, index) => {
+            const sprite = lightSprites[index % lightSprites.length];
+            if (!sprite) return;
+            ctx.globalAlpha = reducedMotion ? 0.9 : 0.9 * (0.45 + 0.55 * (0.5 + 0.5 * Math.sin(elapsed * bulb.speed + bulb.phase)));
+            ctx.drawImage(sprite.canvas, bar.left + bulb.x - sprite.width / 2, wireTop + bulb.y - sprite.width / 2, sprite.width, sprite.width);
+          });
+        } else {
         const sloganElement = barElement.querySelector<HTMLElement>('.library-brand-caption, .ff-brand-slogan');
         const sloganRange = document.createRange();
         if (sloganElement) sloganRange.selectNodeContents(sloganElement);
@@ -146,6 +272,7 @@ export function SeasonalOverlay() {
           ctx.shadowBlur = 0;
         }
         ctx.restore();
+        }
       }
       ctx.globalAlpha = 1;
       // Reduced motion keeps only steady lights, not a frozen snow curtain.
@@ -154,6 +281,25 @@ export function SeasonalOverlay() {
       ctx.strokeStyle = eid ? '#ffe0a0' : '#ffffff';
       ctx.lineWidth = 1;
       for (const flake of flakes) {
+        if (!eid) {
+          flake.y += flake.speed * (0.6 + 0.6 * flake.size) * delta;
+          flake.x += Math.sin(elapsed + flake.phase) * flake.swing * delta;
+          flake.rotation += flake.crystal ? flake.spin * delta : 0;
+          if (flake.y > height + 39) flake.y = -39;
+          if (flake.x > width + 78) flake.x = -39;
+          if (flake.x < -78) flake.x = width + 39;
+          const sprite = snowSprites[flake.crystal ? 0 : 1];
+          if (sprite) {
+            ctx.save();
+            ctx.globalAlpha = flake.alpha;
+            ctx.translate(flake.x, flake.y);
+            ctx.rotate(flake.rotation);
+            const size = sprite.width * flake.size;
+            ctx.drawImage(sprite.canvas, -size / 2, -size / 2, size, size);
+            ctx.restore();
+          }
+          continue;
+        }
         flake.y += flake.speed * delta * (eid ? 0.35 : 1);
         flake.x += Math.sin(elapsed * 0.6 + flake.phase) * 7 * delta;
         if (flake.y > height + 8) flake.y = -8;

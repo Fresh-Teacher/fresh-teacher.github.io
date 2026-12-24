@@ -51,10 +51,10 @@ it('switches the active tab to Fresh TV inside Fresh TV', () => {
   expect(screen.getByRole('link', { name: 'Library' })).toHaveAttribute('data-active', 'false');
 });
 
-it('gives all three bottom tabs an icon and a readable label', () => {
+it('gives all four bottom tabs an icon and a readable label', () => {
   routerMock.pathname = '/';
   render(<AppBottomNav />);
-  for (const name of ['Library', 'Fresh Radio — Live', 'Fresh TV — Live']) {
+  for (const name of ['Library', 'Fresh Radio — Live', 'Fresh TV — Live', 'Fresh Games']) {
     const tab = screen.getByRole('link', { name });
     expect(tab.querySelector('.app-bottom-nav-icon svg')).toBeTruthy();
     expect(tab.querySelector('.app-bottom-nav-label')?.textContent).toBe(name);
@@ -69,4 +69,12 @@ it('marks Fresh TV active and loading as soon as navigation to Fresh TV starts',
   expect(tab.getAttribute('data-active')).toBe('true');
   expect(tab.getAttribute('data-pending')).toBe('true');
   expect(screen.getByRole('link', { name: 'Library' }).getAttribute('data-pending')).toBe('false');
+});
+
+it('switches the active tab to Fresh Games inside Fresh Games', () => {
+  routerMock.pathname = '/games/game/tetris';
+  render(<AppBottomNav />);
+  expect(screen.getByRole('link', { name: 'Fresh Games' })).toHaveAttribute('data-active', 'true');
+  expect(screen.getByRole('link', { name: 'Fresh Games' })).toHaveAttribute('href', '/games');
+  expect(screen.getByRole('link', { name: 'Library' })).toHaveAttribute('data-active', 'false');
 });

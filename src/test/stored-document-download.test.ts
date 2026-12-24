@@ -11,6 +11,14 @@ it('streams only the public stored document under the Android filename', async (
   expect(response.headers.get('content-disposition')).toBe("attachment; filename*=UTF-8''Handwriting.pdf");
   expect(await response.text()).toBe('%PDF-1.5');
 });
+it('marks named provider downloads as attachments while plain preview addresses stay inline', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('%PDF-1.5', { headers: { 'content-type': 'application/pdf' } })));
+  const source = 'https://www.mukalele.net/sharebility/uploads/Notes.pdf';
+  const named = await serveDocument({ request: new Request(`http://localhost/api/public/test-document/Notes.pdf?url=${encodeURIComponent(source)}`) });
+  const preview = await serveDocument({ request: new Request(`http://localhost/api/public/test-document?url=${encodeURIComponent(source)}`) });
+  expect(named.headers.get('content-disposition')).toBe("attachment; filename*=UTF-8''Notes.pdf");
+  expect(preview.headers.get('content-disposition')).toContain('inline;');
+});
 it('rejects redirects outside the stored documents allowlist', async () => {
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 302, headers: { location: 'https://private.example/file' } })));
   const response = await serveDocument({ request: new Request(`http://localhost/api/public/test-document/Notes.pdf?url=${encodeURIComponent(stored)}`) });

@@ -1,3 +1,4 @@
+import { PageAd } from '@/components/page-ad';
 import { freshflixHead, freshflixHomeSchema, FRESHFLIX_TITLE, FRESHFLIX_DESCRIPTION } from "@/lib/freshflix/page-meta";
 import { jsonLd } from "@/lib/freshflix/seo";
 import { createFileRoute, linkOptions } from "@tanstack/react-router";
@@ -88,6 +89,7 @@ function Home() {
       <LiveTvCarousel />
       <PlatformStats name="Fresh TV" stats={televisionStats} />
       <LiveTvShelf />
+      <div className="px-4 sm:px-10"><PageAd /></div>
       {education && <EducationShelf group={education} />}
       {lugandaRow && <LandscapeRow title={lugandaRow.title} items={lugandaRow.items} priority />}
       <VjFilterBar vjs={data.vjs} />

@@ -24,7 +24,7 @@ afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); vi.cle
 
 describe('Homepage count-up behaviour', () => {
   it('uses the actual station total from the radio catalog JSON', () => {
-    expect(stats[0]?.value).toBe(47907);
+    expect(stats[0]?.value).toBe(48111);
   });
   it('orders the radio statistics as stations, songs, then musicians', () => {
     expect(stats.map(stat => stat.label)).toEqual(['Radio Stations', 'Songs', 'Musicians']);
@@ -49,9 +49,9 @@ describe('Homepage count-up behaviour', () => {
     act(() => intersect([{ isIntersecting: true }]));
     act(() => tick(0));
     act(() => tick(800));
-    expect(screen.getByTestId('counter-Radio Stations')).toHaveTextContent('41,919');
+    expect(screen.getByTestId('counter-Radio Stations')).toHaveTextContent('42,097');
     act(() => tick(1600));
-    expect(screen.getByTestId('counter-Radio Stations')).toHaveTextContent('47,907');
+    expect(screen.getByTestId('counter-Radio Stations')).toHaveTextContent('48,111');
     expect(screen.getByTestId('counter-Musicians')).toHaveTextContent('1,200');
     expect(screen.getByTestId('counter-Songs')).toHaveTextContent('20,000');
     const calls = vi.mocked(requestAnimationFrame).mock.calls.length;

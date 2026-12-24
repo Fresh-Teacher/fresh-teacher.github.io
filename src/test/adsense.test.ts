@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { shouldLoadAdsense } from '../lib/adsense';
+import { adsenseBootstrap, adsenseEnabled, isAdPage, shouldLoadAdsense } from '../lib/adsense';
 
 describe('production ads', () => {
   it('loads ads on the production site without any cookie choice', () => {
@@ -15,12 +15,21 @@ describe('production ads', () => {
 });
 
 describe('ad pages', () => {
-  it('allows ads only on document pages', async () => {
-    const { isAdPage } = await import('../lib/adsense');
-    expect(isAdPage('/doc/p7-maths-2024')).toBe(true);
-    expect(isAdPage('/')).toBe(false);
-    expect(isAdPage('/p7.html')).toBe(false);
-    expect(isAdPage('/primary/p7')).toBe(false);
-    expect(isAdPage('/search')).toBe(false);
+  it.each(['/', '/p7.html', '/primary/p7', '/search', '/doc/p7-maths-2024', '/radio', '/radio/live', '/radio/song/live-radio/cbs-emmanduso', '/freshflix', '/freshflix/live', '/freshflix/series/example', '/freshflix/lesson/example', '/games', '/games/game/tetris'])('allows content ads on %s', path => {
+    expect(isAdPage(path)).toBe(true);
+  });
+  it.each(['/privacy', '/radio/terms', '/freshflix/dmca', '/games/about', '/api/public/test-document', '/sitemap.xml'])('excludes utility or legal page %s', path => {
+    expect(isAdPage(path)).toBe(false);
+  });
+  it('defaults production ads on without a required build flag', () => {
+    expect(adsenseEnabled).toBe(true);
+  });
+  it('uses one script for a production catalog page', () => {
+    document.getElementById('ft-adsense')?.remove();
+    const run = new Function('window', 'document', adsenseBootstrap);
+    run({ location: { hostname: 'fresh-teacher.github.io', pathname: '/p7.html' } }, document);
+    run({ location: { hostname: 'fresh-teacher.github.io', pathname: '/radio' } }, document);
+    expect(document.querySelectorAll('#ft-adsense')).toHaveLength(1);
+    document.getElementById('ft-adsense')?.remove();
   });
 });

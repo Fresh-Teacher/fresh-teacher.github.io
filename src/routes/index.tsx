@@ -1,10 +1,12 @@
+import { AdBanner } from '@/components/ad-banner';
 import { useEffect, useLayoutEffect, useRef, useState, type SyntheticEvent, type TouchEvent } from 'react';
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
 import { homepageShelves, homepageClassNames } from '@/data/homepage-shelves';
 import repairCSS from '../styles/import-repairs.css?raw';
 import capturedCssUrl from '../styles/captured.css?url';
 import { jsonLd, LOGO_URL, pageMeta, SITE_NAME, SITE_URL } from '@/lib/site';
+import { useRouteStylesheets } from '@/lib/route-stylesheets';
 
 // Read by search engines and screen readers; the door animation stays the visible first screen.
 const visuallyHidden = { position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap', border: 0 } as const;
@@ -36,10 +38,10 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  useRouteStylesheets([capturedCssUrl]);
   const [doorOpen, setDoorOpen] = useState(false);
   const [doorSettled, setDoorSettled] = useState(false);
   const opened = useRef(false);
-  const audio = useRef<HTMLAudioElement>(null);
   // Match SSR on the first render, then restore before the browser paints client navigation.
   useLayoutEffect(() => {
     try {
@@ -64,8 +66,11 @@ function Index() {
     opened.current = true;
     setDoorOpen(true);
     try { sessionStorage.setItem('library-door-open', '1'); } catch { /* Storage unavailable. */ }
-    audio.current?.removeAttribute('data-early-played');
-    void audio.current?.play().catch(() => {});
+    const audio = document.getElementById('audiocracker');
+    if (audio instanceof HTMLAudioElement) {
+      audio.removeAttribute('data-early-played');
+      void audio.play().catch(() => {});
+    }
   };
   const absorbTouch = (event: TouchEvent<HTMLElement>) => event.stopPropagation();
   const doorState = `${doorOpen ? ' door-open' : ''}${doorSettled ? ' door-settled' : ''}`;
@@ -100,9 +105,9 @@ function Index() {
           <div className="bookshelf">
             <div className="covers">
               {shelf.map(([href, src]) => <div className="thumb book-1" key={href}>
-                <a href={href} aria-label={`Open ${homepageClassNames[href ?? '']} resources`}>
+                <Link to="/$" params={{ _splat: (href ?? '').replace(/^\//, '') }} preload={false} aria-label={`Open ${homepageClassNames[href ?? '']} resources`}>
                   <img src={src} alt={homepageClassNames[href ?? '']} width="1654" height="2339" decoding="async" />
-                </a>
+                </Link>
               </div>)}
             </div>
             <img className="shelf-img" src="https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/d6b9cd8e-7c3a-4252-bba6-23116b3f56e3/36bc42cbc31e7907.webp" alt="" width="1000" height="96" decoding="async" />
@@ -110,7 +115,7 @@ function Index() {
         </span>)}
         </div>)}
       </div>
-      <audio ref={audio} id="audiocracker" src="https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/e1d1cbfa-6e74-41bd-ae2a-a1dfcccd56f8/door.mp3" preload="auto" suppressHydrationWarning />
+      {doorSettled && <AdBanner placement="catalog" identity="library-home" />}
     </div>
   </div>;
 }

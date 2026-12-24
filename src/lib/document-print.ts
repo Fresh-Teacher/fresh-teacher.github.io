@@ -1,66 +1,74 @@
-import { resolveDocumentUrl } from './cloudflare-documents';
+import { isStoredDocumentUrl, resolveDocumentUrl } from './cloudflare-documents';
 import { convertedPdfUrl } from './converted-documents';
 import { documentExtension } from './document-formats';
 import { responseDocumentExtension, storedDocumentExtension } from './document-delivery-format';
-import { testDocumentPreviewUrl } from './test-document-proxy';
-import { ensurePdfJs } from './pdf-thumbs';
+import { PREVIEW_PROXY_PATH, testDocumentPreviewUrl } from './test-document-proxy';
 import { resourceTitle, type ResourceRecord } from './resources';
 
-/** Only the document pages enter this same-origin print view, not the site or reader controls. */
-export async function printDocument(item: ResourceRecord, preview: Window) {
-  const doc = preview.document;
-  doc.title = resourceTitle(item);
-  const status = doc.createElement('p');
-  status.setAttribute('role', 'status');
-  status.textContent = 'Preparing document for printing…';
-  doc.body.replaceChildren(status);
+export function openPrintPdf(url: string) {
+  const link = document.createElement('a');
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  document.body.append(link);
+  link.click();
+  link.remove();
+}
+
+/** Let the built-in PDF viewer handle page ranges, paper sizes and PDF permissions. */
+export async function printPdf(source: string, title: string) {
+  let url = testDocumentPreviewUrl(source);
+  // Stored files already pass the document endpoint's allowlist. Pages has no endpoint.
+  if (isStoredDocumentUrl(source) && !window.location.hostname.endsWith('github.io')) {
+    url = `${PREVIEW_PROXY_PATH}?url=${encodeURIComponent(source)}`;
+  }
+  const sameOrigin = new URL(url, window.location.href).origin === window.location.origin;
+  // Phone PDF viewers and cross-origin frames cannot reliably expose window.print().
+  if (!sameOrigin || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+    openPrintPdf(url);
+    return { url, dialogRequested: false };
+  }
+  document.querySelector('[data-document-print]')?.remove();
+  const frame = document.createElement('iframe');
+  frame.dataset['documentPrint'] = 'true';
+  frame.title = `Print ${title}`;
+  frame.style.cssText = 'position:fixed;left:-10000px;top:0;width:1px;height:1px;border:0';
+  // Do not use display:none: some native PDF engines won't load or print it.
+  return new Promise<{ url: string; dialogRequested: boolean }>(resolve => {
+    let finished = false;
+    const finish = (dialogRequested: boolean) => {
+      if (finished) return;
+      finished = true;
+      window.clearTimeout(timer);
+      if (!dialogRequested) { frame.remove(); openPrintPdf(url); }
+      resolve({ url, dialogRequested });
+    };
+    const timer = window.setTimeout(() => finish(false), 15000);
+    frame.onload = () => {
+      try {
+        const viewer = frame.contentWindow;
+        if (!viewer) { finish(false); return; }
+        viewer.addEventListener('afterprint', () => frame.remove(), { once: true });
+        viewer.focus();
+        viewer.print();
+        finish(true);
+      } catch { finish(false); }
+    };
+    frame.onerror = () => finish(false);
+    frame.src = url;
+    document.body.append(frame);
+  });
+}
+
+export async function printDocument(item: ResourceRecord) {
   const converted = convertedPdfUrl(item.pdfUrl);
   const delivery = await resolveDocumentUrl(converted ?? item.pdfUrl);
-  const url = testDocumentPreviewUrl(delivery);
   let format = converted ? 'pdf' : storedDocumentExtension(item.pdfUrl) || documentExtension(item.pdfUrl);
   if (!format) {
-    const response = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(8000) });
+    const response = await fetch(testDocumentPreviewUrl(delivery), { method: 'HEAD', signal: AbortSignal.timeout(8000) });
     if (!response.ok) throw new Error('This document could not be loaded for printing.');
     format = responseDocumentExtension(response.headers);
   }
   if (format !== 'pdf') throw new Error('Direct printing is available for PDFs. Open this file in a compatible app to print it; ZIP folders cannot be printed.');
-  const lib = await ensurePdfJs();
-  const pdf = await lib.getDocument({ url }).promise.catch(() => {
-    throw new Error('This PDF could not be prepared for printing. It may be missing, damaged, password-protected or temporarily unavailable.');
-  });
-  try {
-    const permissions = await pdf.getPermissions?.();
-    if (permissions && !permissions.includes(4) && !permissions.includes(2048)) throw new Error('The owner has disabled printing for this PDF.');
-    if (!pdf.numPages) throw new Error('This PDF has no printable pages.');
-    const style = doc.createElement('style');
-    style.textContent = 'body{margin:0;background:#eee}canvas{display:block;max-width:100%;height:auto;margin:0 auto 12px;background:white}button,p{margin:16px} @media print{@page{margin:0}body{background:white}button,p{display:none}canvas{width:100%;margin:0;break-after:page;break-inside:avoid}canvas:last-child{break-after:auto}}';
-    doc.head.append(style);
-    for (let index = 1; index <= pdf.numPages; index++) {
-      if (preview.closed) throw new Error('Print preview closed.');
-      status.textContent = `Preparing page ${index} of ${pdf.numPages}…`;
-      const page = await pdf.getPage(index);
-      const base = page.getViewport({ scale: 1 });
-      const pageName = `pdf-page-${index}`;
-      // Match each source page's paper size, including mixed portrait/landscape PDFs.
-      style.textContent += ` @page ${pageName}{size:${base.width}pt ${base.height}pt;margin:0} @media print{.${pageName}{page:${pageName};width:${base.width}pt;height:${base.height - 0.5}pt;max-width:none}}`;
-      // Bound the size of each page while keeping text readable in the print view.
-      const viewport = page.getViewport({ scale: Math.min(2, 2000 / Math.max(base.width, base.height)) });
-      const canvas = doc.createElement('canvas');
-      canvas.className = pageName;
-      canvas.width = Math.ceil(viewport.width);
-      canvas.height = Math.ceil(viewport.height);
-      canvas.setAttribute('aria-label', `Page ${index}`);
-      const context = canvas.getContext('2d');
-      if (!context) throw new Error('Your browser cannot prepare this PDF for printing.');
-      await page.render({ canvasContext: context, viewport }).promise;
-      doc.body.append(canvas);
-    }
-    status.textContent = 'Print preview ready. If no print dialog appears, use the Print button below. On phones, printing depends on your browser and available print service.';
-    const button = doc.createElement('button');
-    button.textContent = 'Print';
-    button.onclick = () => { preview.focus(); preview.print(); };
-    status.after(button);
-    preview.focus();
-    preview.print();
-  } finally { pdf.destroy?.(); }
+  return printPdf(delivery, resourceTitle(item));
 }

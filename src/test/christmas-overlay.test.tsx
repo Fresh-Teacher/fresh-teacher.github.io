@@ -16,7 +16,9 @@ describe('Christmas decoration motion', () => {
     const context = { setTransform: vi.fn(), clearRect: vi.fn(), beginPath: vi.fn(),
       moveTo: vi.fn(), lineTo: vi.fn(), stroke: vi.fn(), fillRect: vi.fn(),
       ellipse: vi.fn(), fill: vi.fn(), arc: vi.fn(), save: vi.fn(),
-      restore: vi.fn(), rect: vi.fn(), clip: vi.fn(), closePath: vi.fn() };
+      restore: vi.fn(), rect: vi.fn(), clip: vi.fn(), closePath: vi.fn(),
+      drawImage: vi.fn(), translate: vi.fn(), rotate: vi.fn(),
+      createRadialGradient: vi.fn(() => ({ addColorStop: vi.fn() })) };
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context as unknown as CanvasRenderingContext2D);
     const animation = vi.spyOn(window, 'requestAnimationFrame').mockReturnValue(1);
     const bar = document.createElement('header');
@@ -34,7 +36,9 @@ describe('Christmas decoration motion', () => {
   it('keeps steady lights and no snowfall for reduced motion', () => {
     const { context, animation } = setup(true);
     expect(context.fillRect).toHaveBeenCalled();
-    expect(context.arc).not.toHaveBeenCalled();
+    expect(context.rotate).not.toHaveBeenCalled();
+    expect(context.drawImage).toHaveBeenCalled();
+    expect(context.clip).not.toHaveBeenCalled();
     expect(animation).not.toHaveBeenCalled();
   });
   it('draws Eid lanterns and crescents with animated golden particles', () => {

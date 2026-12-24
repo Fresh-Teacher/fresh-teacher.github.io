@@ -28,14 +28,13 @@ export async function serveDocument({ request }: { request: Request }) {
             return new Response("Document unavailable", { status: 502 });
           }
           const headers = documentResponseHeaders(source, upstream.headers, target);
-          if (isStoredDocumentUrl(source)) {
-            // The cosmetic path name never selects a file or controls its MIME type.
-            const path = new URL(request.url).pathname;
-            let name = '';
-            try { name = decodeURIComponent(path.split('/').pop() ?? ''); } catch { /* Invalid name. */ }
-            if (path.startsWith('/api/public/test-document/') && name && !/[\\/\x00-\x1f]/.test(name)) {
-              headers.set('Content-Disposition', `attachment; filename*=UTF-8''${encodeURIComponent(name).replace(/['()*]/g, char => `%${char.charCodeAt(0).toString(16)}`)}`);
-            }
+          // Named addresses are downloads for every client; plain addresses stay inline for readers.
+          // The cosmetic path name never selects a file or controls its MIME type.
+          const path = new URL(request.url).pathname;
+          let name = '';
+          try { name = decodeURIComponent(path.split('/').pop() ?? ''); } catch { /* Invalid name. */ }
+          if (path.startsWith('/api/public/test-document/') && name && !/[\\/\x00-\x1f]/.test(name)) {
+            headers.set('Content-Disposition', `attachment; filename*=UTF-8''${encodeURIComponent(name).replace(/['()*]/g, char => `%${char.charCodeAt(0).toString(16)}`)}`);
           }
           const type = upstream.headers.get('content-type') ?? '';
           if (/text\/html|application\/(?:json|javascript)/i.test(type)) {

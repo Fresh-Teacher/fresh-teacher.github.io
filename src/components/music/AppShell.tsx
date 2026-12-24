@@ -1,3 +1,4 @@
+import { PageAd } from '@/components/page-ad';
 import { Link, useNavigate, useLocation } from '@tanstack/react-router';
 import { Compass, Users, Home, Menu, Search, X, Trophy, Music2, Mic2, Heart, Flame, Radio, AudioLines, Sparkles, GraduationCap, MicVocal, CassetteTape } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -9,6 +10,7 @@ import { LiveBrand } from '@/components/shared/live-brand';
 import { BrandSlogan } from '@/components/shared/brand-slogan';
 import { SiteFooter } from '@/components/site-footer';
 import { WoodenTopBar } from '@/components/navigation/wooden-top-bar';
+import { SearchShortcut, useSearchShortcut } from '@/components/navigation/search-shortcut';
 
 function BrandText(){return <LiveBrand name="FRESH RADIO" />;}
 
@@ -16,6 +18,7 @@ export function AppShell({children}:{children:ReactNode}) {
   const navigate=useNavigate();const path=useLocation({select:l=>l.pathname.replace(/^\/radio(?=\/|$)/,'')||'/'});
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  useSearchShortcut(() => { setMenuOpen(false); setSearchOpen(true); searchRef.current?.querySelector('input')?.focus(); });
   const searchRef = useRef<HTMLDivElement>(null);
   const wasOpen = useRef(false);
   const search=(q:string)=>{setSearchOpen(false);setMenuOpen(false);void navigate({to:'/radio/search',search:{q,page:1}});};
@@ -67,11 +70,11 @@ export function AppShell({children}:{children:ReactNode}) {
     </Sheet>
     } brand={<Link to="/radio" aria-label="Fresh Radio home" className="library-brand"><span>FRESH RADIO</span><BrandSlogan className="library-brand-caption" /></Link>} actions={<>
     <div className={searchOpen?'header-search wooden-radio-search is-open':'header-search wooden-radio-search'} ref={searchRef} onKeyDown={e=>{if(e.key==='Escape') setSearchOpen(false);}}>
-      <Button variant="ghost" size="icon" className="search-toggle library-icon-control library-search-control" aria-label="Open search" title="Search" onClick={()=>setSearchOpen(true)}><Search/></Button>
+      <Button variant="ghost" size="icon" className="search-toggle library-icon-control library-search-control" aria-label="Open search" aria-keyshortcuts="Control+K Meta+K /" title="Search (Ctrl K / ⌘ K)" onClick={()=>setSearchOpen(true)}><Search/><SearchShortcut /></Button>
       {searchOpen && <SearchForm key={path} value="" onSearch={search}/>}
       {searchOpen && <Button variant="ghost" size="icon" className="search-close shrink-0" aria-label="Close search" title="Close search" onClick={()=>setSearchOpen(false)}><X/></Button>}
     </div>
     <ThemeToggle />
   </>} />
-  <main className="app-main">{children}<SiteFooter owner="Fresh Radio. All rights reserved." quickLinks={[{ to: '/radio', label: 'Home' }, { to: '/radio/about', label: 'About Us' }, { to: '/radio/live', label: 'Live radios' }]} legalLinks={[{ to: '/radio/terms', label: 'Terms of Use' }, { to: '/radio/privacy', label: 'Privacy Policy' }, { to: '/radio/copyright', label: 'Copyright' }]} /></main><BackToTop /></>;
+  <main className="app-main">{children}{path !== "/" && path !== "/live" && <PageAd placement={path.startsWith("/song/") ? "document" : "catalog"} />}<SiteFooter owner="Fresh Radio. All rights reserved." quickLinks={[{ to: '/radio', label: 'Home' }, { to: '/radio/about', label: 'About Us' }, { to: '/radio/live', label: 'Live radios' }]} legalLinks={[{ to: '/radio/terms', label: 'Terms of Use' }, { to: '/radio/privacy', label: 'Privacy Policy' }, { to: '/radio/copyright', label: 'Copyright' }]} /></main><BackToTop /></>;
 }

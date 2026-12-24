@@ -30,6 +30,9 @@ describe('manual ad safeguards', () => {
   it('requests manual ads on production without a cookie choice', () => {
     expect(shouldRequestManualAd(true, 'fresh-teacher.github.io', '1234567890')).toBe(true);
   });
+  it.each(['/p7.html', '/search', '/radio/live', '/freshflix/lesson/example', '/games/game/tetris'])('requests production content ads on %s', path => {
+    expect(shouldRequestManualAd(true, 'fresh-teacher.github.io', units.catalog, path)).toBe(true);
+  });
   it('does not send requests for missing or invalid unit IDs', () => {
     for (const slot of [null, '', 'placeholder', '123x']) {
       expect(shouldRequestManualAd(true, 'fresh-teacher.github.io', slot)).toBe(false);

@@ -1,16 +1,15 @@
+import { PageAd } from '@/components/page-ad';
 import { createFileRoute } from '@tanstack/react-router';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { radioCatalogOptions } from '@/lib/live/catalog-options';
 import { CatalogError, MissingMusic } from '@/components/music/CatalogUI';
 import { Globe, Search } from 'lucide-react';
-import { useDeferredValue, useMemo, useState } from 'react';
+import { useDeferredValue, useMemo } from 'react';
 import { continents, isContinent } from '@/lib/live/continents';
 import { Button } from '@/components/ui/button';
 import { FilterSelect } from '@/components/shared/FilterSelect';
-import { StationCards } from '@/components/music/LiveStations';
+import { ProgressiveRadioDirectory } from '@/components/music/ProgressiveRadioDirectory';
 import { countryStationCounts, filterStations, liveStations, radioCatalogMetadata, radioCountries, stationGenres, stationRegions } from '@/lib/music/live-stations';
-
-const PAGE = 24;
 
 export const Route = createFileRoute('/radio/live')({
   staticData: { sitemap: true },
@@ -40,9 +39,7 @@ function LiveRadioPage() {
   const { q = '', region = '', genre = '', country = '', continent = '' } = Route.useSearch();
   const { data: catalog } = useSuspenseQuery(radioCatalogOptions(country !== 'Uganda'));
   const navigate = Route.useNavigate();
-  const [limit, setLimit] = useState(PAGE);
   const set = (patch: { q?: string; region?: string; genre?: string; country?: string; continent?: string }) => {
-    setLimit(PAGE);
     const next = { q, region, genre, country, continent, ...patch };
     void navigate({ to: '.', replace: true, search: { ...(next.q ? { q: next.q } : {}), ...(next.region ? { region: next.region } : {}), ...(next.genre ? { genre: next.genre } : {}), ...(next.country ? { country: next.country } : {}), ...(next.continent ? { continent: next.continent } : {}) } });
   };
@@ -61,8 +58,8 @@ function LiveRadioPage() {
     <div className="live-radio-chips mt-4" aria-label="Popular countries">
       {['', 'Uganda', 'Kenya', 'Tanzania', 'Nigeria', 'South Africa', 'United Kingdom', 'United States', 'India'].map(name => <Button key={name || 'all'} variant="outline" aria-pressed={country === name} onClick={() => set({ country: name, region: '', continent: '' })}>{name || 'Worldwide'}</Button>)}
     </div>
-    <div className="mt-4"><StationCards stations={stations.slice(0, limit)} /></div>
-    {stations.length > limit && <div className="live-radio-more"><Button variant="outline" onClick={() => setLimit(limit + PAGE)}>Show more stations</Button></div>}
+    {stations.length > 0 && <PageAd />}
+    <div className="mt-4"><ProgressiveRadioDirectory key={JSON.stringify([deferredQ, region, genre, country, continent])} stations={stations} /></div>
     {!stations.length && <div role="status" className="py-12 text-center text-muted-foreground"><p>{country && !countryStationCounts.get(country) ? `No stations available for ${country} in this snapshot.` : 'No stations match these filters.'}</p><Button variant="ghost" className="mt-3" onClick={() => set({ q: '', country: '', region: '', genre: '', continent: '' })}>Reset filters</Button></div>}
   </div>;
 }
