@@ -4,6 +4,7 @@ import resourceCounts from '@/data/class-resource-counts.json';
 
 const counts: Readonly<Record<string, number>> = resourceCounts.counts;
 const resourceCount = (href: string) => counts[href.replace(/^\/+/, '').split(/[?#]/)[0] ?? ''];
+
 function ResourceCount({ href }: { href: string }) {
   const count = resourceCount(href);
   return count === undefined ? null : <span className="class-sections__count">{count.toLocaleString('en-US')} {count === 1 ? 'resource' : 'resources'}</span>;
@@ -47,7 +48,19 @@ const SECTIONS: Readonly<Record<string, { icon: LucideIcon; tone: string }>> = {
 const FALLBACK_SECTION = { icon: FileText, tone: 'blue' } as const;
 
 export function ClassHubSections({ data }: { data: ClassHubData }) {
-  const topPicks = data.menus.filter(menu => menu.href);
+  const topPicks = data.menus
+    .filter((menu): menu is typeof menu & { href: string } => Boolean(menu.href))
+    .map(menu => {
+      const key = classSectionKey(menu.label);
+      return {
+        key,
+        label: titleCase(menu.label),
+        href: menu.href,
+        featured: Boolean(menu.featured),
+        ...(SECTIONS[key] ?? FALLBACK_SECTION),
+      };
+    });
+
   const groups = data.menus.filter(menu => !menu.href).map(menu => {
     const key = classSectionKey(menu.label);
     return {
@@ -58,26 +71,20 @@ export function ClassHubSections({ data }: { data: ClassHubData }) {
       ...(SECTIONS[key] ?? FALLBACK_SECTION),
     };
   });
+
+  const jumpLinks = [
+    ...groups.map(({ key, label, tone, icon }) => ({ key, label, tone, icon })),
+    ...topPicks.map(({ key, label, tone, icon }) => ({ key, label, tone, icon })),
+  ];
+
   const className = titleCase(data.heading.replace(/\s+CLASS$/i, ''));
 
   return <div className="class-sections">
     <a className="class-sections__back" href="/"><ArrowLeft size={16} aria-hidden="true" /> Library</a>
     <h1>{className}</h1>
 
-    {topPicks.length > 0 && <nav className="class-sections__picks" aria-label={`${className} top picks`}>
-      {topPicks.map(menu => {
-        const { icon: Icon, tone } = SECTIONS[classSectionKey(menu.label)] ?? FALLBACK_SECTION;
-        return <a key={menu.label} className="class-sections__pick" data-tone={tone} href={menu.href} aria-label={titleCase(menu.label)}>
-          <span className="class-sections__icon" aria-hidden="true"><Icon size={26} /></span>
-          <span className="class-sections__pick-text"><span className="class-sections__pick-name">{titleCase(menu.label)}</span><ResourceCount href={menu.href!} /></span>
-          {menu.featured && <span className="class-sections__new">New</span>}
-          <ArrowRight className="class-sections__arrow" size={20} aria-hidden="true" />
-        </a>;
-      })}
-    </nav>}
-
-    {groups.length > 1 && <nav className="class-sections__jump" aria-label="Jump to a section">
-      {groups.map(({ key, label, tone, icon: Icon }) => <a key={key} href={`#${key}`} data-tone={tone}>
+    {jumpLinks.length > 1 && <nav className="class-sections__jump" aria-label="Jump to a section">
+      {jumpLinks.map(({ key, label, tone, icon: Icon }) => <a key={key} href={`#${key}`} data-tone={tone}>
         <Icon size={18} aria-hidden="true" />{label}
       </a>)}
     </nav>}
@@ -97,6 +104,18 @@ export function ClassHubSections({ data }: { data: ClassHubData }) {
           </li>;
         })}
       </ul>
+    </section>)}
+
+    {topPicks.map(({ key, label, href, featured, tone, icon: SectionIcon }) => <section key={key} id={key} className="class-sections__section" data-tone={tone} aria-labelledby={`${key}-heading`}>
+      <h2 id={`${key}-heading`}><span className="class-sections__icon" aria-hidden="true"><SectionIcon size={22} /></span>{label}</h2>
+      <div className="class-sections__picks">
+        <a className="class-sections__pick" data-tone={tone} href={href} aria-label={label}>
+          <span className="class-sections__icon" aria-hidden="true"><SectionIcon size={26} /></span>
+          <span className="class-sections__pick-text"><span className="class-sections__pick-name">{label}</span><ResourceCount href={href} /></span>
+          {featured && <span className="class-sections__new">New</span>}
+          <ArrowRight className="class-sections__arrow" size={20} aria-hidden="true" />
+        </a>
+      </div>
     </section>)}
   </div>;
 }
