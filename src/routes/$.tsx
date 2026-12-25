@@ -17,7 +17,7 @@ import { isVisibleDocument } from '@/lib/document-formats';
 import type { ResourceRecord } from '@/lib/resources';
 import { useRouteStylesheets, warmRouteStylesheets } from '@/lib/route-stylesheets';
 import { MORE_DOCUMENTS, moreDocumentsClass } from '@/data/more-documents';
-import { ClassHub } from '@/components/class-hub';
+import { ClassHubSections } from '@/components/class-hub-sections';
 import type { ClassHubData } from '@/lib/class-hubs';
 import { pageSeo, pageTrail } from '@/lib/page-seo';
 import { breadcrumbJsonLd, pageMeta } from '@/lib/site';
@@ -111,7 +111,7 @@ function PageSkeleton() {
   const pathname = useRouterState({ select: state => state.location.pathname });
   const path = pathname.replace(/^\/+|\/+$/g, '');
   const hub = classHubs[`../data/class-hubs/${path}.json`];
-  if (hub) return <ClassHub key={path} data={hub.default} />;
+  if (hub) return <ClassHubSections key={path} data={hub.default} />;
   const entry = legacyManifest[path as keyof typeof legacyManifest];
   return entry?.count === 0 ? <MenuSkeleton variant={menuVariantFor(path)} /> : <DocumentsSkeleton />;
 }
@@ -120,7 +120,8 @@ function LegacyResource() {
   const result = Route.useLoaderData();
   // Retain route isolation without making stylesheet readiness a content gate.
   useRouteStylesheets(result.kind === 'hub' ? [] : result.kind === 'legacy' ? result.data.links : resourceStylesheets);
-  const page = result.kind === 'hub' ? <ClassHub key={result.path} data={result.data} /> : result.kind === 'legacy'
+  const page = result.kind === 'hub'
+    ? <ClassHubSections key={result.path} data={result.data} /> : result.kind === 'legacy'
     ? hasDirectDocumentLayout(result.data)
       ? <LegacyDocumentPage key={result.path} data={result.data} fragments={result.fragments} />
       : <LegacyPage key={result.path} data={result.data} fragments={result.fragments} moreDocuments={moreFor(result.path)} />

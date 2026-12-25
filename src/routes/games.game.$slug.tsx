@@ -9,6 +9,7 @@ import {
 import { ArrowLeft, ArrowUp, Expand, Gamepad2, Play, RefreshCw } from "lucide-react";
 
 import { useSuspenseQuery } from "@tanstack/react-query";
+import { gamesDetailHead } from "@/lib/games/seo";
 import { gamePageQueryOptions } from "@/lib/games/catalog";
 import type { Game } from "@/lib/games/games";
 import { getGameFrameUrl, GAME_FRAME_SANDBOX } from "@/lib/games/game-embed";
@@ -27,25 +28,7 @@ export const Route = createFileRoute("/games/game/$slug")({
   head: ({ loaderData }) => {
     const game = loaderData?.game;
     const cover = gameCoverSources(game?.thumbnail)[0];
-    const title = game ? `${game.title} — Play Online | Fresh Games` : "Game — Fresh Games";
-    const description = game?.embedUrl
-      ? `Play ${game.title} free in your browser. No download or sign-up required.`
-      : `${game?.title ?? "This game"} is not connected for in-site play yet. Discover other playable games on Fresh Games.`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "website" },
-        { name: "twitter:card", content: "summary" },
-        ...(cover?.startsWith("https://") ? [
-          { property: "og:image", content: cover },
-          { name: "twitter:image", content: cover },
-        ] : []),
-        ...(game?.embedUrl ? [] : [{ name: "robots", content: "noindex" }]),
-      ],
-    };
+    return gamesDetailHead(game, cover);
   },
   component: GameRoute,
   errorComponent: GameError,

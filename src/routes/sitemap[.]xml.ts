@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { getRouterInstance } from '@tanstack/react-start';
 import { isSitemapRouteIncluded, publicCatalogPaths, SITEMAP_BASE_URL, sitemapPathForLocation, sitemapStaticPaths, sitemapXML } from '@/lib/sitemap';
 import { freshflixCategoryPaths } from '@/lib/freshflix/categories';
+import { gamesCategoryPaths } from '@/lib/games/seo-paths';
 
 export const Route = createFileRoute('/sitemap.xml')({
   staticData: { sitemap: false },
@@ -20,6 +21,13 @@ export const Route = createFileRoute('/sitemap.xml')({
       const location = router.buildLocation({ to: '/freshflix/category/$slug', params: { slug: pathname.split('/').pop() ?? '' }, search: () => ({}), hash: '' });
       const path = sitemapPathForLocation(router, location, '/freshflix/category/$slug');
       if (path) entries.push({ path });
+    }
+    if (isSitemapRouteIncluded(router.routesById['/games/category/$slug'])) {
+      for (const pathname of gamesCategoryPaths()) {
+        const location = router.buildLocation({ to: '/games/category/$slug', params: { slug: pathname.split('/').pop() ?? '' }, search: () => ({}), hash: '' });
+        const path = sitemapPathForLocation(router, location, '/games/category/$slug');
+        if (path) entries.push({ path });
+      }
     }
     if (!entries.length) return new Response('No public pages included', { status: 404, headers: { 'Cache-Control': 'no-store' } });
     // Catalog extraction/build dates do not describe significant page changes.

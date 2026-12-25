@@ -93,8 +93,24 @@
 
 # AdSense coverage and navigation
 
+- [x] Emit the exact AdSense script in GitHub Pages HTML, preserving preview and legal-page safeguards; 63 focused tests and homepage/class/Radio preview checks pass, build OK.
+- [ ] Deploy the updated export to fresh-teacher.github.io and request AdSense verification (waits on the owner's GitHub Pages deployment and AdSense account).
+
 - [x] Remove document-only ad eligibility; production defaults on without relying on an unset build flag, preserving preview and legal-page safeguards.
 - [x] Use one shared script and visible-slot request flow across all four sections; navigation gets fresh elements, without timed refreshes.
 - [x] Add Radio, TV, Games and Library homepage placements outside players and controls; remove fixed-height creative clipping.
 - [ ] Verify focused ad tests and desktop/phone placements and navigation.
 - [ ] Verify live ad serving and earnings after the owner syncs and manually deploys to GitHub Pages; preview cannot generate real ad impressions.
+
+# Class resource card labels and counts
+
+- [x] Show full category-specific names on all class cards.
+- [x] Calculate totals from visible catalog documents, including merged additions and mixed collections.
+- [x] Verify focused tests and desktop/phone class browsing: 55 tests pass (one existing skipped); all 17 class addresses show full names and totals; current-size, phone, dark theme and document navigation checks pass.
+
+# Fresh Games search visibility
+
+- [ ] Add canonical links, matching search/share tags and structured information to games pages; exclude personal history from search.
+- [ ] Include the games homepage, all category hubs and seasonal pages in the sitemap and bounded GitHub Pages export.
+- [ ] Verify metadata, sitemap, focused tests and desktop/phone browsing.
+- [ ] Deploy to fresh-teacher.github.io and submit the sitemap to search engines (waits on the owner’s deployment and webmaster accounts).
