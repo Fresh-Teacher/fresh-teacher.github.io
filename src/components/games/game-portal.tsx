@@ -26,13 +26,13 @@ const featuredGames: CatalogGameSummary[] = [
     "slug": "temple-run-2-macvg",
     "title": "Temple Run 2",
     "category": "Action",
-    "thumbnail": "/__l5e/assets-v1/7354d465-c28a-4ebc-9fbb-1f95c2347cf7/temple-run-2-macvg.webp"
+    "thumbnail": "https://macvg-games.github.io/action-games/temple-run-2/img/og-icon.png"
   },
   {
     "slug": "subway-surfers",
     "title": "Subway Surfers",
     "category": "Action",
-    "thumbnail": "/__l5e/assets-v1/8835b13b-60c4-4063-b3c5-5f5666bbe37c/subway-surfers.webp"
+    "thumbnail": "https://macvg-games.github.io/action-games/subway-surfers/img/splash.jpg"
   },
   {
     "slug": "tetris",
@@ -50,13 +50,13 @@ const featuredGames: CatalogGameSummary[] = [
     "slug": "drive-mad-macvg",
     "title": "Drive Mad",
     "category": "Racing",
-    "thumbnail": "/__l5e/assets-v1/ac36e4cf-0065-4205-8adb-623482bf1474/drive-mad-macvg.webp"
+    "thumbnail": "https://macvg-games.github.io/driving-games/drive-mad/logo.jpg"
   },
   {
     "slug": "apple-shooter",
     "title": "Apple Shooter",
     "category": "Action",
-    "thumbnail": "/__l5e/assets-v1/87560f89-010a-42fd-874d-febc48551ab4/apple-shooter.webp"
+    "thumbnail": "https://macvg-games.github.io/action-games/apple-shooter/Untitled.jpg"
   },
   {
     "slug": "ludo-classic",

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { documentResponseHeaders, isPreviewProxyTarget, testDocumentDownloadUrl, testDocumentPreviewUrl } from '@/lib/test-document-proxy';
 import { documentViewer } from '@/lib/document-viewer';
 
@@ -136,6 +136,11 @@ describe('named download address', () => {
   });
   it('adds the missing file type and keeps the name to one path segment', () => {
     expect(testDocumentDownloadUrl(asbatFile, 'a/b?c')).toBe(`/api/public/test-document/a-b-c.docx?url=${encodeURIComponent(asbatFile)}`);
+  });
+  it.each([asbatFile, 'https://pub-4ab2914c29a241a28534647438d7d180.r2.dev/docs/f48b79b35e9f922632ca.pdf'])('hands out the file address itself on the static site: %s', source => {
+    vi.stubEnv('VITE_PUBLIC_SITE_URL', 'https://fresh-teacher.github.io');
+    try { expect(testDocumentDownloadUrl(source, 'P7 SST.pdf')).toBe(source); expect(testDocumentPreviewUrl(source)).toBe(source); }
+    finally { vi.unstubAllEnvs(); }
   });
   it('leaves files that already have their own address alone', () => {
     expect(testDocumentDownloadUrl('https://fresh-teacher.github.io/p6/P.6-SST.pdf', 'P.6-SST.pdf')).toBe('https://fresh-teacher.github.io/p6/P.6-SST.pdf');

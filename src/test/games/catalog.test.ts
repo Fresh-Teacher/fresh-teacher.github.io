@@ -112,11 +112,23 @@ describe("sharded player catalog", () => {
     expect(Math.max(...files.map((file) => statSync(`public/fresh-games/data/games/${file}`).size))).toBeLessThan(60_000);
   });
 
-  it("serves no full-size provider cover anywhere in the catalog", () => {
+  it("uses official HTTPS covers for all 450 MacVG games without private asset pointers", () => {
     const search = readFileSync("public/fresh-games/data/catalog/search.json", "utf8");
     const firstPage = readFileSync("public/fresh-games/data/catalog/browse/all/1.json", "utf8");
-    expect(search).not.toContain("macvg-games.github.io");
-    expect(firstPage).not.toContain("macvg-games.github.io");
+    const index = JSON.parse(search) as SearchIndex;
+    const covers = index.games.map(entry => decodeSearchEntry(entry, index.categories).thumbnail)
+      .filter(url => url?.startsWith("https://macvg-games.github.io/"));
+    expect(covers).toHaveLength(450);
+    expect(search).not.toContain("/__l5e/assets-v1/");
+    expect(firstPage).not.toContain("/__l5e/assets-v1/");
+    const featured = readFileSync("src/components/games/game-portal.tsx", "utf8");
+    expect(featured).toContain("https://macvg-games.github.io/action-games/temple-run-2/img/og-icon.png");
+    expect(featured).not.toContain("/__l5e/assets-v1/");
+    const details = readdirSync("public/fresh-games/data/games").flatMap(file =>
+      Object.values(JSON.parse(readFileSync(`public/fresh-games/data/games/${file}`, "utf8"))) as Array<{ provider: string; thumbnail: string }>,
+    ).filter(game => game.provider === "MacVG");
+    expect(details).toHaveLength(450);
+    expect(details.every(game => game.thumbnail.startsWith("https://macvg-games.github.io/"))).toBe(true);
   });
 
   it("expands compact search rows into the same cards the lists show", () => {
@@ -130,7 +142,7 @@ describe("sharded player catalog", () => {
       thumbnail: "https://img.gamemonetize.com/g8zgstvqwtavxjr39z275w6vbevvpwv6/512x384.jpg",
     });
     const local = games.find((entry) => entry[0] === "Subway Surfers");
-    expect(local && decodeSearchEntry(local, categories).thumbnail).toMatch(/^\/__l5e\/assets-v1\/.+\.webp$/);
+    expect(local && decodeSearchEntry(local, categories).thumbnail).toMatch(/^https:\/\/macvg-games\.github\.io\//);
     const page = JSON.parse(readFileSync("public/fresh-games/data/catalog/browse/all/1.json", "utf8")) as { items: Array<{ slug: string }> };
     const slugs = new Set(games.map((entry) => decodeSearchEntry(entry, categories).slug));
     expect(page.items.every((item) => slugs.has(item.slug))).toBe(true);

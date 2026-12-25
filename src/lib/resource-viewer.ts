@@ -5,7 +5,7 @@ import { convertedPdfUrl } from './converted-documents';
 import { testDocumentDownloadUrl, testDocumentPreviewUrl } from './test-document-proxy';
 import media from '@/data/resource-media.json';
 import { downloadLink } from './download-file';
-import { hideViewerLoading, hideViewerLoadingWhenReady } from './viewer-loading';
+import { cancelViewerLoading, configureViewerLoading, failViewerLoading, hideViewerLoadingWhenReady, setViewerCancellation, viewerWasCancelled } from './viewer-loading';
 import { resolveDocumentUrl } from './cloudflare-documents';
 
 let currentDownload: { url: string; name: string } | undefined;
@@ -51,8 +51,9 @@ function loadScript(src: string) {
 }
 
 export async function openResourceViewer(element: HTMLElement, item: ResourceRecord, allowPageExport = false) {
+  configureViewerLoading(item.pdfUrl);
   try { await openViewer(element, item, allowPageExport); hideViewerLoadingWhenReady(); }
-  catch (error) { hideViewerLoading(); throw error; }
+  catch { if (!viewerWasCancelled()) failViewerLoading(); }
 }
 
 // Warm the viewer engine ahead of a tap so View opens without waiting on script downloads.
@@ -60,6 +61,7 @@ export function preloadResourceViewer() {
   if (!loading) {
     loading = loadScript('/resource-source/js/jquery.js')
       .then(() => loadScript('/resource-source/js/flipbook.min.js'))
+      .then(() => loadScript('/reader-lifecycle.js'))
       .catch(error => { loading = undefined; throw error; });
   }
   return loading;
@@ -67,14 +69,16 @@ export function preloadResourceViewer() {
 
 async function openViewer(element: HTMLElement, item: ResourceRecord, _allowPageExport: boolean) {
   await preloadResourceViewer();
-  const jquery = (window as unknown as { jQuery?: (node: HTMLElement) => { flipBook: (options: Record<string, unknown>) => unknown; trigger: (event: string) => void } }).jQuery;
+  if (viewerWasCancelled() || !element.isConnected) return;
+  const jquery = (window as unknown as { jQuery?: (node: HTMLElement) => { flipBook: (options: Record<string, unknown>) => unknown; trigger: (event: string) => void; off?: (events: string) => void } }).jQuery;
   if (!jquery) throw new Error('The file viewer is unavailable.');
   const button = jquery(element);
   const pdfUrl = convertedPdfUrl(item.pdfUrl) ?? await resolveDocumentUrl(item.pdfUrl);
+  if (viewerWasCancelled() || !element.isConnected) return;
   currentDownload = { url: pdfUrl, name: pdfFileName(item, pdfUrl) };
   installDownloadHandler();
   if (!element.dataset['viewerReady']) {
-    button.flipBook({
+    const engine = button.flipBook({
       pdfUrl: testDocumentPreviewUrl(pdfUrl), lightBox: true, layout: 3, lightboxBackground: getComputedStyle(document.documentElement).getPropertyValue('--muted').trim(),
       currentPage: { vAlign: 'bottom', hAlign: 'left', title: 'Go to page' },
       btnFirst: { enabled: true, title: 'First page', hideOnMobile: true }, btnLast: { enabled: true, title: 'Last page', hideOnMobile: true },
@@ -90,6 +94,19 @@ async function openViewer(element: HTMLElement, item: ResourceRecord, _allowPage
         preloader: media['images/preloader.jpg'], overlay: media['images/overlay.png'],
         flipMp3: media['mp3/turnPage.mp3'], spinner: media['images/spinner.gif'],
       },
+    }) as { cancelDocument?: () => void; dispose?: () => void; lightboxEnd?: () => void; disposed?: boolean; lightbox?: { overlay?: { remove: () => void } }; wrapper?: { remove: () => void } } | undefined;
+    if (engine?.lightboxEnd) {
+      const end = engine.lightboxEnd.bind(engine);
+      engine.lightboxEnd = () => { if (engine.disposed) return; end(); cancelViewerLoading(); };
+    }
+    const failure = (event: Event) => { if ((event as CustomEvent).detail === engine) failViewerLoading(); };
+    window.addEventListener('reader:error', failure);
+    setViewerCancellation(() => {
+      window.removeEventListener('reader:error', failure);
+      button.off?.('tap click');
+      if (engine) { engine.disposed = true; engine.cancelDocument?.(); engine.dispose?.(); engine.lightbox?.overlay?.remove(); engine.wrapper?.remove(); }
+      document.body.classList.remove('flipbook-overflow-hidden'); document.documentElement.classList.remove('flipbook-overflow-hidden');
+      delete element.dataset['viewerReady'];
     });
     element.dataset['viewerReady'] = 'true';
     button.trigger('click');

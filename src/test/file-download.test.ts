@@ -86,7 +86,7 @@ describe('Full-file direct download', () => {
     expect(address.pathname).toBe('/api/public/test-document/Original.docx');
     expect(address.searchParams.get('url')).toBe(source);
     expect(clicked[0]?.download).toBe('Original.docx');
-    expect(fetch).toHaveBeenCalledWith(`/api/public/test-document?url=${encodeURIComponent(source)}`, { method: 'HEAD' });
+    expect(fetch).toHaveBeenCalledWith(`/api/public/test-document?url=${encodeURIComponent(source)}`, expect.objectContaining({ method: 'HEAD' }));
   });
 
   it('still hands over a direct link when filename metadata is unavailable', async () => {

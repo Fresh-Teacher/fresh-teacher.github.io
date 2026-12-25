@@ -1,7 +1,8 @@
 // Shared by the iframe and parent; standalone so it can also be embedded in srcDoc.
 export function readerIsReady(doc: Document) {
   const status = doc.getElementById('reader-status');
-  if (status && !status.hidden && /unavailable/i.test(status.textContent ?? '')) return true;
+  if (status && !status.hidden && /unavailable/i.test(status.textContent ?? '')) return false;
+  if (doc.querySelector('[data-reader-error]')) return false;
   if (doc.querySelector('[data-rendered="true"]')) return true;
   const preloaders = Array.from(doc.querySelectorAll<HTMLElement>('.flipbook-preloader'));
   // The plugin hides its preloader after the initial page textures have loaded.

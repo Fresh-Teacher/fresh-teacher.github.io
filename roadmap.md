@@ -1,5 +1,17 @@
 # Repository import (Fresh-Teacher/fresh-teacher.github.io)
 
+# Document viewer loading
+
+- [ ] Keep one loading indicator and cancel pending pop-up startup on Back or Close.
+- [ ] Show slow-file options after 20 seconds without declaring a large PDF missing; handle actual errors.
+- [ ] Verify pop-up and embedded reader loading, cancellation, and failure tests and browser checks.
+
+# Official MacVG game covers
+
+- [x] Verify all 450 official cover URLs return real images.
+- [x] Replace catalog, search, game details and featured shelf cover URLs; archive foreign pointers outside publishing.
+- [x] All 40 game/media tests and 11 Pages checks pass; desktop/phone covers load and the isolated media export completes.
+
 # Search shortcut consistency
 
 - [ ] Make the keyboard hint readable in both themes across all four wooden top bars.
@@ -20,7 +32,7 @@
 
 # Fresh Games speed-up (low-data visitors)
 
-- [x] Small copies of the 450 oversized covers, used everywhere in the catalog (4.9 MB combined).
+- [x] All 450 MacVG covers use verified official public originals; inaccessible compressed copies were removed from publishing.
 - [x] Cards: no blurred second picture when the cover already fills the card; later pictures load only near the screen.
 - [x] Smaller search list (about 1.35 MB compressed, only on search) and game detail files under 39 KB; browser lists read as static files. Persistent cache reuse depends on hosting headers and is not guaranteed.
 - [x] Game page shows the cover with a Play button; no provider request or iframe before the tap. Verified on desktop and phone, including throttled phone search.

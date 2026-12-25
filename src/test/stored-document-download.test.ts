@@ -34,3 +34,14 @@ it('gives an Android wrapper a named stored-file address without any Google or b
   expect((clicked as HTMLAnchorElement | null)?.getAttribute('href')).toContain('/api/public/test-document/Handwriting.pdf?url=');
   expect((clicked as HTMLAnchorElement | null)?.getAttribute('href')).toContain(encodeURIComponent(stored));
 });
+it('downloads from the stored copy itself on the static site, which has no document endpoint', async () => {
+  vi.stubEnv('VITE_PUBLIC_SITE_URL', 'https://fresh-teacher.github.io');
+  try {
+    vi.stubGlobal('fetch', vi.fn().mockImplementation(async () => new Response(null, { headers: { 'content-type': 'application/pdf' } })));
+    let clicked: HTMLAnchorElement | null = null;
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) { clicked = this; });
+    const source = 'https://www.asbatdigitallibrary.org/api/cloudflare/view?key=d645e773-8d15-4791-a922-b5bcbdc449de-P.7-SST-PRE-PLE-SET-3.pdf';
+    expect(await downloadFile(source, true, 'P.7 SST Pre PLE Set 3')).toBe(true);
+    expect((clicked as HTMLAnchorElement | null)?.getAttribute('href')).toBe('https://pub-4ab2914c29a241a28534647438d7d180.r2.dev/docs/f48b79b35e9f922632ca.pdf');
+  } finally { vi.unstubAllEnvs(); }
+});

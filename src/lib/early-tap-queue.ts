@@ -111,6 +111,7 @@ export function installEarlyTapQueue() {
     if (!origin || !origin.closest) return;
     if (/\/freshflix(?:\/|$)/.test(window.location.pathname) || document.documentElement.getAttribute('data-app') === 'freshflix') return;
     if (origin.closest('[data-native-dropdown]')) return;
+    if (origin.closest('.viewer-loading-overlay,.flipbook-overlay')) return;
     if (earlyControl && !earlyControl.parentElement?.contains(origin)) { pending = null; clearEarly(); }
     var control = origin.closest(SELECTOR);
     if (!control || ready(control)) return;

@@ -1,8 +1,8 @@
 import { convertedPdfUrl } from '@/lib/converted-documents';
 import { downloadFile } from '@/lib/file-download';
 import { youtubeLesson } from '@/lib/youtube-links';
-import { useRef, useState } from 'react';
-import { Download, LoaderCircle, Check, Link2, Printer, Share2, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Download, LoaderCircle, Check, TriangleAlert, Link2, Printer, Share2, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
@@ -132,11 +132,21 @@ export function DocumentPrint({ item }: { item: ResourceRecord }) {
 
 function FileDownload({ item, url: fileUrl, label }: { item: ResourceRecord; url: string; label?: string }) {
   const [state, setState] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
+  const busy = useRef(false);
+  useEffect(() => {
+    if (state !== 'done') return;
+    const timer = window.setTimeout(() => setState('idle'), 4000);
+    return () => window.clearTimeout(timer);
+  }, [state]);
   const download = async () => {
+    if (busy.current) return;
+    busy.current = true;
     setState('loading');
-    setState(await downloadFile(fileUrl, true, resourceTitle(item)) ? 'done' : 'error');
+    try { setState(await downloadFile(fileUrl, true, resourceTitle(item), true) ? 'done' : 'error'); }
+    catch { setState('error'); }
+    finally { busy.current = false; }
   };
-  return <><Button variant="source" size="source" className="dg-action dg-download" disabled={state === 'loading'} onClick={() => void download()} aria-label={`Download ${resourceTitle(item)}${label ? ` as ${label}` : ''}`}>
-    {state === 'loading' ? <LoaderCircle className="dg-spin" size={16} /> : state === 'done' ? <Check size={16} /> : <Download size={16} />}{state === 'loading' ? 'Downloading…' : state === 'done' ? 'Downloaded' : label ? `Download ${label}` : 'Download'}
+  return <><Button variant="source" size="source" className="dg-action dg-download" data-download-state={state} disabled={state === 'loading'} aria-busy={state === 'loading'} onClick={() => void download()} aria-label={`Download ${resourceTitle(item)}${label ? ` as ${label}` : ''}`}>
+    {state === 'loading' ? <LoaderCircle className="dg-spin" size={16} aria-hidden="true" /> : state === 'done' ? <Check size={16} aria-hidden="true" /> : state === 'error' ? <TriangleAlert size={16} aria-hidden="true" /> : <Download size={16} aria-hidden="true" />}<span aria-live="polite">{state === 'loading' ? 'Processing…' : state === 'done' ? 'Download started' : state === 'error' ? 'Download failed' : label ? `Download ${label}` : 'Download'}</span>
   </Button>{state === 'error' && <span role="alert" className="dg-download-error">Download unavailable. <a href={fileUrl} target="_blank" rel="noopener noreferrer">Open original file</a></span>}</>;
 }
