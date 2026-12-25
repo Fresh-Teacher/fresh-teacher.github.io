@@ -2,13 +2,14 @@ import { createFileRoute, Link, notFound, useRouter, type ErrorComponentProps } 
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { z } from "zod";
 
+import { gamesCollectionHead } from "@/lib/games/seo";
 import { GamePortal } from "@/components/games/game-portal";
 import { catalogManifestQueryOptions, catalogPageQueryOptions } from "@/lib/games/catalog";
 
 const categorySearchSchema = z.object({ q: z.string().default("").catch("") });
 
 export const Route = createFileRoute("/games/category/$slug")({
-  staticData: { sitemap: false },
+  staticData: { sitemap: true },
   validateSearch: categorySearchSchema,
   loader: async ({ context, params }) => {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(params.slug)) throw notFound();
@@ -17,22 +18,13 @@ export const Route = createFileRoute("/games/category/$slug")({
     if (!category) throw notFound();
     const page = await context.queryClient.ensureQueryData(catalogPageQueryOptions(category.collection, 1));
     if (!page) throw notFound();
-    return { categoryName: category.name, total: page.total };
+    return { categoryName: category.name, slug: category.slug, total: page.total };
   },
   head: ({ loaderData }) => {
     const name = loaderData?.categoryName ?? "Category";
     const title = `${name} Games — Play Free Online | Fresh Games`;
     const description = `Play ${loaderData?.total.toLocaleString() ?? "free"} ${name.toLowerCase()} games in your browser, with no downloads or sign-up.`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "website" },
-        { name: "twitter:card", content: "summary_large_image" },
-      ],
-    };
+    return gamesCollectionHead(`/games/category/${loaderData?.slug ?? ""}`, title, description, Boolean(loaderData));
   },
   component: CategoryPage,
   errorComponent: CategoryError,

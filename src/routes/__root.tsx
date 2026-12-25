@@ -23,7 +23,7 @@ import { VisitorNotices } from '@/components/visitor-notices';
 import { earlyTapQueueScript } from '@/lib/early-tap-queue';
 import appIcon from '@/assets/icon-192.png.asset.json';
 import appleIcon from '@/assets/apple-touch-icon.png.asset.json';
-import { adsenseBootstrap } from '@/lib/adsense';
+import { AdSenseHead } from '@/components/adsense-head';
 import { themeBootstrap, syncSectionTheme } from '@/lib/theme';
 import { RouteProgressBar } from '@/components/route-progress-bar';
 import { AppBottomNav, appSection } from '@/components/app-bottom-nav';
@@ -124,6 +124,7 @@ const staleChunkReloadScript = `(function(){var K='ft-chunk-reload';function r()
 
 function RootShell({ children }: { children: ReactNode }) {
   const importedDocument = useImportedMatches({ select: matches => matches.at(-1)?.staticData.importedDocument });
+  const pathname = useLocation({ select: location => location.pathname });
   const section = useLocation({ select: location => appSection(location.pathname) });
   const entertainment = section === 'television';
   useLayoutEffect(() => { syncSectionTheme(section); }, [section]);
@@ -134,7 +135,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
         <script dangerouslySetInnerHTML={{ __html: earlyTapQueueScript }} />
         <script dangerouslySetInnerHTML={{ __html: staleChunkReloadScript }} />
-        <script dangerouslySetInnerHTML={{ __html: adsenseBootstrap }} />
+        <AdSenseHead pathname={pathname} />
         <HeadContent />
         {/* One app for the whole site: same manifest and laptop icon in every section. */}
         <link rel="manifest" href={appIdentity.manifest} />

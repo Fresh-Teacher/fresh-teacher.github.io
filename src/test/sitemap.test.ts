@@ -2,6 +2,7 @@ import { createRootRoute, createRoute, createRouter } from '@tanstack/react-rout
 import { describe, expect, it } from 'vitest';
 import categorySlugs from '../data/freshflix/category-slugs.json';
 import { freshflixCategoryPaths } from '../lib/freshflix/categories';
+import { gamesCategoryPaths, gamesLandingPaths } from '../lib/games/seo-paths';
 import { githubPagesPaths } from '../../scripts/github-pages-config';
 import { publicCatalogPaths, sitemapStaticPaths, sitemapPathForLocation, sitemapXML } from '../lib/sitemap';
 
@@ -59,5 +60,21 @@ describe('public library sitemap', () => {
   it('rejects unsafe paths and repository subpath origins', () => {
     expect(() => sitemapXML('https://fresh-teacher.github.io/repo', [{ path: '/' }])).toThrow();
     expect(() => sitemapXML('https://fresh-teacher.github.io', [{ path: '//example.com' }])).toThrow();
+  });
+  it('includes games landing pages but never personal history or unexported titles', () => {
+    const root = createRootRoute({ staticData: { sitemap: false } });
+    const games = createRoute({ getParentRoute: () => root, path: 'games', staticData: { sitemap: false } });
+    const index = createRoute({ getParentRoute: () => games, path: '/', staticData: { sitemap: true } });
+    const category = createRoute({ getParentRoute: () => games, path: 'category/$slug', staticData: { sitemap: true } });
+    const christmas = createRoute({ getParentRoute: () => games, path: 'tags/christmas', staticData: { sitemap: true } });
+    const winter = createRoute({ getParentRoute: () => games, path: 'tags/winter', staticData: { sitemap: true } });
+    const history = createRoute({ getParentRoute: () => games, path: 'history', staticData: { sitemap: false } });
+    const router = createRouter({ routeTree: root.addChildren([games.addChildren([index, category, christmas, winter, history])]) });
+    expect(sitemapStaticPaths(router)).toEqual(['/games', '/games/tags/christmas', '/games/tags/winter']);
+    for (const path of gamesCategoryPaths()) {
+      const location = router.buildLocation({ to: '/games/category/$slug', params: { slug: path.split('/').pop() ?? '' }, search: () => ({}), hash: '' });
+      expect(sitemapPathForLocation(router, location, '/games/category/$slug')).toBe(path);
+    }
+    expect(githubPagesPaths()).toEqual(expect.arrayContaining(gamesLandingPaths()));
   });
 });

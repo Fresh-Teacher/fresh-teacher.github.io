@@ -54,6 +54,7 @@ use the editor.
 - Keep Radio entry pages and stats destinations in githubPagesPaths, including the sitemap-listed live directory; Pages has no SSR fallback for missing exported pages.
 
 ## Updated library merge
+- Class card totals use the compact `src/data/class-resource-counts.json` index, regenerated with `bun scripts/build-class-resource-counts.ts` when the pinned catalog or integrated additions change; count filtered originals plus unique additions to match document pages without loading every catalog while browsing classes.
 - Keep homepage collection covers in the shared shelf data and renderer, linking tertiary to its existing collection; this preserves identical shelf interactions without duplicating catalogs.
 - Render the phone bookcase from the grouped shelf rows in src/data/homepage-shelves.ts, centred, and balanced wide shelves of up to six books from the same ordered catalog, switching with CSS at 600px; one catalog keeps class order identical in both.
 - Keep document recency in the shared document-order helper and tag newly merged catalog additions with a relative library batch; older catalogs lack upload dates, so never infer dates from titles or provider URLs.
@@ -79,8 +80,12 @@ use the editor.
 - Keep migration tooling isolated in scripts/r2-migration and manually dispatched GitHub workflows; credentials belong only in Actions secrets, and upload/thumbnail object keys must match the app resolvers.
 
 ## Fresh Games
+
+- GitHub Pages exports enable VITE_ADSENSE_STATIC_HEAD to emit the shared publisher tag directly in the root head; other builds retain hostname-guarded loading, and legal-page exclusions remain intact, so crawlers see the code without editor impressions.
 - Fresh Games is the fourth app section, mounted under /games (src/routes/games*.tsx, src/components/games, src/lib/games, src/styles/games) with its public files under public/fresh-games; namespacing keeps its routes, catalog data and fonts from colliding with the Library's.
 - Game catalog reads go through createCatalogReader (src/lib/games/catalog-reader.ts): server functions read the files through the asset binding, and github.io builds read the same files from the browser, since Pages has no server.
 - Section stylesheets load from src/styles.css, and Fresh Games' design tokens are scoped to html[data-app="games"]; section layouts switch off every other local stylesheet, so a stylesheet imported from a component would be muted.
 - Fresh Games keeps its own data-theme switch and never takes the shared dark class (src/lib/theme.ts), so its imported look does not depend on another section's theme choice.
 
+
+- Fresh Games shares the compact category path list between sitemap and bounded Pages exports; only exported landing pages enter that sitemap, because GitHub Pages returns 404 for unexported game URLs.

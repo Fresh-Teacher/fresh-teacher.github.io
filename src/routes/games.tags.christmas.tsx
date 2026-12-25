@@ -1,25 +1,20 @@
 import { createFileRoute, Link, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { z } from "zod";
+import { gamesCollectionHead } from "@/lib/games/seo";
 import { GamePortal } from "@/components/games/game-portal";
 import { catalogManifestQueryOptions, catalogPageQueryOptions } from "@/lib/games/catalog";
 
 export const Route = createFileRoute("/games/tags/christmas")({
-  staticData: { sitemap: false },
+  staticData: { sitemap: true },
   validateSearch: z.object({ q: z.string().optional() }),
   loader: async ({ context }) => {
-    await Promise.all([
+    const [, page] = await Promise.all([
       context.queryClient.ensureQueryData(catalogManifestQueryOptions()),
       context.queryClient.ensureQueryData(catalogPageQueryOptions("christmas", 1)),
     ]);
+    return page;
   },
-  head: () => ({ meta: [
-    { title: "Christmas games | Fresh Games" },
-    { name: "description", content: "Explore festive puzzles, holiday adventures, and Christmas games from the catalog." },
-    { property: "og:title", content: "Christmas games | Fresh Games" },
-    { property: "og:description", content: "Explore festive puzzles, holiday adventures, and Christmas games from the catalog." },
-    { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary" },
-  ] }),
+  head: ({ loaderData }) => gamesCollectionHead("/games/tags/christmas", "Christmas games | Fresh Games", "Explore festive puzzles, holiday adventures, and Christmas games from the catalog.", Boolean(loaderData)),
   component: CatalogPage,
   errorComponent: CatalogError,
   notFoundComponent: () => <main className="game-player-missing"><h1>Collection not found</h1><Link to="/games">Browse all games</Link></main>,

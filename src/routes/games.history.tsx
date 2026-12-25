@@ -12,6 +12,7 @@ export const Route = createFileRoute("/games/history")({
     { property: "og:description", content: "Return to your recently played games on Fresh Games. Browse and manage your game history." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex, follow" },
   ] }),
   component: HistoryPage,
 });
