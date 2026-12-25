@@ -1,5 +1,5 @@
 import { responseDocumentExtension, storedDocumentExtension } from './document-delivery-format';
-import { dispositionFilename, isPreviewProxyTarget, testDocumentDownloadUrl, testDocumentPreviewUrl } from './test-document-proxy';
+import { dispositionFilename, isPreviewProxyTarget, isStaticSite, testDocumentDownloadUrl, testDocumentPreviewUrl } from './test-document-proxy';
 import { googleDocument } from './google-documents';
 import { documentExtension } from './document-formats';
 import { downloadLink } from './download-file';
@@ -20,8 +20,8 @@ export function downloadFileName(fileUrl: string) {
 }
 
 // Saves the whole file through its web address. Google handles its own download/permission prompts.
-export async function downloadFile(fileUrl: string, preferCloudflare = true, title?: string) {
-  const deliveryUrl = preferCloudflare ? await resolveDocumentUrl(fileUrl) : fileUrl;
+export async function downloadFile(fileUrl: string, preferCloudflare = true, title?: string, checkAvailability = false) {
+  const deliveryUrl = preferCloudflare ? await resolveDocumentUrl(fileUrl, undefined, checkAvailability ? 2000 : 8000) : fileUrl;
   const google = googleDocument(deliveryUrl);
   if (google) {
     const anchor = document.createElement('a');
@@ -43,9 +43,9 @@ export async function downloadFile(fileUrl: string, preferCloudflare = true, tit
 
   // Extensionless library addresses can reveal their real filename through a cheap header request.
   // The file itself is never buffered; a failed metadata request still leaves a direct download link.
-  if (!/\.[a-z0-9]{1,5}$/i.test(filename) && isPreviewProxyTarget(deliveryUrl)) {
+  if (!isStaticSite() && !/\.[a-z0-9]{1,5}$/i.test(filename) && isPreviewProxyTarget(deliveryUrl)) {
     try {
-      const response = await fetch(testDocumentPreviewUrl(deliveryUrl), { method: 'HEAD' });
+      const response = await fetch(testDocumentPreviewUrl(deliveryUrl), { method: 'HEAD', signal: AbortSignal.timeout(2000) });
       if (response.ok && !/text\/html|application\/json/i.test(response.headers.get('content-type') ?? '')) {
         const format = responseDocumentExtension(response.headers) || documentExtension(fileUrl);
         filename = dispositionFilename(response.headers.get('content-disposition'))
@@ -55,6 +55,17 @@ export async function downloadFile(fileUrl: string, preferCloudflare = true, tit
   }
 
   const address = testDocumentDownloadUrl(deliveryUrl, filename);
+  if (checkAvailability && !await downloadAvailable(address)) return false;
   downloadLink(address, filename);
   return true;
+}
+
+/** Only explicit missing/server-error responses reject a handoff. CORS, permissions,
+ * unsupported HEAD requests and slow hosts leave the browser in charge. No file body is fetched. */
+export async function downloadAvailable(address: string) {
+  try {
+    const response = await fetch(address, { method: 'HEAD', signal: AbortSignal.timeout(2000) });
+    if (response.status === 404 || response.status === 410 || response.status >= 500) return false;
+    return !(response.ok && /text\/html|application\/json/i.test(response.headers.get('content-type') ?? ''));
+  } catch { return true; }
 }

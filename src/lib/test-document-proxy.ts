@@ -28,9 +28,15 @@ export function isPreviewProxyTarget(url: string) {
   } catch { return false; }
 }
 
+/** GitHub Pages builds are plain files: the document endpoint does not exist there. */
+export function isStaticSite() {
+  return String(import.meta.env['VITE_PUBLIC_SITE_URL'] ?? '').includes('github.io')
+    || (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io'));
+}
+
 /** Same-origin file access; original-file links and shares keep the source address. */
 export function testDocumentPreviewUrl(url: string) {
-  return isPreviewProxyTarget(url) ? `${PREVIEW_PROXY_PATH}?url=${encodeURIComponent(url)}` : url;
+  return !isStaticSite() && isPreviewProxyTarget(url) ? `${PREVIEW_PROXY_PATH}?url=${encodeURIComponent(url)}` : url;
 }
 
 /**
@@ -38,7 +44,8 @@ export function testDocumentPreviewUrl(url: string) {
  * App wrappers name the saved file from the path, so a name hidden in the query is saved as ".bin".
  */
 export function testDocumentDownloadUrl(url: string, filename: string) {
-  if (!isPreviewProxyTarget(url) && !isStoredDocumentUrl(url)) return url;
+  // Without a server the endpoint answers with a 404 page, so the file's own address is the download.
+  if (isStaticSite() || (!isPreviewProxyTarget(url) && !isStoredDocumentUrl(url))) return url;
   let name = filename.replace(/[\\/?#%\x00-\x1f]+/g, '-').replace(/^[.\s-]+/, '').trim();
   const extension = documentExtension(url);
   if (extension && !/\.[a-z0-9]{1,5}$/i.test(name)) name = `${name || 'document'}.${extension}`;

@@ -122,6 +122,8 @@ function installEarlyTapQueue() {
       return;
     if (origin.closest('[data-native-dropdown]'))
       return;
+    if (origin.closest('.viewer-loading-overlay,.flipbook-overlay'))
+      return;
     if (earlyControl && !earlyControl.parentElement?.contains(origin)) {
       pending = null;
       clearEarly();

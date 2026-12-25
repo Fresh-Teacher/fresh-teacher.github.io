@@ -48,6 +48,9 @@ export function DocumentViewer({ item }: { item: ResourceRecord }) {
   const [mode, setMode] = useState<ReadingMode>('book');
   const [revision, setRevision] = useState(0);
   const [expanded, setExpanded] = useState(false);
+  const [closed, setClosed] = useState(false);
+  const [slow, setSlow] = useState(false);
+  const [failures, setFailures] = useState<Partial<Record<ReadingMode, boolean>>>({});
   // Lazy dual caching: a mode's viewer mounts on first use, then stays alive (hidden) so switching is instant.
   const [mounted, setMounted] = useState<ReadingMode[]>(['book']);
   const [ready, setReady] = useState<Partial<Record<ReadingMode, boolean>>>({});
@@ -55,17 +58,17 @@ export function DocumentViewer({ item }: { item: ResourceRecord }) {
   const frames = useRef<Partial<Record<ReadingMode, HTMLIFrameElement | null>>>({});
   const ownsSource = (source: MessageEventSource | null) => Object.values(frames.current).some(f => f && f.contentWindow === source);
   const selectMode = (next: ReadingMode) => { setMode(next); setMounted(list => list.includes(next) ? list : [...list, next]); };
-  useEffect(() => { setMounted([mode]); setReady({}); }, [revision, item.pdfUrl]); // eslint-disable-line react-hooks/exhaustive-deps
-  const frameLoading = useLoadingIndicator(!ready[mode]);
-  // Safety net: never leave the spinner up forever if a reader hangs.
+  useEffect(() => { setMounted([mode]); setReady({}); setFailures({}); setClosed(false); }, [revision, item.pdfUrl]); // eslint-disable-line react-hooks/exhaustive-deps
+  const frameLoading = useLoadingIndicator(!ready[mode] && !failures[mode] && !closed);
+  // A slow or large PDF is not an error and must never be marked ready by a timer.
   useEffect(() => {
-    if (ready[mode]) return;
-    const current = mode;
-    const timer = window.setTimeout(() => setReady(value => ({ ...value, [current]: true })), 15000);
+    setSlow(false);
+    if (ready[mode] || failures[mode] || closed) return;
+    const timer = window.setTimeout(() => setSlow(true), 20000);
     return () => window.clearTimeout(timer);
-  }, [mode, ready, revision]);
+  }, [mode, ready, failures, closed, revision]);
   useEffect(() => {
-    if (ready[mode]) return;
+    if (ready[mode] || failures[mode] || closed) return;
     const current = mode;
     let interval = 0;
     const done = () => { setReady(value => ({ ...value, [current]: true })); window.clearInterval(interval); };
@@ -74,16 +77,24 @@ export function DocumentViewer({ item }: { item: ResourceRecord }) {
         const f = frames.current[current];
         const doc = f?.contentDocument;
         const win = f?.contentWindow as (Window & { __readerReady?: boolean }) | null;
+        if (doc?.querySelector('[data-reader-error]') || /unavailable/i.test(doc?.getElementById('reader-status')?.textContent ?? '')) {
+          setFailures(value => ({ ...value, [current]: true })); return;
+        }
         if (win?.__readerReady || (doc && readerIsReady(doc))) done();
       } catch { /* Third-party Office previews are signalled by iframe onLoad. */ }
     };
-    const onReady = (event: MessageEvent) => { if (event.source === frames.current[current]?.contentWindow && (event.data as { type?: unknown })?.type === 'sharebility:ready') done(); };
+    const onReady = (event: MessageEvent) => {
+      if (event.source !== frames.current[current]?.contentWindow) return;
+      const type = (event.data as { type?: unknown })?.type;
+      if (type === 'sharebility:error') setFailures(value => ({ ...value, [current]: true }));
+      else if (type === 'sharebility:ready') done();
+    };
     window.addEventListener('message', onReady);
     check();
     // Ready message is the primary signal; a slow, self-cancelling poll is only a fallback.
     interval = window.setInterval(check, 250);
     return () => { window.removeEventListener('message', onReady); window.clearInterval(interval); };
-  }, [mode, revision, item.pdfUrl, ready]);
+  }, [mode, revision, item.pdfUrl, ready, failures, closed]);
   const downloadSource = viewer.kind === 'pdf' ? viewer.src : '';
   useEffect(() => {
     const change = () => setExpanded(document.fullscreenElement === reader.current);
@@ -125,11 +136,12 @@ export function DocumentViewer({ item }: { item: ResourceRecord }) {
   if (viewer.kind === 'library') return <p role="status">Checking the library file… <a href={item.pdfUrl} target="_blank" rel="noopener noreferrer">Open original file</a></p>;
   if (viewer.kind === 'video') return <section aria-label="Video lesson"><iframe className="document-viewer" title={title} src={viewer.src} loading="lazy" style={{ width: '100%', aspectRatio: '16 / 9', height: 'auto' }} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen /><p>If playback is unavailable here, <a href={viewer.watchUrl} target="_blank" rel="noopener noreferrer">watch on YouTube</a>.</p></section>;
   if (viewer.kind === 'pdf' || viewer.kind === 'office' || viewer.kind === 'google') {
+    if (closed) return <section aria-label="Document preview closed"><p>Document preview closed.</p><Button variant="source" size="source" onClick={() => setRevision(value => value + 1)}>Reopen preview</Button><a href={item.pdfUrl} target="_blank" rel="noopener noreferrer">Open original</a></section>;
     const pdfSrc = viewer.kind === 'pdf' ? viewer.src : item.pdfUrl;
     const options = JSON.stringify({ ...flipbookOptions(pdfSrc), assets: { preloader: media['images/preloader.jpg'], overlay: media['images/overlay.png'], flipMp3: media['mp3/turnPage.mp3'], spinner: media['images/spinner.gif'] } }).replace(/</g, '\\u003c');
     const escapedUrl = pdfSrc.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const verticalHtml = `<!doctype html><html class="vertical-reader"><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/viewer-frame.css"></head><body data-pdf-url="${escapedUrl}"><div id="reader-status" role="status">Loading document…</div><main id="reader" aria-label="Document pages"></main><script>document.body.dataset.pdfUrl=new URL(document.body.dataset.pdfUrl,parent.location.href).href;</script><script src="/resource-source/js/pdf.min.js"></script><script src="/reader-vertical.js"></script>${readerReadyScript}</body></html>`;
-    const html = `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/resource-source/css/flipbook.style.css"><link rel="stylesheet" href="/resource-source/css/font-awesome.css"><link rel="stylesheet" href="/viewer-frame.css"></head><body><div id="reader"></div><script src="/resource-source/js/jquery.js"></script><script src="/resource-source/js/flipbook.min.js"></script><script>var downloadUrl=${JSON.stringify(pdfSrc).replace(/</g, '\\u003c')};var readerOptions=${options};readerOptions.pdfUrl=new URL(readerOptions.pdfUrl,parent.location.href).href;jQuery('#reader').flipBook(readerOptions); function labelControls(){document.querySelectorAll('.flipbook-right-arrow,.flipbook-left-arrow').forEach(function(el){el.title=el.classList.contains('flipbook-right-arrow')?'Next page':'Previous page'});var input=document.querySelector('.flipbook-currentPageInput');if(input)input.setAttribute('aria-label','Go to page');document.querySelectorAll('[title]:not([data-accessible])').forEach(function(el){el.dataset.accessible='true';el.setAttribute('aria-label',el.title);if(el.matches('[title]')){el.setAttribute('role','button');el.tabIndex=0;el.addEventListener('keydown',function(event){if(event.key==='Enter'||event.key===' '){event.preventDefault();el.click();}})}})}function bindDownload(){var button=document.querySelector('span[data-name="btnDownloadPdf"]');if(!button||button.dataset.downloadBound)return;button.dataset.downloadBound='true';jQuery(button).off('touchend click').on('touchend click',function(event){event.preventDefault();event.stopPropagation();parent.postMessage({type:'sharebility:download',url:downloadUrl},'*')})}labelControls();bindDownload();new MutationObserver(function(){labelControls();bindDownload()}).observe(document.getElementById('reader'),{childList:true,subtree:true});</script>${readerReadyScript}</body></html>`;
+    const html = `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/resource-source/css/flipbook.style.css"><link rel="stylesheet" href="/resource-source/css/font-awesome.css"><link rel="stylesheet" href="/viewer-frame.css"><style>.flipbook-preloader{visibility:hidden!important}</style></head><body><div id="reader"></div><script src="/resource-source/js/jquery.js"></script><script src="/resource-source/js/flipbook.min.js"></script><script src="/reader-lifecycle.js"></script><script>var downloadUrl=${JSON.stringify(pdfSrc).replace(/</g, '\\u003c')};var readerOptions=${options};readerOptions.pdfUrl=new URL(readerOptions.pdfUrl,parent.location.href).href;var readerEngine=jQuery('#reader').flipBook(readerOptions);window.addEventListener('pagehide',function(){readerEngine.disposed=true;if(readerEngine.cancelDocument)readerEngine.cancelDocument()}); function labelControls(){document.querySelectorAll('.flipbook-right-arrow,.flipbook-left-arrow').forEach(function(el){el.title=el.classList.contains('flipbook-right-arrow')?'Next page':'Previous page'});var input=document.querySelector('.flipbook-currentPageInput');if(input)input.setAttribute('aria-label','Go to page');document.querySelectorAll('[title]:not([data-accessible])').forEach(function(el){el.dataset.accessible='true';el.setAttribute('aria-label',el.title);if(el.matches('[title]')){el.setAttribute('role','button');el.tabIndex=0;el.addEventListener('keydown',function(event){if(event.key==='Enter'||event.key===' '){event.preventDefault();el.click();}})}})}function bindDownload(){var button=document.querySelector('span[data-name="btnDownloadPdf"]');if(!button||button.dataset.downloadBound)return;button.dataset.downloadBound='true';jQuery(button).off('touchend click').on('touchend click',function(event){event.preventDefault();event.stopPropagation();parent.postMessage({type:'sharebility:download',url:downloadUrl},'*')})}labelControls();bindDownload();new MutationObserver(function(){labelControls();bindDownload()}).observe(document.getElementById('reader'),{childList:true,subtree:true});</script>${readerReadyScript}</body></html>`;
     return <div ref={reader} className={`document-reader${expanded ? ' document-reader-expanded' : ''}`}>
       <div className="document-reader-toolbar" role="toolbar" aria-label="Document viewer controls">
         {viewer.kind === 'pdf' && <div className="document-reader-modes" role="group" aria-label="Reading mode">
@@ -146,7 +158,12 @@ export function DocumentViewer({ item }: { item: ResourceRecord }) {
         {viewer.kind !== 'pdf'
           ? <iframe ref={el => { frames.current.book = el; }} key={`office-${revision}`} className="document-viewer" title={title} src={viewer.src} allow="fullscreen" onLoad={() => setReady(value => ({ ...value, book: true }))} />
           : mounted.map(m => <iframe key={`${m}-${revision}`} ref={el => { frames.current[m] = el; }} className="document-viewer" title={title} hidden={m !== mode} aria-hidden={m !== mode} style={m !== mode ? { display: 'none' } : undefined} srcDoc={m === 'vertical' ? verticalHtml : html} allow="fullscreen" />)}
-        {frameLoading && <div className="document-reader-loading"><LogoLoader label="Loading document…" /><p className="pdf-loading-text" aria-hidden="true">{viewer.kind === 'pdf' ? 'PDF Loading' : 'Document Loading'}</p></div>}
+        {(frameLoading || failures[mode]) && <div className="document-reader-loading">
+          {!failures[mode] && <LogoLoader label="Loading document…" />}
+          <p className={slow || failures[mode] ? 'viewer-loading-notice' : 'pdf-loading-text'} role={failures[mode] ? 'alert' : 'status'}>{failures[mode] ? "Couldn't open this document." : slow ? 'Taking longer than usual — this file may be large.' : viewer.kind === 'pdf' ? 'PDF Loading' : 'Document Loading'}</p>
+          {(slow || failures[mode]) && <a href={item.pdfUrl} target="_blank" rel="noopener noreferrer">Open original</a>}
+          <Button variant="source" size="source" onClick={() => setClosed(true)}>Close preview</Button>
+        </div>}
       </div>
       {viewer.kind !== 'pdf' && <p className="document-viewer-note">Preview unavailable? <a href={viewer.src} target="_blank" rel="noopener noreferrer">Open the viewer in a new tab</a> or <a href={item.pdfUrl} target="_blank" rel="noopener noreferrer">open the original file</a>.{viewer.kind === 'google' && ' Google may require sign-in or the owner’s permission; downloads may require confirmation.'}</p>}
     </div>;

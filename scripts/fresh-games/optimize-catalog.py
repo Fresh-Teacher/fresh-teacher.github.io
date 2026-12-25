@@ -2,8 +2,8 @@
 """Keeps the Fresh Games catalog files small for visitors on costly mobile data.
 
 Run from the project root after the catalog changes. It is safe to run again.
-- Uses the project's compressed cover copies (src/assets/games/covers/<slug>.webp.asset.json)
-  in place of the providers' full-size pictures.
+- Keeps existing public MacVG cover URLs when no project-owned compressed copy exists.
+- Uses project-owned compressed copies, when present, instead of provider pictures.
 - Splits game details into 2,048 small files (gameShardKey in src/lib/games/catalog-shared.ts).
 - Writes the compact search list (decodeSearchEntry in the same file).
 """
