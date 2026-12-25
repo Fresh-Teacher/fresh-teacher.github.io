@@ -147,6 +147,6 @@ function FileDownload({ item, url: fileUrl, label }: { item: ResourceRecord; url
     finally { busy.current = false; }
   };
   return <><Button variant="source" size="source" className="dg-action dg-download" data-download-state={state} disabled={state === 'loading'} aria-busy={state === 'loading'} onClick={() => void download()} aria-label={`Download ${resourceTitle(item)}${label ? ` as ${label}` : ''}`}>
-    {state === 'loading' ? <LoaderCircle className="dg-spin" size={16} aria-hidden="true" /> : state === 'done' ? <Check size={16} aria-hidden="true" /> : state === 'error' ? <TriangleAlert size={16} aria-hidden="true" /> : <Download size={16} aria-hidden="true" />}<span aria-live="polite">{state === 'loading' ? 'Processing…' : state === 'done' ? 'Download started' : state === 'error' ? 'Download failed' : label ? `Download ${label}` : 'Download'}</span>
+    {state === 'loading' ? <LoaderCircle className="dg-spin" size={16} aria-hidden="true" /> : state === 'done' ? <Check size={16} aria-hidden="true" /> : state === 'error' ? <TriangleAlert size={16} aria-hidden="true" /> : <Download size={16} aria-hidden="true" />}<span aria-live="polite">{state === 'loading' ? 'Processing…' : state === 'done' ? 'Downloading' : state === 'error' ? 'Failed' : label ? `Download ${label}` : 'Download'}</span>
   </Button>{state === 'error' && <span role="alert" className="dg-download-error">Download unavailable. <a href={fileUrl} target="_blank" rel="noopener noreferrer">Open original file</a></span>}</>;
 }
