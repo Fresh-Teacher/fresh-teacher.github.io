@@ -69,17 +69,18 @@ function SearchPage() {
   useEffect(() => {
     const value = text.trim();
     if (value === q.trim()) return;
-    void navigate({ search: (prev) => ({ ...prev, q: value }), replace: true });
+    const timer = setTimeout(() => { void navigate({ search: (prev) => ({ ...prev, q: value }), replace: true }); }, 300);
+    return () => clearTimeout(timer);
   }, [text, query, q, navigate]);
   useEffect(() => {
     const timer = setTimeout(() => setRemoteQuery(query), REMOTE_SEARCH_DELAY_MS);
     return () => clearTimeout(timer);
   }, [query]);
   useEffect(() => {
-    if (!query || data.length === 0) return;
+    if (!query || (data.length === 0 && localCards.length === 0)) return;
     const timer = setTimeout(() => setRecent(rememberFreshflixSearch(query)), 1200);
     return () => clearTimeout(timer);
-  }, [query, data.length]);
+  }, [query, data.length, localCards.length]);
 
   const submit = (value: string) => {
     const next = value.trim();

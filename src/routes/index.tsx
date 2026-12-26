@@ -8,9 +8,6 @@ import capturedCssUrl from '../styles/captured.css?url';
 import { jsonLd, LOGO_URL, pageMeta, SITE_NAME, SITE_URL } from '@/lib/site';
 import { useRouteStylesheets } from '@/lib/route-stylesheets';
 
-// Read by search engines and screen readers; the door animation stays the visible first screen.
-const visuallyHidden = { position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap', border: 0 } as const;
-
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => {
@@ -18,6 +15,7 @@ export const Route = createFileRoute("/")({
       path: '/',
       title: "Fresh Teacher's Platform – Lesson Notes, Past Papers & Schemes of Work",
       description: "Free lesson notes, past papers and schemes of work for Ugandan nursery, primary and secondary schools, from Baby Class to Senior Six.",
+      image: homepageShelves[0]?.[0]?.[1],
     });
     return {
       meta: page.meta,
@@ -80,9 +78,8 @@ function Index() {
     'aria-hidden': doorSettled,
     onClick: openDoor, onTouchStart: absorbTouch, onTouchMove: absorbTouch, onTouchEnd: openDoor,
   };
-  return <div className="library-homepage">
+  return <><div className="library-homepage">
     <style>{repairCSS}</style>
-    <h1 style={visuallyHidden}>Fresh Teacher's Platform – Uganda Lesson Notes, Past Papers &amp; Schemes of Work</h1>
     <Button {...doorProps} className={`leftcurtain${doorState}`}>
       <img src="https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/05202c7a-1caf-4280-9631-fe59ca4f1e68/7c2eea45ca9862de.webp" alt="" fetchPriority="high" decoding="async" />
     </Button>
@@ -117,5 +114,14 @@ function Index() {
       </div>
       {doorSettled && <AdBanner placement="catalog" identity="library-home" />}
     </div>
-  </div>;
+  </div>
+  <section className="library-intro" aria-labelledby="library-intro-title">
+    <h1 id="library-intro-title">Fresh Teacher's Platform</h1>
+    <p>Explore free lesson notes, past papers, schemes of work and holiday packages for Ugandan nursery, primary and secondary schools, from Baby Class to Senior Six. Choose a class from the shelves to find teaching and revision resources.</p>
+    <nav aria-label="Explore Fresh Teacher sections">
+      <Link to="/radio">Fresh Radio</Link>
+      <Link to="/freshflix">Fresh TV</Link>
+      <Link to="/games">Fresh Games</Link>
+    </nav>
+  </section></>;
 }

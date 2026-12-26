@@ -32,6 +32,13 @@ describe('page meta', () => {
   it('can omit the canonical for hidden pages', () => {
     expect(pageMeta({ path: '/x', title: 't', description: 'd', canonical: false }).links).toEqual([]);
   });
+  it('uses the real displayed cover for both social share images', () => {
+    const cover = 'https://example.com/primary-one.webp';
+    const page = pageMeta({ path: '/p1.html', title: 'Primary One', description: 'Resources', image: cover });
+    expect(page.meta).toContainEqual({ property: 'og:image', content: cover });
+    expect(page.meta).toContainEqual({ name: 'twitter:image', content: cover });
+    expect(pageMeta({ path: '/', title: 'Home', description: 'Resources', image: '/placeholder.png' }).meta.some(tag => 'property' in tag && tag.property === 'og:image')).toBe(false);
+  });
 });
 
 describe('breadcrumbs', () => {

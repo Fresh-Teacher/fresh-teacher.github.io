@@ -32,7 +32,10 @@ export const Route = createFileRoute('/radio/search')({ staticData: { sitemap: f
     ]);
     return data;
   },
-  head: () => musicHead('Search music', 'Find artists, songs and live radio stations in the Fresh Radio music collection.', undefined, '/search'),
+  head: () => {
+    const head = musicHead('Search music', 'Find artists, songs and live radio stations in the Fresh Radio music collection.', undefined, '/search');
+    return { ...head, meta: [...head.meta, { name: 'robots', content: 'noindex, follow' }] };
+  },
   errorComponent: CatalogError,
   notFoundComponent: MissingMusic,
   component: SearchPage,
@@ -78,7 +81,6 @@ function SearchPage() {
   const showArtists = (type === 'all' || type === 'artists') && artists.length > 0;
   const showSongs = (type === 'all' || type === 'songs') && songs.length > 0;
   const showStations = (type === 'all' || type === 'stations') && stations.length > 0;
-  const needsMoreForSongs = active && (q.trim().split(/\s+/)[0] ?? '').length < 3;
   const lower = q.trim().toLowerCase();
   const exactArtist = artists.find(a => a.name.toLowerCase() === lower);
   const top: Top | undefined =
@@ -111,7 +113,6 @@ function SearchPage() {
         {type === 'all' && stations.length > 12 && <Button variant="ghost" className="mt-2" onClick={() => { void navigate({ search: prev => ({ ...prev, type: 'stations', page: 1 }) }); }}>See all stations</Button>}</Section>}
       {showArtists && <Section title="Artists"><div className="music-shelf">{(type === 'all' ? artists.slice(0, 12) : artists).map(artist => <div key={artist.id} onClick={() => remember(q)}><ArtistCard artist={artist} /></div>)}</div>
         {type === 'all' && artists.length > 12 && <Button variant="ghost" className="mt-2" onClick={() => { void navigate({ search: prev => ({ ...prev, type: 'artists' }) }); }}>See all artists</Button>}</Section>}
-      {needsMoreForSongs && (type === 'all' || type === 'songs') && <p className="mt-6 text-sm text-muted-foreground">Keep typing — songs appear from 3 letters.</p>}
       {!showArtists && !showSongs && !showStations && !isFetching && <div className="py-14 text-center"><Music2 className="mx-auto mb-4 size-10 text-muted-foreground" /><p className="text-lg font-semibold">No results for “{q}”</p><p className="mt-1 text-sm text-muted-foreground">Check the spelling or try a different artist, song or station name.</p></div>}
       {(page > 1 || data?.more) && (type === 'songs' || type === 'artists') && <div className="mt-6 flex items-center gap-4">
         <Button variant="outline" disabled={page <= 1} onClick={() => { void navigate({ search: prev => ({ ...prev, page: page - 1 }) }); }}>Previous</Button>

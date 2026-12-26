@@ -4,6 +4,7 @@ import { queryOptions } from '@tanstack/react-query';
 import { notFound, type NotFoundError } from '@tanstack/react-router';
 import { adaptArtist, normalize, LIVE_RADIO_ARTIST_ID, type RawArtist, type ArtistSummary, type BrowseData, type SongResult } from './types';
 import type { ExtraCatalog, ExtraSearch } from './catalog-extra';
+import { searchRadioCatalog, type RadioSearchIndex } from './search';
 
 const fetchCatalog = createIsomorphicFn()
  .server((path: string) => {
@@ -82,35 +83,10 @@ export const directoryOptions = (letter:string,page:number) => queryOptions({que
   items.push(...added.slice(Math.max(0,offset-originalTotal),Math.max(0,offset+pageSize-originalTotal)));
   return {items,total,pageSize};
 },...cache});
-interface SearchShard { key:string; pages:number; count:number }
-export const searchOptions = (q:string,page:number) => queryOptions({ queryKey:['search',q,page], queryFn:async()=>{
+export const searchOptions = (q:string,page:number) => queryOptions({ queryKey:['search',q,page], queryFn:async({client})=>{
  const text=normalize(q); if(text.length<2) return {artists:[] as ArtistSummary[],songs:[] as SongResult[],more:false};
-  const [manifest,extra,index]=await Promise.all([readCatalog<Record<string,SearchShard>>('search-manifest.json'),extraSearch(),extraCatalog()]);
- const token=text.split(' ')[0] ?? '';
- const a=manifest[`a-${token.slice(0,2)}`], s=token.length>=3?manifest[`s-${token.slice(0,3)}`]:undefined;
-  const load = async <T extends {name?:string;title?:string}>(shard:SearchShard|undefined,added:T[]):Promise<{items:T[];more:boolean}> => {
-  const items:T[]=[];
-  let matches=0;
-  const offset=(page-1)*200;
-   for(let shardPage=1;shard && shardPage<=shard.pages;shardPage++) {
-   const rows=await readCatalog<T[]>(`search/${shard.key}-${shardPage}.json`);
-   for(const row of rows) {
-    if(!normalize(row.name ?? row.title ?? '').includes(text)) continue;
-    if(matches++<offset) continue;
-    if(items.length===200) return {items,more:true};
-    items.push(row);
-   }
-  }
-   for(const row of added) {
-    if(!normalize(row.name ?? row.title ?? '').includes(text)) continue;
-    if(matches++<offset) continue;
-    if(items.length===200) return {items,more:true};
-    items.push(row);
-   }
-  return {items,more:false};
- };
-  const [artists,songs]=await Promise.all([load<ArtistSummary>(a,index.artists),load<SongResult>(s,extra.songs)]);
- return {artists:artists.items,songs:songs.items,more:artists.more || songs.more};
+ const [extra,index]=await Promise.all([extraSearch(),extraCatalog()]);
+ return searchRadioCatalog(q,page,path=>client.ensureQueryData({ queryKey: ['radio-search-index',path], queryFn:()=>readCatalog<RadioSearchIndex>(path), staleTime: Infinity, gcTime: 300_000 }),index.artists,extra.songs);
  },...cache });
 const siteOrigin = createIsomorphicFn()
   .server(() => { try { return new URL(getRequest().url).origin; } catch { return ''; } })

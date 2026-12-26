@@ -61,6 +61,13 @@ describe("Fresh TV search page", () => {
     await waitFor(() => expect(screen.queryByRole("status")).not.toBeInTheDocument());
     expect(screen.getAllByText("Dr. Dolittle 2").length).toBeGreaterThan(0);
   });
+  it('remembers a successful local-only search without online matches', async () => {
+    vi.useFakeTimers();
+    mocks.searchMedia.mockResolvedValue([]);
+    setup();
+    await act(async () => { await vi.advanceTimersByTimeAsync(2000); });
+    expect(JSON.parse(localStorage.getItem('freshflix-recent-searches') ?? '[]')).toContain('dolittle');
+  });
   it("retries failed online search while retaining local matches", async () => {
     mocks.searchMedia.mockRejectedValueOnce(new Error("Offline")).mockResolvedValue([]);
     setup();

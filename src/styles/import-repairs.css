@@ -45,6 +45,11 @@ a.africaVotesChat { z-index: 2002; }
 .container .shelf-img { width: 750px; }
 /* Curtains are 120% tall and absolutely positioned; clip them to the homepage so they cannot stretch the page past the footer. */
 .library-homepage { position: relative; overflow: hidden; overflow: clip; }
+.library-intro { max-width: 900px; margin: 0 auto; padding: 28px 24px; color: var(--foreground); font-family: system-ui, sans-serif; font-size: 17px; line-height: 1.7; text-align: left; letter-spacing: 0; }
+.library-intro h1 { margin: 0 0 12px; padding: 0; font-family: inherit; font-size: clamp(24px, 4vw, 32px); line-height: 1.25; text-align: left; color: var(--foreground); }
+.library-intro p { margin: 0 0 16px; }
+.library-intro nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.library-intro a { color: var(--catalog-link); text-decoration: underline; font-weight: 600; }
 .library-homepage .page-wrapper { min-height: 0; flex: 1; justify-content: flex-start; padding-bottom: 12px; }
 .library-homepage .page-wrapper > span > br { display: none; }
 /* Budget for the app bar and instruction so every class is visible on entry. */

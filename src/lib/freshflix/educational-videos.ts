@@ -1,4 +1,4 @@
-import snapshot from '@/data/freshflix/educational-videos.json';
+import snapshot from '../../data/freshflix/educational-videos.json';
 import type { MediaCardData } from './movie-catalog';
 
 export type EducationVideo = (typeof snapshot)[number];

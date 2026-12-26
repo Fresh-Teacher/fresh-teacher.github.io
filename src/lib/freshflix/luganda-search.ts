@@ -11,6 +11,7 @@ import type { MediaCardData } from "./movie-catalog";
 import type { MediaRow } from "./media-browsing";
 import { getLugandaCardInfo, vjSlug } from "./luganda-movies";
 import { metadataImage } from "./catalog-metadata";
+import { createSearchRanker } from "../search-ranking";
 
 const movies = rawMovies as LugandaMovie[];
 
@@ -98,12 +99,14 @@ export function getVjIntent(query: string): string | null {
 export function searchNonTranslatedCatalog(query: string, limit = 24): LugandaMovie[] {
   const terms = movieSearchTokens(query).filter((term) => !stopWords.has(term));
   if (!terms.length) return [];
+  const rank = createSearchRanker(terms.join(' '));
   return listNonTranslatedMovies()
-    .filter((movie) => {
-      const words = movieSearchTokens(`${cleanLugandaTitle(movie.title)} ${movie.year}`);
-      return terms.every((term) => words.some((word) => word.startsWith(term)));
+    .flatMap(movie => {
+      const score = rank(cleanLugandaTitle(movie.title), String(movie.year));
+      return score === null ? [] : [{ movie, score }];
     })
-    .slice(0, limit);
+    .sort((a, b) => a.score - b.score || a.movie.title.localeCompare(b.movie.title))
+    .slice(0, limit).map(({ movie }) => movie);
 }
 
 /** Poster card for a local release, so search shows artwork before any network reply. */

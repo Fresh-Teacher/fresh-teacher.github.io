@@ -13,7 +13,7 @@ const collectionQuery = (slug: string) => queryOptions({ queryKey: ['education',
   return group;
 }, staleTime: Infinity });
 export const Route = createFileRoute('/freshflix/education/$slug')({
-  staticData: { sitemap: false },
+  staticData: { sitemap: true },
   validateSearch: (s: Record<string, unknown>): { q: string; page: number } & Filters => ({ q: typeof s['q'] === 'string' ? s['q'] : '', page: Math.max(1, Math.floor(Number(s['page']) || 1)), ...Object.fromEntries(['level', 'classKey', 'subject', 'topic'].filter(key => typeof s[key] === 'string' && s[key]).map(key => [key, s[key]])) }),
   loader: ({ context, params }) => context.queryClient.ensureQueryData(collectionQuery(params.slug)),
   head: ({ loaderData, params }) => freshflixHead({ path: `/freshflix/education/${params.slug}`, title: `${loaderData?.title ?? 'Educational Videos'} — Fresh TV`, description: `Watch ${loaderData?.title.toLowerCase() ?? 'educational videos'} and classroom lessons on Fresh TV.`, image: loaderData?.videos[0] ? `https://i.ytimg.com/vi/${loaderData.videos[0].id}/mqdefault.jpg` : null }),

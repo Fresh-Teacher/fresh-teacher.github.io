@@ -10,6 +10,7 @@ import { findLugandaStreams } from "@/lib/freshflix/luganda-movies";
 
 vi.mock("@tanstack/react-router", () => ({
   ClientOnly: ({ children }: { children: ReactNode }) => children,
+  useLocation: ({ select }: { select: (location: { pathname: string; searchStr: string }) => unknown }) => select({ pathname: '/freshflix/movie/1', searchStr: '' }),
   Link: ({ children, className }: { children: ReactNode; className?: string }) => (
     <a className={className}>{children}</a>
   ),

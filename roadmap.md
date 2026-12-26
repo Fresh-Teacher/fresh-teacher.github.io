@@ -26,7 +26,7 @@
 - [x] Build OK; library, Radio, Fresh TV and About open on desktop and phone.
 - [ ] Add the TMDB key so Fresh TV movie details load live (waits on the owner's key).
 - [ ] Check audio/video playback and document downloads.
-- [ ] One source test fails unchanged: the GitHub Pages export list lacks the /freshflix/education pages (owner to decide whether to export them).
+- [x] Export existing Fresh TV education collections and lessons; the education export test now passes.
 - [ ] Update the canonical address (still https://fresh-teacher.github.io) once the final address is chosen.
 - The repository's .github workflows and its roadmap were left in the source repository.
 
@@ -114,3 +114,23 @@
 - [ ] Include the games homepage, all category hubs and seasonal pages in the sitemap and bounded GitHub Pages export.
 - [ ] Verify metadata, sitemap, focused tests and desktop/phone browsing.
 - [ ] Deploy to fresh-teacher.github.io and submit the sitemap to search engines (waits on the owner’s deployment and webmaster accounts).
+
+# SEO discovery improvements
+
+- [x] Add real page-cover share tags and exclude Library/Radio search results from indexing; browser checks pass.
+- [x] Add a visible homepage introduction and section links without changing the door interaction; desktop/phone and dark-theme checks pass.
+- [x] Align sitemap, canonical URLs and bounded Pages exports, including 48 representative document pages and existing lesson routes; focused discovery tests pass and preview sitemap lists all 48 documents and 2,444 lessons.
+- [ ] Verify focused tests, rendered pages, static export and build checks.
+- [ ] Deploy to fresh-teacher.github.io and check indexing in Search Console (waits on the owner's deployment and account).
+
+# Cross-section search improvements
+- [x] Fix Radio short-word, artist/title, reordered and misspelled song queries with ranked results; regenerate the complete 102,278-song index.
+- [x] Fix TV search focus, local search history and original-language fuzzy ranking.
+- [x] Improve Games punctuation/typo matching, category context, total counts and more results; keep open search clear of headings and remove duplicate clearing controls.
+- [x] Verify focused tests, desktop/phone browser search flows, pagination, refresh and latest build checks; full suite passes with 1,081 tests and 4 skipped.
+
+# Library-style Radio and Games search
+- [ ] Share the Library quick-search popup and preserve its document navigation.
+- [ ] Connect Radio song, artist and station previews with separate recent searches.
+- [ ] Connect Games previews and counts while preserving category context and worker search.
+- [ ] Verify keyboard, recent searches, full-results navigation, phone sizing and both themes; run tests and commit.

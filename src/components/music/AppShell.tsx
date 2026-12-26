@@ -1,11 +1,12 @@
 import { PageAd } from '@/components/page-ad';
 import { Link, useNavigate, useLocation } from '@tanstack/react-router';
-import { Compass, Users, Home, Menu, Search, X, Trophy, Music2, Mic2, Heart, Flame, Radio, AudioLines, Sparkles, GraduationCap, MicVocal, CassetteTape } from 'lucide-react';
+import { Compass, Users, Home, Menu, Search, Trophy, Music2, Mic2, Heart, Flame, Radio, AudioLines, Sparkles, GraduationCap, MicVocal, CassetteTape } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetTrigger, SheetContent, SheetTitle, SheetClose } from '@/components/ui/sheet';
 import { ThemeToggle, BackToTop } from './ShellControls';
 import { SearchForm } from './CatalogUI';
+import { RadioQuickSearch } from './RadioQuickSearch';
 import { LiveBrand } from '@/components/shared/live-brand';
 import { BrandSlogan } from '@/components/shared/brand-slogan';
 import { SiteFooter } from '@/components/site-footer';
@@ -18,16 +19,10 @@ export function AppShell({children}:{children:ReactNode}) {
   const navigate=useNavigate();const path=useLocation({select:l=>l.pathname.replace(/^\/radio(?=\/|$)/,'')||'/'});
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  useSearchShortcut(() => { setMenuOpen(false); setSearchOpen(true); searchRef.current?.querySelector('input')?.focus(); });
-  const searchRef = useRef<HTMLDivElement>(null);
-  const wasOpen = useRef(false);
+  const searchTrigger = useRef<HTMLButtonElement>(null);
+  useSearchShortcut(() => { setMenuOpen(false); setSearchOpen(true); });
   const search=(q:string)=>{setSearchOpen(false);setMenuOpen(false);void navigate({to:'/radio/search',search:{q,page:1}});};
   useEffect(()=>{setSearchOpen(false);setMenuOpen(false);},[path]);
-  useEffect(()=>{
-    if(searchOpen) searchRef.current?.querySelector('input')?.focus();
-    else if(wasOpen.current) searchRef.current?.querySelector<HTMLButtonElement>('.search-toggle')?.focus();
-    wasOpen.current=searchOpen;
-  },[searchOpen]);
   return <><WoodenTopBar menu={
     <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
       <SheetTrigger asChild><Button variant="ghost" size="icon" className="library-icon-control" aria-label="Open navigation menu" title="Open navigation menu"><Menu /></Button></SheetTrigger>
@@ -69,12 +64,9 @@ export function AppShell({children}:{children:ReactNode}) {
       </SheetContent>
     </Sheet>
     } brand={<Link to="/radio" aria-label="Fresh Radio home" className="library-brand"><span>FRESH RADIO</span><BrandSlogan className="library-brand-caption" /></Link>} actions={<>
-    <div className={searchOpen?'header-search wooden-radio-search is-open':'header-search wooden-radio-search'} ref={searchRef} onKeyDown={e=>{if(e.key==='Escape') setSearchOpen(false);}}>
-      <Button variant="ghost" size="icon" className="search-toggle library-icon-control library-search-control" aria-label="Open search" aria-keyshortcuts="Control+K Meta+K /" title="Search (Ctrl K / ⌘ K)" onClick={()=>setSearchOpen(true)}><Search/><SearchShortcut /></Button>
-      {searchOpen && <SearchForm key={path} value="" onSearch={search}/>}
-      {searchOpen && <Button variant="ghost" size="icon" className="search-close shrink-0" aria-label="Close search" title="Close search" onClick={()=>setSearchOpen(false)}><X/></Button>}
-    </div>
+    <Button ref={searchTrigger} variant="ghost" size="icon" className="library-icon-control library-search-control" aria-label="Open search" aria-keyshortcuts="Control+K Meta+K /" aria-haspopup="dialog" aria-expanded={searchOpen} title="Search (Ctrl K / ⌘ K)" onClick={()=>setSearchOpen(true)}><Search/><SearchShortcut /></Button>
     <ThemeToggle />
   </>} />
+  <RadioQuickSearch open={searchOpen} onOpenChange={setSearchOpen} triggerRef={searchTrigger} />
   <main className="app-main">{children}{path !== "/" && path !== "/live" && <PageAd placement={path.startsWith("/song/") ? "document" : "catalog"} />}<SiteFooter owner="Fresh Radio. All rights reserved." quickLinks={[{ to: '/radio', label: 'Home' }, { to: '/radio/about', label: 'About Us' }, { to: '/radio/live', label: 'Live radios' }]} legalLinks={[{ to: '/radio/terms', label: 'Terms of Use' }, { to: '/radio/privacy', label: 'Privacy Policy' }, { to: '/radio/copyright', label: 'Copyright' }]} /></main><BackToTop /></>;
 }
