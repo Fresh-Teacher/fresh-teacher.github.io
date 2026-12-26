@@ -8,7 +8,7 @@ import { TrackRow, CatalogError, MissingMusic, Pager, PAGE_SIZE } from '@/compon
 import { useMusicPlayer } from '@/components/music/MusicPlayerProvider';
 import { Button } from '@/components/ui/button';
 
-export const Route = createFileRoute('/radio/top-100')({ staticData: { sitemap: false },
+export const Route = createFileRoute('/radio/top-100')({ staticData: { sitemap: true },
   validateSearch: (search: { page?: unknown }) => ({ page: search.page === undefined ? undefined : pageNumber(search.page) }),
   loader: ({ context }) => context.queryClient.ensureQueryData(homeOptions()),
   head: ({ loaderData }) => musicHead('The Fresh Radio 100', "The editor's selection of 100 Ugandan songs to play and download.", shareImage(loaderData?.countdown[0]?.cover), '/top-100'),

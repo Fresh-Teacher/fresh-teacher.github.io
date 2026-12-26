@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { getVjIntent, searchLugandaCatalog } from "@/lib/freshflix/luganda-search";
+import { getVjIntent, searchLugandaCatalog, searchNonTranslatedCatalog } from "@/lib/freshflix/luganda-search";
 import {
   FRESHFLIX_RECENT_SEARCH_KEY,
   readFreshflixRecentSearches,
@@ -43,5 +43,14 @@ describe("Fresh TV recent searches", () => {
     rememberFreshflixSearch("VJ Junior");
     clearFreshflixRecentSearches();
     expect(readFreshflixRecentSearches()).toEqual([]);
+  });
+});
+
+describe('Fresh TV original-language matching', () => {
+  it.each(['Greenlnd Migration', 'Migration Greenland', 'Greenland 2: Migration'])('finds the real release for %s', query => {
+    expect(searchNonTranslatedCatalog(query)[0]?.title).toBe('Greenland 2: Migration');
+  });
+  it('does not treat a different year as a typo', () => {
+    expect(searchNonTranslatedCatalog('Greenland 2025')).toEqual([]);
   });
 });

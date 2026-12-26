@@ -15,7 +15,7 @@ import { LazyMount } from '@/components/LazyMount';
 import { LocalRadioShelf, LiveRadioShelf, StationGroupShelf } from '@/components/music/LiveStations';
 import { heroStations, stationShelfGroups } from '@/lib/music/live-stations';
 
-export const Route = createFileRoute('/radio/')({ staticData: { sitemap: false },
+export const Route = createFileRoute('/radio/')({ staticData: { sitemap: true },
   loader: ({ context }) => context.queryClient.ensureQueryData(homeOptions()),
   head: () => musicHead('Worldwide radio & Ugandan music', 'Explore international live radio by country alongside Fresh Radio’s Ugandan icons, Lugaflow, gospel, dancehall and thousands of songs.', heroStations[0]?.cover, '/'),
   component: Discover, errorComponent: CatalogError, notFoundComponent: MissingMusic,

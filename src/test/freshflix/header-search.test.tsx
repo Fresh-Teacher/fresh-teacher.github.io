@@ -28,7 +28,7 @@ describe("Fresh TV header search", () => {
   });
   it("focuses the current search without resetting its query or filter", () => {
     mocks.onSearchPage = true;
-    render(<><QuickSearch /><input aria-label="Search Fresh TV movies, series and VJs" defaultValue="avengers" /></>);
+    render(<><QuickSearch /><input aria-label="Search Fresh TV movies, series, live TV and VJs" defaultValue="avengers" /></>);
     fireEvent.keyDown(document, { key: "k", ctrlKey: true });
     expect(screen.getByRole("textbox")).toHaveFocus();
     expect(mocks.navigate).not.toHaveBeenCalled();

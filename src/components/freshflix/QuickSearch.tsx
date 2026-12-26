@@ -11,7 +11,7 @@ export function QuickSearch() {
 
   const openSearch = () => {
     if (onSearchPage) {
-      document.querySelector<HTMLInputElement>('input[aria-label="Search Fresh TV movies, series and VJs"]')?.focus();
+      document.querySelector<HTMLInputElement>('input[aria-label="Search Fresh TV movies, series, live TV and VJs"]')?.focus();
       return;
     }
     void navigate({ to: "/freshflix/search", search: { q: "" } });

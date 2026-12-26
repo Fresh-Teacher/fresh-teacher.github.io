@@ -2,6 +2,7 @@ import type { AnyRoute, AnyRouter, ParsedLocation } from '@tanstack/react-router
 import resources from '@/data/resource-manifest.json';
 import legacy from '@/data/legacy/manifest.json';
 import { SITE_URL } from '@/lib/site';
+import { exportedPagePath } from './seo-pages';
 
 declare module '@tanstack/react-router' {
   interface StaticDataRouteOption {
@@ -77,7 +78,7 @@ export function sitemapXML(baseURL: string, entries: SitemapEntry[]): string {
   const urls: string[] = [];
   for (const entry of entries) {
     if (!isSafeSitemapPath(entry.path)) throw new Error('Invalid sitemap path');
-    const url = new URL(entry.path, origin);
+    const url = new URL(exportedPagePath(entry.path), origin);
     if (seen.has(url.href)) continue;
     seen.add(url.href);
     urls.push(`<url><loc>${escape(url.href)}</loc>${entry.lastmod ? `<lastmod>${escape(entry.lastmod)}</lastmod>` : ''}</url>`);

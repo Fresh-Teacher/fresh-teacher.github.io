@@ -11,7 +11,9 @@ vi.mock('@tanstack/react-router', () => ({
   useSearch: () => ({}),
 }));
 
+vi.mock('@/lib/music/catalog', () => ({ searchOptions: () => ({}) }));
 vi.mock('@tanstack/react-query', () => ({
+  useQueryClient: () => ({}),
   useSuspenseQuery: () => ({ data: { categories: [], items: [] } }),
 }));
 vi.mock('@/lib/games/catalog', () => ({
@@ -79,17 +81,17 @@ describe('the app slogan in every section top bar', () => {
   it('opens Games search from its shared search icon and closes it', () => {
     routerMock.pathname = '/games';
     render(<PortalChrome><p>games page</p></PortalChrome>);
-    expect(screen.queryByRole('searchbox')).not.toBeInTheDocument();
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Search games' }));
-    expect(screen.getByRole('searchbox', { name: 'Search all games' })).toHaveFocus();
+    expect(screen.getByRole('combobox', { name: 'Quick search Fresh Games' })).toHaveFocus();
     fireEvent.click(screen.getByRole('button', { name: 'Close search' }));
-    expect(screen.queryByRole('searchbox')).not.toBeInTheDocument();
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
   });
 
   it.each([{ key: 'k', ctrlKey: true }, { key: 'k', metaKey: true }, { key: '/' }])('opens Games search with %j', shortcut => {
     routerMock.pathname = '/games';
     render(<PortalChrome><p>games page</p></PortalChrome>);
     fireEvent.keyDown(window, shortcut);
-    expect(screen.getByRole('searchbox', { name: 'Search all games' })).toHaveFocus();
+    expect(screen.getByRole('combobox', { name: 'Quick search Fresh Games' })).toHaveFocus();
   });
 });

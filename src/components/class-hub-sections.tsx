@@ -4,7 +4,6 @@ import resourceCounts from '@/data/class-resource-counts.json';
 
 const counts: Readonly<Record<string, number>> = resourceCounts.counts;
 const resourceCount = (href: string) => counts[href.replace(/^\/+/, '').split(/[?#]/)[0] ?? ''];
-
 function ResourceCount({ href }: { href: string }) {
   const count = resourceCount(href);
   return count === undefined ? null : <span className="class-sections__count">{count.toLocaleString('en-US')} {count === 1 ? 'resource' : 'resources'}</span>;
@@ -47,89 +46,57 @@ const SECTIONS: Readonly<Record<string, { icon: LucideIcon; tone: string }>> = {
 };
 const FALLBACK_SECTION = { icon: FileText, tone: 'blue' } as const;
 
-const SECTION_ORDER: readonly string[] = [
-  'lesson-notes',
-  'past-papers',
-  'examinations',
-  'schemes-of-work',
-  'holiday-packages',
-  'more-items',
-];
-
-const sectionRank = (key: string) => {
-  const index = SECTION_ORDER.indexOf(key);
-  return index === -1 ? SECTION_ORDER.length : index;
-};
-
 export function ClassHubSections({ data }: { data: ClassHubData }) {
-  const sections = data.menus
-    .map(menu => {
-      const key = classSectionKey(menu.label);
-      const meta = SECTIONS[key] ?? FALLBACK_SECTION;
-
-      if (menu.href) {
-        return {
-          kind: 'pick' as const,
-          key,
-          label: titleCase(menu.label),
-          href: menu.href,
-          featured: Boolean(menu.featured),
-          ...meta,
-        };
-      }
-
-      return {
-        kind: 'group' as const,
-        key,
-        label: menu.label === 'MORE ITEMS' ? 'More' : titleCase(menu.label),
-        menuLabel: menu.label,
-        links: menu.items.flatMap(item => 'href' in item ? [item] : []),
-        ...meta,
-      };
-    })
-    .sort((a, b) => sectionRank(a.key) - sectionRank(b.key));
-
+  const topPicks = data.menus.filter(menu => menu.href);
+  const groups = data.menus.filter(menu => !menu.href).map(menu => {
+    const key = classSectionKey(menu.label);
+    return {
+      key,
+      label: menu.label === 'MORE ITEMS' ? 'More' : titleCase(menu.label),
+      menuLabel: menu.label,
+      links: menu.items.flatMap(item => 'href' in item ? [item] : []),
+      ...(SECTIONS[key] ?? FALLBACK_SECTION),
+    };
+  });
   const className = titleCase(data.heading.replace(/\s+CLASS$/i, ''));
 
   return <div className="class-sections">
     <a className="class-sections__back" href="/"><ArrowLeft size={16} aria-hidden="true" /> Library</a>
     <h1>{className}</h1>
 
-    {sections.length > 1 && <nav className="class-sections__jump" aria-label="Jump to a section">
-      {sections.map(({ key, label, tone, icon: Icon }) => <a key={key} href={`#${key}`} data-tone={tone}>
-        <Icon size={18} aria-hidden="true" /><span>{label}</span>
+    {topPicks.length > 0 && <nav className="class-sections__picks" aria-label={`${className} top picks`}>
+      {topPicks.map(menu => {
+        const { icon: Icon, tone } = SECTIONS[classSectionKey(menu.label)] ?? FALLBACK_SECTION;
+        return <a key={menu.label} className="class-sections__pick" data-tone={tone} href={menu.href} aria-label={titleCase(menu.label)}>
+          <span className="class-sections__icon" aria-hidden="true"><Icon size={26} /></span>
+          <span className="class-sections__pick-text"><span className="class-sections__pick-name">{titleCase(menu.label)}</span><ResourceCount href={menu.href!} /></span>
+          {menu.featured && <span className="class-sections__new">New</span>}
+          <ArrowRight className="class-sections__arrow" size={20} aria-hidden="true" />
+        </a>;
+      })}
+    </nav>}
+
+    {groups.length > 1 && <nav className="class-sections__jump" aria-label="Jump to a section">
+      {groups.map(({ key, label, tone, icon: Icon }) => <a key={key} href={`#${key}`} data-tone={tone}>
+        <Icon size={18} aria-hidden="true" />{label}
       </a>)}
     </nav>}
 
-    {sections.map(section => {
-      const SectionIcon = section.icon;
-      return <section key={section.key} id={section.key} className="class-sections__section" data-tone={section.tone} aria-labelledby={`${section.key}-heading`}>
-        <h2 id={`${section.key}-heading`}><span className="class-sections__icon" aria-hidden="true"><SectionIcon size={22} /></span>{section.label}</h2>
-        {section.kind === 'pick' ? (
-          <div className="class-sections__picks">
-            <a className="class-sections__pick" data-tone={section.tone} href={section.href} aria-label={section.label}>
-              <span className="class-sections__icon" aria-hidden="true"><SectionIcon size={26} /></span>
-              <span className="class-sections__pick-text"><span className="class-sections__pick-name">{section.label}</span><ResourceCount href={section.href} /></span>
-              {section.featured && <span className="class-sections__new">New</span>}
-              <ArrowRight className="class-sections__arrow" size={20} aria-hidden="true" />
+    {groups.map(({ key, label, menuLabel, links, tone, icon: SectionIcon }) => <section key={key} id={key} className="class-sections__section" data-tone={tone} aria-labelledby={`${key}-heading`}>
+      <h2 id={`${key}-heading`}><span className="class-sections__icon" aria-hidden="true"><SectionIcon size={22} /></span>{label}</h2>
+      <ul className="class-sections__grid">
+        {links.map(link => {
+          const subject = subjectName(link.label, menuLabel);
+          const Icon = SUBJECT_ICONS[subject.toLowerCase()] ?? SectionIcon;
+          return <li key={link.href}>
+            <a className="class-sections__card" href={link.href} aria-label={link.label}>
+              <span className="class-sections__icon" aria-hidden="true"><Icon size={28} /></span>
+              <span className="class-sections__name">{link.label}</span>
+              <ResourceCount href={link.href} />
             </a>
-          </div>
-        ) : (
-          <ul className="class-sections__grid">
-            {section.links.map(link => {
-              const subject = subjectName(link.label, section.menuLabel);
-              const Icon = SUBJECT_ICONS[subject.toLowerCase()] ?? SectionIcon;
-              return <li key={link.href}>
-                <a className="class-sections__card" href={link.href} aria-label={link.label}>
-                  <span className="class-sections__icon" aria-hidden="true"><Icon size={28} /></span>
-                  <span className="class-sections__name">{link.label}</span>
-                  <ResourceCount href={link.href} />
-                </a>
-              </li>;
-            })}
-          </ul>
-        )}
-      </section>;
-    })}
+          </li>;
+        })}
+      </ul>
+    </section>)}
   </div>;
 }

@@ -8,7 +8,7 @@ const Index = Route.options.component!;
 
 vi.mock('@tanstack/react-router', async importOriginal => {
   const original = await importOriginal<typeof import('@tanstack/react-router')>();
-  return { ...original, Link: ({ params, children, 'aria-label': label }: { params: { _splat: string }; children: import('react').ReactNode; 'aria-label'?: string }) => <a href={`/${params._splat}`} aria-label={label}>{children}</a> };
+  return { ...original, Link: ({ to, params, children, 'aria-label': label }: { to: string; params?: { _splat: string }; children: import('react').ReactNode; 'aria-label'?: string }) => <a href={params ? `/${params._splat}` : to} aria-label={label}>{children}</a> };
 });
 
 afterEach(() => { cleanup(); sessionStorage.clear(); vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });

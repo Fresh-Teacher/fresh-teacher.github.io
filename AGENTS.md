@@ -89,3 +89,5 @@ use the editor.
 
 
 - Fresh Games shares the compact category path list between sitemap and bounded Pages exports; only exported landing pages enter that sitemap, because GitHub Pages returns 404 for unexported game URLs.
+
+- Library, Radio and Games quick search share src/components/navigation/search-dialog.tsx for presentation and keyboard behavior; section adapters own catalog reads and navigation so the experience stays consistent without mixing catalogs.

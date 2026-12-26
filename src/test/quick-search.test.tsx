@@ -3,7 +3,7 @@ import { createRef } from 'react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { QuickSearch } from '@/components/navigation/quick-search';
 const mocks = vi.hoisted(() => ({ navigate: vi.fn(), search: vi.fn() }));
-vi.mock('@tanstack/react-router', () => ({ useRouter: () => ({ navigate: mocks.navigate }) }));
+vi.mock('@tanstack/react-router', () => { const router = { navigate: mocks.navigate }; return { useRouter: () => router }; });
 vi.mock('@/lib/library-search', () => ({ searchLibrary: mocks.search, preloadLibrarySearch: () => Promise.resolve([]) }));
 afterEach(() => { cleanup(); vi.clearAllMocks(); localStorage.clear(); });
 const item = { title: 'P7 Science Notes', description: 'Primary seven science lesson notes', price: 0, pdfUrl: 'https://example.com/science.pdf' };

@@ -1,8 +1,8 @@
 import { PageAd } from '@/components/page-ad';
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Link, useHydrated, useLocation, useNavigate, useSearch } from "@tanstack/react-router";
+import { Link, useHydrated, useLocation, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Baby, Bot, Box, Car, Compass, Crosshair, Gamepad2, Gem, Globe, Goal, Heart, Joystick, MousePointerClick, PersonStanding, Rocket, Users, Utensils, Gift, History, Home, Menu, Puzzle, Search, Shuffle, Snowflake, Sparkles, Trophy, X, Zap } from "lucide-react";
+import { Baby, Bot, Box, Car, Compass, Crosshair, Gamepad2, Gem, Globe, Goal, Heart, Joystick, MousePointerClick, PersonStanding, Rocket, Users, Utensils, Gift, History, Home, Menu, Puzzle, Search, Shuffle, Snowflake, Sparkles, Trophy, Zap } from "lucide-react";
 import { catalogManifestQueryOptions, catalogPageQueryOptions } from "@/lib/games/catalog";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
@@ -11,6 +11,7 @@ import { SearchShortcut, useSearchShortcut } from '@/components/navigation/searc
 import { BrandSlogan } from "@/components/shared/brand-slogan";
 import { SiteFooter } from "@/components/site-footer";
 import { Button } from "@/components/ui/button";
+import { GamesQuickSearch } from "./GamesQuickSearch";
 
 const categoryIcons: Record<string, typeof Gamepad2> = {
   puzzle: Puzzle, arcade: Joystick, hypercasual: Sparkles, girls: Heart,
@@ -24,18 +25,16 @@ export function PortalChrome({ children }: { children: ReactNode }) {
   const hydrated = useHydrated();
   const navigate = useNavigate();
   const location = useLocation();
-  const search = useSearch({ strict: false });
-  const query = "q" in search && typeof search.q === "string" ? search.q : "";
   const { data: manifest } = useSuspenseQuery(catalogManifestQueryOptions());
   const { data: firstPage } = useSuspenseQuery(catalogPageQueryOptions("all", 1));
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const searchInput = useRef<HTMLInputElement>(null);
   const searchTrigger = useRef<HTMLButtonElement>(null);
-  useSearchShortcut(() => { setMobileOpen(false); setSearchOpen(true); searchInput.current?.focus(); });
-  useEffect(() => { if (searchOpen) searchInput.current?.focus(); }, [searchOpen]);
-  const closeSearch = () => { setSearchOpen(false); searchTrigger.current?.focus(); };
+  useSearchShortcut(() => { setMobileOpen(false); setSearchOpen(true); });
+  useEffect(() => { setSearchOpen(false); }, [location.pathname]);
+  const categorySlug = /^\/games\/category\/([^/]+)\/?$/.exec(location.pathname)?.[1] ?? '';
+  const categoryName = manifest.categories.find(category => category.slug === categorySlug)?.name ?? '';
   const [theme, setTheme] = useState<"light" | "dark" | null>(null);
 
   useEffect(() => {
@@ -87,15 +86,10 @@ export function PortalChrome({ children }: { children: ReactNode }) {
       </Sheet>
     </>} brand={<Link to="/games" className="library-brand" aria-label="Fresh Games home"><span>FRESH GAMES</span><BrandSlogan className="library-brand-caption" /></Link>}
       actions={<>
-        <Button ref={searchTrigger} variant="source" size="source" className="library-icon-control library-search-control" aria-label="Search games" aria-keyshortcuts="Control+K Meta+K /" title="Search games (Ctrl K / ⌘ K)" aria-expanded={searchOpen} aria-controls="games-header-search" disabled={!hydrated} onClick={() => setSearchOpen(value => !value)}><Search /><SearchShortcut /></Button>
+        <Button ref={searchTrigger} variant="source" size="source" className="library-icon-control library-search-control" aria-label="Search games" aria-keyshortcuts="Control+K Meta+K /" title="Search games (Ctrl K / ⌘ K)" aria-expanded={searchOpen} aria-haspopup="dialog" disabled={!hydrated} onClick={() => setSearchOpen(value => !value)}><Search /><SearchShortcut /></Button>
         <Button variant="source" size="source" className="library-install-control library-theme-control" aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} disabled={!hydrated} onClick={() => setTheme(value => value === "dark" ? "light" : "dark")}><span aria-hidden="true">{theme === "dark" ? '🌚' : '🌞'}</span></Button>
-        {searchOpen && <form id="games-header-search" className="games-header-search" role="search" onSubmit={event => event.preventDefault()} onKeyDown={event => { if (event.key === "Escape") closeSearch(); }}>
-          <Search size={18} aria-hidden="true" />
-          <input ref={searchInput} type="search" aria-label="Search all games" placeholder="Search games" value={query} autoComplete="off" onChange={event => void navigate({ to: "/games", search: event.target.value ? { q: event.target.value } : {}, replace: true, resetScroll: false })} />
-          {query && <Button variant="source" size="source" className="library-icon-control" aria-label="Clear search" onClick={() => void navigate({ to: "/games", search: {}, replace: true })}><X /></Button>}
-          <Button variant="source" size="source" className="library-icon-control" aria-label="Close search" onClick={closeSearch}><X /></Button>
-        </form>}
       </>} />
+    <GamesQuickSearch open={searchOpen} onOpenChange={setSearchOpen} triggerRef={searchTrigger} categorySlug={categorySlug} categoryName={categoryName} />
     <aside id="site-navigation" className="portal-sidebar">{navigation(false)}</aside>
     <div className="fresh-content">
       {children}

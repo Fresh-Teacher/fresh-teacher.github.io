@@ -21,6 +21,7 @@ import { ClassHubSections } from '@/components/class-hub-sections';
 import type { ClassHubData } from '@/lib/class-hubs';
 import { pageSeo, pageTrail } from '@/lib/page-seo';
 import { breadcrumbJsonLd, pageMeta } from '@/lib/site';
+import { homepageShelves } from '@/data/homepage-shelves';
 
 const moreFor = (path: string) => { const key = moreDocumentsClass(path); return key ? MORE_DOCUMENTS[key] : undefined; };
 const LegacyPage = lazy(() => import('@/components/legacy-page').then(module => ({ default: module.LegacyPage })));
@@ -94,7 +95,8 @@ export const Route = createFileRoute('/$')({
       sections: loaderData.kind === 'hub' ? loaderData.data.menus.map(menu => menu.label) : undefined,
     }) : { title: 'Resource unavailable | Fresh Teacher', description: 'The requested Fresh Teacher resource page is unavailable.' };
     const hidden = !loaderData || /^google[0-9a-f]+\.html$/.test(loaderData.path);
-    const page = loaderData ? pageMeta({ path: `/${loaderData.path}`, title, description, canonical: hidden ? false : canonical }) : undefined;
+    const image = loaderData?.kind === 'hub' ? homepageShelves.flat().find(([path]) => path === `/${loaderData.path}`)?.[1] : undefined;
+    const page = loaderData ? pageMeta({ path: `/${loaderData.path}`, title, description, canonical: hidden ? false : canonical, image }) : undefined;
     return { meta: [
       ...(page?.meta ?? [{ title }, { name: 'description', content: description }, { property: 'og:title', content: title }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }]),
       ...(hidden ? [{ name: 'robots', content: 'noindex' }] : []),

@@ -73,7 +73,7 @@ const featuredGames: CatalogGameSummary[] = [
 ];
 
 type GamePortalProps = { collection: string; title: string; description: string; searchQuery: string; onSearchChange: (query: string) => void };
-type WorkerResponse = { id: number; items: CatalogGameSummary[]; error: string | null };
+type WorkerResponse = { id: number; items: CatalogGameSummary[]; total: number; error: string | null };
 
 export function GamePortal({ collection, title, description, searchQuery, onSearchChange }: GamePortalProps) {
   const queryClient = useQueryClient();
@@ -84,6 +84,8 @@ export function GamePortal({ collection, title, description, searchQuery, onSear
   const [loadingMore, setLoadingMore] = useState(false);
   const [loadError, setLoadError] = useState("");
   const [searchItems, setSearchItems] = useState<CatalogGameSummary[]>([]);
+  const [searchTotal, setSearchTotal] = useState(0);
+  const [searchLimit, setSearchLimit] = useState(60);
   const [searching, setSearching] = useState(false);
   const [searchError, setSearchError] = useState("");
   const [browseOpen, setBrowseOpen] = useState(false);
@@ -98,6 +100,7 @@ export function GamePortal({ collection, title, description, searchQuery, onSear
     worker.onmessage = (event: MessageEvent<WorkerResponse>) => {
       if (event.data.id !== requestRef.current) return;
       setSearchItems(event.data.items);
+      setSearchTotal(event.data.total);
       setSearchError(event.data.error ?? "");
       setSearching(false);
     };
@@ -114,6 +117,8 @@ export function GamePortal({ collection, title, description, searchQuery, onSear
   }, []);
 
   const normalizedQuery = searchQuery.trim();
+  const searchCategory = collection.startsWith('category/') ? manifest.categories.find(item => item.collection === collection)?.name ?? '' : '';
+  useEffect(() => { setSearchLimit(60); setSearchTotal(0); setSearchItems([]); }, [normalizedQuery, searchCategory]);
   useEffect(() => {
     if (!normalizedQuery) {
       requestRef.current += 1;
@@ -125,10 +130,10 @@ export function GamePortal({ collection, title, description, searchQuery, onSear
     setSearching(true);
     const id = ++requestRef.current;
     const timeout = window.setTimeout(() => {
-      searchWorker().postMessage({ id, query: normalizedQuery });
+      searchWorker().postMessage({ id, query: normalizedQuery, limit: searchLimit, category: searchCategory });
     }, 140);
     return () => window.clearTimeout(timeout);
-  }, [normalizedQuery, searchWorker]);
+  }, [normalizedQuery, searchWorker, searchLimit, searchCategory]);
 
   const loadMore = useCallback(() => {
     if (loadingRef.current || !initialPage || nextPage > initialPage.totalPages || normalizedQuery) return;
@@ -170,10 +175,11 @@ export function GamePortal({ collection, title, description, searchQuery, onSear
       <GameCarousel title="Explore favorites 🏆" items={initialPage.items.slice(24, 48)} multirow />
       {categoryOrder.map(slug => { const category = manifest.categories.find(item => item.slug === slug); return category ? <CategoryCarousel key={slug} category={category} /> : null; })}
       <section className="fresh-discovery" id="discover-games"><div className="fresh-section-heading"><h2>Discover more games</h2></div><p>Find your next favorite in the full catalog.</p><button type="button" className="fresh-browse-button" aria-expanded={browseOpen} aria-controls="full-catalog-grid" onClick={() => setBrowseOpen(open => !open)}>{browseOpen ? "Hide full catalog" : `Explore all ${manifest.total.toLocaleString("en-US")} games`} <ChevronDown size={18} /></button></section>
-    </> : <section className="portal-intro"><h1>{normalizedQuery ? `Search results for “${normalizedQuery}”` : title}</h1><p>{normalizedQuery ? "Matching games from the complete catalog." : description}</p><span>{normalizedQuery ? `${displayedItems.length} shown (up to 60 matches)` : `${initialPage.total.toLocaleString("en-US")} games`}</span></section>}
+    </> : <section className="portal-intro"><h1>{normalizedQuery ? `Search results for “${normalizedQuery}”` : title}</h1><p>{normalizedQuery ? (searchCategory ? `Matching games in ${searchCategory}.` : "Matching games from the complete catalog.") : description}</p><span>{normalizedQuery ? `${displayedItems.length.toLocaleString('en-US')} of ${searchTotal.toLocaleString('en-US')} matches` : `${initialPage.total.toLocaleString("en-US")} games`}</span></section>}
     {!homepage && displayedItems.length > 0 && <PageAd />}
     <div className="portal-results-status" role="status" aria-live="polite">{searching ? "Searching the full catalog…" : searchError || loadError}</div>
     {(!homepage || browseOpen) && <div id="full-catalog-grid"><VirtualGameGrid items={displayedItems} hasMore={hasMore} loadingMore={loadingMore} onLoadMore={loadMore} /></div>}
+    {normalizedQuery && searchTotal > displayedItems.length && !searchError && <button type="button" className="fresh-browse-button" disabled={searching} onClick={() => setSearchLimit(limit => limit + 60)}>Show more results</button>}
     {!searching && normalizedQuery && displayedItems.length === 0 && !searchError && <div className="portal-empty"><Search size={42} /><h2>No games found</h2><p>Try a shorter title or browse a category from the menu.</p><button type="button" onClick={() => onSearchChange("")}>Show all games</button></div>}
     {loadError && <button type="button" className="portal-retry" onClick={loadMore}>Try loading more</button>}
     {loadingMore && <p className="portal-loading">Loading more games…</p>}

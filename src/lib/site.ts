@@ -1,4 +1,5 @@
 import { CATALOG_REPO_RAW } from './remote-catalog';
+import { exportedPagePath } from './seo-pages';
 /**
  * The library's public address and the search/social tags every page shares.
  * Canonical links, og:url and structured data must be absolute, so they all use SITE_URL.
@@ -10,7 +11,7 @@ export const LOGO_URL = `${CATALOG_REPO_RAW}/public/logo-512.png`;
 
 /** Absolute public URL for a site path; spaces and other characters are percent-encoded. */
 export function absoluteUrl(path: string): string {
-  return new URL(path.startsWith('/') ? path : `/${path}`, SITE_URL).href;
+  return new URL(exportedPagePath(path.startsWith('/') ? path : `/${path}`), SITE_URL).href;
 }
 
 type PageMetaInput = {
@@ -20,10 +21,12 @@ type PageMetaInput = {
   type?: 'website' | 'article' | undefined;
   /** Leave out the canonical link (e.g. pages that point at another main copy supply their own). */
   canonical?: string | false | undefined;
+  /** The real cover displayed on this page; never a generic placeholder. */
+  image?: string | undefined;
 };
 
 /** Self-referencing canonical, og:url and share image for a leaf route's head(). */
-export function pageMeta({ path, title, description, type = 'website', canonical }: PageMetaInput) {
+export function pageMeta({ path, title, description, type = 'website', canonical, image }: PageMetaInput) {
   const url = absoluteUrl(path);
   const canonicalUrl = canonical === false ? undefined : absoluteUrl(canonical ?? path);
   return {
@@ -34,6 +37,10 @@ export function pageMeta({ path, title, description, type = 'website', canonical
       { property: 'og:site_name', content: SITE_NAME },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: title }, { name: 'twitter:description', content: description },
+      ...(image?.startsWith('https://') ? [
+        { property: 'og:image', content: image }, { property: 'og:image:alt', content: title },
+        { name: 'twitter:image', content: image },
+      ] : []),
     ],
     links: canonicalUrl ? [{ rel: 'canonical', href: canonicalUrl }] : [],
   };
