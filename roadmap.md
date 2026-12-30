@@ -1,9 +1,5 @@
 # Repository import (Fresh-Teacher/fresh-teacher.github.io)
 
-# Approved SEO domain corrections
-- [x] Point the default sitemap and crawler sitemap directive at freshteachers.technology, preserving the separate GitHub export and all page content.
-- [x] Verified all 3,429 running sitemap URLs and the crawler directive use the custom domain; 14 affected SEO tests and the Python Pages checks pass, build OK. Both findings recorded as fixed pending scanner verification. Four existing broader export-list assertions remain failing; export configuration unchanged.
-
 # Independent Entertainment sections
 
 - [x] Fix the Radio counter destination, export legacy Eddy Kenzo/Kadongo Kamu bookmarks and include Music information pages in the sitemap; 60 focused tests pass, four Music pages render, both old bookmarks return 301 redirects, and all 3,363 sitemap pages have export entries.
@@ -272,24 +268,3 @@
 - [x] Restore archived Mobifliks movies and Luganda series alongside the imported collection.
 - [x] Rebuild FreshFlix catalog summaries, visible IDs and Entertainment totals: 5,643 movie cards and 990 series.
 - [x] Verify restored search, details, series, saved items, desktop/phone browsing and focused tests; 328 relevant tests pass. The separate existing educational static-export failure remains listed under FreshFlix validation.
-
-# Bookshop Library replica
-- [x] Reuse the same Library renderer, entrance assets, shelves and styles; remove the broken imported homepage scenes.
-- [x] Preserve Bookshop class destinations, catalog search and seller actions; Library retains separate entrance state.
-- [x] Verify every entrance image, 1280px/390px/360px browsing, search and seller detail navigation; 61 focused tests pass and build OK. Two pre-existing wider Bookshop checks fail: static export list coverage and unused textbook asset ownership.
-
-# Glass class shelves
-- [x] Replace wooden class-shelf images with the existing glass asset, retaining all other presentation and behavior.
-- [x] Glass shelves load in Library and Bookshop at 1280px and 360px; doors and Primary One links work, 20 entrance tests pass and build OK. Existing desktop Library intro overlap remains unchanged.
-
-# Restore Bookshop below-shelf sections
-- [x] Restore the original animation, department cards, moving covers, delivery map and help questions, keeping glass shelves and working doors. Recover the original 40-cover animation atlas as a project-owned asset.
-- [x] Verify active scroll animation, all 50 Readers images and opposing scroll movement, department cards, delivery map, help questions and reduced-motion fallback at 1280px and 360px. All 36 focused entrance, cover and animation safeguard tests pass; build OK.
-
-# Bookshop home page cleanup
-- [x] Remove the advert slot and the "Fresh Teacher's Bookshop" intro text with its All books / Sellers / Help links, so scrolling goes straight to the animated books.
-- [x] Verify no advert or intro text on Bookshop at 1280px and 360px, the animation follows the shelves directly, and the Library keeps its own advert and introduction; 4 entrance tests pass and build OK. The shared Bookshop section advert near the footer is still present pending the owner's answer.
-
-# Bookshop home page bottom advert
-- [x] Remove the shared page advert near the footer from the Bookshop home page only; other Bookshop pages keep theirs.
-- [x] Verify no advert above the footer on the Bookshop home page at 1280px and 360px, while /bookshop/shop still shows its slot; focused Bookshop SEO and ad tests pass.

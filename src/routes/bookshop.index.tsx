@@ -8,7 +8,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import capturedCSS from "../styles/bookshop/pages/index.css?raw";
 import flightCSS from "../styles/bookshop/imported-flight.css?raw";
 import { readerCovers } from "../lib/bookshop/reader-covers";
-import textbookAtlas from "../assets/bookshop-flight-atlas.webp.asset.json";
+import { textbookAtlas } from "../lib/bookshop/textbook-covers";
 import { canRunBookFlight } from "../lib/bookshop/book-flight";
 import catalogueManifest from "../../public/bookshop/catalogue-data/manifest.json";
 

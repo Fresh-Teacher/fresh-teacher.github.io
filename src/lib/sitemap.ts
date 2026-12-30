@@ -1,6 +1,7 @@
 import type { AnyRoute, AnyRouter, ParsedLocation } from '@tanstack/react-router';
 import resources from '@/data/resource-manifest.json';
 import legacy from '@/data/legacy/manifest.json';
+import { SITE_URL } from '@/lib/site';
 import { exportedPagePath } from './seo-pages';
 
 declare module '@tanstack/react-router' {
@@ -10,8 +11,7 @@ declare module '@tanstack/react-router' {
 }
 
 export const sitemapRouteInventoryVersion = 1;
-// The separate GitHub Pages build supplies its own public origin.
-export const SITEMAP_BASE_URL = import.meta.env['VITE_PUBLIC_SITE_URL'] || 'https://freshteachers.technology';
+export const SITEMAP_BASE_URL = SITE_URL;
 type RouteMatch =
   | { routeParams: Record<string, unknown>; foundRoute?: AnyRoute; parseError?: unknown }
   | [AnyRoute[], Record<string, unknown>, AnyRoute | undefined];
