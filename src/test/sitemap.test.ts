@@ -4,7 +4,7 @@ import categorySlugs from '../data/freshflix/category-slugs.json';
 import { freshflixCategoryPaths } from '../lib/freshflix/categories';
 import { gamesCategoryPaths, gamesLandingPaths } from '../lib/games/seo-paths';
 import { githubPagesPaths } from '../../scripts/github-pages-config';
-import { publicCatalogPaths, sitemapStaticPaths, sitemapPathForLocation, sitemapXML } from '../lib/sitemap';
+import { publicCatalogPaths, SITEMAP_BASE_URL, sitemapStaticPaths, sitemapPathForLocation, sitemapXML } from '../lib/sitemap';
 
 function testRouter() {
   const root = createRootRoute({ staticData: { sitemap: false } });
@@ -15,6 +15,14 @@ function testRouter() {
 }
 
 describe('public library sitemap', () => {
+  it('lists every generated address on the custom domain by default', () => {
+    const xml = sitemapXML(SITEMAP_BASE_URL, [{ path: '/library' }, { path: '/p1.html' }, { path: '/bookshop' }]);
+    const addresses = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
+    expect(addresses).toHaveLength(3);
+    for (const address of addresses) expect(new URL(address ?? '').origin).toBe('https://freshteachers.technology');
+    expect(xml).not.toContain('fresh-teacher.github.io');
+    expect(xml).not.toContain('<lastmod>');
+  });
   it('includes registered public class and catalog pages, not the redirected index alias', () => {
     const paths = publicCatalogPaths();
     expect(paths).toContain('/p1.html');

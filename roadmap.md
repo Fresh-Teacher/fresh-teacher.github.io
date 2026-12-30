@@ -1,5 +1,9 @@
 # Repository import (Fresh-Teacher/fresh-teacher.github.io)
 
+# Approved SEO domain corrections
+- [x] Point the default sitemap and crawler sitemap directive at freshteachers.technology, preserving the separate GitHub export and all page content.
+- [x] Verified all 3,429 running sitemap URLs and the crawler directive use the custom domain; 14 affected SEO tests and the Python Pages checks pass, build OK. Both findings recorded as fixed pending scanner verification. Four existing broader export-list assertions remain failing; export configuration unchanged.
+
 # Independent Entertainment sections
 
 - [x] Fix the Radio counter destination, export legacy Eddy Kenzo/Kadongo Kamu bookmarks and include Music information pages in the sitemap; 60 focused tests pass, four Music pages render, both old bookmarks return 301 redirects, and all 3,363 sitemap pages have export entries.

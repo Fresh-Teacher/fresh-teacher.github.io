@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://fresh-teacher.github.io/sitemap.xml
+Sitemap: https://freshteachers.technology/sitemap.xml

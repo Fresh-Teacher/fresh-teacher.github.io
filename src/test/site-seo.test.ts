@@ -5,12 +5,12 @@ import { pageTrail } from '../lib/page-seo';
 import { readFileSync } from 'node:fs';
 
 describe('public site address', () => {
-  it('is the GitHub Pages origin for canonicals and the sitemap', () => {
+  it('preserves existing canonicals while using the custom domain for the sitemap', () => {
     expect(SITE_URL).toBe('https://fresh-teacher.github.io');
-    expect(SITEMAP_BASE_URL).toBe('https://fresh-teacher.github.io');
+    expect(SITEMAP_BASE_URL).toBe('https://freshteachers.technology');
   });
   it('robots.txt points crawlers at the production sitemap', () => {
-    expect(readFileSync('public/robots.txt', 'utf8')).toContain('Sitemap: https://fresh-teacher.github.io/sitemap.xml');
+    expect(readFileSync('public/robots.txt', 'utf8')).toContain('Sitemap: https://freshteachers.technology/sitemap.xml');
   });
   it('builds absolute, encoded page URLs', () => {
     expect(absoluteUrl('/menu p3.html')).toBe('https://fresh-teacher.github.io/menu%20p3.html');
