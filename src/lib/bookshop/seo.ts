@@ -89,5 +89,6 @@ export function productSchema(book: BookDetail, path: string) {
 }
 
 export function isBookshopAdContent(path: string) {
-  return /^\/bookshop(?:\/?$|\/(?:shop|product-page|seller|sellers|blog|post)(?:\/|$))/.test(path);
+  // The Bookshop home page stays ad-free; every other Bookshop content page keeps its slot.
+  return /^\/bookshop\/(?:shop|product-page|seller|sellers|blog|post)(?:\/|$)/.test(path);
 }

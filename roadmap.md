@@ -289,3 +289,7 @@
 # Bookshop home page cleanup
 - [x] Remove the advert slot and the "Fresh Teacher's Bookshop" intro text with its All books / Sellers / Help links, so scrolling goes straight to the animated books.
 - [x] Verify no advert or intro text on Bookshop at 1280px and 360px, the animation follows the shelves directly, and the Library keeps its own advert and introduction; 4 entrance tests pass and build OK. The shared Bookshop section advert near the footer is still present pending the owner's answer.
+
+# Bookshop home page bottom advert
+- [x] Remove the shared page advert near the footer from the Bookshop home page only; other Bookshop pages keep theirs.
+- [x] Verify no advert above the footer on the Bookshop home page at 1280px and 360px, while /bookshop/shop still shows its slot; focused Bookshop SEO and ad tests pass.

@@ -45,9 +45,14 @@ describe('Bookshop search metadata', () => {
 });
 
 describe('Bookshop ad eligibility', () => {
-  it.each(['/bookshop', '/bookshop/shop/primary', '/bookshop/product-page/book', '/bookshop/seller/winners', '/bookshop/blog', '/bookshop/post/guide'])('allows content placements on %s', path => {
+  it.each(['/bookshop/shop/primary', '/bookshop/product-page/book', '/bookshop/seller/winners', '/bookshop/blog', '/bookshop/post/guide'])('allows content placements on %s', path => {
     expect(isBookshopAdContent(path)).toBe(true);
     expect(isAdPage(path)).toBe(true);
+  });
+  it('keeps the Bookshop home page free of page adverts while other Bookshop pages keep theirs', () => {
+    expect(isBookshopAdContent('/bookshop')).toBe(false);
+    expect(isBookshopAdContent('/bookshop/')).toBe(false);
+    expect(isBookshopAdContent('/bookshop/shop')).toBe(true);
   });
   it.each(['/bookshop/privacy-policy', '/bookshop/terms-conditions', '/bookshop/about'])('keeps legal and about pages ad-free: %s', path => {
     expect(isBookshopAdContent(path)).toBe(false);
