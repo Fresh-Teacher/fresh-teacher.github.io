@@ -273,3 +273,7 @@
 - [x] Reuse the same Library renderer, entrance assets, shelves and styles; remove the broken imported homepage scenes.
 - [x] Preserve Bookshop class destinations, catalog search and seller actions; Library retains separate entrance state.
 - [x] Verify every entrance image, 1280px/390px/360px browsing, search and seller detail navigation; 61 focused tests pass and build OK. Two pre-existing wider Bookshop checks fail: static export list coverage and unused textbook asset ownership.
+
+# Glass class shelves
+- [x] Replace wooden class-shelf images with the existing glass asset, retaining all other presentation and behavior.
+- [x] Glass shelves load in Library and Bookshop at 1280px and 360px; doors and Primary One links work, 20 entrance tests pass and build OK. Existing desktop Library intro overlap remains unchanged.

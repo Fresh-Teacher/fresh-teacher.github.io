@@ -83,7 +83,7 @@ export function LibraryHomepage({ bookshop = false }: { bookshop?: boolean }) {
                 </Link>}
               </div>)}
             </div>
-            <img className="shelf-img" src="https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/d6b9cd8e-7c3a-4252-bba6-23116b3f56e3/36bc42cbc31e7907.webp" alt="" width="1000" height="96" decoding="async" />
+            <img className="shelf-img" src="https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/ffe78770-4c83-4be7-8699-bd44f1e62547/7897d91f-shelf_glass.webp" alt="" width="1000" height="96" decoding="async" />
           </div>
         </span>)}
         </div>)}
