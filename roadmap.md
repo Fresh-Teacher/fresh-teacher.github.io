@@ -47,7 +47,7 @@
 - [ ] Add the TMDB key so Fresh TV movie details load live (waits on the owner's key).
 - [ ] Check audio/video playback and document downloads.
 - [x] Export existing Fresh TV education collections and lessons; the education export test now passes.
-- [ ] Update the canonical address (still https://fresh-teacher.github.io) once the final address is chosen.
+- [x] Use https://freshteachers.technology for canonical links, structured data, the sitemap and robots.txt; GitHub Pages keeps its own origin.
 - The repository's .github workflows and its roadmap were left in the source repository.
 
 # Fresh Games speed-up (low-data visitors)

@@ -5,12 +5,12 @@ import { pageMeta } from '@/lib/site';
 describe('separate public search identities', () => {
   it('self-references Fresh TV on the production domain', () => {
     const head = freshflixHead({ path: '/freshflix/movie/550', title: 'Movie', description: 'Details' });
-    expect(head.links).toEqual([{ rel: 'canonical', href: 'https://fresh-teacher.github.io/freshflix/movie/550' }]);
-    expect(head.meta).toContainEqual({ property: 'og:url', content: 'https://fresh-teacher.github.io/freshflix/movie/550' });
+    expect(head.links).toEqual([{ rel: 'canonical', href: 'https://freshteachers.technology/freshflix/movie/550' }]);
+    expect(head.meta).toContainEqual({ property: 'og:url', content: 'https://freshteachers.technology/freshflix/movie/550' });
   });
   it('does not change Library canonicals or its share-image policy', () => {
     const head = pageMeta({ path: '/p7.html', title: 'P7', description: 'Resources' });
-    expect(head.links[0]?.href).toBe('https://fresh-teacher.github.io/p7.html');
+    expect(head.links[0]?.href).toBe('https://freshteachers.technology/p7.html');
     expect(head.meta.some(tag => 'property' in tag && tag.property === 'og:image')).toBe(false);
   });
   it('keeps a real movie cover instead of replacing it with generic branding', () => {
@@ -28,8 +28,8 @@ describe('separate public search identities', () => {
   it('scopes Fresh TV structured identity and search to entertainment', () => {
     const schema = freshflixHomeSchema();
     const site = schema['@graph'][0];
-    expect(site?.url).toBe('https://fresh-teacher.github.io/freshflix');
-    expect(site?.potentialAction?.target.urlTemplate).toBe('https://fresh-teacher.github.io/freshflix/search?q={search_term_string}');
+    expect(site?.url).toBe('https://freshteachers.technology/freshflix');
+    expect(site?.potentialAction?.target.urlTemplate).toBe('https://freshteachers.technology/freshflix/search?q={search_term_string}');
   });
   it('excludes personal lists and search-result variants without blocking browsing', () => {
     const head = freshflixHead({ path: '/freshflix/watchlist', title: 'List', description: 'Saved', noindex: true });

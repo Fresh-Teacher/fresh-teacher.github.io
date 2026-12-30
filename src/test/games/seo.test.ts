@@ -27,7 +27,7 @@ describe('Fresh Games search visibility', () => {
 
   it('gives a collection matching production canonical and share URLs', () => {
     const head = gamesCollectionHead('/games/category/puzzle', 'Puzzle Games', 'Browse puzzles.', true);
-    expect(head.links).toEqual([{ rel: 'canonical', href: 'https://fresh-teacher.github.io/games/category/puzzle' }]);
+    expect(head.links).toEqual([{ rel: 'canonical', href: 'https://freshteachers.technology/games/category/puzzle' }]);
     expect(head.meta).toContainEqual({ property: 'og:url', content: head.links[0]?.href });
     expect(head.meta).toContainEqual({ property: 'og:site_name', content: 'Fresh Games' });
     const schema = JSON.parse(head.scripts[0]?.children ?? '{}');
@@ -43,7 +43,7 @@ describe('Fresh Games search visibility', () => {
 
   it('describes the actual playable game and escapes embedded markup', () => {
     const head = gamesDetailHead({ ...game, title: 'Tetris </script>' }, 'https://example.com/cover.jpg');
-    expect(head.links).toEqual([{ rel: 'canonical', href: 'https://fresh-teacher.github.io/games/game/tetris' }]);
+    expect(head.links).toEqual([{ rel: 'canonical', href: 'https://freshteachers.technology/games/game/tetris' }]);
     const script = head.scripts[0]?.children ?? '';
     expect(script).not.toContain('</script>');
     expect(JSON.parse(script)).toMatchObject({ '@type': 'VideoGame', name: 'Tetris </script>', genre: 'Puzzle', description: game.description });

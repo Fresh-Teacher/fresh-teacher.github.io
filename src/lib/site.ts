@@ -4,7 +4,7 @@ import { exportedPagePath } from './seo-pages';
  * The library's public address and the search/social tags every page shares.
  * Canonical links, og:url and structured data must be absolute, so they all use SITE_URL.
  */
-export const SITE_URL: string = import.meta.env['VITE_PUBLIC_SITE_URL'] || 'https://fresh-teacher.github.io';
+export const SITE_URL: string = import.meta.env['VITE_PUBLIC_SITE_URL'] || 'https://freshteachers.technology';
 export const SITE_NAME = "Fresh Teacher's Library";
 export const SHARE_IMAGE = `${CATALOG_REPO_RAW}/public/og-image.jpg`;
 export const LOGO_URL = `${CATALOG_REPO_RAW}/public/logo-512.png`;

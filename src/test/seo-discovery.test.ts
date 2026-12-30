@@ -23,12 +23,12 @@ describe('bounded content discovery', () => {
     expect(githubPagesPaths()).toEqual(expect.arrayContaining(paths));
     expect(githubPagesPaths().length).toBeLessThanOrEqual(MAX_STATIC_PAGES);
   });
-  it('uses the final directory URL in both Pages canonicals and sitemap entries', () => {
+  it('uses final directory URLs in static-export canonicals and sitemap entries', () => {
     vi.stubEnv('VITE_GITHUB_PAGES', 'true');
-    expect(absoluteUrl('/radio')).toBe('https://fresh-teacher.github.io/radio/');
-    expect(absoluteUrl('/games/category/puzzle')).toBe('https://fresh-teacher.github.io/games/category/puzzle/');
-    expect(sitemapXML('https://fresh-teacher.github.io', [{ path: '/radio' }])).toContain('<loc>https://fresh-teacher.github.io/radio/</loc>');
-    expect(absoluteUrl('/p1.html')).toBe('https://fresh-teacher.github.io/p1.html');
+    expect(absoluteUrl('/radio')).toBe('https://freshteachers.technology/radio/');
+    expect(absoluteUrl('/games/category/puzzle')).toBe('https://freshteachers.technology/games/category/puzzle/');
+    expect(sitemapXML('https://freshteachers.technology', [{ path: '/radio' }])).toContain('<loc>https://freshteachers.technology/radio/</loc>');
+    expect(absoluteUrl('/p1.html')).toBe('https://freshteachers.technology/p1.html');
   });
   it('leaves non-Pages builds, file paths, query links and already-final paths alone', () => {
     expect(exportedPagePath('/radio', false)).toBe('/radio');
