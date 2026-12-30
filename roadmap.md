@@ -263,3 +263,8 @@
 - [x] Match the Library instruction font, remove the heading below the shelves, and update the animation subtext.
 - [x] Verify desktop and 360px phone appearance, fallback and active animation captions; 12 focused tests pass and build is OK.
 - [ ] Fit the opened fallback book title, price and button (waiting for a screenshot identifying the book; current animation fallback has no button).
+
+# FreshFlix catalog restoration
+- [x] Restore archived Mobifliks movies and Luganda series alongside the imported collection.
+- [x] Rebuild FreshFlix catalog summaries, visible IDs and Entertainment totals: 5,643 movie cards and 990 series.
+- [x] Verify restored search, details, series, saved items, desktop/phone browsing and focused tests; 328 relevant tests pass. The separate existing educational static-export failure remains listed under FreshFlix validation.
