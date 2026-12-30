@@ -277,3 +277,7 @@
 # Glass class shelves
 - [x] Replace wooden class-shelf images with the existing glass asset, retaining all other presentation and behavior.
 - [x] Glass shelves load in Library and Bookshop at 1280px and 360px; doors and Primary One links work, 20 entrance tests pass and build OK. Existing desktop Library intro overlap remains unchanged.
+
+# Restore Bookshop below-shelf sections
+- [x] Restore the original animation, department cards, moving covers, delivery map and help questions, keeping glass shelves and working doors. Recover the original 40-cover animation atlas as a project-owned asset.
+- [x] Verify active scroll animation, all 50 Readers images and opposing scroll movement, department cards, delivery map, help questions and reduced-motion fallback at 1280px and 360px. All 36 focused entrance, cover and animation safeguard tests pass; build OK.
