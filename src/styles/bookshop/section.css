@@ -1,0 +1,79 @@
+/*
+ * Bookshop inside the shared app. Each imported page carries its own captured stylesheet;
+ * this file only restores the imported project's design tokens and keeps the shared
+ * tab bar clear of the captured element rules.
+ */
+html[data-app="bookshop"] {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.25356 0.0859 263.22);
+  --primary: oklch(0.58548 0.2265 20.28);
+  --primary-foreground: oklch(0.985 0 0);
+  --accent: oklch(0.51035 0.22146 277.72);
+  --border: oklch(0.929 0.013 255.508);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --font-sans: Lexend, system-ui, sans-serif;
+}
+/* The shared wooden bar replaces the imported header, so sticky scenes and jump links clear its height instead. */
+html[data-app="bookshop"] { --hh: var(--library-appbar-height); scroll-padding-top: calc(var(--library-appbar-height) + 16px); }
+html[data-app="bookshop"] .bk-menu-title { font-size: 20px; line-height: 1.3; letter-spacing: 0; padding-right: 32px; }
+html[data-app="bookshop"] .bk-menu { display: flex; flex-direction: column; margin-top: 16px; padding-bottom: var(--app-bottom-nav-height); }
+html[data-app="bookshop"] .bk-menu a { display: flex; align-items: center; min-height: 44px; padding-inline: 12px; border-radius: 8px; font-size: 16px; text-decoration: none; }
+html[data-app="bookshop"] .bk-menu a:hover { background: rgb(11 31 75 / 0.06); }
+html[data-app="bookshop"] .bk-menu a[aria-current] { background: rgb(11 31 75 / 0.08); font-weight: 700; }
+html[data-app="bookshop"] .bk-menu h3 { margin: 16px 12px 4px; font-size: 15px; font-weight: 600; color: var(--muted-foreground); }
+html[data-app="bookshop"] body { padding-bottom: var(--app-bottom-nav-height); }
+html[data-app="bookshop"] .app-bottom-nav { --app-tab-accent: var(--accent); }
+/* The flying-book scene fills the screen; stop it above the tab bar so its captions and buttons stay reachable. */
+html[data-app="bookshop"] .fl3 .fp { height: calc(100svh - var(--hh) - var(--app-bottom-nav-height)); }
+/* Marketplace additions: who sells each item and how to reach them. */
+html[data-app="bookshop"] .mk-card { border: 2px solid var(--n); border-radius: 18px; padding: 18px; margin: 16px 0; }
+html[data-app="bookshop"] .mk-contacts { display: flex; flex-wrap: wrap; gap: 8px; }
+html[data-app="bookshop"] .mk-contacts .btn { width: auto; margin: 0; padding-inline: 18px; font-size: 15px; }
+html[data-app="bookshop"] .mk-tips { background: var(--soft); border-radius: 18px; padding: 18px; margin: 16px 0; }
+html[data-app="bookshop"] .mk-tips ul { margin: 8px 0 0; padding-left: 20px; list-style: disc; }
+html[data-app="bookshop"] .mk-sellers { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px; padding-block: 32px 64px; }
+html[data-app="bookshop"] .mk-sellers .mk-card { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+html[data-app="bookshop"] .mk-sellers .mk-contacts { margin-top: auto; }
+html[data-app="bookshop"] .mk-top { background: var(--y); padding-block: clamp(28px, 4.4vw, 60px); }
+/* Listings and item pages reuse the Library's document cards and details layout; these are the shop-only parts. */
+html[data-app="bookshop"] .bk-catalog { padding-inline: 0; }
+html[data-app="bookshop"] .bk-thumb { background: white; }
+html[data-app="bookshop"] .bk-thumb img { position: relative; object-fit: contain; object-position: center; }
+html[data-app="bookshop"] .bk-jacket { position: absolute; inset: 0; display: grid; place-items: center; padding: 14px; text-align: center; font-size: 18px; font-weight: 800; line-height: 1.25; overflow: hidden; overflow-wrap: anywhere; }
+html[data-app="bookshop"] .dg-list .bk-jacket { font-size: 11px; padding: 6px; }
+html[data-app="bookshop"] .bk-price { color: var(--foreground); font-weight: 700; }
+html[data-app="bookshop"] .dg-card a.dg-action, html[data-app="bookshop"] .document-back { text-decoration: none; }
+html[data-app="bookshop"] .bk-loading { background: rgb(11 31 75 / 0.08); border-radius: 4px; min-height: 16px; }
+html[data-app="bookshop"] .bk-brand { margin: 0; font-size: 16px; font-weight: 600; color: var(--catalog-link); }
+html[data-app="bookshop"] .bk-overview h1 { margin: 4px 0 12px; letter-spacing: 0; }
+html[data-app="bookshop"] .bk-overview p { margin: 0 0 12px; }
+html[data-app="bookshop"] .bk-overview .bk-amount { font-size: 26px; font-weight: 800; line-height: 1.3; margin: 0; }
+html[data-app="bookshop"] .bk-note { font-size: 15px; color: var(--muted-foreground); }
+html[data-app="bookshop"] .document-detail .bk-link { color: var(--catalog-link); font-weight: 600; }
+html[data-app="bookshop"] .bk-choices { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 16px 0; font-size: 16px; }
+html[data-app="bookshop"] .bk-choices label { display: flex; align-items: center; gap: 10px; }
+html[data-app="bookshop"] .bk-choices :is(select, input) { min-height: 44px; border: 1px solid var(--catalog-border); border-radius: 6px; background: var(--card); padding: 8px 10px; font-size: 16px; }
+html[data-app="bookshop"] .bk-choices input { width: 76px; }
+html[data-app="bookshop"] .bk-cover { position: relative; display: grid; place-items: center; height: min(480px, 70svh); padding: 20px; border: 1px solid var(--catalog-border); background: white; }
+html[data-app="bookshop"] .bk-cover img { position: relative; max-width: 100%; max-height: 100%; width: auto; height: 100%; min-height: 0; object-fit: contain; }
+html[data-app="bookshop"] .bk-cover .bk-jacket { position: relative; inset: auto; height: 100%; aspect-ratio: 3 / 4; max-width: 100%; border-radius: 6px; padding: 24px; font-size: 24px; }
+html[data-app="bookshop"] .document-facts { grid-template-columns: minmax(0, 1fr); border: 0; margin: 0 0 20px; padding: 0; }
+html[data-app="bookshop"] .bk-section h2 { font-size: 20px; font-weight: 600; line-height: 1.4; letter-spacing: 0; margin: 0 0 8px; }
+html[data-app="bookshop"] .bk-section > p { font-size: 16px; margin: 0 0 16px; }
+html[data-app="bookshop"] .bk-section { scroll-margin-top: 8px; }
+html[data-app="bookshop"] .bk-offers { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+html[data-app="bookshop"] .bk-offers li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px 20px; align-items: center; padding: 14px; border: 1px solid var(--catalog-border); border-radius: 8px; background: var(--card); font-size: 16px; line-height: 1.45; }
+html[data-app="bookshop"] .bk-offers small { display: block; font-size: 15px; color: var(--muted-foreground); overflow-wrap: anywhere; }
+html[data-app="bookshop"] .bk-offers .dg-action { text-decoration: none; }
+html[data-app="bookshop"] .bk-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; margin-bottom: 12px; font-size: 16px; }
+@media (max-width: 575px) {
+  html[data-app="bookshop"] .bk-offers li { grid-template-columns: minmax(0, 1fr) auto; }
+  html[data-app="bookshop"] .bk-offers li > :first-child { grid-column: 1 / -1; }
+}
+
+/* Keep the shared ad slots readable inside the isolated Bookshop section. */
+html[data-app="bookshop"] .bk-page-ad { max-width: 1200px; margin-inline: auto; padding-inline: 16px; }
+html[data-app="bookshop"] .library-ad { grid-column: 1 / -1; width: 100%; min-width: 0; margin-block: 32px; padding-block: 16px; border-block: 1px solid var(--border); background: var(--background); color: var(--muted-foreground); text-align: center; box-sizing: border-box; }
+html[data-app="bookshop"] .library-ad-label { margin: 0 0 12px; font-size: 13px; line-height: 20px; font-weight: 500; letter-spacing: 0; }
+html[data-app="bookshop"] .library-ad-space, html[data-app="bookshop"] .library-ad-unit { display: block; width: 100%; min-width: 0; min-height: 90px; }
+@media (min-width: 768px) { html[data-app="bookshop"] .library-ad-space, html[data-app="bookshop"] .library-ad-unit { min-height: 250px; } }

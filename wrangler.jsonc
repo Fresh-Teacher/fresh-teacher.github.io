@@ -1,0 +1,11 @@
+{
+  // Cloudflare settings for the whole website, Studio included. The build merges these into .output/server/wrangler.json.
+  "name": "fresh-teacher",
+  "d1_databases": [{ "binding": "DB", "database_name": "fresh-tv-studio", "database_id": "3cdd7663-0d04-417d-a2f8-81bb0ebfa946", "migrations_dir": "studio-database" }],
+  "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "fresh-movies" }],
+  "ratelimits": [
+    { "name": "EVENT_LIMIT", "namespace_id": "4101", "simple": { "limit": 120, "period": 60 } }
+  ],
+  "triggers": { "crons": ["* * * * *"] },
+  "observability": { "enabled": true }
+}

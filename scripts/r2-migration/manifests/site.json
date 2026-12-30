@@ -1,0 +1,6 @@
+{
+ "section": "site",
+ "about": "Images the site itself ships (textures, mascot, icons)",
+ "keyPrefix": "site/",
+ "folder": "public/site-assets"
+}

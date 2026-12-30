@@ -1,0 +1,9 @@
+{
+  "section": "songs",
+  "about": "Every song of Fresh Radio (audio files), most popular artist first",
+  "kind": "audio",
+  "keyPrefix": "tracks/",
+  "repo": "Fresh-Teacher/remix-of-uga-melody-market",
+  "commit": "90c71f5fff7e7ee759cc4c5dc357fadcf88229bf",
+  "catalog": "public/data/music-catalog/artists"
+}

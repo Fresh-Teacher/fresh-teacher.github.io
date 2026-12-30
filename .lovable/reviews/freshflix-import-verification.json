@@ -1,0 +1,291 @@
+{
+  "suppliedUniqueLinks": 1385,
+  "reachableContabo": 1258,
+  "publicYouTube": 95,
+  "importedSources": 1344,
+  "translatedSources": 1115,
+  "originalSources": 229,
+  "importedHosts": {
+    "www.youtube.com": 95,
+    "usc1.contabostorage.com": 1249
+  },
+  "nonMp4StartedInChromium": 110,
+  "nonMp4TimedOut": [
+    {
+      "url": "https://usc1.contabostorage.com/2365cace6df34059b11a3e75bbcadfc2:shr/maasokulutimbe/freshmovies/1759980373143-Desperado Vj Jingo(2).m4v",
+      "plays": false,
+      "error": "timeout",
+      "readyState": 0
+    }
+  ],
+  "excludedDecodingFailures": [
+    {
+      "url": "https://usc1.contabostorage.com/2365cace6df34059b11a3e75bbcadfc2:shr/maasokulutimbe/freshmovies/Before We Get Married 24.mkv",
+      "plays": false,
+      "error": "media-error",
+      "code": 3,
+      "readyState": 1
+    },
+    {
+      "url": "https://usc1.contabostorage.com/2365cace6df34059b11a3e75bbcadfc2:shr/maasokulutimbe/freshmovies/before we get married 12.mkv",
+      "plays": false,
+      "error": "media-error",
+      "code": 3,
+      "readyState": 1
+    },
+    {
+      "url": "https://usc1.contabostorage.com/2365cace6df34059b11a3e75bbcadfc2:shr/maasokulutimbe/freshmovies/before we get married 2.mkv",
+      "plays": false,
+      "error": "media-error",
+      "code": 3,
+      "readyState": 1
+    },
+    {
+      "url": "https://usc1.contabostorage.com/2365cace6df34059b11a3e75bbcadfc2:shr/maasokulutimbe/freshmovies/before we get married 26 end.mkv",
+      "plays": false,
+      "error": "media-error",
+      "code": 3,
+      "readyState": 1
+    },
+    {
+      "url": "https://usc1.contabostorage.com/2365cace6df34059b11a3e75bbcadfc2:shr/maasokulutimbe/freshmovies/before we get married 4.mkv",
+      "plays": false,
+      "error": "media-error",
+      "code": 3,
+      "readyState": 1
+    },
+    {
+      "url": "https://usc1.contabostorage.com/2365cace6df34059b11a3e75bbcadfc2:shr/maasokulutimbe/freshmovies/before we get married 8.mkv",
+      "plays": false,
+      "error": "media-error",
+      "code": 3,
+      "readyState": 1
+    }
+  ],
+  "unavailableYouTube": [
+    {
+      "url": "https://www.youtube.com/watch?v=N502hwrSqPs",
+      "kind": "youtube",
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Qc5sc0Wq8aU",
+      "kind": "youtube",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=D8B-EorQUPE",
+      "kind": "youtube",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=IzWg0eRGjaQ",
+      "kind": "youtube",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Zvh_z8oHL98",
+      "kind": "youtube",
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=UTAvGzCK6ok",
+      "kind": "youtube",
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=9iee5x6eFzE",
+      "kind": "youtube",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=IHz5xTpZmdc",
+      "kind": "youtube",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=2_Cej0gyVhY",
+      "kind": "youtube",
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=GPmOS0QGbKA",
+      "kind": "youtube",
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=LIiO6FV9L0A",
+      "kind": "youtube",
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=PS-v83DwYnU",
+      "kind": "youtube",
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=eTj0b1gJsc8",
+      "kind": "youtube",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=LMW7L2uM9qQ",
+      "kind": "youtube",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=7fyAX8rG_48",
+      "kind": "youtube",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=DDsImjO1eCg",
+      "kind": "youtube",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=2SV32y2zphE",
+      "kind": "youtube",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=oK5ucq4LekA",
+      "kind": "youtube",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=8xlD5c-mm4w",
+      "kind": "youtube",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=NxX6HYZllQU",
+      "kind": "youtube",
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=pt80MFkM6Kg",
+      "kind": "youtube",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=cfCO0maU4Ww",
+      "kind": "youtube",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ys2iyEPBb7E",
+      "kind": "youtube",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=P-eoNKtlsec",
+      "kind": "youtube",
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=jVDX_Zpu-CI",
+      "kind": "youtube",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=28CIeC8cZks",
+      "kind": "youtube",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Ct_AK8d2QbM",
+      "kind": "youtube",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=OdBdK9DnUxw",
+      "kind": "youtube",
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=K_Yr2Gl2M-4",
+      "kind": "youtube",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=fjhTBu_1IkY",
+      "kind": "youtube",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=gc3ODWvfKas",
+      "kind": "youtube",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=qkD_DSQW7dQ",
+      "kind": "youtube",
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "reachable": false
+    }
+  ]
+}

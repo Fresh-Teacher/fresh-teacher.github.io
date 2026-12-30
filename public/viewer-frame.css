@@ -1,0 +1,26 @@
+:root { --reader-surface: oklch(0.97 0 0); --reader-paper: oklch(1 0 0); --reader-ink: oklch(0.3 0 0); --reader-active: oklch(0.93 0.025 245); --loader-brand-dark: #111; --loader-brand-yellow: #f5c400; --loader-brand-red: #e3170a; --loader-ring-width: 1.5px; --loader-image-size: 76%; --loader-brand-ring: conic-gradient(var(--loader-brand-dark) 0 25%, var(--loader-brand-yellow) 25% 50%, var(--loader-brand-red) 50% 100%); }
+html,body,#reader { width:100%;height:100%;margin:0;overflow:hidden;background:var(--reader-surface); }
+.flipbook-menu-btn { min-width:36px;min-height:40px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center; }
+.flipbook-menu-btn:focus-visible { outline:2px solid var(--reader-ink);outline-offset:-2px; }
+.flipbook-menu-btn:hover { background:var(--reader-active); }
+.flipbook-currentPageHolder { font-family:Arial,sans-serif;font-size:16px; }
+@media(max-width:480px) { .flipbook-menu-btn { min-width:34px;margin:0!important; } }
+html.vertical-reader { height:100%; overflow:auto; }
+.vertical-reader body { height:auto; min-height:100%; overflow:visible; }
+.vertical-reader #reader { width:100%; height:auto; overflow:visible; box-sizing:border-box; padding:12px; display:flex; flex-direction:column; gap:12px; }
+.vertical-reader-page { width:100%; max-width:900px; margin:0 auto; flex:none; background:var(--reader-paper); color:var(--reader-ink); text-align:center; overflow:hidden; }
+.vertical-reader-page canvas { display:block; width:100%; height:auto; }
+#reader-status { padding:12px; font-family:Arial,sans-serif; color:var(--reader-ink); }
+.flipbook-preloader { background:var(--reader-surface); }
+/* Flipbook preloader uses the same brand loader as the app. */
+.flipbook-preloader .cssload-speeding-wheel { position:absolute; inset:0; margin:auto; width:72px !important; height:72px !important; border:0 !important; border-radius:50%; background:var(--reader-paper) url("https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/9e5c96b0-dec0-4875-bb52-c501228167ec/app-logo-loader.webp") center/var(--loader-image-size) no-repeat !important; animation:none !important; }
+.flipbook-preloader .cssload-speeding-wheel::after { content:""; position:absolute; inset:0; border-radius:50%; background:var(--loader-brand-ring); -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - var(--loader-ring-width)), #000 calc(100% - var(--loader-ring-width))); mask:radial-gradient(farthest-side, transparent calc(100% - var(--loader-ring-width)), #000 calc(100% - var(--loader-ring-width))); animation:ft-ring 1.1s linear infinite; }
+@keyframes ft-ring { to { transform:rotate(360deg); } }
+/* Side arrows: page-turn arrow above, first/last arrow below, with a clear gap so taps never land on the wrong one. */
+.flipbook-nav .flipbook-left-arrow, .flipbook-nav .flipbook-right-arrow { box-sizing:border-box!important; width:40px!important; height:48px!important; min-height:0; padding:0!important; line-height:48px!important; margin-top:-36px!important; }
+.flipbook-nav .flipbook-first-arrow, .flipbook-nav .flipbook-last-arrow { box-sizing:border-box!important; width:40px!important; height:40px!important; min-height:0; padding:0!important; line-height:40px!important; margin-top:24px!important; }
+/* "PDF Loading" label with dots that appear one, two, three while a document opens. */
+.flipbook-preloader::after { margin:0; padding-right:1.3em; font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:.01em; white-space:nowrap; color:var(--reader-ink); background-image:radial-gradient(circle closest-side, currentColor 92%, transparent),radial-gradient(circle closest-side, currentColor 92%, transparent),radial-gradient(circle closest-side, currentColor 92%, transparent); background-size:.22em .22em; background-repeat:no-repeat; background-position:calc(100% - .9em) 78%, calc(100% - .5em) 78%, calc(100% - .1em) 78%; animation:ft-loading-dots 1.2s step-end infinite; }
+@keyframes ft-loading-dots { 0% { clip-path:inset(0 .8em 0 0); } 33.3% { clip-path:inset(0 .4em 0 0); } 66.6%, 100% { clip-path:inset(0); } }
+@media (prefers-reduced-motion: reduce) { .flipbook-preloader::after { animation:none; } }
+.flipbook-preloader::after { content:"PDF Loading"; position:absolute; left:50%; top:calc(50% + 50px); transform:translateX(-50%); z-index:4; }

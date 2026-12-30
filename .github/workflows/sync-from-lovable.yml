@@ -1,0 +1,87 @@
+name: Sync Latest Code from Lovable
+
+# Prepares a review branch only. Publishing remains a separate manual action.
+on:
+  workflow_dispatch:
+    inputs:
+      source_repository:
+        description: Source repository to pull from (owner/repo)
+        type: string
+        default: Fresh-Teacher/remix-of-remix-of-remix-of-remix-of-class-compass-library-55a54276
+      dry_run:
+        description: Validate sync without pushing a branch or opening a pull request
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-from-lovable
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout target repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          path: target
+      - name: Checkout source repository
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.source_repository || 'Fresh-Teacher/remix-of-remix-of-remix-of-remix-of-class-compass-library-55a54276' }}
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test publishing-file preservation
+        working-directory: target
+        run: python3 -m unittest discover -s src/test -p "test_lovable_sync.py"
+      - name: Ensure target has deployment workflow for validation
+        run: |
+          mkdir -p target/.github/workflows
+          if [ ! -f target/.github/workflows/deploy-pages.yml ]; then
+            touch target/.github/workflows/deploy-pages.yml
+          fi
+      - name: Copy app and verify protected publishing files
+        run: python3 target/scripts/sync_from_lovable.py source target
+      - name: Verify publishing tests after sync
+        working-directory: target
+        run: |
+          python3 -m unittest discover -s src/test -p "test_lovable_sync.py"
+          python3 -m unittest discover -s src/test -p "test_github_pages.py"
+      - name: Summarize validation without changing the repository
+        if: ${{ inputs.dry_run }}
+        working-directory: target
+        run: |
+          echo "Publishing files and commands were preserved. No branch, pull request, or deployment was created." >> "$GITHUB_STEP_SUMMARY"
+          git diff --stat >> "$GITHUB_STEP_SUMMARY"
+      - name: Push review branch and open pull request
+        if: ${{ !inputs.dry_run }}
+        working-directory: target
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_REPO: ${{ github.repository }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f .github/workflows/deploy-pages.yml
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "App is already up to date."
+            exit 0
+          fi
+          BRANCH="update/sync-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$BRANCH"
+          git add -A
+          git commit -m "Sync latest features and catalogs from Fresh-Teacher remix"
+          git push origin "$BRANCH"
+          gh pr create --repo "$TARGET_REPO" --base "$BASE_BRANCH" --head "$BRANCH"             --title "Sync latest features and catalogs from Fresh-Teacher remix"             --body "Imports the latest application features and document databases from Fresh-Teacher/remix-of-remix-of-remix-of-remix-of-class-compass-library-55a54276 while verifying and preserving target publishing configurations and tests. Review the diff before merging."

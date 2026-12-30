@@ -1,0 +1,16 @@
+
+.fl3{position:relative;background:var(--n)}.fp,.fl3 .fc,.fl3 canvas,.fl3 .ft{display:none}.fl3.go3{height:420vh}.go3 .dr{display:none}.go3 .fp{display:block;position:sticky;top:var(--hh,116px);height:calc(100vh - var(--hh,116px));height:calc(100svh - var(--hh,116px));overflow:clip;background:var(--y);color:#fff}.go3 canvas{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.go3 .fc{display:grid;position:absolute;inset:0;padding:clamp(14px,3vh,36px) var(--in) clamp(22px,4vh,46px);text-align:center;pointer-events:none;opacity:0;will-change:transform,opacity}
+.fc h2{font-size:clamp(46px,min(13.5vw,25vh),230px);line-height:.88;letter-spacing:-.055em;margin:0;font-weight:800}.go3 .fc1{z-index:2;display:block;color:var(--n);padding:0;opacity:1}.fc1 .in{padding-top:clamp(16px,3.4vh,44px)}.fc1.on a{pointer-events:auto}.fc1 h1{margin:0}.fc1 p{margin:14px auto 0;max-width:72ch;font-size:clamp(16px,1.5vw,19px);text-wrap:balance}.fc1 .tip{margin:16px 0 0}.hero[data-flight-active="true"]{display:none}.go3 canvas{touch-action:pan-y}.fc2{z-index:2;align-content:end}.fc2 h2{font-size:clamp(38px,min(8vw,14vh),124px);text-shadow:0 4px 40px #0B1F4B99}.fc3{z-index:2;align-content:end;justify-items:center}
+.fcb{background:#fff;color:var(--n);border-radius:24px;padding:clamp(18px,2.6vh,28px) clamp(20px,3vw,40px);box-shadow:0 24px 60px -20px #0B1F4B80;max-width:640px}.fcb h2{font-size:clamp(27px,3.6vw,50px);line-height:1.02;letter-spacing:-.035em}.fcb div{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}.fc.on .fcb{pointer-events:auto}
+.go3 .ft:not([hidden]){display:block;position:absolute;left:0;top:0;z-index:3;background:var(--n);color:#fff;padding:8px 14px;border-radius:10px;font-weight:600;font-size:15px;max-width:290px;pointer-events:none}
+@media(max-width:760px){.fl3.go3{height:340vh}.fc2 h2{font-size:12.6vw}.go3 .fc{padding-bottom:128px}.fcb div .btn{flex:1 1 auto}}
+
+/* Keep the hidden renderer measurable while its texture loads. */
+.fl3:not(.go3){overflow:hidden;background:var(--y);color:var(--n)}
+.fl3.go3 .flight-fallback{display:none}
+.fl3 .fc1 h2{font-size:clamp(32px,6vw,72px);line-height:1.05}
+.fl3:not(.go3) .fp{display:block;position:absolute;top:0;width:100%;height:calc(100svh - var(--hh,116px));visibility:hidden;pointer-events:none}
+/* The shelf already introduces FRESH; keep its flight copy settled at handoff. */
+.fl3 .wn i{animation:none}
+@media(prefers-reduced-motion:reduce){.wn i,.tip span{animation:none!important}.bk{transition:none!important}}

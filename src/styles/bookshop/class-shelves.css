@@ -1,0 +1,28 @@
+.bookshop-class-shelves{color:var(--foreground);padding:0;background:var(--background)}
+.bookshop-class-shelves .bookshop-bookcase{position:relative;isolation:isolate;overflow:clip;min-height:calc(100svh - var(--hh,116px))}
+.bookshop-class-shelves nav{display:flow-root;padding:0 12px 12px}
+.bookshop-class-shelves .bookshop-shelf-instruction{margin:6px auto 8px;padding:0 12px;text-align:center;font-family:var(--font-handwriting);font-size:18px;line-height:1.2;font-weight:600;letter-spacing:0}
+@media(max-width:540px){.bookshop-class-shelves .bookshop-shelf-instruction{margin-block:3px 6px;font-size:17px}}
+.bookshop-class-shelves .bookshop-shelf-layout{display:flex;flex-direction:column;gap:8px}
+.bookshop-class-shelves .bookshop-shelves-wide{display:none}
+.bookshop-class-shelves .bookshop-glass-row{display:block;width:min(94%,560px,calc((100svh - var(--hh,116px) - 170px)*.60));margin-inline:auto}
+.bookshop-class-shelves .bookshop-class-covers{display:flex;justify-content:center;align-items:flex-end;gap:1%;padding-inline:3%}
+.bookshop-class-shelves .bookshop-class-covers a{display:block;width:21%;max-width:230px;flex:none;aspect-ratio:1654/2339;transition:transform 180ms ease,box-shadow 180ms ease}
+.bookshop-class-shelves .bookshop-class-covers img{display:block;width:100%;height:100%;object-fit:contain}
+.bookshop-class-shelves .bookshop-glass-shelf{display:block;width:100%;height:16px;margin-top:-2px}
+.bookshop-class-shelves a:focus-visible,.bookshop-class-shelves button:focus-visible{outline:3px solid var(--n);outline-offset:3px}
+.bookshop-class-shelves .bookshop-entrance{position:absolute;inset:0;z-index:5;pointer-events:none;display:block}
+.bookshop-class-shelves .bookshop-gate{position:absolute;top:0;width:50%;height:100%;padding:0;border:0;border-radius:0;background:transparent;pointer-events:auto;transition:transform 2s ease;touch-action:manipulation}
+.bookshop-class-shelves .bookshop-gate-left{left:0}
+.bookshop-class-shelves .bookshop-gate-right{right:0}
+.bookshop-class-shelves .bookshop-gate img{display:block;width:100%;height:100%}
+.bookshop-class-shelves .bookshop-door-prompt{position:absolute;top:clamp(24px,8svh,96px);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;width:calc(100% - 24px);max-width:420px;padding:0;border:0;border-radius:0;background:transparent;white-space:normal;pointer-events:auto;touch-action:manipulation;transition:transform 350ms ease,opacity 350ms ease}
+.bookshop-class-shelves .bookshop-door-prompt b{font-size:clamp(21px,4vw,25px);line-height:1.2;color:var(--r);text-shadow:0 2px 4px var(--n)}
+.bookshop-class-shelves .bookshop-door-prompt img{width:40px;height:80px;object-fit:contain}
+.bookshop-class-shelves .is-open .bookshop-gate-left{transform:translateX(-100%);pointer-events:none}
+.bookshop-class-shelves .is-open .bookshop-gate-right{transform:translateX(100%);pointer-events:none}
+.bookshop-class-shelves .is-open .bookshop-door-prompt{transform:translate(-50%,-200%);opacity:0;pointer-events:none}
+@media(hover:hover){.bookshop-class-shelves .bookshop-class-covers a:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 6px 10px #0b1f4b33}}
+.bookshop-class-shelves .bookshop-class-covers a:active{transform:scale(.98)}
+@media(min-width:600px){.bookshop-class-shelves nav{padding-inline:24px}.bookshop-class-shelves .bookshop-shelves-compact{display:none}.bookshop-class-shelves .bookshop-shelves-wide{display:flex}.bookshop-class-shelves .bookshop-glass-row{width:min(100%,1400px,calc((100svh - var(--hh,116px) - 170px)*1.4))}.bookshop-class-shelves .bookshop-class-covers a{width:15%}}
+@media(prefers-reduced-motion:reduce){.bookshop-class-shelves .bookshop-gate,.bookshop-class-shelves .bookshop-door-prompt,.bookshop-class-shelves .bookshop-class-covers a{transition:none}.bookshop-class-shelves .bookshop-door-prompt img{visibility:hidden}.bookshop-class-shelves .bookshop-class-covers a:hover,.bookshop-class-shelves .bookshop-class-covers a:active{transform:none}}

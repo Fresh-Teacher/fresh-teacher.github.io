@@ -1,0 +1,96 @@
+{
+  "source": "https://github.com/Fresh-Teacher/fresh-teacher.github.io",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "Repository main branch (TanStack Start app)",
+      "outcome": "Import all routes, components, styles, tests and scripts; keep this project's platform files and TanStack versions",
+      "status": "verified",
+      "next_action": "None; build OK, 127 of 128 test files pass (883 tests). One source test fails unchanged: the GitHub Pages export list lacks the /freshflix/education pages."
+    },
+    {
+      "capability": "schema",
+      "source": "No database detected",
+      "outcome": "None",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "records",
+      "source": "Bundled JSON catalogs in src/data, src/lib and public/data",
+      "outcome": "Preserve as bundled files",
+      "status": "verified",
+      "next_action": "None; library, radio and TV pages render from bundled catalogs."
+    },
+    {
+      "capability": "auth identities",
+      "source": "No sign-in detected",
+      "outcome": "None",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "authorization",
+      "source": "No protected data detected",
+      "outcome": "None",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "623 media pointers with absolute URLs in the public Fresh-Teacher/Assets GitHub repository, plus Cloudflare storage resolvers",
+      "outcome": "Preserve the existing addresses",
+      "status": "verified",
+      "next_action": "None now; images load from the public Fresh-Teacher/Assets GitHub repository, so media depends on that repository staying public."
+    },
+    {
+      "capability": "external providers",
+      "source": "TMDB, public radio/TV/media sources, Cloudflare storage",
+      "outcome": "Preserve",
+      "status": "partially_verified",
+      "next_action": "TMDB waits on the key; third-party audio/video playback not exercised."
+    },
+    {
+      "capability": "public endpoints",
+      "source": "/api/public/movie-data, /api/public/test-document, /sitemap.xml",
+      "outcome": "Preserve",
+      "status": "partially_verified",
+      "next_action": "/sitemap.xml returns 200; /api/public/movie-data answers but needs TMDB_API_KEY for live data."
+    },
+    {
+      "capability": "callbacks and webhooks",
+      "source": "None detected",
+      "outcome": "None",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "schedules",
+      "source": "None detected",
+      "outcome": "None",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "secrets",
+      "source": "TMDB_API_KEY",
+      "outcome": "Request securely",
+      "status": "pending",
+      "next_action": "TMDB_API_KEY requested through the secure form."
+    },
+    {
+      "capability": "cutover",
+      "source": "Canonical address https://fresh-teacher.github.io and GitHub Pages export scripts; .github workflows left in the source repository",
+      "outcome": "Keep existing settings",
+      "status": "pending",
+      "next_action": "Update the canonical address after the final address is chosen"
+    },
+    {
+      "capability": "verification",
+      "source": "Source tests and browser checks",
+      "outcome": "Build, tests and page checks",
+      "status": "partially_verified",
+      "next_action": "Home, radio, TV and about opened on desktop and phone with no broken images; playback, downloads and TMDB unverified."
+    }
+  ]
+}

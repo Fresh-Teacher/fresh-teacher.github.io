@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 66" role="img" aria-label="Fresh Teacher's Bookshop">
+  <rect x="1" y="9" width="46" height="48" rx="9" fill="#5148E0"/>
+  <path d="M11 21c5-2 9-1 13 2 4-3 8-4 13-2v24c-5-2-9-1-13 2-4-3-8-4-13-2z" fill="#FFC629"/>
+  <path d="M24 23v24" stroke="#0B1F4B" stroke-width="2"/>
+  <g font-family="Arial, sans-serif" font-weight="800" fill="#0B1F4B">
+    <text x="56" y="26" font-size="15">FRESH TEACHER'S</text>
+    <text x="56" y="49" font-size="19" letter-spacing="2.8">BOOKSHOP</text>
+  </g>
+</svg>

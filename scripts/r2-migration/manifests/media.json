@@ -1,0 +1,8 @@
+{
+ "section": "media",
+ "about": "Saved movie posters, backdrops, thumbnails, series covers and document previews",
+ "keyPrefix": "media/",
+ "repo": "Fresh-Teacher/Assets",
+ "commit": "cb793a069113965b2e0cf2170ceaadff4366b5af",
+ "folder": "public/local-media"
+}

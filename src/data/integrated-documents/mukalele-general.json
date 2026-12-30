@@ -1,0 +1,32 @@
+[
+  {
+    "item": {
+      "title": "UBTEB NCICT MOCK BASIC MATHEMATICS 2019 MAKERERE UNIVERSITY JINJA CAMPUS",
+      "description": "Tertiary & Higher Education — Mathematics & Statistics",
+      "price": "",
+      "pdfUrl": "https://www.mukalele.net/sharebility/uploads/General_250_1587631559.pdf"
+    },
+    "path": "more/tertiary",
+    "paths": [
+      "more/tertiary"
+    ],
+    "class": "Tertiary",
+    "resourceType": null,
+    "subject": "Mathematics & Statistics"
+  },
+  {
+    "item": {
+      "title": "UBTEB NDICT MOCK COMPUTATIONAL MATHEMATICS 2019 MAKERERE UNIVERSITY JINJA CAMPUS",
+      "description": "Tertiary & Higher Education — Mathematics & Statistics",
+      "price": "",
+      "pdfUrl": "https://www.mukalele.net/sharebility/uploads/General_250_1587631604.pdf"
+    },
+    "path": "more/tertiary",
+    "paths": [
+      "more/tertiary"
+    ],
+    "class": "Tertiary",
+    "resourceType": null,
+    "subject": "Mathematics & Statistics"
+  }
+]

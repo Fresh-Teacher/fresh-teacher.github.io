@@ -1,0 +1,352 @@
+[
+ {
+  "key": "baby",
+  "label": "Baby",
+  "count": 210
+ },
+ {
+  "key": "baby-class-past-papers",
+  "label": "Baby Class Past Papers",
+  "count": 389
+ },
+ {
+  "key": "packages-baby",
+  "label": "Packages Baby",
+  "count": 78
+ },
+ {
+  "key": "middle",
+  "label": "Middle",
+  "count": 226
+ },
+ {
+  "key": "middle-class-past-papers",
+  "label": "Middle Class Past Papers",
+  "count": 267
+ },
+ {
+  "key": "packages-middle",
+  "label": "Packages Middle",
+  "count": 73
+ },
+ {
+  "key": "packages-top",
+  "label": "Packages Top",
+  "count": 53
+ },
+ {
+  "key": "top",
+  "label": "Top",
+  "count": 201
+ },
+ {
+  "key": "top-class-past-papers",
+  "label": "Top Class Past Papers",
+  "count": 244
+ },
+ {
+  "key": "p1",
+  "label": "P1",
+  "count": 491
+ },
+ {
+  "key": "p1-notes",
+  "label": "P1 Notes",
+  "count": 233
+ },
+ {
+  "key": "p1-past-papers",
+  "label": "P1 Past Papers",
+  "count": 563
+ },
+ {
+  "key": "packages-p1",
+  "label": "Packages P1",
+  "count": 170
+ },
+ {
+  "key": "p2",
+  "label": "P2",
+  "count": 521
+ },
+ {
+  "key": "p2-notes",
+  "label": "P2 Notes",
+  "count": 339
+ },
+ {
+  "key": "p2-past-papers",
+  "label": "P2 Past Papers",
+  "count": 463
+ },
+ {
+  "key": "packages-p2",
+  "label": "Packages P2",
+  "count": 138
+ },
+ {
+  "key": "p3",
+  "label": "P3",
+  "count": 533
+ },
+ {
+  "key": "p3-notes",
+  "label": "P3 Notes",
+  "count": 447
+ },
+ {
+  "key": "p3-past-papers",
+  "label": "P3 Past Papers",
+  "count": 510
+ },
+ {
+  "key": "packages-p3",
+  "label": "Packages P3",
+  "count": 141
+ },
+ {
+  "key": "p4",
+  "label": "P4",
+  "count": 712
+ },
+ {
+  "key": "p4-notes",
+  "label": "P4 Notes",
+  "count": 356
+ },
+ {
+  "key": "p4-past-papers",
+  "label": "P4 Past Papers",
+  "count": 683
+ },
+ {
+  "key": "packages-p4",
+  "label": "Packages P4",
+  "count": 153
+ },
+ {
+  "key": "p5",
+  "label": "P5",
+  "count": 724
+ },
+ {
+  "key": "p5-notes",
+  "label": "P5 Notes",
+  "count": 364
+ },
+ {
+  "key": "p5-past-papers",
+  "label": "P5 Past Papers",
+  "count": 694
+ },
+ {
+  "key": "packages-p5",
+  "label": "Packages P5",
+  "count": 133
+ },
+ {
+  "key": "p6",
+  "label": "P6",
+  "count": 840
+ },
+ {
+  "key": "p6-notes",
+  "label": "P6 Notes",
+  "count": 390
+ },
+ {
+  "key": "p6-past-papers",
+  "label": "P6 Past Papers",
+  "count": 942
+ },
+ {
+  "key": "packages-p6",
+  "label": "Packages P6",
+  "count": 172
+ },
+ {
+  "key": "p7",
+  "label": "P7",
+  "count": 1846
+ },
+ {
+  "key": "p7-notes",
+  "label": "P7 Notes",
+  "count": 417
+ },
+ {
+  "key": "p7-past-papers",
+  "label": "P7 Past Papers",
+  "count": 4971
+ },
+ {
+  "key": "packages-p7",
+  "label": "Packages P7",
+  "count": 130
+ },
+ {
+  "key": "packages-s1",
+  "label": "Packages S1",
+  "count": 105
+ },
+ {
+  "key": "s1",
+  "label": "S1",
+  "count": 331
+ },
+ {
+  "key": "s1-notes",
+  "label": "S1 Notes",
+  "count": 254
+ },
+ {
+  "key": "s1-past-papers",
+  "label": "S1 Past Papers",
+  "count": 1076
+ },
+ {
+  "key": "packages-s2",
+  "label": "Packages S2",
+  "count": 130
+ },
+ {
+  "key": "s2",
+  "label": "S2",
+  "count": 250
+ },
+ {
+  "key": "s2-notes",
+  "label": "S2 Notes",
+  "count": 306
+ },
+ {
+  "key": "s2-past-papers",
+  "label": "S2 Past Papers",
+  "count": 1205
+ },
+ {
+  "key": "packages-s3",
+  "label": "Packages S3",
+  "count": 92
+ },
+ {
+  "key": "s3",
+  "label": "S3",
+  "count": 319
+ },
+ {
+  "key": "s3-notes",
+  "label": "S3 Notes",
+  "count": 273
+ },
+ {
+  "key": "s3-past-papers",
+  "label": "S3 Past Papers",
+  "count": 1047
+ },
+ {
+  "key": "packages-s4",
+  "label": "Packages S4",
+  "count": 121
+ },
+ {
+  "key": "s4",
+  "label": "S4",
+  "count": 1353
+ },
+ {
+  "key": "s4-notes",
+  "label": "S4 Notes",
+  "count": 1007
+ },
+ {
+  "key": "s4-past-papers",
+  "label": "S4 Past Papers",
+  "count": 4348
+ },
+ {
+  "key": "packages-s5",
+  "label": "Packages S5",
+  "count": 60
+ },
+ {
+  "key": "s5",
+  "label": "S5",
+  "count": 384
+ },
+ {
+  "key": "s5-notes",
+  "label": "S5 Notes",
+  "count": 450
+ },
+ {
+  "key": "s5-past-papers",
+  "label": "S5 Past Papers",
+  "count": 1155
+ },
+ {
+  "key": "packages-s6",
+  "label": "Packages S6",
+  "count": 43
+ },
+ {
+  "key": "s6",
+  "label": "S6",
+  "count": 689
+ },
+ {
+  "key": "s6-notes",
+  "label": "S6 Notes",
+  "count": 507
+ },
+ {
+  "key": "s6-past-papers",
+  "label": "S6 Past Papers",
+  "count": 3780
+ },
+ {
+  "key": "alevel-general",
+  "label": "A-Level General",
+  "count": 3107
+ },
+ {
+  "key": "general",
+  "label": "General",
+  "count": 834
+ },
+ {
+  "key": "nursery-general",
+  "label": "Nursery General",
+  "count": 174
+ },
+ {
+  "key": "olevel-general",
+  "label": "O-Level General",
+  "count": 5293
+ },
+ {
+  "key": "other",
+  "label": "Other",
+  "count": 452
+ },
+ {
+  "key": "primary-general",
+  "label": "Primary General",
+  "count": 7263
+ },
+ {
+  "key": "professional",
+  "label": "Professional",
+  "count": 7
+ },
+ {
+  "key": "select-level",
+  "label": "Select Level",
+  "count": 54
+ },
+ {
+  "key": "tertiary",
+  "label": "Tertiary",
+  "count": 3861
+ }
+]
