@@ -41,7 +41,7 @@ import cover39 from "../../assets/bookshop-textbooks/textbook-cover-39.jpg.asset
 import cover40 from "../../assets/bookshop-textbooks/textbook-cover-40.jpg.asset.json";
 import cover41 from "../../assets/bookshop-textbooks/textbook-cover-41.jpg.asset.json";
 import cover42 from "../../assets/bookshop-textbooks/textbook-cover-42.jpg.asset.json";
-export { default as textbookAtlas } from "../../assets/bookshop-textbooks/textbook-cover-atlas.webp.asset.json";
+export { default as textbookAtlas } from "../../assets/bookshop-textbooks/textbook-animation.webp.asset.json";
 
 export const textbookCoverRows = [
   [cover01, cover02, cover03, cover04, cover05, cover06, cover07, cover08, cover09, cover10, cover11, cover12, cover13, cover14, cover15, cover16, cover17, cover18, cover19, cover20, cover21, cover22],

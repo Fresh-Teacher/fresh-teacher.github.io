@@ -103,3 +103,5 @@ use the editor.
 - Bookshop sellers live in src/lib/bookshop/sellers.ts; scripts/build-bookshop-sellers.py writes seller ids, similar offers and per-seller pages into the catalog JSON, so browsing by seller never loads the whole catalog. Rerun it after catalog changes.
 - Bookshop listings and item pages reuse the Library's document-gallery.css and .document-* styles through src/components/bookshop/book-catalog.tsx and product-detail.tsx, so both sections keep one card design.
 - List Bookshop's fixed pages in githubPagesPaths; book details use the Pages app shell rather than exporting tens of thousands of HTML pages.
+
+- Bookshop reuses LibraryHomepage with a section adapter and shared homepage-bookcase.css; only its class destinations, glass shelf and omitted Library-only introduction/advert differ, so entrance assets and gestures cannot drift.
