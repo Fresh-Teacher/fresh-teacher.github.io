@@ -21,9 +21,9 @@ describe('public site address', () => {
 });
 
 describe('homepage share previews', () => {
-  it('uses the Fresh Teacher logo instead of a class cover', () => {
+  it('uses the Fresh Teacher logo instead of a class cover', async () => {
     for (const route of [HomeRoute, LibraryRoute]) {
-      const head = route.options.head?.();
+      const head = await route.options.head?.({} as never);
       expect(head?.meta).toContainEqual({ property: 'og:image', content: LOGO_URL });
       expect(head?.meta).toContainEqual({ name: 'twitter:image', content: LOGO_URL });
     }
