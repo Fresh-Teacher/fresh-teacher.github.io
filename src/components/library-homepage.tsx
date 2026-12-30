@@ -88,17 +88,17 @@ export function LibraryHomepage({ bookshop = false }: { bookshop?: boolean }) {
         </span>)}
         </div>)}
       </div>
-      {doorOpen && <AdBanner placement="catalog" identity={bookshop ? 'bookshop-home' : 'library-home'} />}
+      {doorOpen && !bookshop && <AdBanner placement="catalog" identity="library-home" />}
     </div>
   </div>
-  <section className="library-intro" aria-labelledby="library-intro-title">
-    <h1 id="library-intro-title">{bookshop ? 'Fresh Teacher’s Bookshop' : "Fresh Teacher's Platform"}</h1>
-    {bookshop ? <><p>Find school books, novels and stationery from independent Ugandan bookshops. Choose a class from the shelves, compare listed prices and contact a seller to confirm availability and delivery.</p>
-    <nav aria-label="Explore the Bookshop"><Link to="/bookshop/shop" search={{ page: 1 }}>All books and stationery</Link><Link to="/bookshop/sellers">Sellers</Link><Link to="/bookshop/help">Help</Link></nav></> : <><p>Explore free lesson notes, past papers, schemes of work and holiday packages for Ugandan nursery, primary and secondary schools, from Baby Class to Senior Six. Choose a class from the shelves to find teaching and revision resources.</p>
+  {!bookshop && <section className="library-intro" aria-labelledby="library-intro-title">
+    <h1 id="library-intro-title">Fresh Teacher's Platform</h1>
+    <p>Explore free lesson notes, past papers, schemes of work and holiday packages for Ugandan nursery, primary and secondary schools, from Baby Class to Senior Six. Choose a class from the shelves to find teaching and revision resources.</p>
     <nav aria-label="Explore Fresh Teacher sections">
       <Link to="/radio">Fresh Radio</Link>
       <Link to="/freshflix">Fresh TV</Link>
       <Link to="/games">Fresh Games</Link>
-    </nav></>}
-  </section></>;
+    </nav>
+  </section>}
+  </>;
 }
