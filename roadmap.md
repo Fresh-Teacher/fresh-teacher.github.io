@@ -268,3 +268,8 @@
 - [x] Restore archived Mobifliks movies and Luganda series alongside the imported collection.
 - [x] Rebuild FreshFlix catalog summaries, visible IDs and Entertainment totals: 5,643 movie cards and 990 series.
 - [x] Verify restored search, details, series, saved items, desktop/phone browsing and focused tests; 328 relevant tests pass. The separate existing educational static-export failure remains listed under FreshFlix validation.
+
+# Bookshop Library replica
+- [x] Reuse the same Library renderer, entrance assets, shelves and styles; remove the broken imported homepage scenes.
+- [x] Preserve Bookshop class destinations, catalog search and seller actions; Library retains separate entrance state.
+- [x] Verify every entrance image, 1280px/390px/360px browsing, search and seller detail navigation; 61 focused tests pass and build OK. Two pre-existing wider Bookshop checks fail: static export list coverage and unused textbook asset ownership.

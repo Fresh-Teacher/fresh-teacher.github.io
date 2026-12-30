@@ -1,4 +1,9 @@
 /* Focused restoration of observed source states; original CSS remains authoritative. */
+.library-homepage .leftcurtain { width: 50%; height: 120%; top: 0; left: 0; position: absolute; }
+.library-homepage .rightcurtain { width: 50%; height: 120%; top: 0; right: 0; position: absolute; }
+.library-homepage .leftcurtain img, .library-homepage .rightcurtain img { width: 100%; height: 100%; }
+.library-homepage .rope { position: absolute; }
+.library-homepage .page-wrapper { display: flex; flex-direction: column; }
 .library-homepage .leftcurtain, .library-homepage .rightcurtain { transition: transform 2s ease; z-index: 2000; cursor: pointer; will-change: transform; padding: 0; border: 0; border-radius: 0; background: transparent; }
 .library-homepage .leftcurtain.door-open { transform: translateX(-100%); }
 .library-homepage .rightcurtain.door-open { transform: translateX(100%); }
