@@ -272,3 +272,9 @@
 # Bookshop Library asset replica
 - [x] Reuse the Library entrance, shelf assets, styles and touch interactions in Bookshop; retain its catalog and seller actions.
 - [x] Verify entrance assets, glass shelves, class navigation, search and remembered opening at 1280px, 390px and 360px; recovered textbook animation activates and 49 focused tests pass.
+
+# Reelplexi Lovable Cloud preparation
+- [x] Enable Lovable Cloud and create protected Reelplexi metadata and private import progress.
+- [ ] Connect bounded public metadata reads and genuine TMDB-based VJ versions without changing the archive.
+- [ ] Prepare one-refresh/hosted-player recovery and verify tests, preview and build.
+- [ ] Connect the live key, implement signing, import real titles and verify streaming/downloads (waits on Reelplexi HMAC documentation and secure connection).
