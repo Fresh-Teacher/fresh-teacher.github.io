@@ -1,15 +1,42 @@
-/** Cloud IDs are deliberately separate from bundled and legacy Studio IDs. */
-export const REELPLEXI_ID_BASE = 30_000_000_000;
-export const reelplexiCardId = (id: number) => -(REELPLEXI_ID_BASE + id);
-export const isReelplexiMovie = (id: number) => Number.isSafeInteger(id) && id < -REELPLEXI_ID_BASE;
-export type ReelplexiVersion = { id: number; vj: string; providerId: string };
-export type ReelplexiPlayback =
-  | { status: 'ready'; url: string; mode: 'stream' | 'embed' }
-  | { status: 'pending' | 'unavailable'; message: string };
-export type RecoveryStage = 'initial' | 'direct' | 'refresh' | 'embed' | 'failed' | 'pending';
-/** One refreshed direct link, then one hosted-player attempt; never loop. */
-export function nextReelplexiStage(stage: RecoveryStage): RecoveryStage {
-  if (stage === 'initial' || stage === 'direct') return 'refresh';
-  if (stage === 'refresh') return 'embed';
-  return 'failed';
+import { z } from "zod";
+
+export const reelplexiInput = z.object({
+  page: z.number().int().min(1).max(500).default(1),
+  q: z.string().trim().max(120).default(""),
+});
+export const reelplexiId = z.object({ id: z.string().regex(/^[1-9]\d{0,11}$/) });
+export type ReelplexiMovie = {
+  id: string; title: string; poster: string | null; year: string;
+  overview: string; genres: string[]; vj: string;
+};
+export type ReelplexiPage = { items: ReelplexiMovie[]; page: number; nextPage: number | null };
+export type ReelplexiResult<T> = { ok: true; data: T } | { ok: false; error: string; status: number };
+
+const record = (v: unknown): Record<string, unknown> => v && typeof v === "object" && !Array.isArray(v) ? v as Record<string, unknown> : {};
+const text = (v: unknown) => typeof v === "string" ? v : "";
+/** Only public movie metadata leaves the server, never provider account data or stream credentials. */
+export function reelplexiMovie(value: unknown): ReelplexiMovie | null {
+  const v = record(value), id = String(v["id"] ?? "");
+  if (!reelplexiId.safeParse({ id }).success || !text(v["title"]).trim()) return null;
+  let poster: string | null = null;
+  try {
+    const url = new URL(text(v["poster_url"]));
+    if (url.protocol === "https:" && !url.username && !url.password && ![...url.searchParams.keys()].some(k => /key|token|auth|signature/i.test(k))) poster = url.href;
+  } catch { /* Missing artwork uses the existing card fallback. */ }
+  return { id, title: text(v["title"]), poster, year: text(v["release_date"]).slice(0, 4), overview: text(v["overview"]),
+    genres: Array.isArray(v["genres"]) ? v["genres"].map(g => typeof g === "string" ? g : text(record(g)["name"])).filter(Boolean) : [], vj: text(v["vj"]) };
+}
+export function reelplexiPage(value: unknown, page: number): ReelplexiPage {
+  const v = record(value), pagination = record(v["pagination"]);
+  const items = (Array.isArray(v["data"]) ? v["data"] : []).slice(0, 24).map(reelplexiMovie).filter((m): m is ReelplexiMovie => m !== null);
+  const pages = Number(pagination["total_pages"] ?? 0);
+  return { items, page, nextPage: page < 500 && page < pages ? page + 1 : null };
+}
+export function safeReelplexiEmbed(value: unknown): string | null {
+  try {
+    const url = new URL(text(record(value)["embed_url"]));
+    if (url.protocol !== "https:" || url.hostname !== "api.reelplexi.com" || url.username || url.password || !/^\/v1\/embed\/movie\/[1-9]\d*$/.test(url.pathname)) return null;
+    if (!url.searchParams.get("token") || [...url.searchParams.keys()].some(k => /key/i.test(k))) return null;
+    return url.href;
+  } catch { return null; }
 }

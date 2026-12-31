@@ -9,6 +9,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Clock, RotateCw, Search, TrendingUp, X } from "lucide-react";
 import { searchLocalCatalog, searchMedia } from "@/lib/freshflix/movie-api";
 import { MediaCard } from "@/components/freshflix/MediaCard";
+import { ReelplexiMovies } from "@/components/freshflix/ReelplexiMovies";
 import { AdSenseBanner } from "@/components/freshflix/AdSenseBanner";
 import { Button } from "@/components/freshflix/ui/button";
 import { canSearchRemote, REMOTE_SEARCH_DELAY_MS } from "@/lib/freshflix/data-saving";
@@ -180,6 +181,7 @@ function SearchPage() {
         </div>
       )}
       {data.length > 0 && <AdSenseBanner key={query} unit="catalog" />}
+      {hasQuery && remoteQuery === query && filter !== "series" && filter !== "trailers" && <ReelplexiMovies key={remoteQuery} q={remoteQuery.slice(0, 120)} />}
     </div>
   );
 }
