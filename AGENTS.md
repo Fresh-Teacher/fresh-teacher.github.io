@@ -106,4 +106,4 @@ use the editor.
 
 - Bookshop reuses LibraryHomepage with a section adapter and shared homepage-bookcase.css; only its class destinations, glass shelf and omitted Library-only introduction/advert differ, so entrance assets and gestures cannot drift.
 
-- This repository carries the production publishing files itself (deploy-pages.yml, update-studio-site.yml, Pages scripts); Pages deploys stay manual, and the Studio updater skips quietly when the fresh-tv-studio branch is absent, so pushes from Lovable never fail or change the live site by themselves.
+- Pages deploys stay manual and the Studio updater skips when its branch is absent, so Lovable pushes never fail or alter the live site.
