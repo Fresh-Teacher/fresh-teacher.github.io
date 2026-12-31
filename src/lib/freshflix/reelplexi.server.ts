@@ -2,8 +2,26 @@ import { reelplexiMovie, reelplexiPage, reelplexiVersions, safeReelplexiDownload
 import { reelplexiSignature } from "./reelplexi-signing.server";
 
 const SITE = "https://freshteachers.technology";
-async function request(path: string, method: "GET" | "POST" = "GET"): Promise<ReelplexiResult<unknown>> {
-  const key = process.env["REELPLEXI_API_KEY"];
+// Reelplexi ties each key to the website addresses it may play on, so the visitor's address picks the key.
+// The second key was saved by the owner under the name STRIPE_LIVE_API_KEY; it is a Reelplexi key.
+const SECOND_KEY_HOSTS = ["id-preview--b78d6d5d-29fd-4eab-b427-8ae0db89089a.lovable.app", "fresh-teacher.github.io"];
+function account(site?: string): { key: string | undefined; site: string } {
+  let host = "";
+  try { host = new URL(site ?? "").hostname; } catch { /* Unknown address: the main key. */ }
+  const second = process.env["STRIPE_LIVE_API_KEY"];
+  if (second && SECOND_KEY_HOSTS.includes(host)) return { key: second, site: `https://${host}` };
+  return { key: process.env["REELPLEXI_API_KEY"], site: SITE };
+}
+/** The website address a request came from: the page's own, or the calling site's for the public endpoint. */
+export function reelplexiSite(header: (name: string) => string | null | undefined): string {
+  const origin = header("origin");
+  if (origin && origin !== "null") return origin;
+  try { return new URL(header("referer") ?? "").origin; } catch { /* No referer on a first page load. */ }
+  const host = header("x-forwarded-host") ?? header("host");
+  return host ? `https://${host.split(",")[0]?.trim() ?? ""}` : "";
+}
+async function request(path: string, method: "GET" | "POST" = "GET", from?: string): Promise<ReelplexiResult<unknown>> {
+  const { key, site: SITE } = account(from);
   if (!key) return { ok: false, status: 503, error: "Reelplexi is not connected yet. Your other movies remain available." };
   const url = `https://api.reelplexi.com/v1${path}`;
   // A request without a signature is never sent: an unsigned live key is what gets a server blocked.
@@ -13,7 +31,7 @@ async function request(path: string, method: "GET" | "POST" = "GET"): Promise<Re
   try {
     const response = await fetch(url, { method, redirect: "error", signal: AbortSignal.timeout(15000),
       // The catalog endpoints only read the Bearer form; the X-API-Key form alone answers "Missing API key".
-      headers: { Authorization: `Bearer ${key}`, "X-API-Key": key, Accept: "application/json", Origin: SITE, Referer: `${SITE}/`, ...signed } });
+      headers: { Authorization: `Bearer ${key}`, "X-API-Key": key, Accept: "application/json", Origin: SITE, Referer: `${SITE}/`, ...signed, "X-App-Timestamp": signed["X-Timestamp"] ?? "", "X-App-Signature": signed["X-Signature"] ?? "" } });
     if (!response.ok) {
       // Do not log provider bodies: they can contain credentials or signed media addresses.
       let blocked = false, origin = false;
@@ -36,15 +54,15 @@ async function request(path: string, method: "GET" | "POST" = "GET"): Promise<Re
     return { ok: true, data: body };
   } catch { return { ok: false, status: 502, error: "Reelplexi could not be reached. Please try again later." }; }
 }
-export async function listReelplexi({ page, q }: { page: number; q: string }): Promise<ReelplexiResult<ReelplexiPage>> {
+export async function listReelplexi({ page, q }: { page: number; q: string }, site?: string): Promise<ReelplexiResult<ReelplexiPage>> {
   const params = new URLSearchParams({ page: String(page), per_page: "24" });
   if (q) params.set("q", q);
-  const result = await request(`${q ? "/movies/search" : "/movies"}?${params}`);
+  const result = await request(`${q ? "/movies/search" : "/movies"}?${params}`, "GET", site);
   return result.ok ? { ok: true, data: reelplexiPage(result.data, page) } : result;
 }
-export async function detailReelplexi(id: string): Promise<ReelplexiResult<ReelplexiMovie>> {
+export async function detailReelplexi(id: string, site?: string): Promise<ReelplexiResult<ReelplexiMovie>> {
   // The other VJ versions come from their own endpoint; its failure must not hide the movie.
-  const [result, versions] = await Promise.all([request(`/movies/${id}`), request(`/movies/${id}/vj-versions`)]);
+  const [result, versions] = await Promise.all([request(`/movies/${id}`, "GET", site), request(`/movies/${id}/vj-versions`, "GET", site)]);
   if (!result.ok) return result;
   const body = result.data as Record<string, unknown> | null;
   const movie = reelplexiMovie(body?.["data"] ?? body);
@@ -68,7 +86,7 @@ async function originRefused(url: string, viewer: ReelplexiViewer): Promise<bool
 }
 /** A fresh short-lived link per press; never cached, and never the ?key= form. */
 export async function playReelplexi(id: string, mode: "stream" | "embed" = "stream", viewer?: ReelplexiViewer): Promise<ReelplexiResult<{ url: string; mode: "stream" | "embed" }>> {
-  const result = mode === "stream" ? await request(`/stream/movie/${id}`) : await request(`/embed/token?content_id=${id}&content_type=movie`, "POST");
+  const result = mode === "stream" ? await request(`/stream/movie/${id}`, "GET", viewer?.origin) : await request(`/embed/token?content_id=${id}&content_type=movie`, "POST", viewer?.origin);
   if (!result.ok) return result;
   const url = mode === "stream" ? safeReelplexiStream(result.data) : safeReelplexiEmbed(result.data);
   if (!url) return { ok: false, status: 502, error: "Reelplexi did not provide a safe temporary player link." };
@@ -76,8 +94,8 @@ export async function playReelplexi(id: string, mode: "stream" | "embed" = "stre
   return { ok: true, data: { url, mode } };
 }
 /** A fresh signed file link per press; these expire, so they are never stored. */
-export async function downloadReelplexi(id: string): Promise<ReelplexiResult<{ url: string }>> {
-  const result = await request(`/download/movie/${id}`);
+export async function downloadReelplexi(id: string, site?: string): Promise<ReelplexiResult<{ url: string }>> {
+  const result = await request(`/download/movie/${id}`, "GET", site);
   if (!result.ok) return result.status === 403 ? { ...result, error: "Downloads are not included for this movie on the current Reelplexi plan." } : result;
   const url = safeReelplexiDownload(result.data);
   return url ? { ok: true, data: { url } } : { ok: false, status: 502, error: "Reelplexi did not provide a safe download link." };

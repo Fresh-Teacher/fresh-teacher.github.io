@@ -13,14 +13,14 @@ function cors(request: Request): Headers | null {
 async function handle(request: Request) {
   const headers = cors(request);
   if (!headers) return new Response("Origin not allowed", { status: 403 });
-  const p = new URL(request.url).searchParams, action = p.get("action");
+  const p = new URL(request.url).searchParams, action = p.get("action"), site = request.headers.get("Origin") ?? "";
   // Deliberately public movie metadata/playback only: no account endpoints, arbitrary paths, uploads or keys.
   if (action === "list" && request.method === "GET") {
     const data = reelplexiInput.safeParse({ page: Number(p.get("page") ?? 1), q: p.get("q") ?? "" });
-    if (data.success) return Response.json(await listReelplexi(data.data), { headers });
+    if (data.success) return Response.json(await listReelplexi(data.data, site), { headers });
   } else if ((action === "detail" && request.method === "GET") || ((action === "play" || action === "download") && request.method === "POST")) {
     const data = reelplexiId.safeParse({ id: p.get("id") });
-    if (data.success) return Response.json(action === "play" ? await playReelplexi(data.data.id, p.get("mode") === "embed" ? "embed" : "stream", { origin: request.headers.get("Origin") ?? "", agent: request.headers.get("User-Agent") ?? "" }) : action === "download" ? await downloadReelplexi(data.data.id) : await detailReelplexi(data.data.id), { headers });
+    if (data.success) return Response.json(action === "play" ? await playReelplexi(data.data.id, p.get("mode") === "embed" ? "embed" : "stream", { origin: site, agent: request.headers.get("User-Agent") ?? "" }) : action === "download" ? await downloadReelplexi(data.data.id, site) : await detailReelplexi(data.data.id, site), { headers });
   }
   return Response.json({ ok: false, error: "Invalid movie request", status: 400 }, { status: 400, headers });
 }

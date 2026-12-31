@@ -282,7 +282,8 @@
 # Reelplexi movies in FreshFlix
 
 - [x] Signed live connection, movie shelf, search, detail pages, in-page player with recovery, downloads and VJ versions; 15 tests pass, and the video file answers for freshteachers.technology.
-- [ ] Watch a movie play on the published site (needs a publish; the preview address is not on the key's Allowed Domains).
+- [x] Second key for the preview address and fresh-teacher.github.io, chosen by the visitor's website address; a real browser played the video as the GitHub site, the preview address and freshteachers.technology.
+- [ ] Publish, so freshteachers.technology serves the GitHub site's requests with the second key; then watch a movie on fresh-teacher.github.io once its own copy includes the Reelplexi pages.
 - [ ] Reelplexi's hosted backup player returns a server error from their side (POST /v1/embed/token → 500); report to their support.
 - [ ] Series, and saving the catalog in Lovable Cloud to spare the monthly request quota (not started).
 - [ ] FreshFlix search page tests fail on a missing useHydrated mock from the earlier merge.
