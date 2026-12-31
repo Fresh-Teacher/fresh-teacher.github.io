@@ -17,6 +17,7 @@ export const Route = createFileRoute("/freshflix")({
       { name: "author", content: "FreshFlix" },
     ],
     links: [
+      { rel: "icon", type: "image/png", href: "/freshflix/favicon.png", sizes: "64x64" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "preconnect", href: "https://image.tmdb.org" },

@@ -1053,6 +1053,56 @@ html[data-app="freshflix"] .freshflix-video-loading { --loader-surface: oklch(1 
 html[data-app="freshflix"] { --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif; }
 html[data-app="freshflix"] body { font-family: var(--font-sans); background-color: var(--background); color: var(--foreground); }
 .freshflix-wordmark { display: inline-flex; align-items: center; gap: .15rem; font-family: var(--font-display); font-weight: 800; letter-spacing: .02em; color: var(--freshflix-brand); line-height: 1; }
+.freshflix-home { padding-top: var(--library-appbar-height); }
+.freshflix-logo-brand { transform: none; }
+.freshflix-featured {
+  --media-background: oklch(0.12 0 0);
+  --media-foreground: oklch(0.99 0 0);
+  --media-muted: oklch(0.86 0 0);
+  --media-highlight: oklch(0.85 0.14 80);
+}
+.station-featured { border-radius: 1rem; margin-bottom: 2rem; }
+.content-featured { border-radius: 1rem; margin-bottom: 2rem; }
+.station-featured-glow { position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 80% 35%, color-mix(in oklab, var(--primary) 25%, transparent), transparent 65%), var(--media-background); }
+.station-featured-brand { position: absolute; top: 18%; right: 5%; width: 40%; height: 50%; display: grid; place-items: center; }
+.station-featured-brand img { width: 100%; height: 100%; object-fit: contain; padding: 2rem; background: var(--media-foreground); border-radius: 1.5rem; }
+.station-featured .freshflix-featured-copy { width: 52%; position: relative; }
+.station-featured-initials { font-size: 5rem; font-weight: 800; color: var(--media-highlight); }
+.station-featured + .live-tv-page { padding-top: 0; }
+@media (max-width: 640px) {
+  .station-featured-brand { top: 28px; right: 20%; width: 60%; height: 180px; }
+  .station-featured-brand img { padding: 1rem; }
+  .station-featured .freshflix-featured-copy { width: 100%; padding-top: 240px; padding-bottom: 120px; }
+  .station-featured { min-height: 600px; }
+}
+.freshflix-nav-logo { display: block; width: min(100%, 185px); height: auto; max-height: 40px; object-fit: contain; object-position: left; }
+.freshflix-featured { position: relative; isolation: isolate; min-height: clamp(560px, 64vw, 700px); display: flex; align-items: flex-end; overflow: hidden; background: var(--media-background); color: var(--media-foreground); }
+.freshflix-featured-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; z-index: -2; }
+.freshflix-featured-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--media-background), color-mix(in oklab, var(--media-background) 25%, transparent) 85%), linear-gradient(0deg, var(--media-background), transparent 85%); }
+.freshflix-featured-copy { width: min(100%, 650px); padding: 100px 40px 100px; }
+.freshflix-featured-eyebrow { color: var(--media-highlight); font-size: 12px; text-transform: uppercase; font-weight: 700; letter-spacing: .05em; margin-bottom: 14px; }
+.freshflix-featured h1 { font-family: var(--font-display); font-size: clamp(36px, 5.5vw, 68px); font-weight: 800; line-height: 1.05; margin: 0 0 16px; overflow-wrap: anywhere; }
+.freshflix-featured-meta { display: flex; align-items: center; gap: 8px; color: var(--media-highlight); font-size: 14px; }
+.freshflix-featured-meta span { color: var(--media-muted); }
+.freshflix-featured-overview { color: var(--media-muted); line-height: 1.65; margin-top: 18px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.freshflix-featured-watch { display: inline-flex; align-items: center; gap: 9px; background: var(--primary); color: var(--primary-foreground); padding: 13px 25px; margin-top: 24px; border-radius: 999px; font-weight: 700; text-decoration: none; box-shadow: 0 8px 28px color-mix(in oklab, var(--primary) 30%, transparent); }
+.freshflix-featured-controls { position: absolute; bottom: 28px; left: 40px; right: 40px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.freshflix-featured-dots { display: flex; align-items: center; gap: 8px; }
+.freshflix-featured-dots button { position: relative; width: 22px; height: 44px; background: transparent; border: 0; cursor: pointer; }
+.freshflix-featured-dots button::after { content: ''; position: absolute; inset: 17px 0; background: color-mix(in oklab, var(--media-foreground) 22%, transparent); border-radius: 999px; }
+.freshflix-featured-dots button[aria-current="true"]::after { background: var(--primary); }
+.freshflix-featured-arrows { display: flex; gap: 8px; }
+.freshflix-featured-arrows button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid color-mix(in oklab, var(--media-foreground) 45%, transparent); border-radius: 50%; background: color-mix(in oklab, var(--media-background) 60%, transparent); color: var(--media-foreground); cursor: pointer; }
+.freshflix-featured button:focus-visible, .freshflix-featured-watch:focus-visible { outline: 3px solid var(--media-highlight); outline-offset: 3px; }
+@media (max-width: 639px) {
+  .freshflix-featured { min-height: 560px; }
+  .freshflix-featured-copy { padding: 125px 20px 120px; }
+  .freshflix-featured-controls { left: 20px; right: 20px; bottom: 20px; flex-wrap: wrap; }
+  .freshflix-featured-dots { gap: 5px; }
+  .freshflix-featured-dots button { width: 16px; }
+  .freshflix-featured-arrows { margin-left: auto; }
+  .freshflix-nav-logo { max-height: 30px; }
+}
 .freshflix-player {
   --media-brand: var(--media-highlight);
   --media-focus-ring-color: var(--media-highlight);

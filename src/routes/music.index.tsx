@@ -12,17 +12,27 @@ import { HomeShelf, HomeCountdown, HomeDiscovery, QuickPick, HomeMix } from '@/c
 import { openFullPlayer, useMusicPlayer } from '@/components/music/MusicPlayerProvider';
 import { Button } from '@/components/ui/button';
 import { LazyMount } from '@/components/LazyMount';
+import { FeaturedStations } from '@/components/shared/FeaturedStations';
+import { resolveArtwork } from '@/lib/music/artwork';
 
 export const Route = createFileRoute('/music/')({ staticData: { sitemap: true },
   loader: ({ context }) => context.queryClient.ensureQueryData(homeOptions()),
-  head: () => musicHead('Ugandan songs & artists', 'Explore Ugandan icons, Lugaflow, gospel, dancehall and thousands of songs on Fresh Music.', undefined, '/'),
+  head: ({ loaderData }) => musicHead('Ugandan songs & artists', 'Explore Ugandan icons, Lugaflow, gospel, dancehall and thousands of songs on Fresh Music.', loaderData?.featured[0]?.cover ? resolveArtwork(loaderData.featured[0].cover) : undefined, '/'),
   component: Discover, errorComponent: CatalogError, notFoundComponent: MissingMusic,
 });
 
 function Discover() {
   const { data } = useSuspenseQuery(homeOptions());
+  const slides = data.featured.slice(0, 5).map(track => ({
+    id: `${track.artistId}/${track.id}`, title: track.title, logo: track.cover,
+    imageSources: [...new Set([resolveArtwork(track.cover), track.cover])].filter(Boolean),
+    imageAlt: `${track.title} artwork`, eyebrow: 'Fresh Music · The sound of Uganda', metadata: track.artist,
+    location: '', scheduled: false, detail: `Discover ${track.artist} and more Ugandan songs in Fresh Music.`,
+    action: <Link to="/music/song/$artistId/$songId" params={{ artistId: track.artistId, songId: track.id }} preload={false} className="freshflix-featured-watch"><Play size={18} fill="currentColor" />Listen</Link>,
+  }));
   return <div className="home-page">
     <h1 className="sr-only">Fresh Music: Ugandan songs and artists</h1>
+    <FeaturedStations stations={slides} label="Fresh Music" backdrop itemLabel="song" />
     <PageAd />
     <header className="home-intro"><div><p className="home-eyebrow"><AudioLines className="size-4" />The sound of Uganda</p><h2>Explore Fresh Music</h2></div><Link to="/music/artists" search={{ letter: 'All', q: '', page: 1 }} className="home-catalog-link"><span>{data.totalTracks.toLocaleString()} songs<br />{data.totalArtists.toLocaleString()} artists</span><ArrowRight className="size-4" /></Link></header>
     <section className="home-quick-section" aria-label="Quick picks"><h2>Quick picks</h2><div className="home-quick-grid">{data.quick.map(track => <QuickPick key={`${track.artistId}-${track.id}`} track={track} queue={data.quick} />)}</div></section>

@@ -295,3 +295,7 @@
 - [ ] Owner, on GitHub: rename the old repository, rename this one to fresh-teacher.github.io, set Pages source to GitHub Actions, then run "Deploy standalone library to GitHub Pages".
 - [ ] Owner: copy the fresh-tv-studio branch into this repository and repoint Cloudflare if the Studio website should keep updating.
 - [ ] Movie information (TMDB) for the Pages site still comes from garden-paths-movie-atlas.lovable.app; this project has no movie data key of its own.
+
+# Entertainment banner parity
+- [x] Copy the live repository’s FreshFlix logo and featured banners for FreshFlix, Fresh TV, Fresh Radio, FreshTube and Fresh Music; retain Reelplexi and existing catalogs.
+- [x] Verify all five banners at desktop and phone sizes, logo loading, previous/next controls, reduced-motion behavior and layout; nine carousel tests pass and build checks are clean.

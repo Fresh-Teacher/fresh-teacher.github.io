@@ -7,6 +7,8 @@ import { FilterSelect } from '@/components/shared/FilterSelect';
 import { LiveTvArtwork, LiveTvChannelCard } from './LiveTvCard';
 import { defaultLiveTvChannel, filterLiveTvChannels, getLiveTvChannel, liveTvChannels, liveTvCategories, liveTvRegions, liveTvCountries, liveTvCountryCounts, liveTvChannelsInCountry, type LiveTvSearch, type LiveTvChannel } from '@/lib/freshflix/live-tv';
 import { closePageDock } from '@/lib/freshflix/video-dock';
+import { FeaturedStations } from '@/components/shared/FeaturedStations';
+import { heroLiveTvChannels } from '@/lib/freshflix/live-tv';
 
 const LiveTvPlayer = lazy(() => import('./LiveTvPlayer'));
 const POPULAR = ['UG', 'KE', 'TZ', 'NG', 'ZA', 'QA', 'GB', 'US', 'FR', 'IN'];
@@ -45,6 +47,12 @@ export function LiveTvGuide({ search, onSearchChange, catalog = liveTvChannels }
   const retry = () => { setFailed(false); setWatching(true); setAttempt(value => value + 1); };
 
   return (
+    <>
+      {!selectedChannel && <FeaturedStations label="Fresh TV" stations={heroLiveTvChannels.filter(channel => channel.countryCode === 'UG').map(channel => ({
+        id: channel.id, title: channel.name, logo: channel.logo, location: channel.city || channel.region,
+        detail: `${channel.language} · ${channel.category}`, scheduled: channel.schedule === 'scheduled',
+        action: <button type="button" className="freshflix-featured-watch" onClick={() => onSearchChange({ ...search, channel: channel.id })}><Play size={18} fill="currentColor" aria-hidden="true" />Watch live</button>,
+      }))} />}
     <div className="live-tv-page">
       <header className="live-tv-heading">
         <div>
@@ -53,7 +61,7 @@ export function LiveTvGuide({ search, onSearchChange, catalog = liveTvChannels }
         </div>
       </header>
 
-      <section className="live-tv-watch" aria-labelledby="live-tv-selected-title">
+      {selectedChannel && <section className="live-tv-watch" aria-labelledby="live-tv-selected-title">
         <div className="live-tv-stage" id="live-tv-player">
           {!watching ? (
             <div className="live-tv-poster">
@@ -85,7 +93,7 @@ export function LiveTvGuide({ search, onSearchChange, catalog = liveTvChannels }
             <span>{[selected.region, selected.country, selected.city, selected.language].filter(Boolean).join(' · ')}</span>
           </div>
         </div>
-      </section>
+      </section>}
 
       {selectedChannel ? (
         <section className="live-tv-directory" aria-labelledby="live-tv-directory-title">
@@ -121,6 +129,6 @@ export function LiveTvGuide({ search, onSearchChange, catalog = liveTvChannels }
         </section>
       )}
       {directory.length > limit && <div className="live-tv-load-more"><Button variant="outline" onClick={() => setLimit(value => value + 24)}>Show more channels</Button></div>}
-    </div>
+    </div></>
   );
 }

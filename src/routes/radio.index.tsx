@@ -1,15 +1,16 @@
 import { PageAd } from '@/components/page-ad';
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { radioCatalogOptions } from '@/lib/live/catalog-options';
 import { CatalogError, MissingMusic } from '@/components/music/CatalogUI';
-import { Globe, Search } from 'lucide-react';
+import { Globe, Play, Search } from 'lucide-react';
+import { FeaturedStations } from '@/components/shared/FeaturedStations';
 import { useDeferredValue, useMemo } from 'react';
 import { continents, isContinent } from '@/lib/live/continents';
 import { Button } from '@/components/ui/button';
 import { FilterSelect } from '@/components/shared/FilterSelect';
 import { ProgressiveRadioDirectory } from '@/components/music/ProgressiveRadioDirectory';
-import { countryStationCounts, filterStations, liveStations, radioCatalogMetadata, radioCountries, stationGenres, stationRegions } from '@/lib/music/live-stations';
+import { countryStationCounts, filterStations, heroStations, liveStations, radioCatalogMetadata, radioCountries, stationGenres, stationRegions } from '@/lib/music/live-stations';
 
 export const Route = createFileRoute('/radio/')({
   staticData: { sitemap: true },
@@ -31,6 +32,7 @@ export const Route = createFileRoute('/radio/')({
     { property: 'og:description', content: 'Listen to international radio by country, station name, language and genre, alongside your favorite Ugandan stations.' },
     { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary_large_image' },
+    ...(heroStations[0]?.cover ? [{ property: 'og:image', content: heroStations[0].cover }, { name: 'twitter:image', content: heroStations[0].cover }] : []),
   ] }),
   component: LiveRadioPage,
 });
@@ -46,7 +48,14 @@ function LiveRadioPage() {
   // Typing stays responsive: the 48,000-station filter runs on the deferred text.
   const deferredQ = useDeferredValue(q);
   const stations = useMemo(() => filterStations(deferredQ, region, genre, country, continent, catalog), [deferredQ, region, genre, country, continent, catalog]);
-  return <div className="live-radio-page">
+  return <>
+    {!q && !region && !genre && !continent && (!country || country === 'Uganda') && <FeaturedStations label="Fresh Radio" stations={heroStations.map(station => ({
+      id: station.id, title: station.title, logo: station.cover, location: station.station?.location ?? 'Uganda',
+      detail: [station.station?.frequency, station.station?.language, station.station?.genre].filter(Boolean).join(' · '),
+      scheduled: station.station?.status === 'scheduled',
+      action: <Link to="/radio/station/$stationId" params={{ stationId: station.id }} preload={false} className="freshflix-featured-watch"><Play size={18} fill="currentColor" aria-hidden="true" />Listen live</Link>,
+    }))} />}
+    <div className="live-radio-page">
     <header className="home-intro live-radio-intro"><div><p className="home-eyebrow"><Globe className="size-4" />Fresh Radio · Worldwide</p><h1>Live radios</h1></div></header>
     <div className="live-radio-search"><Search className="size-4" aria-hidden="true" /><input aria-label="Search radio stations" placeholder="Search stations, countries or languages" value={q} onChange={event => set({ q: event.target.value })} type="search" /></div>
     <div className="filter-select-row">
@@ -61,5 +70,5 @@ function LiveRadioPage() {
     {stations.length > 0 && <PageAd />}
     <div className="mt-4"><ProgressiveRadioDirectory key={JSON.stringify([deferredQ, region, genre, country, continent])} stations={stations} /></div>
     {!stations.length && <div role="status" className="py-12 text-center text-muted-foreground"><p>{country && !countryStationCounts.get(country) ? `No stations available for ${country} in this snapshot.` : 'No stations match these filters.'}</p><Button variant="ghost" className="mt-3" onClick={() => set({ q: '', country: '', region: '', genre: '', continent: '' })}>Reset filters</Button></div>}
-  </div>;
+  </div></>;
 }
