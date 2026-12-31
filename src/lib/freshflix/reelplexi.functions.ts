@@ -13,3 +13,7 @@ export const reelplexiPlay = createServerFn({ method: "POST" }).inputValidator(r
   const { playReelplexi } = await import("./reelplexi.server");
   return playReelplexi(data.id);
 });
+export const reelplexiDownload = createServerFn({ method: "POST" }).inputValidator(reelplexiId).handler(async ({ data }) => {
+  const { downloadReelplexi } = await import("./reelplexi.server");
+  return downloadReelplexi(data.id);
+});

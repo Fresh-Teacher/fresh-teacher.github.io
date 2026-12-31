@@ -1,10 +1,10 @@
-import { reelplexiDetail, reelplexiList, reelplexiPlay } from "./reelplexi.functions";
+import { reelplexiDetail, reelplexiDownload, reelplexiList, reelplexiPlay } from "./reelplexi.functions";
 import type { ReelplexiMovie, ReelplexiPage, ReelplexiResult } from "./reelplexi";
 
 const STATIC = String(import.meta.env["VITE_PUBLIC_SITE_URL"] ?? "").includes("github.io") || import.meta.env["VITE_GITHUB_PAGES"] === "true";
 async function pages<T>(params: Record<string, string>, method = "GET"): Promise<ReelplexiResult<T>> {
   // GitHub Pages has no private-key runtime. Only the owner's published app holds the key.
-  const origin = import.meta.env["VITE_REELPLEXI_ORIGIN"] || "https://class-compass-library.lovable.app";
+  const origin = import.meta.env["VITE_REELPLEXI_ORIGIN"] || "https://freshteachers.technology";
   const url = new URL("/api/public/reelplexi", origin);
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
   try {
@@ -16,3 +16,4 @@ async function pages<T>(params: Record<string, string>, method = "GET"): Promise
 export const getReelplexiMovies = (page: number, q = "") => STATIC ? pages<ReelplexiPage>({ action: "list", page: String(page), q }) : reelplexiList({ data: { page, q } });
 export const getReelplexiMovie = (id: string) => STATIC ? pages<ReelplexiMovie>({ action: "detail", id }) : reelplexiDetail({ data: { id } });
 export const getReelplexiPlayer = (id: string) => STATIC ? pages<{ url: string }>({ action: "play", id }, "POST") : reelplexiPlay({ data: { id } });
+export const getReelplexiDownload = (id: string) => STATIC ? pages<{ url: string }>({ action: "download", id }, "POST") : reelplexiDownload({ data: { id } });
