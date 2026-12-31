@@ -15,5 +15,5 @@ async function pages<T>(params: Record<string, string>, method = "GET"): Promise
 }
 export const getReelplexiMovies = (page: number, q = "") => STATIC ? pages<ReelplexiPage>({ action: "list", page: String(page), q }) : reelplexiList({ data: { page, q } });
 export const getReelplexiMovie = (id: string) => STATIC ? pages<ReelplexiMovie>({ action: "detail", id }) : reelplexiDetail({ data: { id } });
-export const getReelplexiPlayer = (id: string) => STATIC ? pages<{ url: string }>({ action: "play", id }, "POST") : reelplexiPlay({ data: { id } });
+export const getReelplexiPlayer = (id: string, mode: "stream" | "embed" = "stream") => STATIC ? pages<{ url: string; mode: "stream" | "embed" }>({ action: "play", id, mode }, "POST") : reelplexiPlay({ data: { id, mode } });
 export const getReelplexiDownload = (id: string) => STATIC ? pages<{ url: string }>({ action: "download", id }, "POST") : reelplexiDownload({ data: { id } });

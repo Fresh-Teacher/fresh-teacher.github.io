@@ -47,7 +47,7 @@ describe("FreshFlix Reelplexi provider", () => {
     connect();
     const fetcher = vi.fn().mockResolvedValue(Response.json({ embed_url: "https://api.reelplexi.com/v1/embed/movie/12?token=example" }));
     vi.stubGlobal("fetch", fetcher);
-    expect(await playReelplexi("12")).toMatchObject({ ok: true });
+    expect(await playReelplexi("12", "embed")).toMatchObject({ ok: true, data: { mode: "embed" } });
     expect(fetcher.mock.calls[0]?.[0]).toBe("https://api.reelplexi.com/v1/embed/token?content_id=12&content_type=movie");
     expect(fetcher.mock.calls[0]?.[1].method).toBe("POST");
   });
@@ -60,7 +60,7 @@ describe("FreshFlix Reelplexi provider", () => {
     connect();
     const fetcher = vi.fn().mockResolvedValue(Response.json({ embed_url: "https://api.reelplexi.com/v1/embed/movie/12?token=example" }));
     vi.stubGlobal("fetch", fetcher);
-    await playReelplexi("12");
+    await playReelplexi("12", "embed");
     const headers = fetcher.mock.calls[0]?.[1].headers as Record<string, string>;
     const pem = await reelplexiPublicKeyPem();
     const spki = Uint8Array.from(atob((pem ?? "").replace(/-----[A-Z ]+-----|\s/g, "")), c => c.charCodeAt(0));
@@ -92,5 +92,26 @@ describe("FreshFlix Reelplexi provider", () => {
     expect(fetcher.mock.calls[0]?.[0]).toBe("https://api.reelplexi.com/v1/download/movie/12");
     expect(safeReelplexiDownload({ download_url: "https://api.reelplexi.com/v1/download/proxy?token=t" })).toContain("token=t");
     for (const url of ["http://s3.eu-west-1.wasabisys.com/a.mkv", "https://evil.example/a.mkv", "https://api.reelplexi.com/v1/download/proxy?key=private", "blob:https://x/1"]) expect(safeReelplexiDownload({ download_url: url })).toBeNull();
+  });
+  it("plays the direct video first and lists VJ versions from their own endpoint", async () => {
+    connect();
+    const fetcher = vi.fn(async (url: string) => url.endsWith("/vj-versions") ? Response.json({ versions: [{ id: 12, vj: "VJ Junior" }, { id: 40, vj: "VJ Emmy" }] })
+      : url.includes("/stream/") ? Response.json({ stream_url: "https://api.reelplexi.com/v1/stream/proxy?token=t", embed_url: "https://api.reelplexi.com/v1/embed/movie/12?key=None" })
+      : Response.json(movie));
+    vi.stubGlobal("fetch", fetcher);
+    expect(await playReelplexi("12")).toEqual({ ok: true, data: { url: "https://api.reelplexi.com/v1/stream/proxy?token=t", mode: "stream" } });
+    expect((await detailReelplexi("12"))).toMatchObject({ ok: true, data: { versions: [{ id: "12", vj: "VJ Junior" }, { id: "40", vj: "VJ Emmy" }] } });
+  });
+  it("tells a visitor on a website address Reelplexi has not allowed, instead of a silent spinner", async () => {
+    connect();
+    const viewer = { origin: "https://not-allowed.example", agent: "Mozilla/5.0" };
+    const fetcher = vi.fn(async (url: string, init?: RequestInit) => url.includes("/stream/movie/") ? Response.json({ stream_url: "https://api.reelplexi.com/v1/stream/proxy?token=t" })
+      : new Headers(init?.headers).get("Referer") === "https://freshteachers.technology/" ? new Response("x", { status: 206 }) : Response.json({ error: "forbidden_origin" }, { status: 403 }));
+    vi.stubGlobal("fetch", fetcher);
+    expect(await playReelplexi("12", "stream", viewer)).toMatchObject({ ok: false, status: 403 });
+    expect(await playReelplexi("12", "stream", { ...viewer, origin: "https://freshteachers.technology" })).toMatchObject({ ok: true, data: { mode: "stream" } });
+    // The check sends neither the key nor the signature to the video address.
+    const probe = new Headers(fetcher.mock.calls[1]?.[1]?.headers);
+    expect([probe.get("X-API-Key"), probe.get("Authorization"), probe.get("X-Signature")]).toEqual([null, null, null]);
   });
 });

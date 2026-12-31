@@ -278,3 +278,11 @@
 - [ ] Request short-lived playback grants on demand without exposing the main key; support static Pages through the published app.
 - [ ] Verify provider mapping, failure handling, browser navigation and build checks.
 - [ ] Verify live provider playback after Reelplexi removes its Cloudflare browser-signature block (current live test returned error 1010).
+
+# Reelplexi movies in FreshFlix
+
+- [x] Signed live connection, movie shelf, search, detail pages, in-page player with recovery, downloads and VJ versions; 15 tests pass, and the video file answers for freshteachers.technology.
+- [ ] Watch a movie play on the published site (needs a publish; the preview address is not on the key's Allowed Domains).
+- [ ] Reelplexi's hosted backup player returns a server error from their side (POST /v1/embed/token → 500); report to their support.
+- [ ] Series, and saving the catalog in Lovable Cloud to spare the monthly request quota (not started).
+- [ ] FreshFlix search page tests fail on a missing useHydrated mock from the earlier merge.

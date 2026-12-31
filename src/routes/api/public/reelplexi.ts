@@ -20,7 +20,7 @@ async function handle(request: Request) {
     if (data.success) return Response.json(await listReelplexi(data.data), { headers });
   } else if ((action === "detail" && request.method === "GET") || ((action === "play" || action === "download") && request.method === "POST")) {
     const data = reelplexiId.safeParse({ id: p.get("id") });
-    if (data.success) return Response.json(action === "play" ? await playReelplexi(data.data.id) : action === "download" ? await downloadReelplexi(data.data.id) : await detailReelplexi(data.data.id), { headers });
+    if (data.success) return Response.json(action === "play" ? await playReelplexi(data.data.id, p.get("mode") === "embed" ? "embed" : "stream", { origin: request.headers.get("Origin") ?? "", agent: request.headers.get("User-Agent") ?? "" }) : action === "download" ? await downloadReelplexi(data.data.id) : await detailReelplexi(data.data.id), { headers });
   }
   return Response.json({ ok: false, error: "Invalid movie request", status: 400 }, { status: 400, headers });
 }

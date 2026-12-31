@@ -1,4 +1,4 @@
-import { reelplexiMovie, reelplexiPage, safeReelplexiDownload, safeReelplexiEmbed, type ReelplexiMovie, type ReelplexiPage, type ReelplexiResult } from "./reelplexi";
+import { reelplexiMovie, reelplexiPage, reelplexiVersions, safeReelplexiDownload, safeReelplexiEmbed, safeReelplexiStream, type ReelplexiMovie, type ReelplexiPage, type ReelplexiResult } from "./reelplexi";
 import { reelplexiSignature } from "./reelplexi-signing.server";
 
 const SITE = "https://freshteachers.technology";
@@ -12,7 +12,8 @@ async function request(path: string, method: "GET" | "POST" = "GET"): Promise<Re
   if (!signed) return { ok: false, status: 503, error: "Reelplexi request signing is not set up yet. Your other movies remain available." };
   try {
     const response = await fetch(url, { method, redirect: "error", signal: AbortSignal.timeout(15000),
-      headers: { "X-API-Key": key, Accept: "application/json", Origin: SITE, Referer: `${SITE}/`, ...signed } });
+      // The catalog endpoints only read the Bearer form; the X-API-Key form alone answers "Missing API key".
+      headers: { Authorization: `Bearer ${key}`, "X-API-Key": key, Accept: "application/json", Origin: SITE, Referer: `${SITE}/`, ...signed } });
     if (!response.ok) {
       // Do not log provider bodies: they can contain credentials or signed media addresses.
       let blocked = false, origin = false;
@@ -42,18 +43,37 @@ export async function listReelplexi({ page, q }: { page: number; q: string }): P
   return result.ok ? { ok: true, data: reelplexiPage(result.data, page) } : result;
 }
 export async function detailReelplexi(id: string): Promise<ReelplexiResult<ReelplexiMovie>> {
-  const result = await request(`/movies/${id}`);
+  // The other VJ versions come from their own endpoint; its failure must not hide the movie.
+  const [result, versions] = await Promise.all([request(`/movies/${id}`), request(`/movies/${id}/vj-versions`)]);
   if (!result.ok) return result;
   const body = result.data as Record<string, unknown> | null;
   const movie = reelplexiMovie(body?.["data"] ?? body);
-  return movie ? { ok: true, data: movie } : { ok: false, status: 404, error: "This Reelplexi movie is no longer available." };
+  if (!movie) return { ok: false, status: 404, error: "This Reelplexi movie is no longer available." };
+  const listed = versions.ok ? reelplexiVersions((versions.data as Record<string, unknown> | null)?.["versions"]) : [];
+  return { ok: true, data: listed.length ? { ...movie, versions: listed } : movie };
 }
-/** A fresh short-lived player link per press; never cached, and never the ?key= form. */
-export async function playReelplexi(id: string): Promise<ReelplexiResult<{ url: string }>> {
-  const result = await request(`/embed/token?content_id=${id}&content_type=movie`, "POST");
+export type ReelplexiViewer = { origin: string; agent: string };
+/**
+ * Reelplexi answers a video request from a website address it has not allowed with an error the
+ * browser hides, which leaves the player spinning. Asking as the visitor's site first turns
+ * that into a clear message. Only that exact refusal counts; anything else lets playback proceed.
+ */
+async function originRefused(url: string, viewer: ReelplexiViewer): Promise<boolean> {
+  try {
+    if (!/^https?:\/\/[^/\s]+$/.test(viewer.origin)) return false;
+    const response = await fetch(url, { headers: { Range: "bytes=0-0", Referer: `${viewer.origin}/`, "User-Agent": viewer.agent.slice(0, 300) }, signal: AbortSignal.timeout(8000) });
+    if (response.status !== 403) { await response.body?.cancel(); return false; }
+    return /forbidden_origin/.test((await response.text()).slice(0, 500));
+  } catch { return false; }
+}
+/** A fresh short-lived link per press; never cached, and never the ?key= form. */
+export async function playReelplexi(id: string, mode: "stream" | "embed" = "stream", viewer?: ReelplexiViewer): Promise<ReelplexiResult<{ url: string; mode: "stream" | "embed" }>> {
+  const result = mode === "stream" ? await request(`/stream/movie/${id}`) : await request(`/embed/token?content_id=${id}&content_type=movie`, "POST");
   if (!result.ok) return result;
-  const url = safeReelplexiEmbed(result.data);
-  return url ? { ok: true, data: { url } } : { ok: false, status: 502, error: "Reelplexi did not provide a safe temporary player link." };
+  const url = mode === "stream" ? safeReelplexiStream(result.data) : safeReelplexiEmbed(result.data);
+  if (!url) return { ok: false, status: 502, error: "Reelplexi did not provide a safe temporary player link." };
+  if (mode === "stream" && viewer && await originRefused(url, viewer)) return { ok: false, status: 403, error: "Reelplexi does not allow this website address to play movies yet. Add it to the key’s Allowed Domains." };
+  return { ok: true, data: { url, mode } };
 }
 /** A fresh signed file link per press; these expire, so they are never stored. */
 export async function downloadReelplexi(id: string): Promise<ReelplexiResult<{ url: string }>> {
