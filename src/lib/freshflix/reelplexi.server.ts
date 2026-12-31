@@ -3,13 +3,20 @@ import { reelplexiSignature } from "./reelplexi-signing.server";
 
 const SITE = "https://freshteachers.technology";
 // Reelplexi ties each key to the website addresses it may play on, so the visitor's address picks the key.
-// The second key was saved by the owner under the name STRIPE_LIVE_API_KEY; it is a Reelplexi key.
-const SECOND_KEY_HOSTS = ["id-preview--b78d6d5d-29fd-4eab-b427-8ae0db89089a.lovable.app", "fresh-teacher.github.io"];
+const SECOND_KEY = "REELPLEXI_PREVIEW_API_KEY";
+const KEY_BY_HOST: Record<string, string> = {
+  "preview--fresh-teacher-class-compass.lovable.app": SECOND_KEY,
+  "id-preview--b78d6d5d-29fd-4eab-b427-8ae0db89089a.lovable.app": SECOND_KEY,
+  "fresh-teacher.github.io": SECOND_KEY,
+  "freshteachers.tech": SECOND_KEY,
+  "www.freshteachers.tech": SECOND_KEY,
+};
 function account(site?: string): { key: string | undefined; site: string } {
   let host = "";
   try { host = new URL(site ?? "").hostname; } catch { /* Unknown address: the main key. */ }
-  const second = process.env["STRIPE_LIVE_API_KEY"];
-  if (second && SECOND_KEY_HOSTS.includes(host)) return { key: second, site: `https://${host}` };
+  const name = Object.hasOwn(KEY_BY_HOST, host) ? KEY_BY_HOST[host] : undefined;
+  const own = name ? process.env[name] : undefined;
+  if (own) return { key: own, site: `https://${host}` };
   return { key: process.env["REELPLEXI_API_KEY"], site: SITE };
 }
 /** The website address a request came from: the page's own, or the calling site's for the public endpoint. */
@@ -34,13 +41,15 @@ async function request(path: string, method: "GET" | "POST" = "GET", from?: stri
       headers: { Authorization: `Bearer ${key}`, "X-API-Key": key, Accept: "application/json", Origin: SITE, Referer: `${SITE}/`, ...signed, "X-App-Timestamp": signed["X-Timestamp"] ?? "", "X-App-Signature": signed["X-Signature"] ?? "" } });
     if (!response.ok) {
       // Do not log provider bodies: they can contain credentials or signed media addresses.
-      let blocked = false, origin = false;
+      let blocked = false, origin = false, unsigned = false;
       try {
         const text = await response.text();
         blocked = /\b1010\b/.test(text);
         origin = /forbidden_origin|not authorized/i.test(text);
+        unsigned = /signature verification failed/i.test(text);
       } catch { /* Status is sufficient for other failures. */ }
       return { ok: false, status: response.status, error: blocked ? "Reelplexi’s security service blocked this server. The provider needs to allow access."
+        : unsigned ? "Reelplexi rejected this site’s request signature. The key’s Serverless Crypto Public Key must be this site’s public key, or left empty."
         : response.status === 401 ? "Reelplexi did not accept the saved API key or its signature."
         : origin ? "Reelplexi does not allow this website address yet. Add it to the key’s Allowed Domains."
         : response.status === 403 ? "Reelplexi refused access. Check your key restrictions and plan permissions."

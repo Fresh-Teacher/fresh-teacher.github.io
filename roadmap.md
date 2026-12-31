@@ -287,3 +287,4 @@
 - [ ] Reelplexi's hosted backup player returns a server error from their side (POST /v1/embed/token → 500); report to their support.
 - [ ] Series, and saving the catalog in Lovable Cloud to spare the monthly request quota (not started).
 - [ ] FreshFlix search page tests fail on a missing useHydrated mock from the earlier merge.
+- [ ] Preview, GitHub site and freshteachers.tech share the key saved as REELPLEXI_PREVIEW_API_KEY (the earlier second key was overwritten and lost). Waiting on the owner: that key's Serverless Crypto Public Key must be this site's public key or empty, and its Allowed Domains need fresh-teacher.github.io, freshteachers.tech and the id-preview address; then re-test playback.

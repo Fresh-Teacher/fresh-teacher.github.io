@@ -116,7 +116,7 @@ describe("FreshFlix Reelplexi provider", () => {
   });
   it("uses the key registered for the visitor's website address", async () => {
     connect();
-    vi.stubEnv("STRIPE_LIVE_API_KEY", "example-second-test-credential");
+    vi.stubEnv("REELPLEXI_PREVIEW_API_KEY", "example-second-test-credential");
     const fetcher = vi.fn(async (_url: string, _init: { headers: Record<string, string> }) => Response.json({ data: [movie] }));
     vi.stubGlobal("fetch", fetcher);
     const sent = (n: number) => fetcher.mock.calls[n]?.[1].headers ?? {};
@@ -124,11 +124,15 @@ describe("FreshFlix Reelplexi provider", () => {
     await listReelplexi({ page: 1, q: "" }, "https://id-preview--b78d6d5d-29fd-4eab-b427-8ae0db89089a.lovable.app");
     await listReelplexi({ page: 1, q: "" }, "https://freshteachers.technology");
     await listReelplexi({ page: 1, q: "" }, "https://someone-else.example");
-    expect([0, 1, 2, 3].map(n => [sent(n)["X-API-Key"], sent(n)["Origin"]])).toEqual([
+    await listReelplexi({ page: 1, q: "" }, "https://preview--fresh-teacher-class-compass.lovable.app");
+    await listReelplexi({ page: 1, q: "" }, "https://freshteachers.tech");
+    expect([0, 1, 2, 3, 4, 5].map(n => [sent(n)["X-API-Key"], sent(n)["Origin"]])).toEqual([
       ["example-second-test-credential", "https://fresh-teacher.github.io"],
       ["example-second-test-credential", "https://id-preview--b78d6d5d-29fd-4eab-b427-8ae0db89089a.lovable.app"],
       ["example-private-test-credential", "https://freshteachers.technology"],
       ["example-private-test-credential", "https://freshteachers.technology"],
+      ["example-second-test-credential", "https://preview--fresh-teacher-class-compass.lovable.app"],
+      ["example-second-test-credential", "https://freshteachers.tech"],
     ]);
   });
 });
