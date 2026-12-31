@@ -59,6 +59,24 @@ describe('standalone deployment media', () => {
       await rm(directory, { recursive: true, force: true });
     }
   });
+  it('copies the explicit Readers artwork catalog without rewriting unrelated providers', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'standalone-readers-'));
+    const url = 'https://compass-and-collection.lovable.app/__l5e/assets-v1/123/readers-the-bfg.jpg';
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('image', { headers: { 'content-type': 'image/jpeg' } })));
+    try {
+      await mkdir(join(directory, 'src/lib/bookshop'), { recursive: true });
+      await mkdir(join(directory, 'public'));
+      await writeFile(join(directory, 'src/remote.asset.json'), JSON.stringify({ url: 'https://example.com/cover.jpg' }));
+      await writeFile(join(directory, 'src/lib/bookshop/reader-covers.ts'), `export const covers = [{ url: "${url}" }];`);
+      await materialize(directory, 'https://unused.example.com');
+      expect(await readFile(join(directory, 'public/local-media/bookshop-readers/readers-the-bfg.jpg'), 'utf8')).toBe('image');
+      expect(await readFile(join(directory, 'src/lib/bookshop/reader-covers.ts'), 'utf8')).toContain('"/local-media/bookshop-readers/readers-the-bfg.jpg"');
+      expect(rewriteMedia('https://other.example.com/__l5e/assets-v1/123/cover.jpg', new Map())).toContain('https://other.example.com');
+    } finally {
+      vi.unstubAllGlobals();
+      await rm(directory, { recursive: true, force: true });
+    }
+  });
   it('preserves Assets repository URLs without downloading or recreating local media', async () => {
     const directory = await mkdtemp(join(tmpdir(), 'standalone-remote-'));
     const url = 'https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/123/cover.webp';

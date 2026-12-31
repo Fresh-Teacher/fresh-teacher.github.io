@@ -12,6 +12,7 @@ const assetPattern = /(?:https?:\/\/[^/\s"'<>]+)?(\/__l5e\/assets-v1\/[a-zA-Z0-9
 
 export function rewriteMedia(text, mapping) {
   return text.replace(assetPattern, (reference, path) => {
+    if (mapping.has(reference)) return mapping.get(reference);
     // Other sites may use the same URL shape for their own hosted artwork.
     // Only references backed by this project's pointers should be materialized.
     if (!mapping.has(path) && /^https?:\/\//.test(reference)) return reference;
@@ -39,6 +40,16 @@ export async function materialize(source, origin) {
   const mapping = new Map(records.map(({ data }) => [data.url, data.url.startsWith('https://') ? data.url : `/local-media/${data.asset_id}/${data.original_filename}`]));
   const queue = [...new Map(records.map(({ data }) => [data.url, data])).values()]
     .filter((data) => data.url.startsWith('/__l5e/assets-v1/'));
+  // The imported Readers carousel uses public artwork owned by its source site.
+  // Copy only this explicit catalog, not arbitrary external asset-shaped URLs.
+  const readers = await readFile(join(source, 'src/lib/bookshop/reader-covers.ts'), 'utf8').catch(() => '');
+  const readerUrls = [...new Set([...readers.matchAll(/url: "(https:\/\/compass-and-collection\.lovable\.app\/__l5e\/assets-v1\/[a-zA-Z0-9-]+\/readers-[a-zA-Z0-9-]+\.jpg)"/g)].map(match => match[1]))];
+  if (readerUrls.length > 25) throw new Error('Reader artwork limit exceeded.');
+  for (const url of readerUrls) {
+    const filename = new URL(url).pathname.split('/').pop();
+    mapping.set(url, `/local-media/bookshop-readers/${filename}`);
+    queue.push({ url, original_filename: filename });
+  }
   await Promise.all(Array.from({ length: 8 }, async () => {
     while (queue.length) {
       const data = queue.pop();
@@ -52,7 +63,8 @@ export async function materialize(source, origin) {
           if (!response.ok) throw new Error(`Media download failed: ${response.status}`);
           if ((response.headers.get('content-type') || '').includes('text/html')) throw new Error('Media returned an HTML page.');
           payload = Buffer.from(await response.arrayBuffer());
-          if (!payload.length || payload.length !== data.size) throw new Error(`Media size differs: ${data.original_filename}`);
+          if (!payload.length || (data.size !== undefined && payload.length !== data.size)) throw new Error(`Media size differs: ${data.original_filename}`);
+          if (data.size === undefined && payload.length > 5 * 1024 * 1024) throw new Error('Reader artwork size limit exceeded.');
           break;
         } catch (error) {
           if (attempt === 2) throw error;
@@ -85,7 +97,7 @@ async function main() {
       const name = path.split('/').pop() || '';
       return !excluded.has(name) && !name.startsWith('.env') && name !== '.dev.vars' && !/\.(tsbuildinfo|log|pem|key|local)$/.test(name);
     } });
-    const count = await materialize(staging, process.env.STANDALONE_ASSET_ORIGIN || 'https://id-preview--cd3898d1-0d7b-45e1-9c13-303df6586c97.lovable.app');
+    const count = await materialize(staging, process.env.STANDALONE_ASSET_ORIGIN || 'https://freshteachers.technology');
     console.log(`Resolved ${count} media pointers; external media stays remote and deployment will not use the Lovable media proxy.`);
     // Install into staging; never copy dependencies or generated output into source deliveries.
     for (const args of [['install', '--frozen-lockfile'], ['run', pages ? 'build:pages:runtime' : 'build']]) {

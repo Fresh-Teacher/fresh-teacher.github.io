@@ -105,3 +105,5 @@ use the editor.
 - List Bookshop's fixed pages in githubPagesPaths; book details use the Pages app shell rather than exporting tens of thousands of HTML pages.
 
 - Bookshop reuses LibraryHomepage with a section adapter and shared homepage-bookcase.css; only its class destinations, glass shelf and omitted Library-only introduction/advert differ, so entrance assets and gestures cannot drift.
+
+- This repository carries the production publishing files itself (deploy-pages.yml, update-studio-site.yml, Pages scripts); Pages deploys stay manual, and the Studio updater skips quietly when the fresh-tv-studio branch is absent, so pushes from Lovable never fail or change the live site by themselves.

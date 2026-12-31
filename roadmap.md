@@ -288,3 +288,10 @@
 - [ ] Series, and saving the catalog in Lovable Cloud to spare the monthly request quota (not started).
 - [ ] FreshFlix search page tests fail on a missing useHydrated mock from the earlier merge.
 - [ ] Preview, GitHub site and freshteachers.tech share the key saved as REELPLEXI_PREVIEW_API_KEY (the earlier second key was overwritten and lost). Waiting on the owner: that key's Serverless Crypto Public Key must be this site's public key or empty, and its Allowed Domains need fresh-teacher.github.io, freshteachers.tech and the id-preview address; then re-test playback.
+
+# Making this repository the live GitHub site
+
+- [x] Publishing workflows (deploy to GitHub Pages, Studio updater, sync) and their scripts copied from fresh-teacher.github.io; the full Pages build passes here (5,924 pages, sitemap and media checks OK).
+- [ ] Owner, on GitHub: rename the old repository, rename this one to fresh-teacher.github.io, set Pages source to GitHub Actions, then run "Deploy standalone library to GitHub Pages".
+- [ ] Owner: copy the fresh-tv-studio branch into this repository and repoint Cloudflare if the Studio website should keep updating.
+- [ ] Movie information (TMDB) for the Pages site still comes from garden-paths-movie-atlas.lovable.app; this project has no movie data key of its own.

@@ -1,0 +1,151 @@
+name: Update the Studio website
+
+# Every change on main is joined with the management Studio (branch fresh-tv-studio), checked and saved there.
+# Cloudflare then puts that branch online by itself. main and the GitHub Pages website are never changed here.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+# Several quick edits in a row become one update: only the newest one is finished.
+concurrency:
+  group: update-studio-site
+  cancel-in-progress: true
+
+env:
+  STUDIO_BRANCH: fresh-tv-studio
+  ISSUE_TITLE: The Studio website could not take the latest changes
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      # A repository without the Studio branch has no Studio website to update, so there is nothing to do or report.
+      - name: Find the Studio branch
+        id: studio
+        run: |
+          if git ls-remote --exit-code --heads "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git" "$STUDIO_BRANCH" >/dev/null 2>&1; then
+            echo 'found=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'found=false' >> "$GITHUB_OUTPUT"
+            echo "This repository has no ${STUDIO_BRANCH} branch yet, so nothing was updated." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.studio.outputs.found == 'true'
+        with:
+          ref: fresh-tv-studio
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Join the latest changes
+        id: join
+        if: steps.studio.outputs.found == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch --no-tags origin main
+          if git merge-base --is-ancestor FETCH_HEAD HEAD; then
+            echo 'The Studio website already has everything.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'new=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo 'new=true' >> "$GITHUB_OUTPUT"
+          git merge --no-commit --no-ff FETCH_HEAD || true
+          # These files are written again by the build, so an overlap in them is never a real conflict.
+          for file in src/routeTree.gen.ts src/data/freshflix/catalog-summary.json src/data/freshflix/visible-movie-ids.json src/data/entertainment-counts.json; do
+            if git diff --name-only --diff-filter=U | grep -qxF "$file"; then
+              git checkout --theirs -- "$file"
+              git add -- "$file"
+            fi
+          done
+          left=$(git diff --name-only --diff-filter=U)
+          if [ -n "$left" ]; then
+            printf 'Both sides changed the same lines in:\n%s\n' "$left" | tee /tmp/reason.txt
+            exit 1
+          fi
+
+      - uses: oven-sh/setup-bun@v2
+        if: steps.join.outputs.new == 'true'
+        with:
+          bun-version: 1.3.13
+
+      - uses: actions/setup-node@v4
+        if: steps.join.outputs.new == 'true'
+        with:
+          node-version: 22
+
+      - name: Build
+        if: steps.join.outputs.new == 'true'
+        env:
+          NODE_OPTIONS: --max-old-space-size=8000
+        run: |
+          echo 'The website could not be built.' > /tmp/reason.txt
+          bun install --frozen-lockfile
+          bun run build
+
+      - name: Check the Studio
+        if: steps.join.outputs.new == 'true'
+        run: |
+          echo 'A Studio check failed.' > /tmp/reason.txt
+          bun run test -- src/test/freshflix/studio
+
+      - name: Open the finished website
+        if: steps.join.outputs.new == 'true'
+        run: |
+          echo 'A main page did not open in the finished website.' > /tmp/reason.txt
+          bash scripts/check-built-site.sh
+
+      # For information only: an ordinary edit can make one of these outdated without breaking the website.
+      - name: All other tests
+        if: steps.join.outputs.new == 'true'
+        continue-on-error: true
+        run: bun run test
+
+      - name: Save, so Cloudflare puts it online
+        if: steps.join.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo 'The joined version could not be saved.' > /tmp/reason.txt
+          git add -u
+          git commit -m 'Join the latest website changes with the Studio'
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${STUDIO_BRANCH}"
+          echo 'Joined, checked and saved. Cloudflare is putting it online.' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Close the old report
+        if: success() && steps.studio.outputs.found == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for n in $(gh issue list --state open --search "in:title \"$ISSUE_TITLE\"" --json number --jq '.[].number'); do
+            gh issue close "$n" --comment 'Solved: the latest changes are now joined.'
+          done
+        continue-on-error: true
+
+      - name: Report a problem
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          {
+            echo 'The website with the Studio is still online with the version before this change. Nothing is broken for visitors.'
+            echo
+            echo 'Reason:'
+            echo '```'
+            cat /tmp/reason.txt 2>/dev/null || echo 'See the run below.'
+            echo '```'
+            echo "Details: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          } > /tmp/report.md
+          open=$(gh issue list --state open --search "in:title \"$ISSUE_TITLE\"" --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then gh issue comment "$open" --body-file /tmp/report.md
+          else gh issue create --title "$ISSUE_TITLE" --body-file /tmp/report.md; fi
