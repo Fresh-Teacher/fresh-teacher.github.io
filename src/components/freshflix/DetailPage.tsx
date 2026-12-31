@@ -14,8 +14,6 @@ import { AdSenseBanner } from "./AdSenseBanner";
 import { VideoLoader } from "./VideoLoader";
 import { closePageDock, useDockItem } from "@/lib/freshflix/video-dock";
 import { movieFileExtension, youtubeMovieUrl } from "@/lib/freshflix/playback-source";
-import { Link } from '@tanstack/react-router';
-import { ReelplexiPlayer } from './ReelplexiPlayer';
 
 // Keep the player lazy; available movies begin loading after hydration.
 let playerChunk: Promise<typeof import("./MoviePlayer")> | null = null;
@@ -52,15 +50,7 @@ export function DetailPage({ d, rows, selectedVj, onVjChange }: { d: MediaDetail
   return (
     <div className="pb-20 pt-16">
       <div className="mx-auto max-w-6xl sm:px-10 sm:pt-6">
-        {d.reelplexi ? <>
-          <ReelplexiPlayer id={d.id} title={d.title} />
-          {d.reelplexi.versions.length > 1 && <div className="mt-3 flex flex-wrap items-center gap-2 px-4 sm:px-0">
-            <span className="text-sm font-medium text-muted-foreground">Watch by VJ:</span>
-            {d.reelplexi.versions.map(version => <Button asChild key={version.id} size="sm" className="min-h-11" variant={version.id === d.id ? 'default' : 'secondary'}>
-              <Link to="/freshflix/movie/$id" params={{ id: String(version.id) }} aria-current={version.id === d.id ? 'page' : undefined}>{version.vj || 'Original audio'}</Link>
-            </Button>)}
-          </div>}
-        </> : <Player key={`${d.kind}-${d.id}`} d={d} {...(selectedVj ? { selectedVj } : {})} {...(onVjChange ? { onVjChange } : {})} />}
+        <Player key={`${d.kind}-${d.id}`} d={d} {...(selectedVj ? { selectedVj } : {})} {...(onVjChange ? { onVjChange } : {})} />
       </div>
       <section className="mx-auto max-w-6xl px-4 pt-6 sm:px-10">
         <p className="text-xs font-semibold uppercase text-primary">

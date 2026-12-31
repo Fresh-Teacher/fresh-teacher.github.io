@@ -59,8 +59,6 @@ export type MediaDetail = MediaCardData & {
   streams?: StreamInfo[];
   /** False when `streams` are original-language releases. */
   streamsTranslated?: boolean;
-  /** Cloud provider identity; signed playback links never live in the catalog. */
-  reelplexi?: { providerId: string; versions: import('./reelplexi').ReelplexiVersion[] };
   /** Local Luganda series: the full season list plus related series cards. */
   series?: { show: LugandaSeries; more: MediaCardData[]; others: MediaCardData[] };
 };

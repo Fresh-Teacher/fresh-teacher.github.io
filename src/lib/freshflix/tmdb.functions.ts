@@ -4,8 +4,6 @@ import { STUDIO_CATEGORY, getCategoryBySlug } from "./categories";
 import { FEED_PAGE_SIZE } from "./feed-config";
 import { isStudioMovie, studioCategory, studioDetail, studioFeed, studioRows, studioSearch, studioSeries, type FeedFilter } from "@/studio/server/public-movies";
 import { arrangeCards, arrangeDetail, arrangeHome, hisListOff } from "@/studio/server/his";
-import { isReelplexiMovie } from './reelplexi';
-import { notFound } from '@tanstack/react-router';
 
 export type { MediaKind, MediaCardData, MediaDetail } from "./movie-catalog";
 
@@ -27,13 +25,12 @@ async function leading<T extends Page>(filter: FeedFilter, page: number, his: (p
 }
 
 export const getHome = createServerFn({ method: "GET" }).handler(async () => {
-  const { reelplexiShelf } = await import('./reelplexi.server');
   // API titles lead, then movies added in the Studio, then the bundled shelves.
-  const [home, studio, lead, reelplexi] = await Promise.all([catalog.getHome(), studioRows(), studioFeed({ translated: true }, 0, 12), reelplexiShelf()]);
+  const [home, studio, lead] = await Promise.all([catalog.getHome(), studioRows(), studioFeed({ translated: true }, 0, 12)]);
   // The page always opens with "Luganda Translated", so the newest titles lead there too.
   const first = home.rows.find((r) => r.title === "Luganda Translated"), rest = home.rows.filter((r) => r !== first);
   const top = first && lead.items.length ? [{ ...first, items: [...lead.items, ...first.items] }, ...studio] : [...studio, ...(first ? [first] : [])];
-  return arrangeHome({ ...home, rows: [...(reelplexi.length ? [{ title: 'New from Reelplexi', items: reelplexi }] : []), ...top, ...rest] });
+  return arrangeHome({ ...home, rows: [...top, ...rest] });
 });
 export const getHomeMore = createServerFn({ method: "GET" }).handler(async () => arrangeHome(await catalog.getHomeMore()));
 export const getExplorePage = createServerFn({ method: "GET" })
@@ -71,38 +68,20 @@ export const getCategoryPage = createServerFn({ method: "GET" })
 export const searchMedia = createServerFn({ method: "GET" })
   .inputValidator(pass<typeof catalog.searchMedia>())
   .handler(async ({ data }) => {
-    const { reelplexiShelf } = await import('./reelplexi.server');
-    const [studio, found, reelplexi] = await Promise.all([studioSearch(data.q), catalog.searchMedia({ data }), reelplexiShelf(data.q)]);
-    return [...reelplexi, ...studio, ...(await arrangeCards(found))];
+    const [studio, found] = await Promise.all([studioSearch(data.q), catalog.searchMedia({ data })]);
+    return [...studio, ...(await arrangeCards(found))];
   });
 export const getDetail = createServerFn({ method: "GET" })
   .inputValidator(pass<typeof catalog.getDetail>())
-  .handler(async ({ data }) => {
-    if (isReelplexiMovie(data.id)) {
-      const { reelplexiDetail } = await import('./reelplexi.server');
-      const detail = data.kind === 'movie' ? await reelplexiDetail(data.id) : null;
-      if (!detail) throw notFound();
-      return detail;
-    }
-    return isStudioMovie(data.id) ? studioDetail(data.id, data.kind) : arrangeDetail(await catalog.getDetail({ data }));
-  });
+  .handler(async ({ data }) => isStudioMovie(data.id) ? studioDetail(data.id, data.kind) : arrangeDetail(await catalog.getDetail({ data })));
 export const getLocalDetail = createServerFn({ method: "GET" })
   .inputValidator(pass<typeof catalog.getLocalDetail>())
-  .handler(async ({ data }) => {
-    if (isReelplexiMovie(data.id)) {
-      const { reelplexiDetail } = await import('./reelplexi.server');
-      const detail = await reelplexiDetail(data.id);
-      if (!detail) throw notFound();
-      return detail;
-    }
-    return isStudioMovie(data.id) ? studioDetail(data.id) : arrangeDetail(await catalog.getLocalDetail({ data }));
-  });
+  .handler(async ({ data }) => isStudioMovie(data.id) ? studioDetail(data.id) : arrangeDetail(await catalog.getLocalDetail({ data })));
 export const searchLocalCatalog = createServerFn({ method: "GET" })
   .inputValidator(pass<typeof catalog.searchLocalCatalog>())
   .handler(async ({ data }) => {
-    const { reelplexiShelf } = await import('./reelplexi.server');
-    const [studio, found, reelplexi] = await Promise.all([studioSearch(data.q), catalog.searchLocalCatalog({ data }), reelplexiShelf(data.q)]);
-    return { ...found, cards: [...reelplexi, ...studio, ...(await arrangeCards(found.cards))] };
+    const [studio, found] = await Promise.all([studioSearch(data.q), catalog.searchLocalCatalog({ data })]);
+    return { ...found, cards: [...studio, ...(await arrangeCards(found.cards))] };
   });
 export const getSeriesList = createServerFn({ method: "GET" }).handler(async () => {
   const [his, studio] = await Promise.all([catalog.getSeriesList(), studioSeries()]);
