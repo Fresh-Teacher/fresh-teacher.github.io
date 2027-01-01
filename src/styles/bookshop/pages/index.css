@@ -401,6 +401,10 @@ details p { max-width: 68ch; margin: 0px 0px 20px; }
 .dr div { display: flex; gap: 18px; width: max-content; will-change: transform; }
 .dr img { height: clamp(120px, 14vw, 190px); width: auto; border-radius: 4px; display: block; }
 .dr div:last-child { margin-left: -1000px; }
+.reader-cover-link { position: relative; flex-shrink: 0; display: block; border-radius: 4px; }
+.reader-cover-link:focus-visible { outline: 3px solid var(--n); outline-offset: 4px; }
+.reader-cover-title { position: absolute; inset: auto 0 0; background: var(--n); color: var(--w, #fff); font-size: 14px; line-height: 1.25; padding: 8px; border-radius: 0 0 4px 4px; pointer-events: none; }
+@media (hover: hover) { .reader-cover-title { opacity: 0; } .reader-cover-link:hover .reader-cover-title, .reader-cover-link:focus-visible .reader-cover-title { opacity: 1; } }
 .mp { background: var(--n); color: rgb(255, 255, 255); }
 .mp .in { display: grid; grid-template-columns: minmax(0px, 5fr) minmax(0px, 7fr); gap: clamp(20px, 5vw, 70px); align-items: center; }
 .mp svg { width: 100%; height: auto; overflow: visible; }

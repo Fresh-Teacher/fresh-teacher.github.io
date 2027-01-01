@@ -37,6 +37,7 @@ const hasCloudEnv = Boolean(
 );
 
 export const startInstance = createStart(() => ({
+  functionMiddleware: [attachSupabaseAuth],
   ...(hasCloudEnv ? { functionMiddleware: [attachSupabaseAuth] } : {}),
   requestMiddleware: [errorMiddleware, csrfMiddleware],
 }));

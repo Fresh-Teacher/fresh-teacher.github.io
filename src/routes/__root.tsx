@@ -32,6 +32,7 @@ import { appIdentity } from '@/lib/pwa-identity';
 import { MusicPlayerProvider, GlobalMusicPlayer } from '@/components/music/MusicPlayerProvider';
 import { FloatingVideoDock } from '@/components/freshflix/FloatingVideoDock';
 import { SeasonalOverlay } from '@/components/christmas-overlay';
+import { ScrollToTop } from '@/components/freshflix/ScrollToTop';
 import { LibraryDoorAudio } from '@/components/library-door-audio';
 import { startTrafficCounter } from '@/studio/traffic-counter';
 
@@ -184,8 +185,9 @@ function RootComponent() {
       {section === 'library' ? <LibraryShell lightweight={hub}><Outlet /></LibraryShell> : <Outlet />}
       <GlobalMusicPlayer />
       <FloatingVideoDock />
-      {section !== 'bookshop' && <WhatsAppChat />}
-      {section === 'library' && !hub && <FloatingLibraryInstallButton />}
+      <WhatsAppChat />
+      {(section === 'library' || section === 'bookshop' || section === 'jobs') && <ScrollToTop />}
+      {(section === 'library' || section === 'bookshop' || section === 'jobs') && !hub && <FloatingLibraryInstallButton />}
       <RouteProgressBar />
       <AppBottomNav />
       <VisitorNotices app={entertainment ? 'freshflix' : 'library'} />
