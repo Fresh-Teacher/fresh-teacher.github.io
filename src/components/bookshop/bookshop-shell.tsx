@@ -5,7 +5,6 @@ import { Link, useLocation, useNavigate } from '@tanstack/react-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { BookOpen, Menu, Search } from 'lucide-react';
 import { WoodenTopBar } from '@/components/navigation/wooden-top-bar';
-import { ThemeToggle } from '@/components/navigation/theme-toggle';
 import { SearchShortcut, useSearchShortcut } from '@/components/navigation/search-shortcut';
 import { SearchDialog, type SearchDialogProps } from '@/components/navigation/search-dialog';
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
@@ -66,7 +65,7 @@ export function BookshopShell({ children }: { children: ReactNode }) {
         </nav>
       </SheetContent>
     </Sheet>} brand={<Link to="/bookshop" aria-label="Fresh Teacher’s Bookshop home" className="library-brand"><span>FRESH TEACHER'S BOOKSHOP</span><BrandSlogan className="library-brand-caption" /></Link>}
-      actions={<><Button ref={trigger} variant="source" size="source" className="library-icon-control library-search-control" aria-label="Search the Bookshop" aria-keyshortcuts="Control+K Meta+K /" aria-haspopup="dialog" aria-expanded={searchOpen} onClick={openSearch}><Search /><SearchShortcut /></Button><ThemeToggle section="bookshop" /></>} />
+      actions={<Button ref={trigger} variant="source" size="source" className="library-icon-control library-search-control" aria-label="Search the Bookshop" aria-keyshortcuts="Control+K Meta+K /" aria-haspopup="dialog" aria-expanded={searchOpen} onClick={openSearch}><Search /><SearchShortcut /></Button>} />
     <BookshopQuickSearch open={searchOpen} onOpenChange={setSearchOpen} triggerRef={trigger} />
     {children}
     {isBookshopAdContent(path) && <div className="bk-page-ad"><PageAd placement={path.startsWith('/bookshop/product-page/') || path.startsWith('/bookshop/post/') ? 'document' : 'catalog'} /></div>}

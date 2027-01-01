@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import { useState } from "react";
 import { useEffect } from "react";
 import { useRef } from "react";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import capturedCSS from "../styles/bookshop/pages/index.css?raw";
 import flightCSS from "../styles/bookshop/imported-flight.css?raw";
 import { readerCovers } from "../lib/bookshop/reader-covers";
@@ -74,12 +74,12 @@ function Index() {
         <BookshopClassShelves />
         <BookshopTextbookAnimation />
         <ImportedSectionWalkTheShelves />
-        <div ref={coversRef} data-testid="book-cover-band" className="dr bg-(--r) gap-[18px] overflow-clip py-[34px]" aria-label="Fresh Readers book covers">
+        <div ref={coversRef} data-testid="book-cover-band" className="dr bg-(--r) gap-[18px] overflow-clip py-[34px]" aria-hidden="true">
           <div className="gap-[18px] w-max will-change-transform" id="d0">
-            {readerCovers.map(book => <ReaderCoverLink key={book.slug} book={book} />)}
+            {readerCovers.map(book => <img key={book.slug} src={book.url} alt="" loading="lazy" width="160" height="220" style={{ objectFit: "contain" }} />)}
           </div>
           <div className="gap-[18px] ml-[-1000px] w-max will-change-transform" id="d1">
-            {[...readerCovers].reverse().map(book => <ReaderCoverLink key={book.slug} book={book} />)}
+            {[...readerCovers].reverse().map(book => <img key={book.slug} src={book.url} alt="" loading="lazy" width="160" height="220" style={{ objectFit: "contain" }} />)}
           </div>
         </div>
         <ImportedSectionFromNewTaxiPark />
@@ -115,15 +115,7 @@ function Index() {
   );
 }
 
-function ReaderCoverLink({ book }: { book: (typeof readerCovers)[number] }) {
-  return <Link className="reader-cover-link" to="/bookshop/readers/$readerId" params={{ readerId: book.slug }} title={book.title} aria-label={`View ${book.title}`} preload={false}>
-    <img src={book.url} alt={`${book.title} book cover`} loading="lazy" width="160" height="220" style={{ objectFit: "contain" }} />
-    <span className="reader-cover-title">{book.title}</span>
-  </Link>;
-}
-
 function BookshopTextbookAnimation() {
-  const navigate = useNavigate();
   const [active, setActive] = useState(false);
   const flightRef = useRef<HTMLElement | null>(null);
   const controller = useRef<{ start(): void; setPaused(value: boolean): void; dispose(): void } | null>(null);
@@ -150,9 +142,7 @@ function BookshopTextbookAnimation() {
         const wallPath = "/bookshop/animations/winners-wall.js";
         const [renderer, wall] = await Promise.all([import(/* @vite-ignore */ flightPath), import(/* @vite-ignore */ wallPath)]);
         if (cancelled) return;
-        const scene = await renderer.flight(section, wall.default, textbookAtlas.url, (bookId: string) => {
-          void navigate({ to: "/bookshop/product-page/$bookId", params: { bookId } });
-        });
+        const scene = await renderer.flight(section, wall.default, textbookAtlas.url);
         if (cancelled) { scene.dispose(); return; }
         controller.current = scene;
         // The renderer tracks this section's position, not the top of the page.
@@ -165,7 +155,7 @@ function BookshopTextbookAnimation() {
       canvas?.removeEventListener("webglcontextlost", lost);
       controller.current?.dispose(); controller.current = null;
     };
-  }, [navigate]);
+  }, []);
   useEffect(() => { if (active) controller.current?.start(); }, [active]);
   return (
     <>

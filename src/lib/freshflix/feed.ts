@@ -19,7 +19,7 @@ export function canAutoLoadPage(firstPage: number, loadedPageCount: number): boo
 export const exploreQuery = infiniteQueryOptions({
   queryKey: ["explore-more"],
   queryFn: ({ pageParam }) => getExplorePage({ data: { page: pageParam } }),
-  initialPageParam: 1,
+  initialPageParam: 2,
   getNextPageParam: (last) => last.nextPage ?? undefined,
   staleTime: 600_000,
 });
@@ -38,7 +38,7 @@ type CategoryPage = Awaited<ReturnType<typeof getCategoryPage>>;
 
 /** A shared or refreshed ?page= link restores every batch, not just its latest offset. */
 export async function ensureExploreDepth(queryClient: QueryClient, requestedPage: number) {
-  const depth = Math.max(1, requestedPage);
+  const depth = Math.max(1, requestedPage - 1);
   const cached = queryClient.getQueryData<InfiniteData<ExplorePage, number>>(exploreQuery.queryKey);
   if ((cached?.pages.length ?? 0) >= depth) return cached;
   return queryClient.fetchInfiniteQuery({ ...exploreQuery, pages: depth });

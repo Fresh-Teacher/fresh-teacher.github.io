@@ -18,7 +18,6 @@ import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as EntertainmentRouteImport } from './routes/entertainment'
 import { Route as FreshflixRouteImport } from './routes/freshflix'
 import { Route as GamesRouteImport } from './routes/games'
-import { Route as JobsRouteImport } from './routes/jobs'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as MusicRouteImport } from './routes/music'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -57,11 +56,6 @@ import { Route as GamesDisclaimerRouteImport } from './routes/games.disclaimer'
 import { Route as GamesHistoryRouteImport } from './routes/games.history'
 import { Route as GamesPrivacyRouteImport } from './routes/games.privacy'
 import { Route as GamesTermsRouteImport } from './routes/games.terms'
-import { Route as JobsIndexRouteImport } from './routes/jobs.index'
-import { Route as JobsIdRouteImport } from './routes/jobs.$id'
-import { Route as JobsAlertsRouteImport } from './routes/jobs.alerts'
-import { Route as JobsBrowseRouteImport } from './routes/jobs.browse'
-import { Route as JobsCompaniesRouteImport } from './routes/jobs.companies'
 import { Route as MoreRepoRouteImport } from './routes/more.$repo'
 import { Route as MusicIndexRouteImport } from './routes/music.index'
 import { Route as MusicAboutRouteImport } from './routes/music.about'
@@ -117,7 +111,6 @@ import { Route as BookshopPostWhyAcademicBookshopsInKampalaStandOutRouteImport }
 import { Route as BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRouteImport } from './routes/bookshop.post_.winners-bookshop-is-now-online-and-here-to-stay'
 import { Route as BookshopProductPageBookIdRouteImport } from './routes/bookshop.product-page.$bookId'
 import { Route as BookshopProductPageArrowRegisterRouteImport } from './routes/bookshop.product-page_.arrow-register'
-import { Route as BookshopReadersReaderIdRouteImport } from './routes/bookshop.readers.$readerId'
 import { Route as BookshopSellerSellerIdRouteImport } from './routes/bookshop.seller.$sellerId'
 import { Route as BookshopShopAlevelRouteImport } from './routes/bookshop.shop_.alevel'
 import { Route as BookshopShopFaithRouteImport } from './routes/bookshop.shop_.faith'
@@ -198,11 +191,6 @@ const FreshflixRoute = FreshflixRouteImport.update({
 const GamesRoute = GamesRouteImport.update({
   id: '/games',
   path: '/games',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const JobsRoute = JobsRouteImport.update({
-  id: '/jobs',
-  path: '/jobs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LibraryRoute = LibraryRouteImport.update({
@@ -394,31 +382,6 @@ const GamesTermsRoute = GamesTermsRouteImport.update({
   id: '/terms',
   path: '/terms',
   getParentRoute: () => GamesRoute,
-} as any)
-const JobsIndexRoute = JobsIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => JobsRoute,
-} as any)
-const JobsIdRoute = JobsIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => JobsRoute,
-} as any)
-const JobsAlertsRoute = JobsAlertsRouteImport.update({
-  id: '/alerts',
-  path: '/alerts',
-  getParentRoute: () => JobsRoute,
-} as any)
-const JobsBrowseRoute = JobsBrowseRouteImport.update({
-  id: '/browse',
-  path: '/browse',
-  getParentRoute: () => JobsRoute,
-} as any)
-const JobsCompaniesRoute = JobsCompaniesRouteImport.update({
-  id: '/companies',
-  path: '/companies',
-  getParentRoute: () => JobsRoute,
 } as any)
 const MoreRepoRoute = MoreRepoRouteImport.update({
   id: '/more/$repo',
@@ -713,11 +676,6 @@ const BookshopProductPageArrowRegisterRoute =
     path: '/product-page/arrow-register',
     getParentRoute: () => BookshopRoute,
   } as any)
-const BookshopReadersReaderIdRoute = BookshopReadersReaderIdRouteImport.update({
-  id: '/readers/$readerId',
-  path: '/readers/$readerId',
-  getParentRoute: () => BookshopRoute,
-} as any)
 const BookshopSellerSellerIdRoute = BookshopSellerSellerIdRouteImport.update({
   id: '/seller/$sellerId',
   path: '/seller/$sellerId',
@@ -910,7 +868,6 @@ export interface FileRoutesByFullPath {
   '/entertainment': typeof EntertainmentRoute
   '/freshflix': typeof FreshflixRouteWithChildren
   '/games': typeof GamesRouteWithChildren
-  '/jobs': typeof JobsRouteWithChildren
   '/library': typeof LibraryRoute
   '/music': typeof MusicRouteWithChildren
   '/privacy': typeof PrivacyRoute
@@ -946,10 +903,6 @@ export interface FileRoutesByFullPath {
   '/games/history': typeof GamesHistoryRoute
   '/games/privacy': typeof GamesPrivacyRoute
   '/games/terms': typeof GamesTermsRoute
-  '/jobs/$id': typeof JobsIdRoute
-  '/jobs/alerts': typeof JobsAlertsRoute
-  '/jobs/browse': typeof JobsBrowseRoute
-  '/jobs/companies': typeof JobsCompaniesRoute
   '/more/$repo': typeof MoreRepoRoute
   '/music/about': typeof MusicAboutRoute
   '/music/artists': typeof MusicArtistsRoute
@@ -988,7 +941,6 @@ export interface FileRoutesByFullPath {
   '/bookshop/': typeof BookshopIndexRoute
   '/freshflix/': typeof FreshflixIndexRoute
   '/games/': typeof GamesIndexRoute
-  '/jobs/': typeof JobsIndexRoute
   '/music/': typeof MusicIndexRoute
   '/radio/': typeof RadioIndexRoute
   '/tube/': typeof TubeIndexRoute
@@ -1009,7 +961,6 @@ export interface FileRoutesByFullPath {
   '/bookshop/post/winners-bookshop-is-now-online-and-here-to-stay': typeof BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRoute
   '/bookshop/product-page/$bookId': typeof BookshopProductPageBookIdRoute
   '/bookshop/product-page/arrow-register': typeof BookshopProductPageArrowRegisterRoute
-  '/bookshop/readers/$readerId': typeof BookshopReadersReaderIdRoute
   '/bookshop/seller/$sellerId': typeof BookshopSellerSellerIdRoute
   '/bookshop/shop/alevel': typeof BookshopShopAlevelRoute
   '/bookshop/shop/faith': typeof BookshopShopFaithRoute
@@ -1085,10 +1036,6 @@ export interface FileRoutesByTo {
   '/games/history': typeof GamesHistoryRoute
   '/games/privacy': typeof GamesPrivacyRoute
   '/games/terms': typeof GamesTermsRoute
-  '/jobs/$id': typeof JobsIdRoute
-  '/jobs/alerts': typeof JobsAlertsRoute
-  '/jobs/browse': typeof JobsBrowseRoute
-  '/jobs/companies': typeof JobsCompaniesRoute
   '/more/$repo': typeof MoreRepoRoute
   '/music/about': typeof MusicAboutRoute
   '/music/artists': typeof MusicArtistsRoute
@@ -1127,7 +1074,6 @@ export interface FileRoutesByTo {
   '/bookshop': typeof BookshopIndexRoute
   '/freshflix': typeof FreshflixIndexRoute
   '/games': typeof GamesIndexRoute
-  '/jobs': typeof JobsIndexRoute
   '/music': typeof MusicIndexRoute
   '/radio': typeof RadioIndexRoute
   '/tube': typeof TubeIndexRoute
@@ -1148,7 +1094,6 @@ export interface FileRoutesByTo {
   '/bookshop/post/winners-bookshop-is-now-online-and-here-to-stay': typeof BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRoute
   '/bookshop/product-page/$bookId': typeof BookshopProductPageBookIdRoute
   '/bookshop/product-page/arrow-register': typeof BookshopProductPageArrowRegisterRoute
-  '/bookshop/readers/$readerId': typeof BookshopReadersReaderIdRoute
   '/bookshop/seller/$sellerId': typeof BookshopSellerSellerIdRoute
   '/bookshop/shop/alevel': typeof BookshopShopAlevelRoute
   '/bookshop/shop/faith': typeof BookshopShopFaithRoute
@@ -1197,7 +1142,6 @@ export interface FileRoutesById {
   '/entertainment': typeof EntertainmentRoute
   '/freshflix': typeof FreshflixRouteWithChildren
   '/games': typeof GamesRouteWithChildren
-  '/jobs': typeof JobsRouteWithChildren
   '/library': typeof LibraryRoute
   '/music': typeof MusicRouteWithChildren
   '/privacy': typeof PrivacyRoute
@@ -1233,10 +1177,6 @@ export interface FileRoutesById {
   '/games/history': typeof GamesHistoryRoute
   '/games/privacy': typeof GamesPrivacyRoute
   '/games/terms': typeof GamesTermsRoute
-  '/jobs/$id': typeof JobsIdRoute
-  '/jobs/alerts': typeof JobsAlertsRoute
-  '/jobs/browse': typeof JobsBrowseRoute
-  '/jobs/companies': typeof JobsCompaniesRoute
   '/more/$repo': typeof MoreRepoRoute
   '/music/about': typeof MusicAboutRoute
   '/music/artists': typeof MusicArtistsRoute
@@ -1275,7 +1215,6 @@ export interface FileRoutesById {
   '/bookshop/': typeof BookshopIndexRoute
   '/freshflix/': typeof FreshflixIndexRoute
   '/games/': typeof GamesIndexRoute
-  '/jobs/': typeof JobsIndexRoute
   '/music/': typeof MusicIndexRoute
   '/radio/': typeof RadioIndexRoute
   '/tube/': typeof TubeIndexRoute
@@ -1296,7 +1235,6 @@ export interface FileRoutesById {
   '/bookshop/post_/winners-bookshop-is-now-online-and-here-to-stay': typeof BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRoute
   '/bookshop/product-page/$bookId': typeof BookshopProductPageBookIdRoute
   '/bookshop/product-page_/arrow-register': typeof BookshopProductPageArrowRegisterRoute
-  '/bookshop/readers/$readerId': typeof BookshopReadersReaderIdRoute
   '/bookshop/seller/$sellerId': typeof BookshopSellerSellerIdRoute
   '/bookshop/shop_/alevel': typeof BookshopShopAlevelRoute
   '/bookshop/shop_/faith': typeof BookshopShopFaithRoute
@@ -1346,7 +1284,6 @@ export interface FileRouteTypes {
     | '/entertainment'
     | '/freshflix'
     | '/games'
-    | '/jobs'
     | '/library'
     | '/music'
     | '/privacy'
@@ -1382,10 +1319,6 @@ export interface FileRouteTypes {
     | '/games/history'
     | '/games/privacy'
     | '/games/terms'
-    | '/jobs/$id'
-    | '/jobs/alerts'
-    | '/jobs/browse'
-    | '/jobs/companies'
     | '/more/$repo'
     | '/music/about'
     | '/music/artists'
@@ -1424,7 +1357,6 @@ export interface FileRouteTypes {
     | '/bookshop/'
     | '/freshflix/'
     | '/games/'
-    | '/jobs/'
     | '/music/'
     | '/radio/'
     | '/tube/'
@@ -1445,7 +1377,6 @@ export interface FileRouteTypes {
     | '/bookshop/post/winners-bookshop-is-now-online-and-here-to-stay'
     | '/bookshop/product-page/$bookId'
     | '/bookshop/product-page/arrow-register'
-    | '/bookshop/readers/$readerId'
     | '/bookshop/seller/$sellerId'
     | '/bookshop/shop/alevel'
     | '/bookshop/shop/faith'
@@ -1521,10 +1452,6 @@ export interface FileRouteTypes {
     | '/games/history'
     | '/games/privacy'
     | '/games/terms'
-    | '/jobs/$id'
-    | '/jobs/alerts'
-    | '/jobs/browse'
-    | '/jobs/companies'
     | '/more/$repo'
     | '/music/about'
     | '/music/artists'
@@ -1563,7 +1490,6 @@ export interface FileRouteTypes {
     | '/bookshop'
     | '/freshflix'
     | '/games'
-    | '/jobs'
     | '/music'
     | '/radio'
     | '/tube'
@@ -1584,7 +1510,6 @@ export interface FileRouteTypes {
     | '/bookshop/post/winners-bookshop-is-now-online-and-here-to-stay'
     | '/bookshop/product-page/$bookId'
     | '/bookshop/product-page/arrow-register'
-    | '/bookshop/readers/$readerId'
     | '/bookshop/seller/$sellerId'
     | '/bookshop/shop/alevel'
     | '/bookshop/shop/faith'
@@ -1632,7 +1557,6 @@ export interface FileRouteTypes {
     | '/entertainment'
     | '/freshflix'
     | '/games'
-    | '/jobs'
     | '/library'
     | '/music'
     | '/privacy'
@@ -1668,10 +1592,6 @@ export interface FileRouteTypes {
     | '/games/history'
     | '/games/privacy'
     | '/games/terms'
-    | '/jobs/$id'
-    | '/jobs/alerts'
-    | '/jobs/browse'
-    | '/jobs/companies'
     | '/more/$repo'
     | '/music/about'
     | '/music/artists'
@@ -1710,7 +1630,6 @@ export interface FileRouteTypes {
     | '/bookshop/'
     | '/freshflix/'
     | '/games/'
-    | '/jobs/'
     | '/music/'
     | '/radio/'
     | '/tube/'
@@ -1731,7 +1650,6 @@ export interface FileRouteTypes {
     | '/bookshop/post_/winners-bookshop-is-now-online-and-here-to-stay'
     | '/bookshop/product-page/$bookId'
     | '/bookshop/product-page_/arrow-register'
-    | '/bookshop/readers/$readerId'
     | '/bookshop/seller/$sellerId'
     | '/bookshop/shop_/alevel'
     | '/bookshop/shop_/faith'
@@ -1780,7 +1698,6 @@ export interface RootRouteChildren {
   EntertainmentRoute: typeof EntertainmentRoute
   FreshflixRoute: typeof FreshflixRouteWithChildren
   GamesRoute: typeof GamesRouteWithChildren
-  JobsRoute: typeof JobsRouteWithChildren
   LibraryRoute: typeof LibraryRoute
   MusicRoute: typeof MusicRouteWithChildren
   PrivacyRoute: typeof PrivacyRoute
@@ -1866,13 +1783,6 @@ declare module '@tanstack/react-router' {
       path: '/games'
       fullPath: '/games'
       preLoaderRoute: typeof GamesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/jobs': {
-      id: '/jobs'
-      path: '/jobs'
-      fullPath: '/jobs'
-      preLoaderRoute: typeof JobsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/library': {
@@ -2140,41 +2050,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/games/terms'
       preLoaderRoute: typeof GamesTermsRouteImport
       parentRoute: typeof GamesRoute
-    }
-    '/jobs/': {
-      id: '/jobs/'
-      path: '/'
-      fullPath: '/jobs/'
-      preLoaderRoute: typeof JobsIndexRouteImport
-      parentRoute: typeof JobsRoute
-    }
-    '/jobs/$id': {
-      id: '/jobs/$id'
-      path: '/$id'
-      fullPath: '/jobs/$id'
-      preLoaderRoute: typeof JobsIdRouteImport
-      parentRoute: typeof JobsRoute
-    }
-    '/jobs/alerts': {
-      id: '/jobs/alerts'
-      path: '/alerts'
-      fullPath: '/jobs/alerts'
-      preLoaderRoute: typeof JobsAlertsRouteImport
-      parentRoute: typeof JobsRoute
-    }
-    '/jobs/browse': {
-      id: '/jobs/browse'
-      path: '/browse'
-      fullPath: '/jobs/browse'
-      preLoaderRoute: typeof JobsBrowseRouteImport
-      parentRoute: typeof JobsRoute
-    }
-    '/jobs/companies': {
-      id: '/jobs/companies'
-      path: '/companies'
-      fullPath: '/jobs/companies'
-      preLoaderRoute: typeof JobsCompaniesRouteImport
-      parentRoute: typeof JobsRoute
     }
     '/more/$repo': {
       id: '/more/$repo'
@@ -2561,13 +2436,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BookshopProductPageArrowRegisterRouteImport
       parentRoute: typeof BookshopRoute
     }
-    '/bookshop/readers/$readerId': {
-      id: '/bookshop/readers/$readerId'
-      path: '/readers/$readerId'
-      fullPath: '/bookshop/readers/$readerId'
-      preLoaderRoute: typeof BookshopReadersReaderIdRouteImport
-      parentRoute: typeof BookshopRoute
-    }
     '/bookshop/seller/$sellerId': {
       id: '/bookshop/seller/$sellerId'
       path: '/seller/$sellerId'
@@ -2846,7 +2714,6 @@ interface BookshopRouteChildren {
   BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRoute: typeof BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRoute
   BookshopProductPageBookIdRoute: typeof BookshopProductPageBookIdRoute
   BookshopProductPageArrowRegisterRoute: typeof BookshopProductPageArrowRegisterRoute
-  BookshopReadersReaderIdRoute: typeof BookshopReadersReaderIdRoute
   BookshopSellerSellerIdRoute: typeof BookshopSellerSellerIdRoute
   BookshopShopAlevelRoute: typeof BookshopShopAlevelRoute
   BookshopShopFaithRoute: typeof BookshopShopFaithRoute
@@ -2893,7 +2760,6 @@ const BookshopRouteChildren: BookshopRouteChildren = {
     BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRoute,
   BookshopProductPageBookIdRoute: BookshopProductPageBookIdRoute,
   BookshopProductPageArrowRegisterRoute: BookshopProductPageArrowRegisterRoute,
-  BookshopReadersReaderIdRoute: BookshopReadersReaderIdRoute,
   BookshopSellerSellerIdRoute: BookshopSellerSellerIdRoute,
   BookshopShopAlevelRoute: BookshopShopAlevelRoute,
   BookshopShopFaithRoute: BookshopShopFaithRoute,
@@ -2984,24 +2850,6 @@ const GamesRouteChildren: GamesRouteChildren = {
 }
 
 const GamesRouteWithChildren = GamesRoute._addFileChildren(GamesRouteChildren)
-
-interface JobsRouteChildren {
-  JobsIdRoute: typeof JobsIdRoute
-  JobsAlertsRoute: typeof JobsAlertsRoute
-  JobsBrowseRoute: typeof JobsBrowseRoute
-  JobsCompaniesRoute: typeof JobsCompaniesRoute
-  JobsIndexRoute: typeof JobsIndexRoute
-}
-
-const JobsRouteChildren: JobsRouteChildren = {
-  JobsIdRoute: JobsIdRoute,
-  JobsAlertsRoute: JobsAlertsRoute,
-  JobsBrowseRoute: JobsBrowseRoute,
-  JobsCompaniesRoute: JobsCompaniesRoute,
-  JobsIndexRoute: JobsIndexRoute,
-}
-
-const JobsRouteWithChildren = JobsRoute._addFileChildren(JobsRouteChildren)
 
 interface MusicRouteChildren {
   MusicAboutRoute: typeof MusicAboutRoute
@@ -3141,7 +2989,6 @@ const rootRouteChildren: RootRouteChildren = {
   EntertainmentRoute: EntertainmentRoute,
   FreshflixRoute: FreshflixRouteWithChildren,
   GamesRoute: GamesRouteWithChildren,
-  JobsRoute: JobsRouteWithChildren,
   LibraryRoute: LibraryRoute,
   MusicRoute: MusicRouteWithChildren,
   PrivacyRoute: PrivacyRoute,

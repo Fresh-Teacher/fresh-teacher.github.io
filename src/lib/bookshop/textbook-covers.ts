@@ -1,7 +1,5 @@
-import textbookAtlasAsset from "../../../public/bookshop/books.webp.asset.json";
-
-/** App-owned animation atlas; individual covers retain their public original URLs. */
-export const textbookAtlas = textbookAtlasAsset;
+/** Original Winners Bookshop artwork, at verified public URLs rather than foreign-project pointers. */
+export const textbookAtlas = { url: "https://www.winnersbookshop.com/books.webp", size: 477824 };
 export const textbookCoverRows = [
   [
     {

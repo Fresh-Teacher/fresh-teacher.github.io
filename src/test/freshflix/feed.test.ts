@@ -1,14 +1,10 @@
 import { describe, expect, it } from "vitest";
 import rawMovies from "@/data/freshflix/luganda-movies.json";
-import { AUTO_PAGE_LIMIT, canAutoLoadPage, exploreQuery, FEED_PAGE_SIZE, SCROLL_PREFETCH_MARGIN, validateFeedSearch } from "@/lib/freshflix/feed";
+import { AUTO_PAGE_LIMIT, canAutoLoadPage, FEED_PAGE_SIZE, SCROLL_PREFETCH_MARGIN, validateFeedSearch } from "@/lib/freshflix/feed";
 
  describe("Infinite feed loading rules", () => {
   it("uses 24-title local batches", () => {
     expect(FEED_PAGE_SIZE).toBe(24);
-  });
-
-  it('starts discovery at the first catalog batch so no unseen movies are skipped', () => {
-    expect(exploreQuery.initialPageParam).toBe(1);
   });
 
   it("prefetches 1000 pixels before the feed ends", () => {
