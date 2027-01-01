@@ -5,7 +5,8 @@ import { ChevronRight, Film } from "lucide-react";
 import type { MediaCardData } from "@/lib/freshflix/tmdb.functions";
 import { badgeOf, cardVjOf } from "@/lib/freshflix/luganda-shared";
 import { mediaKey, releaseSearch } from "@/lib/freshflix/media-browsing";
-import { getCategorySlugByTitle } from "@/lib/freshflix/categories";
+import { getCategoryBySlug, getCategorySlugByTitle } from "@/lib/freshflix/categories";
+import { ShelfBrowseLink } from './ShelfBrowseLink';
 import { posterSrcSet } from "@/lib/freshflix/data-saving";
 import { ScrollableShelf } from '@/components/ScrollableShelf';
 
@@ -45,9 +46,12 @@ export const LandscapeCard = memo(function LandscapeCard({ m, grid = false }: { 
 export const LandscapeRow = memo(function LandscapeRow({ title, items, priority = false, educationSlug }: { title: string; items: (MediaCardData & { lessonId?: string })[]; priority?: boolean; educationSlug?: string }) {
   if (!items.length) return null;
   const slug = getCategorySlugByTitle(title);
+  const destination = educationSlug ? { education: educationSlug } : slug ? { category: slug } : title === SERIES_ROW_TITLE ? { series: true as const } : null;
+  const count = slug ? getCategoryBySlug(slug)?.count : undefined;
   return (
     <section className="mt-8">
-      <h2 className="mb-3 px-4 font-display text-xl text-foreground sm:px-10">
+      <div className="mb-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 sm:px-10">
+      <h2 className="min-w-0 font-display text-xl text-foreground">
         {educationSlug ? (
           <Link to="/tube/education/$slug" preload={false} params={{ slug: educationSlug }} search={{ q: '', page: 1 }} className="group/row inline-flex items-center gap-1 transition-colors hover:text-primary">
             {title}<ChevronRight className="h-5 w-5 text-primary" />
@@ -71,8 +75,11 @@ export const LandscapeRow = memo(function LandscapeRow({ title, items, priority 
           <span className="inline-flex items-center gap-1">{title}</span>
         )}
       </h2>
+      {destination && <ShelfBrowseLink destination={destination} title={title} {...(count === undefined ? {} : { count })} />}
+      </div>
       <ScrollableShelf title={title} className="landscape-row no-scrollbar flex gap-4 overflow-x-auto px-4 pb-2 sm:gap-3 sm:px-10">
         {items.map((m, i) => <LandscapeCard key={mediaKey(m)} m={m} priority={priority && i < 3} />)}
+        {destination && <ShelfBrowseLink destination={destination} title={title} end {...(count === undefined ? {} : { count })} />}
       </ScrollableShelf>
     </section>
   );

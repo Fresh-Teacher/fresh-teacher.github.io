@@ -13,6 +13,7 @@
 @import "./styles/games/restoration.css";
 @import "./styles/games/player.css";
 @import "./styles/games/section.css";
+@import "./styles/jobs/section.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -1113,6 +1114,11 @@ html[data-app="freshflix"] body { font-family: var(--font-sans); background-colo
   color: var(--media-foreground);
   background: var(--media-background);
 }
+.freshflix-watch-frame { width: 100%; aspect-ratio: 16 / 9; margin-inline: auto; }
+@media (min-width: 768px) {
+  /* Width follows the height budget so the whole 16:9 picture and controls fit. */
+  .freshflix-watch-frame { width: min(100%, calc((100dvh - var(--library-appbar-height, 64px) - var(--app-bottom-nav-height, 64px) - 64px) * 16 / 9)); }
+}
 .freshflix-player.player-awaiting-frame,
 .freshflix-player.player-awaiting-frame[data-layout='video'] {
   background: transparent;
@@ -1224,7 +1230,7 @@ body { padding-bottom: var(--app-bottom-nav-height); }
 .whatsapp-chat a.africaVotesChat { bottom: var(--float-chat-bottom) !important; }
 .whatsapp-chat #africavotes-chat { bottom: calc(90px + var(--app-bottom-nav-height)) !important; }
 .scroll-top-button { right: 8px; bottom: var(--float-above-chat-bottom); }
-.app-bottom-nav { position: fixed; inset-inline: 0; bottom: 0; z-index: 2100; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: var(--app-bottom-nav-height); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in oklab, var(--background) 88%, transparent); backdrop-filter: blur(16px); border-top: 1px solid var(--border); color: var(--muted-foreground); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.app-bottom-nav { position: fixed; inset-inline: 0; bottom: 0; z-index: 2100; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: var(--app-bottom-nav-height); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in oklab, var(--background) 88%, transparent); backdrop-filter: blur(16px); border-top: 1px solid var(--border); color: var(--muted-foreground); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .app-bottom-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 13px; font-weight: 600; line-height: 1.15; letter-spacing: .01em; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .app-bottom-nav a:hover { color: var(--foreground); text-decoration: none; }
 .app-bottom-nav .app-bottom-nav-icon { display: inline-flex; align-items: center; justify-content: center; width: 66px; height: 32px; border-radius: 999px; transition: background-color .2s ease, color .2s ease; }

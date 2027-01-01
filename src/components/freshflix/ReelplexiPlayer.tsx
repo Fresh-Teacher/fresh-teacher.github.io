@@ -47,7 +47,7 @@ export function ReelplexiPlayer({ id, title, poster }: { id: string; title: stri
       The video is taking longer than usual to start. Check your connection, or try the alternative player.
       <Button variant="secondary" size="sm" className="ml-2" onClick={() => open("embed")}>Try alternative player</Button>
     </div>}
-    <div className="relative aspect-video overflow-hidden rounded-lg bg-muted">
+    <div className="freshflix-watch-frame relative overflow-hidden rounded-lg bg-muted" data-testid="movie-player-frame">
       {link?.mode === "embed" ? <iframe key={link.url} src={link.url} title={`${title} — Reelplexi player`} allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" className="absolute inset-0 h-full w-full border-0" />
         : link ? <Suspense fallback={<VideoLoader />}><MoviePlayer key={link.url} src={link.url} title={title} onError={playbackFailed} onSlowLoadingChange={setSlow} /></Suspense>
         : busy ? <VideoLoader />

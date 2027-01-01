@@ -7,9 +7,10 @@ import { HOME_SHELF_BATCH } from "@/lib/freshflix/data-saving";
 import { LandscapeRow } from "./LandscapeCard";
 import { Button } from "./ui/button";
 import { FeedLoading } from "@/components/feed-loading";
+import { ExploreMoreGrid } from './HomeInfiniteGrid';
 
 /** `interleave` shelves (live TV groups) appear after the first movie row and then every second one, then after the last row. */
-export function ProgressiveShelves({ initialRows, heroes, interleave = [] }: { initialRows: MediaRow[]; heroes: MediaCardData[]; interleave?: ReactNode[] }) {
+export function ProgressiveShelves({ initialRows, heroes, interleave = [], explore = false }: { initialRows: MediaRow[]; heroes: MediaCardData[]; interleave?: ReactNode[]; explore?: boolean }) {
   const [visible, setVisible] = useState(1);
   const [requestedMore, setRequestedMore] = useState(false);
   const sentinel = useRef<HTMLDivElement>(null);
@@ -44,5 +45,6 @@ export function ProgressiveShelves({ initialRows, heroes, interleave = [] }: { i
         : isFetching ? <FeedLoading label="Loading more movies…" />
         : hasMore ? <Button variant="secondary" onClick={advance}>More movies</Button> : null}
     </div>
+    {explore && !hasMore && !isError && <ExploreMoreGrid displayed={[...heroes, ...initialRows.flatMap(row => row.items), ...rows.flatMap(row => row.items)]} />}
   </>;
 }

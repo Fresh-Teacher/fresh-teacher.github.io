@@ -1,3 +1,21 @@
+# Clickable Shop book animations
+
+- [ ] Link animated textbook thumbnails to their matching catalog details, preserving hover names.
+- [ ] Link horizontal Readers covers to individual details and show names on hover and keyboard focus.
+- [ ] Verify desktop/phone navigation, hover titles and focused tests.
+
+# Shop label and animated book
+
+- [x] Rename only the bottom tab to Shop, retaining the shopping-bag icon and existing catalog.
+- [x] Connect the animated book to the saved app-owned Winners Bookshop artwork.
+- [x] Desktop and phone checks confirm Shop, preserved tab order, original atlas loading and the animated book; 11 cover/animation tests pass and build checks are clean.
+
+# FreshFlix discovery and desktop playback
+
+- [x] Add explicit shelf links, end cards and genre shortcuts; counts use available catalog totals.
+- [x] Enable continuous explore scrolling without skipping the first catalog batch and fit desktop playback within the screen.
+- [x] Desktop/phone catalog links, end cards, genre shortcuts, exploration beyond page three and player sizing pass browser checks; 80 focused tests pass. Live provider playback was not tested.
+
 # Repository import (Fresh-Teacher/fresh-teacher.github.io)
 
 # Independent Entertainment sections
@@ -299,3 +317,12 @@
 # Entertainment banner parity
 - [x] Copy the live repository’s FreshFlix logo and featured banners for FreshFlix, Fresh TV, Fresh Radio, FreshTube and Fresh Music; retain Reelplexi and existing catalogs.
 - [x] Verify all five banners at desktop and phone sizes, logo loading, previous/next controls, reduced-motion behavior and layout; nine carousel tests pass and build checks are clean.
+
+# Jobs repository import
+- [x] Import original pages, scoped design and static archive; add Jobs to the bottom navigation.
+- [x] Verify archive search, detail/company/alert navigation, desktop/phone appearance and build checks; 33 focused tests and browser checks pass. The original alert form remains an explicitly labelled preview without email delivery.
+
+# Shared Jobs and Bookshop experience
+- [x] Reorder bottom navigation and give Jobs the wooden header with job-only search and shared footer.
+- [x] Restore shared chat, scroll-to-top, install shortcut, section theme controls and consistent door/decorations.
+- [x] Verify desktop/phone interactions, focused tests and build checks; save changes.

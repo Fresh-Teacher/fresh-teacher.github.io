@@ -4,10 +4,23 @@ import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import type { MediaCardData } from "@/lib/freshflix/tmdb.functions";
 import { dedupeAppend, mediaKey } from "@/lib/freshflix/media-browsing";
 import type { VjSummary } from "@/lib/freshflix/luganda-movies";
-import { getCategoryBySlug, slugifyCategory } from "@/lib/freshflix/categories";
-import { canAutoLoadPage, exploreQuery, SCROLL_PREFETCH_MARGIN } from "@/lib/freshflix/feed";
+import { getAllCategories, getCategoryBySlug, slugifyCategory } from "@/lib/freshflix/categories";
+import { exploreQuery, SCROLL_PREFETCH_MARGIN } from "@/lib/freshflix/feed";
 import { LandscapeCard } from "./LandscapeCard";
 import { FeedLoading } from "@/components/feed-loading";
+
+export function GenreFilterBar() {
+  const genres = getAllCategories().filter(category => category.group === 'translated-genre' && category.count !== 0);
+  return <nav className="mt-8 px-4 sm:px-10" aria-label="Browse movie categories">
+    <h2 className="mb-3 font-display text-xl text-foreground">Browse movies</h2>
+    <div className="flex flex-wrap gap-2">
+      <Link to="/freshflix/category/$slug" params={{ slug: 'luganda-translated' }} search={{ page: 1 }} preload={false} className="btn-ghost min-h-11 px-4 py-2 text-sm">All translated movies</Link>
+      <Link to="/freshflix/category/$slug" params={{ slug: 'non-translated-movies' }} search={{ page: 1 }} preload={false} className="btn-ghost min-h-11 px-4 py-2 text-sm">Original language</Link>
+      <Link to="/freshflix/series" preload={false} className="btn-ghost min-h-11 px-4 py-2 text-sm">Series</Link>
+      {genres.map(category => <Link key={category.slug} to="/freshflix/category/$slug" params={{ slug: category.slug }} search={{ page: 1 }} preload={false} className="btn-ghost min-h-11 px-4 py-2 text-sm">{category.title.replace(/^Translated /, '').replace(/ Movies$/, '')}</Link>)}
+    </div>
+  </nav>;
+}
 
 export function VjFilterBar({ vjs }: { vjs: VjSummary[] }) {
   if (!vjs.length) return null;
@@ -144,9 +157,15 @@ export function ExploreMoreGrid({
 
   const failed = isFetchNextPageError || (isError && !data);
   const emptyStreak = useEmptyStreak(data?.pages.length ?? 0, items.length);
-  const autoLoad = canAutoLoadPage(2, data?.pages.length ?? 0);
-  const exhausted = !hasNextPage || (emptyStreak >= 3 && items.length < 8);
-  const loadedPage = 1 + (data?.pages.length ?? 0);
+  // Discover continuously as the visitor scrolls; empty batches pause for a deliberate retry.
+  const autoLoad = emptyStreak < 3;
+  const exhausted = !hasNextPage;
+  const loadedPage = data?.pages.length ?? 0;
+
+  // Restore a shared/returned browsing depth without throwing away its earlier batches.
+  useEffect(() => {
+    if (loadedPage < page && !isPending && !failed && !isFetchingNextPage && hasNextPage) void fetchNextPage();
+  }, [loadedPage, page, isPending, failed, isFetchingNextPage, hasNextPage, fetchNextPage]);
 
   useEffect(() => {
     if (loadedPage > page) {
@@ -166,7 +185,8 @@ export function ExploreMoreGrid({
 
   return (
     <section className="mt-10 px-4 sm:px-10" aria-label="More movies to explore">
-      <h2 className="mb-4 font-display text-xl text-foreground">More to explore</h2>
+      <h2 className="mb-2 font-display text-xl text-foreground">More to explore</h2>
+      <p className="mb-4 text-sm text-muted-foreground">Keep discovering movies beyond the featured collections.</p>
       <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 lg:grid-cols-4">
         {items.map((m) => (
           <div key={mediaKey(m)} className="feed-cell min-w-0">
