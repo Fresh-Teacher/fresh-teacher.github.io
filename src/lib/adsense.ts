@@ -2,8 +2,18 @@ import tracking from '@/data/site-tracking.json';
 
 // Explicit opt-out remains available; production no longer depends on an unset build flag.
 export const adsenseEnabled = import.meta.env['VITE_ENABLE_ADSENSE'] !== 'false';
+
+// One allowlist for every section: ads serve only on these production addresses.
+export const ADSENSE_HOSTS: readonly string[] = [
+  'fresh-teacher.github.io',
+  'freshflix.live',
+  'www.freshflix.live',
+  'freshteachers.technology',
+  'www.freshteachers.technology',
+];
+
 export function shouldLoadAdsense(enabled: boolean, hostname: string) {
-  return enabled && ['fresh-teacher.github.io', 'freshflix.live', 'www.freshflix.live'].includes(hostname);
+  return enabled && ADSENSE_HOSTS.includes(hostname);
 }
 
 // Content pages may carry ads. Utility and legal pages must not become ad-only screens.
@@ -12,7 +22,8 @@ export function isAdPage(pathname: string) {
     && !/(?:^|\/)(?:about|privacy|privacy-policy|terms|terms-conditions|disclaimer|dmca|copyright|cookies|sitemap\.xml|robots\.txt|ads\.txt)(?:\/|$)/.test(pathname);
 }
 
-export const adsenseBootstrap = `(function(){var enabled=${JSON.stringify(adsenseEnabled)};var allowed=${shouldLoadAdsense.toString()};var page=${isAdPage.toString()};if(!allowed(enabled,window.location.hostname)||!page(window.location.pathname||'/')||document.getElementById('ft-adsense')||document.getElementById('freshflix-adsense'))return;var s=document.createElement('script');s.id='ft-adsense';s.async=true;s.crossOrigin='anonymous';s.src=${JSON.stringify(tracking.adsenseScript)};document.head.appendChild(s);})();`;
+// The bootstrap runs ahead of the app bundle, so it carries its own copy of the allowlist.
+export const adsenseBootstrap = `(function(){var enabled=${JSON.stringify(adsenseEnabled)};var hosts=${JSON.stringify(ADSENSE_HOSTS)};var page=${isAdPage.toString()};if(!enabled||!hosts.includes(window.location.hostname)||!page(window.location.pathname||'/')||document.getElementById('ft-adsense')||document.getElementById('freshflix-adsense'))return;var s=document.createElement('script');s.id='ft-adsense';s.async=true;s.crossOrigin='anonymous';s.src=${JSON.stringify(tracking.adsenseScript)};document.head.appendChild(s);})();`;
 
 // Called after hydration as well as navigation; never loads ads in editor sessions.
 export function ensureAdsenseScript() {
