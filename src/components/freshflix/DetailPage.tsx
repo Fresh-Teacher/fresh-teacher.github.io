@@ -173,7 +173,8 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
   return (
     <div>
       <div
-        className={`relative aspect-video w-full overflow-hidden bg-muted sm:rounded-lg ${img && !loaded && !showMovie && !showTrailer ? "img-shimmer" : ""}`}
+        className={`freshflix-watch-frame relative overflow-hidden bg-muted sm:rounded-lg ${img && !loaded && !showMovie && !showTrailer ? "img-shimmer" : ""}`}
+        data-testid="movie-player-frame"
       >
         {img && img !== d.backdrop && (
           <><img src={img} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" /><div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/40" /></>

@@ -34,9 +34,9 @@ function Index() {
           <p>Explore all 25 book covers. Ask us to confirm the price and availability of your chosen edition.</p>
           <div data-testid="reader-gallery" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 150px), 1fr))", gap: "24px" }}>
             {readerCovers.map(book => <article key={book.slug} id={`reader-${book.slug}`} style={{ minWidth: 0, scrollMarginTop: "180px" }}>
-              <a href={readerEnquiry(book.title)} target="_blank" rel="noopener noreferrer" aria-label={`Enquire about ${book.title}`}>
+              <Link to="/bookshop/readers/$readerId" params={{ readerId: book.slug }} title={book.title} aria-label={`View ${book.title}`}>
                 <img src={book.url} alt={`${book.title} book cover`} width={book.width} height={book.height} loading="lazy" style={{ width: "100%", height: "auto", aspectRatio: "8 / 11", objectFit: "contain", background: "var(--n)", borderRadius: "8px" }} />
-              </a>
+              </Link>
               <h3 style={{ fontSize: "18px", margin: "12px 0 8px" }}>{book.title}</h3>
               <a href={readerEnquiry(book.title)} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 600 }}>Ask about this book →</a>
             </article>)}
