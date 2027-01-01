@@ -5,9 +5,10 @@ import { createCatalogReader } from "./catalog-reader";
 
 // Lists are read as plain files in the browser, so a phone keeps them and pays for each
 // list once; the server reads the same files while it renders the first page. GitHub Pages
-// builds (site URL on github.io) have no server, so there the game page is read that way too.
+// builds (the Pages flag or legacy github.io site URL) have no server, so there the game page is read that way too.
 const SERVER = import.meta.env.SSR;
-const STATIC = String(import.meta.env["VITE_PUBLIC_SITE_URL"] ?? "").includes("github.io");
+const STATIC = import.meta.env["VITE_GITHUB_PAGES"] === "true"
+  || String(import.meta.env["VITE_PUBLIC_SITE_URL"] ?? "").includes("github.io");
 const browserCatalog = createCatalogReader(async <T,>(pathname: string) => {
   const response = await fetch(pathname, { headers: { Accept: "application/json" } });
   if (response.status === 404) return null;

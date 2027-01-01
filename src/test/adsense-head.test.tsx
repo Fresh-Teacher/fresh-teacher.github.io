@@ -18,6 +18,16 @@ describe('GitHub Pages AdSense head', () => {
     expect(renderToStaticMarkup(<AdSenseHead pathname="/privacy" />)).toBe('');
   });
 
+  it('emits the publisher tag on the custom Pages domain', () => {
+    vi.stubEnv('PROD', true);
+    vi.stubEnv('VITE_PUBLIC_SITE_URL', 'https://freshteachers.technology');
+    vi.stubEnv('VITE_GITHUB_PAGES', 'true');
+    vi.stubEnv('VITE_ADSENSE_STATIC_HEAD', '');
+    const html = renderToStaticMarkup(<head><AdSenseHead pathname="/" /></head>);
+    const document = new DOMParser().parseFromString(html, 'text/html');
+    expect(document.head.querySelector('script')?.getAttribute('src')).toBe(tracking.adsenseScript);
+  });
+
   it('does not expose the direct tag in development even with the Pages origin', () => {
     vi.stubEnv('PROD', false);
     vi.stubEnv('VITE_PUBLIC_SITE_URL', 'https://fresh-teacher.github.io');

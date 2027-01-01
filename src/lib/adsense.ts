@@ -10,6 +10,8 @@ export const ADSENSE_HOSTS: readonly string[] = [
   'www.freshflix.live',
   'freshteachers.technology',
   'www.freshteachers.technology',
+  'freshteachers.tech',
+  'www.freshteachers.tech',
 ];
 
 export function shouldLoadAdsense(enabled: boolean, hostname: string) {

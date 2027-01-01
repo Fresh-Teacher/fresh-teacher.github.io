@@ -7,7 +7,7 @@ import type { ResourceRecord } from '@/lib/resources';
 const mocks = vi.hoisted(() => ({ resolve: vi.fn() }));
 vi.mock('@/lib/cloudflare-documents', async importOriginal => ({ ...await importOriginal<typeof import('@/lib/cloudflare-documents')>(), resolveDocumentUrl: mocks.resolve }));
 const item: ResourceRecord = { title: 'Test PDF', description: '', price: '', pdfUrl: 'https://raw.githubusercontent.com/Fresh-Teacher/s1/main/test.pdf' };
-afterEach(() => { cleanup(); document.querySelectorAll('[data-document-print]').forEach(node => node.remove()); vi.restoreAllMocks(); vi.clearAllMocks(); });
+afterEach(() => { cleanup(); document.querySelectorAll('[data-document-print]').forEach(node => node.remove()); vi.restoreAllMocks(); vi.clearAllMocks(); vi.unstubAllEnvs(); });
 describe('document printing', () => {
   it('hands the original PDF to its native viewer without canvas rendering or blank popups', async () => {
     mocks.resolve.mockResolvedValue(item.pdfUrl);
@@ -32,6 +32,16 @@ describe('document printing', () => {
     frame.contentWindow!.dispatchEvent(new Event('afterprint'));
     expect(frame.isConnected).toBe(false);
   });
+  it('opens stored PDFs directly on the custom static domain', async () => {
+    vi.stubEnv('VITE_PUBLIC_SITE_URL', 'https://freshteachers.technology');
+    vi.stubEnv('VITE_GITHUB_PAGES', 'true');
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    const stored = 'https://pub-4ab2914c29a241a28534647438d7d180.r2.dev/docs/12345678901234567890.pdf';
+    expect(await printPdf(stored, item.title!)).toEqual({ url: stored, dialogRequested: false });
+    expect(click).toHaveBeenCalledOnce();
+    expect(document.querySelector('iframe')).toBeNull();
+  });
+
   it('offers the PDF viewer when frame printing is blocked', async () => {
     const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
     const result = printPdf('/test.pdf', 'Test PDF');

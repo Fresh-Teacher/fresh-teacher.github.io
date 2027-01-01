@@ -1,3 +1,14 @@
+const PUBLIC_CATALOG_ORIGINS = new Set([
+  "https://fresh-teacher.github.io",
+  "https://freshteachers.technology",
+  "https://www.freshteachers.technology",
+]);
+
+/** The static catalog may read public movie data from its own site or the published backend. */
+export function allowedMovieDataOrigin(origin: string | null, requestUrl: string) {
+  return !origin || origin === new URL(requestUrl).origin || PUBLIC_CATALOG_ORIGINS.has(origin);
+}
+
 /** Only public, read-only catalog requests may cross the static-hosting boundary. */
 export function allowedMovieDataRequest(path: string, params: URLSearchParams) {
   const allowedPath = /^\/(?:trending\/(?:all|movie|tv)\/(?:day|week)|(?:movie|tv)\/(?:popular|top_rated|now_playing|upcoming|on_the_air|airing_today)|discover\/(?:movie|tv)|search\/(?:movie|multi)|(?:movie|tv)\/[1-9]\d*(?:\/videos)?)$/.test(path);

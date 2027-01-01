@@ -2,7 +2,7 @@ import { isStoredDocumentUrl, resolveDocumentUrl } from './cloudflare-documents'
 import { convertedPdfUrl } from './converted-documents';
 import { documentExtension } from './document-formats';
 import { responseDocumentExtension, storedDocumentExtension } from './document-delivery-format';
-import { PREVIEW_PROXY_PATH, testDocumentPreviewUrl } from './test-document-proxy';
+import { isStaticSite, PREVIEW_PROXY_PATH, testDocumentPreviewUrl } from './test-document-proxy';
 import { resourceTitle, type ResourceRecord } from './resources';
 
 export function openPrintPdf(url: string) {
@@ -19,7 +19,7 @@ export function openPrintPdf(url: string) {
 export async function printPdf(source: string, title: string) {
   let url = testDocumentPreviewUrl(source);
   // Stored files already pass the document endpoint's allowlist. Pages has no endpoint.
-  if (isStoredDocumentUrl(source) && !window.location.hostname.endsWith('github.io')) {
+  if (isStoredDocumentUrl(source) && !isStaticSite()) {
     url = `${PREVIEW_PROXY_PATH}?url=${encodeURIComponent(source)}`;
   }
   const sameOrigin = new URL(url, window.location.href).origin === window.location.origin;

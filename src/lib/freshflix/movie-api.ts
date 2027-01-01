@@ -6,6 +6,7 @@ import type * as Catalog from "./movie-catalog";
 // GitHub Pages builds (site URL on github.io) have no server either, so they read bundled catalogs directly.
 const STATIC =
   Boolean(import.meta.env["VITE_MOVIE_DATA_ORIGIN"]) ||
+  import.meta.env["VITE_GITHUB_PAGES"] === "true" ||
   String(import.meta.env["VITE_PUBLIC_SITE_URL"] ?? "").includes("github.io");
 const catalog = () => import("./movie-catalog");
 

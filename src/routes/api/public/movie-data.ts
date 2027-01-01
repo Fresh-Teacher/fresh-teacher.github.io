@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { allowedMovieDataRequest } from "@/lib/freshflix/pages-data-policy";
+import { allowedMovieDataOrigin, allowedMovieDataRequest } from "@/lib/freshflix/pages-data-policy";
 
 export const Route = createFileRoute("/api/public/movie-data")({
   staticData: { sitemap: false },
@@ -8,8 +8,7 @@ export const Route = createFileRoute("/api/public/movie-data")({
       GET: async ({ request }) => {
         // Public catalog data only; this endpoint never reads account data.
         const origin = request.headers.get("Origin");
-        const sameOrigin = new URL(request.url).origin;
-        if (origin && origin !== sameOrigin && origin !== "https://fresh-teacher.github.io") {
+        if (!allowedMovieDataOrigin(origin, request.url)) {
           return new Response("Origin not allowed", { status: 403 });
         }
         const headers = new Headers({ "Content-Type": "application/json", Vary: "Origin" });

@@ -30,7 +30,8 @@ export function isPreviewProxyTarget(url: string) {
 
 /** GitHub Pages builds are plain files: the document endpoint does not exist there. */
 export function isStaticSite() {
-  return String(import.meta.env['VITE_PUBLIC_SITE_URL'] ?? '').includes('github.io')
+  return import.meta.env['VITE_GITHUB_PAGES'] === 'true'
+    || String(import.meta.env['VITE_PUBLIC_SITE_URL'] ?? '').includes('github.io')
     || (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io'));
 }
 

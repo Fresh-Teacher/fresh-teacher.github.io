@@ -5,9 +5,11 @@ describe('production ads', () => {
   it('loads ads on the production site without any cookie choice', () => {
     expect(shouldLoadAdsense(true, 'fresh-teacher.github.io')).toBe(true);
   });
-  it('loads ads on the custom domain and its www form', () => {
+  it('loads ads on the custom domains and their www forms', () => {
     expect(shouldLoadAdsense(true, 'freshteachers.technology')).toBe(true);
     expect(shouldLoadAdsense(true, 'www.freshteachers.technology')).toBe(true);
+    expect(shouldLoadAdsense(true, 'freshteachers.tech')).toBe(true);
+    expect(shouldLoadAdsense(true, 'www.freshteachers.tech')).toBe(true);
   });
   it('does not request ads on previews', () => {
     expect(shouldLoadAdsense(true, 'localhost')).toBe(false);
@@ -15,8 +17,10 @@ describe('production ads', () => {
     expect(shouldLoadAdsense(true, 'id-preview--6bdc6ddb-8108-44ae-884b-1df3b78a33d4.lovable.app')).toBe(false);
     expect(shouldLoadAdsense(true, 'fresh-teacher.github.io.example.com')).toBe(false);
     expect(shouldLoadAdsense(true, 'freshteachers.technology.example.com')).toBe(false);
+    expect(shouldLoadAdsense(true, 'freshteachers.tech.example.com')).toBe(false);
     expect(shouldLoadAdsense(false, 'fresh-teacher.github.io')).toBe(false);
     expect(shouldLoadAdsense(false, 'freshteachers.technology')).toBe(false);
+    expect(shouldLoadAdsense(false, 'freshteachers.tech')).toBe(false);
   });
 });
 
@@ -38,10 +42,10 @@ describe('ad pages', () => {
     expect(document.querySelectorAll('#ft-adsense')).toHaveLength(1);
     document.getElementById('ft-adsense')?.remove();
   });
-  it('injects the publisher tag on the custom domain', () => {
+  it.each(['freshteachers.technology', 'freshteachers.tech'])('injects the publisher tag on %s', hostname => {
     document.getElementById('ft-adsense')?.remove();
     new Function('window', 'document', adsenseBootstrap)(
-      { location: { hostname: 'freshteachers.technology', pathname: '/freshflix' } },
+      { location: { hostname, pathname: '/freshflix' } },
       document,
     );
     expect(document.getElementById('ft-adsense')?.getAttribute('src')).toBe(
@@ -50,6 +54,6 @@ describe('ad pages', () => {
     document.getElementById('ft-adsense')?.remove();
   });
   it('keeps every section on the same allowlist', () => {
-    expect(ADSENSE_HOSTS).toEqual(['fresh-teacher.github.io', 'freshflix.live', 'www.freshflix.live', 'freshteachers.technology', 'www.freshteachers.technology']);
+    expect(ADSENSE_HOSTS).toEqual(['fresh-teacher.github.io', 'freshflix.live', 'www.freshflix.live', 'freshteachers.technology', 'www.freshteachers.technology', 'freshteachers.tech', 'www.freshteachers.tech']);
   });
 });

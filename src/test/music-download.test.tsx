@@ -28,6 +28,7 @@ afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
+  vi.unstubAllEnvs();
   createObjectURL.mockClear();
   document.querySelectorAll('iframe').forEach(frame => frame.remove());
 });
@@ -46,6 +47,13 @@ describe('song download sources', () => {
       cloudflareSongUrl(audioUrl),
       `https://www.djerycom.ug/download?${new URLSearchParams({ link: 'uploads/mp3/artist-song.mp3', id: '123' })}`,
     ]);
+  });
+
+  it('keeps stored MP3 downloads direct on the custom static domain', () => {
+    const stored = cloudflareSongUrl(howweAudio);
+    vi.stubEnv('VITE_PUBLIC_SITE_URL', 'https://freshteachers.technology');
+    vi.stubEnv('VITE_GITHUB_PAGES', 'true');
+    expect(storedSongDownloadUrl(stored!, 'Nakupenda.mp3')).toBe(stored);
   });
 
   it('keeps Fresh Teacher GitHub audio as a direct download', () => {

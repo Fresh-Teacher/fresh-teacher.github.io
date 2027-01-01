@@ -35,7 +35,8 @@ it('gives an Android wrapper a named stored-file address without any Google or b
   expect((clicked as HTMLAnchorElement | null)?.getAttribute('href')).toContain(encodeURIComponent(stored));
 });
 it('downloads from the stored copy itself on the static site, which has no document endpoint', async () => {
-  vi.stubEnv('VITE_PUBLIC_SITE_URL', 'https://fresh-teacher.github.io');
+  vi.stubEnv('VITE_PUBLIC_SITE_URL', 'https://freshteachers.technology');
+  vi.stubEnv('VITE_GITHUB_PAGES', 'true');
   try {
     vi.stubGlobal('fetch', vi.fn().mockImplementation(async () => new Response(null, { headers: { 'content-type': 'application/pdf' } })));
     let clicked: HTMLAnchorElement | null = null;

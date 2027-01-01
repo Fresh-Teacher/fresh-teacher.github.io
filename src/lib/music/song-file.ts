@@ -5,7 +5,7 @@ const storedKey = z.string().regex(/^[a-f0-9]{20}\.(?:mp3|wav|m4a|aac|ogg)$/);
 
 export function storedSongDownloadUrl(url: string, filename: string) {
   // Static exports have no server endpoints; preserve their original direct link.
-  if (String(import.meta.env['VITE_PUBLIC_SITE_URL'] ?? '').includes('github.io')) return url;
+  if (import.meta.env['VITE_GITHUB_PAGES'] === 'true' || String(import.meta.env['VITE_PUBLIC_SITE_URL'] ?? '').includes('github.io')) return url;
   const address = new URL(url);
   const key = address.pathname.slice('/tracks/'.length);
   if (address.origin !== CLOUDFLARE_MUSIC_BASE || !address.pathname.startsWith('/tracks/') || !storedKey.safeParse(key).success) return url;

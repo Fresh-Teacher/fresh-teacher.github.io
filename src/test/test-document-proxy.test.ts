@@ -138,7 +138,8 @@ describe('named download address', () => {
     expect(testDocumentDownloadUrl(asbatFile, 'a/b?c')).toBe(`/api/public/test-document/a-b-c.docx?url=${encodeURIComponent(asbatFile)}`);
   });
   it.each([asbatFile, 'https://pub-4ab2914c29a241a28534647438d7d180.r2.dev/docs/f48b79b35e9f922632ca.pdf'])('hands out the file address itself on the static site: %s', source => {
-    vi.stubEnv('VITE_PUBLIC_SITE_URL', 'https://fresh-teacher.github.io');
+    vi.stubEnv('VITE_PUBLIC_SITE_URL', 'https://freshteachers.technology');
+    vi.stubEnv('VITE_GITHUB_PAGES', 'true');
     try { expect(testDocumentDownloadUrl(source, 'P7 SST.pdf')).toBe(source); expect(testDocumentPreviewUrl(source)).toBe(source); }
     finally { vi.unstubAllEnvs(); }
   });
