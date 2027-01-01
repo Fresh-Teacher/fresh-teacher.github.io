@@ -13,6 +13,8 @@ vi.mock("@tanstack/react-router", () => ({
 vi.mock("@/lib/freshflix/movie-api", () => ({ searchMedia: mocks.searchMedia, searchLocalCatalog: mocks.searchLocalCatalog }));
 vi.mock("@/components/freshflix/MediaCard", () => ({ MediaCard: ({ m }: { m: { title: string } }) => <span>{m.title}</span> }));
 vi.mock("@/components/freshflix/AdSenseBanner", () => ({ AdSenseBanner: () => null }));
+// The Reelplexi shelf has its own tests; this page test covers the local and online catalog search only.
+vi.mock("@/components/freshflix/ReelplexiMovies", () => ({ ReelplexiMovies: () => null }));
 
 afterEach(() => { cleanup(); vi.clearAllMocks(); vi.useRealTimers(); mocks.params.q = "dolittle"; localStorage.clear(); });
 

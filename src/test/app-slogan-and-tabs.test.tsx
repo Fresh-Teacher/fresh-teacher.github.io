@@ -51,11 +51,11 @@ it('switches the active tab to Entertainment inside Fresh TV', () => {
   expect(screen.getByRole('link', { name: 'Library' })).toHaveAttribute('data-active', 'false');
 });
 
-it('shows Library, Bookshop and Entertainment bottom links', () => {
+it('shows Library, Shop, Jobs and Entertainment bottom links', () => {
   routerMock.pathname = '/';
   render(<AppBottomNav />);
-  expect(screen.getAllByRole('link')).toHaveLength(3);
-  for (const name of ['Library', 'Bookshop', 'Entertainment']) {
+  expect(screen.getAllByRole('link')).toHaveLength(4);
+  for (const name of ['Library', 'Shop', 'Jobs', 'Entertainment']) {
     const tab = screen.getByRole('link', { name });
     expect(tab.querySelector('.app-bottom-nav-icon svg')).toBeTruthy();
     expect(tab.querySelector('.app-bottom-nav-label')?.textContent).toBe(name);
