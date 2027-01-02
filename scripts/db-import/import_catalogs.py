@@ -9,7 +9,7 @@ last finished batch and never duplicates rows.
   python3 scripts/db-import/import_catalogs.py jobs shop  # only these sections
   python3 scripts/db-import/import_catalogs.py --verify   # compare totals only
 """
-import glob, json, os, subprocess, sys, uuid
+import glob, json, os, subprocess, sys, time, uuid
 
 # Small lookup files in src/data/music that are not artist records.
 LOCAL_MUSIC_CONFIG = {'artists.json', 'baked-artwork.json'}
@@ -37,12 +37,20 @@ def load(path):
         return clean(json.load(handle))
 
 
-def psql(sql):
-    result = subprocess.run(['psql', '-X', '-q', '-At', '-v', 'ON_ERROR_STOP=1'],
-                            input=sql.encode('utf-8', 'replace'), capture_output=True)
-    if result.returncode:
-        raise RuntimeError(result.stderr.decode('utf-8', 'replace')[:2000])
-    return result.stdout.decode().strip()
+def psql(sql, attempts=6):
+    """Run SQL in one psql call. A lost connection is retried: each batch is one
+    transaction that skips existing keys, so running it again cannot duplicate rows."""
+    for attempt in range(1, attempts + 1):
+        result = subprocess.run(['psql', '-X', '-q', '-At', '-v', 'ON_ERROR_STOP=1'],
+                                input=sql.encode('utf-8', 'replace'), capture_output=True)
+        if not result.returncode:
+            return result.stdout.decode().strip()
+        error = result.stderr.decode('utf-8', 'replace')[:2000]
+        connection = 'connection to server' in error or 'server closed the connection' in error or 'timed out' in error
+        if not connection or attempt == attempts:
+            raise RuntimeError(error)
+        print(f'connection problem, retrying ({attempt}/{attempts - 1})', flush=True)
+        time.sleep(5 * attempt)
 
 
 def literal(rows):
