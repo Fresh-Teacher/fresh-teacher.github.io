@@ -2,7 +2,7 @@
 
 - [x] Create catalog tables, summaries and the import tracker in Lovable Cloud (locked to the server; no public access yet).
 - [x] Resumable importer: `python3 scripts/db-import/import_catalogs.py` (`--verify` compares totals with the files).
-- [ ] Finish the background import and confirm totals match for all six sections.
+- [x] Import finished; database totals match the files for all six sections (623 MB used).
 - [ ] Build the paginated, cached reading layer per section (Jobs first), with the JSON files as automatic fallback, including the GitHub Pages site via freshteachers.tech.
 - [ ] Switch sections over one at a time, then remove each JSON folder only after it is confirmed stable.
 - [ ] Radio stations are not in the listed folders (they use bundled snapshot modules); decide separately whether to move them.
