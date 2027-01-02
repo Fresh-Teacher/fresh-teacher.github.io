@@ -4,7 +4,7 @@ import type { ReelplexiMovie, ReelplexiPage, ReelplexiResult } from "./reelplexi
 const STATIC = String(import.meta.env["VITE_PUBLIC_SITE_URL"] ?? "").includes("github.io") || import.meta.env["VITE_GITHUB_PAGES"] === "true";
 async function pages<T>(params: Record<string, string>, method = "GET"): Promise<ReelplexiResult<T>> {
   // GitHub Pages has no private-key runtime. Only the owner's published app holds the key.
-  const origin = import.meta.env["VITE_REELPLEXI_ORIGIN"] || "https://freshteachers.tech";
+  const origin = import.meta.env["VITE_REELPLEXI_ORIGIN"] || "https://freshteachers.technology";
   const url = new URL("/api/public/reelplexi", origin);
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
   try {

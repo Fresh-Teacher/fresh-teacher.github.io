@@ -2,15 +2,15 @@ import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { githubPagesPaths, MAX_STATIC_PAGES } from '../../scripts/github-pages-config';
 
-it('uses the custom public domain and the Lovable backend for standalone media', () => {
+it('keeps the GitHub address public and uses the primary Lovable domain as backend for standalone media', () => {
   const workflow = readFileSync('.github/workflows/deploy-pages.yml', 'utf8');
-  expect(workflow).toContain("VITE_PUBLIC_SITE_URL: 'https://freshteachers.technology'");
-  expect(workflow).toContain("STANDALONE_ASSET_ORIGIN: 'https://freshteachers.tech'");
-  expect(workflow).toContain("VITE_REELPLEXI_ORIGIN: 'https://freshteachers.tech'");
+  expect(workflow).toContain("VITE_PUBLIC_SITE_URL: 'https://fresh-teacher.github.io'");
+  expect(workflow).toContain("STANDALONE_ASSET_ORIGIN: 'https://freshteachers.technology'");
+  expect(workflow).toContain("VITE_REELPLEXI_ORIGIN: 'https://freshteachers.technology'");
   const config = readFileSync('vite.github-pages.config.ts', 'utf8');
   expect(config).toContain("process.env['VITE_GITHUB_PAGES'] = 'true'");
   expect(config).toContain("process.env['VITE_ADSENSE_STATIC_HEAD'] = 'true'");
-  expect(readFileSync('scripts/prepare_github_pages.py', 'utf8')).toContain("PUBLIC_ORIGIN = 'https://freshteachers.technology'");
+  expect(readFileSync('scripts/prepare_github_pages.py', 'utf8')).toContain("PUBLIC_ORIGIN = 'https://fresh-teacher.github.io'");
 });
 
 it('keeps the old homepage and class links in the static deployment', () => {

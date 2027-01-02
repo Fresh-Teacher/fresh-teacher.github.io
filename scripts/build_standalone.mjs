@@ -97,7 +97,7 @@ async function main() {
       const name = path.split('/').pop() || '';
       return !excluded.has(name) && !name.startsWith('.env') && name !== '.dev.vars' && !/\.(tsbuildinfo|log|pem|key|local)$/.test(name);
     } });
-    const count = await materialize(staging, process.env.STANDALONE_ASSET_ORIGIN || 'https://freshteachers.tech');
+    const count = await materialize(staging, process.env.STANDALONE_ASSET_ORIGIN || 'https://freshteachers.technology');
     console.log(`Resolved ${count} media pointers; external media stays remote and deployment will not use the Lovable media proxy.`);
     // Install into staging; never copy dependencies or generated output into source deliveries.
     for (const args of [['install', '--frozen-lockfile'], ['run', pages ? 'build:pages:runtime' : 'build']]) {

@@ -34,13 +34,13 @@ class PagesTests(unittest.TestCase):
             (root / 'src/data/legacy').mkdir(parents=True)
             (root / 'src/data/resource-manifest.json').write_text(json.dumps({'p1.html': {}}))
             (root / 'src/data/legacy/manifest.json').write_text('{}')
-            (output / 'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://freshteachers.technology/</loc></url><url><loc>https://freshteachers.technology/p1.html</loc></url></urlset>')
+            (output / 'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://fresh-teacher.github.io/</loc></url><url><loc>https://fresh-teacher.github.io/p1.html</loc></url></urlset>')
             (output / 'robots.txt').write_text('User-agent: Googlebot\nAllow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: https://fresh-roots-reading-garden.lovable.app/sitemap.xml\n')
             pages.prepare(output, root)
             self.assertEqual((output / 'p1.html').read_text(), 'class resources')
             self.assertEqual((output / '404.html').read_text(), 'app shell')
             self.assertTrue((output / '.nojekyll').is_file())
-            self.assertIn('Sitemap: https://freshteachers.technology/sitemap.xml', (output / 'robots.txt').read_text())
+            self.assertIn('Sitemap: https://fresh-teacher.github.io/sitemap.xml', (output / 'robots.txt').read_text())
             self.assertIn('User-agent: Googlebot\nAllow: /', (output / 'robots.txt').read_text())
 
     def test_flat_shell_file_is_accepted(self):
@@ -56,7 +56,7 @@ class PagesTests(unittest.TestCase):
             (root / 'src/data/legacy').mkdir(parents=True)
             (root / 'src/data/resource-manifest.json').write_text(json.dumps({'p1.html': {}}))
             (root / 'src/data/legacy/manifest.json').write_text('{}')
-            (output / 'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://freshteachers.technology/</loc></url><url><loc>https://freshteachers.technology/p1.html</loc></url></urlset>')
+            (output / 'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://fresh-teacher.github.io/</loc></url><url><loc>https://fresh-teacher.github.io/p1.html</loc></url></urlset>')
             (output / 'robots.txt').write_text('User-agent: *\nAllow: /\n')
             pages.prepare(output, root)
             self.assertEqual((output / '404.html').read_text(), 'app shell')
@@ -64,7 +64,7 @@ class PagesTests(unittest.TestCase):
     def test_sitemap_missing_output_blocks_deployment(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)
-            (output / 'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://freshteachers.technology/doc/missing</loc></url></urlset>')
+            (output / 'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://fresh-teacher.github.io/doc/missing</loc></url></urlset>')
             with self.assertRaisesRegex(ValueError, 'Missing generated sitemap page'):
                 pages.verify_sitemap(output)
 
@@ -79,7 +79,7 @@ class PagesTests(unittest.TestCase):
             (root / 'src/data/legacy').mkdir(parents=True)
             (root / 'src/data/resource-manifest.json').write_text('{}')
             (root / 'src/data/legacy/manifest.json').write_text('{}')
-            (output / 'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://freshteachers.technology/</loc></url></urlset>')
+            (output / 'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://fresh-teacher.github.io/</loc></url></urlset>')
             (output / 'robots.txt').write_text('User-agent: *\nAllow: /\n')
             pages.prepare(output, root)
             self.assertEqual((output / '404.html').read_bytes(), (output / 'index.html').read_bytes())
@@ -103,7 +103,7 @@ class PagesTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)
             (output / 'sitemap.xml').mkdir()
-            xml = '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://freshteachers.technology/</loc></url></urlset>'
+            xml = '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://fresh-teacher.github.io/</loc></url></urlset>'
             (output / 'sitemap.xml/index.html').write_text(xml)
             (output / 'index.html').write_text('public homepage')
             (output / 'robots.txt').write_text('User-agent: *\nAllow: /')

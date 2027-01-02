@@ -8,7 +8,7 @@ from urllib.parse import urlsplit, unquote
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_ORIGIN = 'https://freshteachers.technology'
+PUBLIC_ORIGIN = 'https://fresh-teacher.github.io'
 SITEMAP_NAMESPACE = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 ALLOWED_LOVABLE_MEDIA_HOSTS = {'compass-and-collection.lovable.app'}
 
